@@ -6,6 +6,7 @@
   <a href="PAPERS.md"><img src="https://img.shields.io/badge/manuscripts-154-1554a3?style=for-the-badge" alt="154 manuscripts"></a>
   <a href="PAPERS.md"><img src="https://img.shields.io/badge/pages-918-157f79?style=for-the-badge" alt="918 pages"></a>
   <a href="lean/theorems.json"><img src="https://img.shields.io/badge/Lean-4.36.0-553f91?style=for-the-badge" alt="Lean 4.36.0"></a>
+  <a href="https://doi.org/10.5281/zenodo.25339314"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25339314-1682D4?style=for-the-badge" alt="Zenodo DOI"></a>
 </p>
 
 <p align="center"><a href="PAPERS.md"><b>Browse all papers</b></a> · <a href="lean/theorems.json">Lean index</a> · <a href="#verification">Verification</a></p>
