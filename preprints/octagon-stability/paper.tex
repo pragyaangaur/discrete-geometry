@@ -1,0 +1,294 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Stability of octagon animals]{A triangulation estimate for nearly dense\\ connected arrangements of regular octagons}
+\begin{abstract}
+For unit centre spacing let $D=\sqrt2-1/2$ and let $T$
+be the excess of convex hull area over $Dn$, plus one,
+for an edge-connected animal of $n$ regular octagons.
+We find $2n-O(T)$ triangular faces on the centres, each
+with a prescribed whole-side tree edge as base and third
+point close to the optimal stagger. The sum of the errors
+in the stagger vectors is $O(T)$. The proof uses empty
+octagons and the impossibility of two adjacent triangles
+attaining the critical area when one is obtuse.
+\end{abstract}
+\maketitle
+
+\section{The estimate}
+Take regular octagons of apothem $1/2$ with disjoint
+interiors and connected graph of shared whole sides, as
+in the minimum problem of \cite[II.10]{K}. Opposite
+sides are parallel, so all cells are translates of
+$B/2$ after a rotation, where
+\[
+ B=\{(x,y): |x|,|y|\le1,\quad |x|+|y|\le\sqrt2\}.
+\]
+The centres are separated by one in the norm of $B$.
+Write $P$ for their convex hull, $p$ for its perimeter
+and put
+\[
+       D=\sqrt2-1/2,\qquad T=|P+B/2|-Dn+1 .
+\]
+Fix a spanning tree of the whole-side edges. These have
+unit length and directions at multiples of $\pi/4$.
+
+\begin{theorem}\label{main}
+There is a connected plane straight line graph on the
+centres containing this tree, obtained by adding sides of
+$2n-O(T)$ triangular faces of the following form. Each
+has precisely one tree edge. In coordinates with that edge
+from $(0,0)$ to $(1,0)$ and the third vertex above it,
+the third vertex is
+\[
+              (1/2+u,D+v),\qquad |u|\le v\le 0.001 .
+\]
+The sum of $v$ over these faces is $O(T)$. All other
+face boundaries combined have $O(T)$ edge occurrences,
+including the outside face.
+\end{theorem}
+
+We use two prior facts from \cite{Even}. First the least
+determinant of a lattice avoiding the interior of $B$
+away from the origin is $D$. Second, Oler's inequality
+\cite{O} and the inscribed disk give
+\[
+ n\le |P|/D+p/2+1,\qquad
+ |P+B/2|\ge D(n-1)+|B/2|+(1-D)p/2 .
+\]
+Thus $p+1=O(T)$ and $\sqrt n=O(T)$ by unit separation.
+We will need that a lattice attaining $D$ has at least
+three opposite pairs on the boundary of $B$. Indeed in
+the shortest vector calculation of \cite[Section 2]{Even}
+one vector is $(1,t)$ after symmetry, and a second is
+$(x,y)$ with $0\le x<1$. At equality $0<x<1$, and
+both lower bounds $y\ge f(x)$ and $y-t\ge f(1-x)$ must
+be equalities since their averaging weights are positive.
+Here
+\[
+                     f(x)=\min(1,\sqrt2-x)
+                  \qquad (0\le x\le1).
+\]
+The three contacts are the basis vectors and their
+difference.
+
+\section{A local area inequality}
+Call a triangle admissible here if its vertices have
+mutual $B$-distances at least one and lie on a translate
+of $R\partial B$ for some $0<R\le1$. Use doubled areas.
+The vertices cannot be collinear since each facet has
+Euclidean length at most $2(\sqrt2-1)<1$.
+
+\begin{lemma}\label{critical}
+Every admissible triangle has doubled area at least $D$.
+For an obtuse equality triangle write $Z$ for the obtuse
+vertex and $X,Y$ for the other two. With the centre of
+the witnessing octagon as origin one has
+\[
+       R=1,\qquad X+Y=Z,\qquad X-Z,Y-Z\in\partial B .
+\]
+\end{lemma}
+\begin{proof}
+Use the vectors $a,b$ from the largest angle as lattice
+basis. For an angle in $[\pi/3,\pi/2]$ this lattice is
+admissible. A combination with some coefficient of
+magnitude at least two has Euclidean length at least
+$2\sin(\pi/3)$ by perpendicular projection. The sum
+has length at least $\sqrt2$, and the other required
+vectors are triangle sides.
+
+In the obtuse case use coordinates with the witnessing
+centre as origin and $Z=(R,h)$ by octagonal symmetry.
+Write $a=X-Z=(-u,y)$ and $b=Y-Z=(-v,-w)$ with
+$u,v\ge0$ and $y,w>0$, interchanging $X,Y$ if necessary.
+The vertical signs are opposite by the obtuse angle.
+We claim $u+v\ge1$. Otherwise both are below one and
+\begin{align*}
+ f(u)+f(v)&\le y+w\\
+ &\le\min(R,(\sqrt2-1)R+u)+\min(R,(\sqrt2-1)R+v)\\
+ &\le f(1-u)+f(1-v).
+\end{align*}
+The first line uses separation and the second the facet
+inequalities at $X,Y$. But $u<1-v$, $v<1-u$ and one of
+$1-u,1-v$ is greater than $1/2>\sqrt2-1$, forcing the
+opposite strict inequality by monotonicity of $f$.
+Now positive integer combinations of both vectors have
+horizontal component of magnitude at least one and
+combinations with opposite signs have length at least
+$\sqrt2$. Thus the lattice is also admissible here.
+
+The determinant lower bound proves the assertion on area.
+For obtuse equality the three contact pairs require a
+positive combination on $\partial B$, hence $u+v=1$.
+If one of $u,v$ were zero the determinant would be at
+least one by vertical separation on that side. Therefore
+the only possible positive contact using both is $a+b$,
+and both $a,b$ must also be contacts. In the displayed
+bounds the two extreme sums agree. For $R<1$ the last
+comparison would be strict, so $R=1$. Equality gives
+$y=f(u)$, $w=f(v)$ and $h+y=f(1-u)=w$.
+Thus $a+b=-Z$ and the claimed relations follow.
+\end{proof}
+
+\begin{lemma}\label{neighbour}
+In a triangulation by admissible triangles with empty
+witnessing octagons, a triangle with largest angle
+at least $\pi/2$ and the triangle across its longest side
+cannot both have doubled area arbitrarily close to $D$.
+There is a uniform positive gap in at least one.
+\end{lemma}
+\begin{proof}
+Otherwise take a convergent subsequence after translation
+and selection of the common side. All vertices and centres
+involved stay bounded, and nondegeneracy follows from
+Lemma~\ref{critical}. Right angles have doubled area at
+least one, so the first triangle is obtuse at equality.
+Use the preceding notation and let $l=|X-Y|$.
+Then $\sqrt2<l<2.18$. The foot of the opposite vertex
+$W$ of the second triangle lies on the segment $XY$.
+Indeed an obtuse angle at $X$ or $Y$ would make $XY$
+a contact vector by Lemma~\ref{critical}, impossible
+since $\max_{z\in B}|z|<1.09$.
+
+Both heights are $D/l<0.66$. As the midpoint of $XY$
+is $Z/2$, the line through $W$ parallel to $XY$ passes
+through the origin. The foot is at distance greater than
+$0.75$ from either end by unit separation. Its displacement
+from the midpoint along the line is at most $l/2-0.75$.
+Projecting along the common edge now gives
+\[
+               |W|\le |Z|/2+l/2-0.75<1 .
+\]
+This contradicts emptiness of the first witnessing
+octagon, which contains the open unit disk.
+\end{proof}
+
+\section{A triangulation with a buffer}
+Add sites in the closed Euclidean four-neighbourhood of
+$P$, maintaining unit $B$-separation, until no more can
+be added. This terminates by Euclidean separation and
+boundedness. Every point of the neighbourhood is now
+at $B$-distance strictly less than one from some site.
+Oler's inequality applied to the enlarged hull shows
+that the number of added sites is $O(T)$, since area
+increases by at most $4p+16\pi$ and perimeter by at most
+$8\pi$. All original sites are strictly interior to the
+enlarged hull. Indeed in each unit direction a point
+three units from such a site in that direction has a site
+within Euclidean distance $1.09$.
+
+Use a limiting convex distance Delaunay triangulation.
+For precision, approximate the norm of $B$ by the
+$\ell^{2m}$ norm of the four scalar products with
+unoriented facet normals. The unit balls are smooth
+and strictly convex and converge to $B$. Perturb the
+sites by amounts tending to zero into general position
+for each norm. We use the planar Delaunay theorem for
+smooth strictly convex distances as recalled in
+\cite[Section 3]{S}. Empty homothets through triples
+give a triangulation of the hull, with pairs admitting
+a strictly empty homothet as edges. The perturbations
+can avoid collinear triples and cocircular quadruples
+since a noncollinear triple has a unique circumcircle
+for these norms.
+
+Pass to a fixed combinatorial triangulation along a
+subsequence. Each whole-side edge belongs to it since
+the half-size ball at its midpoint through the two
+sites is strictly empty of other sites. Indeed another
+site there would have Euclidean distance at most $0.545$
+from the midpoint and hence distance below one from
+at least one endpoint by the squared distance identity.
+This strict test persists for nearby sites and balls.
+
+Every triangle incident with an original site has a
+limiting empty witnessing ball of radius at most one.
+Otherwise along a subsequence of radii above one take
+the internally tangent unit homothet at that vertex.
+It has empty interior of sites by containment. Its
+centre stays in the four-neighbourhood, so in the limit
+it contradicts strict covering. Thus centres of the
+witnesses are bounded and the claim follows by passing
+to limits. In particular all triangles incident with
+an original site remain nondegenerate.
+
+\section{Counting and stability}
+There are $2n+O(T)$ triangles by Euler's formula because
+all hull vertices are added sites. At most $O(T)$ triangles
+meet an added site. Those using only added sites satisfy
+this by planarity of the induced graph. For mixed triangles
+each added site has only boundedly many adjacent original
+sites since their distances are at most $2.18$ by the
+witnessing balls. Count incidences with the mixed edges.
+Thus there are $2n+O(T)$ all-original triangles. Their
+doubled areas sum to at most $2|P|\le2Dn+O(T)$ since
+they have disjoint interiors also in the limit. By
+Lemma~\ref{critical} their total surplus above $D$ per
+triangle is $O(T)$.
+
+Discard all-original triangles of surplus above a sufficiently
+small positive constant. By Lemma~\ref{neighbour} only
+$O(T)$ further nonacute triangles remain, since each has
+a neighbour already discarded or using an added site and
+each neighbour is counted at most three times. The resulting
+acute triangles have at most one tree edge each. Two
+unit edges in mesh directions in an acute triangle would
+make an angle $\pi/4$, incompatible with unit separation
+of their ends. There are $2(n-1)$ tree edge incidences
+before discarding triangles because the original sites
+are interior. Thus $2n-O(T)$ acute triangles remain with
+one tree edge each.
+
+With that edge horizontal as in the theorem, the third
+point $(x,y)$ satisfies $0<x<1$ by acuteness and
+\[
+     y\ge f(\min(x,1-x))=\min(1,D+|x-1/2|).
+\]
+Since $y$ is its doubled area, keeping surplus at most
+$0.001$ proves the required bounds, including the sum.
+The tree and the edges of the retained triangles form
+a plane graph. Indeed proper crossings cannot appear in
+the limit and every retained edge has length less than
+two, excluding passage through another centre or overlap
+by unit separation. The retained triangles have no
+interior sites by emptiness, so are faces. Finally
+Euler's formula bounds the edge count by $3n-6$ for
+$n\ge3$. Subtracting the retained face incidences from
+twice this edge count leaves only $O(T)$ occurrences.
+This proves Theorem~\ref{main}, with the smaller cases
+absorbed in the constants.
+
+The Lean file \texttt{Item21OctStability.lean} checks
+the cap comparisons, equal contact relation, numerical
+bounds in the neighbour argument and elementary count
+and stagger inequalities. The triangulation and geometric
+arguments remain written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Even} P. Gaur, The leading term for minimum convex hulls of animals of even regular polygons,
+manuscript (2026), Paper 041.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\bibitem{O} N. Oler, An inequality in the geometry of numbers,
+\href{https://doi.org/10.1007/BF02559533}{Acta Math. \textbf{105}
+(1961), 19--48}.
+\bibitem{S} F. Santos, On Delaunay oriented matroids for convex
+distance functions, \href{https://doi.org/10.1007/BF02716807}{Discrete
+Comput. Geom.} \textbf{16} (1996), 197--210.
+\end{thebibliography}
+\end{document}

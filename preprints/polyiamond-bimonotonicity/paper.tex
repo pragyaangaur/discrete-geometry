@@ -1,0 +1,158 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{24pt}
+\begin{document}
+\title[Bimonotonicity of extremal polyiamonds]{Bimonotonicity of extremal polyiamonds by deletion of pendant dominoes}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\opp}[1]{\overline{#1}}
+\begin{abstract}
+We prove Conjecture A of the monograph on the edge classes of a maximum convex hull polyiamond. In at least two of the three directions every interior lattice line carries just one tree edge. The proof works for every equality case of the tree potential with the two colour counts differing by at most one. This larger class is closed under removal of pendant dominoes. In a minimal counterexample the leaf inequalities force all leaves to have one colour. Their neighbours must expose distinct supporting directions, leaving a path whose two ends give a contradiction.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A polyiamond is a finite nonempty union $S$ of cells of the triangular tiling connected by shared sides. Its cells have two colours, up and down, denoted by $U,D$. Measure area in cells. The largest convex hull area for $n$ cells is
+\[
+ F(n)=\left\lfloor\frac{n^2+10n+4}{12}\right\rfloor .
+\]
+\cite[II.8]{source} gives families attaining this bound and asks whether they exhaust the maximizers. One of the two proposed steps in the classification is a monotonicity statement about lattice lines.
+
+Let $T$ be a spanning tree of the cell graph. Give an edge class $i$ if the common side of its two cells is parallel to the $i$th lattice direction. For each $i$ put
+\[
+ a_i=\#\{\text{tree edges of class }i\},\qquad
+ b_i=a_i+1-w_i,
+\]
+where $w_i$ counts the strips of cells between successive lines of that class met by the figure. There are $w_i-1$ interior lines. Each carries a tree edge by connectivity. Hence $b_i\ge0$, and $b_i=0$ precisely when every interior line carries a unique edge. In this case any path in the tree crosses the lines of that class monotonically. Following the monograph, we call a pair \emph{bimonotone} if at least two $b_i$ vanish.
+
+Write $n_c$ for the number of cells of colour $c$, $\iota=n_U-n_D$ and
+\[
+ \Psi(S,T)=n+a_1a_2+a_1a_3+a_2a_3
+ -\frac{(n-1)^2-1+\iota^2}{4}.
+\]
+The potential theorem of \cite[II.8]{source} gives $\area(\conv S)\le\Psi(S,T)\le F(n)$. An equality pair means equality in the first inequality.
+
+\begin{theorem}\label{main}
+Every equality pair with $|\iota|\le1$ is bimonotone.
+\end{theorem}
+
+\begin{corollary}[Conjecture A of the monograph]\label{A}
+Every extremal polyiamond has two vanishing $b_i$. In particular this holds throughout the conjectured range $n\ge13$.
+\end{corollary}
+\begin{proof}
+Proposition E1 of \cite{source} gives equality and $|\iota|\le1$ for every spanning tree of an extremal polyiamond.
+\end{proof}
+
+The distinction between Theorem~\ref{main} and Corollary~\ref{A} is useful. An extremal pair has balanced edge counts as well as nearly equal colour counts. Deleting a pendant domino need not preserve the balance of the edge counts. It always preserves $\iota$. We shall make no assumption about the balance of the $a_i$ in the descent.
+
+\section{Leaf estimates}
+
+Here we collect the facts used from \cite[II.8, pp.~78--83]{source}. In axial coordinates let $\sigma=x+y$ and take the three line coordinates to be $y,x,\sigma$. With $M_f=\max_S f$ put
+\[
+ A_U=M_{-x}+M_{-y}+M_{\sigma},\qquad
+ A_D=M_x+M_y+M_{-\sigma},\qquad
+ d_c=n_{\opp c}+1-A_c .
+\]
+Here $\opp c$ is the other colour. Lemma II gives
+\begin{equation}\label{sum}
+ d_U,d_D\ge0,\qquad d_U+d_D=b_1+b_2+b_3.
+\end{equation}
+A leaf of type $(c,k)$ has colour $c$ and unique incident edge of class $k$. Its apex is the vertex opposite the common side. Write
+\[
+ (\phi_{U,1},\phi_{U,2},\phi_{U,3})=(y,x,-\sigma),
+ \qquad \phi_{D,k}=-\phi_{U,k}.
+\]
+For a leaf $p$ of type $(c,k)$ let $\delta_p$ be the drop of $M_{\phi_{c,k}}$ upon removing $p$. By Lemma I this is zero or one, and all five other maxima are unchanged. If $\delta_p=1$ the apex strictly exceeds all points of the remaining figure in this functional.
+
+The following consequences are the only estimates needed.
+\begin{enumerate}
+\item For a leaf $p$ of type $(c,k)$ in an equality pair, inequality (III$'$) gives
+\begin{equation}\label{leaf}
+ d_c+1\le b_k+\delta_p .
+\end{equation}
+\item Suppose $p$ has a neighbour $x$ of degree two. Call $\{p,x\}$ a pendant domino. Let the edge from $x$ to the rest of the tree have class $j$ and denote the third class by $i$. Then
+\begin{equation}\label{dom}
+ b_i=0,\qquad \delta'_x=1,
+\end{equation}
+where the prime refers to the figure with $p$ removed. Deleting the domino leaves an equality pair, with defects
+\begin{equation}\label{change}
+ b_k^{\rm new}=b_k-1+\delta_p,\qquad
+ b_j^{\rm new}=b_j,\qquad b_i^{\rm new}=b_i .
+\end{equation}
+\item If two leaves of colour $c$ have the same degree-three neighbour, then $d_c=0$. Such a configuration is called a cherry.
+\end{enumerate}
+
+Indeed Lemma IV expresses the drop in $\Psi-\area(\conv S)$ under either removal as a sum of nonnegative terms. For a domino the terms include $b_i$ and $1-\delta'_x$, and for a cherry they include $d_c$. Since the initial slack is zero and the final slack is nonnegative, all terms vanish. This proves~\eqref{dom}, the equality assertion and the cherry assertion. Applying Lemma II(c) to $p$ and then $x$ gives~\eqref{change}. Every tree of maximum degree at most three with at least three vertices has a pendant domino or a cherry, by inspecting the first two edges of a longest path.
+
+\section{A minimal counterexample}
+
+Suppose Theorem~\ref{main} fails. Choose a counterexample with the fewest cells. At least two classes have positive defect. Each of these occurs at least twice, so $n\ge5$. In particular two distinct pendant dominoes cannot have the same degree-two neighbour.
+
+\begin{lemma}\label{colour}
+All leaves have the same colour, and each is the end of a pendant domino.
+\end{lemma}
+\begin{proof}
+First we show that $d_c=0$ for some colour $c$. A cherry gives this immediately. Otherwise choose a pendant domino $\{p,x\}$, with notation as in~\eqref{dom} and $p$ of colour $c$. We have $b_i=0$, so both $b_j$ and $b_k$ are positive. The smaller equality pair still has $|\iota|\le1$ since one cell of each colour was removed. By minimality it is bimonotone. Since $b_j$ survives, $b_k^{\rm new}=0$. Hence~\eqref{change} and~\eqref{leaf} give
+\[
+ 0=b_k-1+\delta_p\ge d_c\ge0 .
+\]
+
+Now $d_{\opp c}=\sum b_i$ strictly exceeds each individual defect since at least two are positive. An opposite-colour leaf would violate~\eqref{leaf}. Thus all leaves have colour $c$.
+
+Let $t$ count degree-three cells of colour $\opp c$. Since no vertex of this colour is a leaf, summing its degrees gives $n-1=2n_{\opp c}+t$. Thus $n_c-n_{\opp c}=1+t$, forcing $t=0$. Every leaf therefore has a degree-two neighbour.
+\end{proof}
+
+\begin{lemma}\label{exposed}
+Two distinct leaves in the minimal counterexample cannot have the same inner edge class in their pendant dominoes.
+\end{lemma}
+\begin{proof}
+Write the dominoes as $\{p,x\},\{q,y\}$ with leaves $p,q$. If the inner classes were both $j$, then after the respective leaf removals $x$ and $y$ would both have type $(\opp c,j)$. By~\eqref{dom} the apex of $x$ in $S\setminus p$ strictly exceeds the apex of $y$ in $\phi_{\opp c,j}$, since $y$ is present even after deleting $p,x$. Here the apex of $y$ means its vertex opposite its inner edge, whether or not $q$ has yet been deleted. Interchanging the dominoes gives the opposite strict inequality.
+\end{proof}
+
+For every domino the third class has zero defect, so its two edges use precisely the two positive classes. Lemma~\ref{exposed} gives at most two leaves. There must be two, and the tree is a path. Denote the leaf colour by $c$ and the positive classes by $k,j$. From the left the first two edges have classes $k,j$. From the right the first two must have classes $j,k$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.92]
+\foreach \a/\b/\l in {0/1.4/k,1.4/2.8/j,5.6/7/k,7/8.4/j}
+ \draw[thick] (\a,0) -- node[above=3pt] {$\l$} (\b,0);
+\draw[densely dotted,thick] (2.8,0)--(5.6,0);
+\foreach \x in {0,2.8,5.6,8.4} \fill (\x,0) circle (3pt);
+\foreach \x in {1.4,7} \draw[fill=white] (\x,0) circle (3pt);
+\foreach \x/\l in {0/p,1.4/x,2.8/z,5.6/w,7/y,8.4/q}
+ \node[below=3pt] at (\x,0) {$\l$};
+\end{tikzpicture}
+\caption{The two ends of the oriented path. Filled vertices have colour $c$. The vertices $z,w$ may coincide. Both displayed class-$k$ steps go from a filled vertex to an unfilled vertex.}
+\end{figure}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Orient the path from $p$ to $q$. In a fixed class, all steps from colour $c$ to colour $\opp c$ cross their lines in the same direction, since every triangle of colour $c$ lies on the same relative side of its side of that class.
+
+Remove $p,x$. The shortened path has $b_k^{\rm new}=0$ by minimality and~\eqref{change}, as $b_j$ is positive and unchanged. All its class-$k$ crossings therefore have the same sign. At least one remains, namely the penultimate edge $wy$ directed from colour $c$ to $\opp c$. Restoring the first two edges adds exactly one class-$k$ crossing, $px$, with that same sign. Thus the original path is also monotone in class $k$, contradicting $b_k>0$. This proves the theorem.
+\end{proof}
+
+\section{Scope of the reduction}
+
+The proof does not require a list of possible leaf types or a bound of four on the number of leaves. The hypotheses are equality in the potential bound and the colour imbalance bound. In particular the cases missed by the two local tests of Proposition G3 in \cite{source} are included.
+
+For the classification problem, the result removes Conjecture A from the reduction on p.~108 of \cite{source}. One still has to exclude an extremal bimonotone pair outside the proposed family of figures $H$ and their one-cell extensions. A positive gap $F(n)-\Psi(S,T)$ on the remaining equality pairs would suffice. The stronger gap of two proposed in Conjecture C$'$ is not needed for this implication.
+
+\subsection{Formal verification}
+The Lean module \texttt{Item05Monotone} checks an abstract version of the descent. Its two Boolean labels name the two putative positive classes. The hypotheses record the leaf estimates, the colour degree count, strict support comparisons and the signed crossing description of a path. The formal argument proves that a smaller counterexample must survive, and rules out this descent by well-founded induction. The interpretation of these hypotheses for polyiamonds, including the monograph's potential lemmas, remains a written argument.
+
+\begin{thebibliography}{9}
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,422 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Uniform height by four joins]{Uniform chordwise speed for spatial hull volume maximizers by comparing four joins}
+\begin{abstract}
+We give a uniform version of the graph reduction for the
+spatial path problem. For every unit speed maximizing
+path of length one, all one-sided tangents have scalar
+product bounded below by the same positive constant
+with the endpoint displacement. The estimate extends
+to full length supporting slopes of the volume under
+translation at a cut. A hypothetical horizontal slope
+would permit four maximizing joins of the two arcs.
+We split their pressure at the joint and compare first
+moments on either side of a triangular section. Averaging
+the resulting area bounds over the joins contradicts
+the helical lower bound. The uniform constant obtained
+by compactness is ineffective.
+\end{abstract}
+\maketitle
+
+\section{The statement}
+Write $W(E)=6\vol_3(\conv E)$ and let $M$ be its
+maximum on spatial paths of length one, as in
+\cite[II.4]{K}. Set
+\[
+                 k=3M\ge\frac{1}{\sqrt3\pi}>\frac9{50}
+\]
+by the one-turn helix \cite{V}. Fix a maximizing path
+$\gamma$ parametrized by arclength on $[0,1]$ with
+$\gamma(0)=0$ and $\gamma(1)=D$. Write $\tau$ for
+its tangent. At a cut $s$ put $A=\gamma([0,s])$,
+$B=\gamma([s,1])$ and
+\[
+             G(v)=W(A\cup(B+v)).
+\]
+Both pieces include the joint. This function is convex
+by projection along lines of translation and
+$G(v)\le M(1+|v|)^3$ by inserting a connector.
+Consequently every subgradient at zero has norm at
+most $k$. At an interior cut both $k\tau(s-)$ and
+$k\tau(s+)$ are subgradients by \cite{H}.
+
+\begin{theorem}\label{main}
+There is an absolute $\delta>0$ such that for every
+maximizer and every $s\in[0,1]$,
+\[
+        |u|=1,\quad G(v)\ge M+ku\cdot v\quad(v\in\R^3)
+                       \quad\Longrightarrow\quad u\cdot D\ge\delta.
+\]
+In particular $D\cdot(\gamma(t)-\gamma(s))\ge\delta(t-s)$
+for $s<t$. The maximizing paths in chord coordinates
+have a common Lipschitz bound.
+\end{theorem}
+
+We use three results of \cite{H}: the tangent is of
+bounded variation, each path separately has strictly
+positive chordwise speed bounded away from zero, and
+$\int_0^1\tau\tau^t=I/3$. We also use the boundary
+chord theorem of \cite{E} and the contact measure of
+\cite{H}, reviewed below.
+
+The triples $(\gamma,s,u)$ in the theorem form a compact
+set in uniform convergence and the usual finite dimensional
+topologies. Indeed a limit path is $1$-Lipschitz and
+maximizing, hence of length one by dilation and therefore
+of unit speed almost everywhere. The pieces converge
+in Hausdorff distance, so the supporting inequalities
+pass to the limit. Write $p=\gamma(s)$, $q=D-p$.
+Translations $-p,-q,-D$ permit joining the arcs at
+their other ends, reversing one or both traversals.
+Thus $u\cdot p,u\cdot q\ge0$. It suffices to rule out
+\begin{equation}\label{flat}
+                     u\cdot p=u\cdot q=0.
+\end{equation}
+
+\section{Splitting a prescribed supporting slope}
+Give a boundary triangle of a sampled hull, of area $F$
+and outer normal $n$, mass $2F$ at each of its three
+labels paired with $n$. In a weak limit write $\mu$
+for this positive measure and $\sigma$ for its vector
+integral in the normal variable. We need the following
+choice of limit.
+
+\begin{lemma}\label{split}
+For a slope $ku$ as in the theorem we can keep the
+two copies of the joint distinct in the label space
+so that the total vector on the second piece is $ku$.
+On merging the labels,
+\[
+                  \int f\cdot d\sigma=k\int_0^1 \tau\cdot f'
+\]
+for continuously differentiable fields $f$. In particular
+at an interior joint the parts of its vector assigned to
+$A,B$ are respectively
+\[
+                    U=k(\tau(s-)-u),\qquad V=k(u-\tau(s+)).
+\]
+All assigned normals support the hull at their labels.
+\end{lemma}
+
+\begin{proof}
+Sample both pieces with mesh tending to zero, including
+ends. Let $G_j$ be the corresponding volume functions.
+They converge locally uniformly by Hausdorff continuity.
+Minimize $G_j(v)-ku\cdot v+|v|^2/2$. Minimizers $v_j$
+are bounded by comparison with zero and converge to
+zero since the limiting objective has its unique
+minimum there. Thus $ku-v_j$ is a subgradient at $v_j$.
+
+For finite samples this subgradient is a convex combination
+of limiting gradients from adjacent open regions with
+fixed hull triangulations. To see this, all signed
+tetrahedron determinants are affine in the translation,
+so their nonidentical zero planes give a finite subdivision.
+On each open cell one fixed triangulation works and
+the oriented volume sum is affine. The subgradient
+assertion follows by separation, since in a generic
+direction the one-sided derivative is one of the adjacent
+gradients. Persistent coplanarities permit fixed
+triangulations throughout a cell. At an interior point
+of the cell the gradient is exactly the vector assigned
+to the second piece by differentiation of the determinant
+sum. Use the corresponding convex combination of measures
+at cell points within $1/j$ of $v_j$.
+
+Their masses are bounded by surface area monotonicity.
+Take a weak limit on the disjoint label intervals times
+the sphere. Support passes to the limit. For the merged
+identity the proof of \cite{H} applies unchanged. In
+detail, moving all labels by $tf$ for $f$ parallel to
+one vector gives a convex volume function, with a
+supporting slope given by the triangulation (cone to
+an interior point and differentiate the local lower
+bound). All sample positions differ uniformly by $o(1)$
+from the prescribed path positions. Thus the limit
+slope supports $W(\gamma+tf)$ at zero. Its upper bound
+$M L(\gamma+tf)^3$, with $L$ the traversal length,
+has derivative $k\int\tau\cdot f'$. Use both signs of
+$t$, then linearity in $f$. Integration by parts gives
+the displayed joint formulas, since the total vector
+strictly after $s$ is $k\tau(s+)$ and that strictly
+before $s$ is $-k\tau(s-)$.
+\end{proof}
+
+We recall two details of the measure construction.
+Every planar facet of a maximizing hull has exactly
+three contact labels by the differentiability argument
+of \cite{H}, applied after merging. The mass at a label
+restricted to planes containing a given nontrivial
+chord from that label comes only from the at most two
+facets through the chord, each contributing twice its
+area. Indeed, spread label masses on each triangle by
+integrating six times its barycentric weights against
+surface area. In radial coordinates about a common
+interior ball centre the area density is uniformly
+bounded, being squared radius divided by the normal
+cosine. Record the ray, labels, weights and normal in
+the limit. At almost every ray the radial point and
+normal are unique and the labels with positive weight
+represent that point on the contact face. A face of
+dimension one containing the chord gives a null set
+of rays. Through the chord there are at most two facets
+by projecting along it. On each their contact weights
+are unique after merging. This also gives a surface
+representation of $\mu$ with the stated barycentric
+weights, since the radial densities converge almost
+everywhere. Convex mixtures used in Lemma~\ref{split}
+have the same properties.
+
+For a chord spanning a parameter interval of length
+$l>0$, any portion of this restricted vector has norm
+at most
+\begin{equation}\label{small}
+                \frac{\sqrt{l(1-3l/4)}}{3}
+                                \le\frac1{\sqrt{27}} .
+\end{equation}
+Indeed it suffices by convexity to take zero, either
+facet or their sum. The nonzero norms are cross products
+of the chord with a difference of path points, using
+opposite orientations along the common edge. Apply
+$Tf=\int f\tau$, of norm $1/\sqrt3$ by isotropy, to
+the two interval indicators. From the second indicator
+subtract its average on the first interval times the
+first indicator. Its squared norm is now at most
+$1-l+l/4$, by the variance bound on that interval,
+and the cross product is unchanged.
+
+If $s=0$ or $1$, the singleton piece has vector $\pm ku$.
+Under \eqref{flat} its normals are perpendicular to $D$
+by support and zero scalar product. Estimate \eqref{small}
+with $l=1$ gives $k\le1/6$, impossible. We henceforth
+work at an interior cut.
+
+\section{Four joins and a separating plane}
+Under \eqref{flat} all four joins attain $M$. The same
+$ku$ supports translation of the second arc at each
+join since the original affine lower bound is exact
+there. Keep the first arc first and reverse either
+arc as appropriate. In each configuration translate
+the start to zero and use $p,q$ for the two directed
+displacements in that configuration. They have independent
+sign choices. They are linearly independent: applying
+strict height to the two pieces with each choice gives
+$|p|^2>|p\cdot q|$ and $|q|^2>|p\cdot q|$.
+
+At any join put $a=\tau(s-)$, $b=\tau(s+)$ in that
+traversal. Support at $p$ gives $n\cdot p\ge0$ and
+$n\cdot q\le0$. Also $a\cdot q,b\cdot p\ge0$ by the
+cut inequalities applied to the actual tangents.
+Hence
+\[
+              U\cdot q=k a\cdot q=0,\qquad
+              V\cdot p=-k b\cdot p=0 .
+\]
+All of $U$ is on planes containing $[p,D]$ and all of
+$V$ on planes containing $[0,p]$. By \eqref{small},
+\[
+            2k^2(1-a\cdot u)=|U|^2\le1/27 ,
+\]
+and likewise for $b$. Thus $a\cdot u,b\cdot u>0$.
+Neither tangent equals $u$ by strict height. In
+particular both vectors $U,V$ are nonzero and
+\[
+                         U\cdot u<0<V\cdot u .
+\]
+
+The first arc is on the negative side of the plane
+$u^\perp$ and the second on the positive side, with
+strict inequalities except at their ends. To see this,
+hold $A$ fixed and reverse $B$ at the joint. The two
+vectors $V$ support along $[0,p]$, both with positive
+$u$ component, and have strictly opposite transverse
+components within the plane, since $b\cdot q>0$ in
+each traversal. A positive combination gives a multiple
+of $u$, proving the weak assertion for $A$. Equality
+would put a point on the line through $0,p$. A third
+label there is impossible since a facet containing
+this edge exists by $V\ne0$, and has exactly three
+noncollinear contacts. For $B$ hold it fixed and
+reverse $A$, using $U$ and $a\cdot p>0$.
+
+Write $K=\conv(A\cup B)$. All three sides of the
+triangle $0,p,D$ are supported, the last side $[0,D]$
+by \cite{E}. No supporting plane equals $u^\perp$
+since the two arcs lie on opposite sides. Intersecting
+the three supporting half-spaces with $u^\perp$ proves
+that the section is exactly this triangle. Hence the
+lower and upper parts of $K$ are
+\[
+                 K_A=\conv(A\cup\{D\}),\qquad
+                 K_B=\conv(B\cup\{0\}).
+\]
+Indeed a segment between the two arc hulls crosses
+the plane in the triangle. Both parts have interior.
+
+\section{A first moment on the lower part}
+Use the surface representation of the merged measure
+on the open lower boundary, adjoining the base triangle
+with outer normal $u$ and the ordinary barycentric
+weights. This defines a vector measure on the labels
+of $A$ and the point $D$. For almost every lower surface
+point, every positive weight comes from $A$ or $D$.
+In fact a contact segment from a strictly lower to a
+strictly upper label would meet the plane on the boundary
+of the triangular section. At an edge interior the
+supporting face would contain that edge and both strict
+labels, contrary to facet rigidity. At a vertex it
+would contradict extremality of that vertex in $K$.
+For $0,D$ extremality follows from strict height, and
+$p$ belongs to a triangular facet as a vertex. The
+same argument holds on the upper side. The plane itself
+meets $\partial K$ in an area-null set. Thus on the
+open parameter interval of $A$ the lower measure is
+exactly $-k\,d\tau$.
+
+Let $F_p,F_D$ denote the lower vectors at $p,D$,
+including the base contributions. The divergence
+theorem, since the barycentric weights represent the
+surface points, gives
+\[
+  W(K_A)I
+   = k\int_0^s \tau\tau^t\,dt
+        +p(F_p+F_D-ka)^t+qF_D^t .
+\]
+Indeed the surface first moment is six times the
+integral of position times transposed outer normal.
+Integration by parts on the open arc gives the integral
+term and the boundary term $-kpa^t$. The last two
+terms together form a symmetric matrix with range in
+$u^\perp$, hence annihilate $u$. Independence yields
+\begin{equation}\label{moment}
+                     F_D\cdot u=0,\qquad F_p\cdot u=k a\cdot u .
+\end{equation}
+
+\section{Transverse widths}
+No mass at $p$ belongs to both chord families because
+their common plane is not supporting. Thus $U$ consists
+of all contributions through $[p,D]$ and $V$ of all
+through $[0,p]$. Add subscripts $A,B$ according as
+the third contact is below or above the plane. There
+is at most one facet on each side for either edge.
+Indeed in projection along that edge the two possible
+boundary rays enclose the direction to the third vertex
+of the section, which is horizontal and lies between
+them since the body extends to both sides of the plane.
+More explicitly, that direction lies in the projected
+tangent cone, and directions of both height signs occur
+in the cone, which is contained in a half-plane. Its
+two bounding rays, when both realized by facets, must
+then have opposite height signs.
+
+Put $d=|p\times q|$. By \eqref{moment},
+\[
+ k+(U_A+U_B)\cdot u=k a\cdot u
+                =d+(U_A+V_A)\cdot u .
+\]
+Consequently
+\begin{equation}\label{key}
+                       k=d+V_A\cdot u-U_B\cdot u .
+\end{equation}
+The important terms are the facets with all three
+labels on a single arc, counting the joint on either.
+
+Choose the horizontal unit vector $e$ perpendicular
+to $p$ with $e\cdot q>0$, and $f$ perpendicular to
+$q$ with $f\cdot p>0$. If the third vertex of the
+$V_A$ facet is $r$, the oriented area vector gives
+$V_A\cdot u=-|p|\, e\cdot r$. Indeed in the orthonormal
+coordinates along $p,e,u$ the normal has negative
+second component by support and $r$ has negative
+third coordinate. Orthogonality to $r$ and the area
+factor give the stated sign. Likewise for the $U_B$
+facet with third vertex $w$,
+$-U_B\cdot u=|q|\,f\cdot(w-p)$, since its normal
+has positive $f$ component and $w$ has positive height.
+For missing facets the contributions are zero. Thus
+\[
+ k\le d+|p|\max_{r\in A}(-e\cdot r)
+                  +|q|\max_{w\in B} f\cdot(w-p).
+\]
+
+Let $w_A,w_B$ denote the widths of the arcs in these
+transverse coordinates. Reversing $B$ negates $e$,
+and reversing $A$ negates $f$. Changing the end used
+as origin on an arc does not change its transverse
+coordinates. Averaging over all four joins gives
+\[
+                  k\le d+(|p|w_A+|q|w_B)/2 .
+\]
+Each scalar path starts and ends at zero, so its
+variation is at least twice its width. Write $l=1-s$,
+$R_A=\int_0^s(e\cdot\tau)^2$ and
+$R_B=\int_s^1(f\cdot\tau)^2$. We obtain
+\[
+ k\le |p||q|+\tfrac14
+       \big(|p|\sqrt{s R_A}+|q|\sqrt{l R_B}\big).
+\]
+Set $T=|p|^2/s+|q|^2/l$ and $R=R_A+R_B$.
+The horizontal energy is $2/3$ by isotropy. Resolving
+it separately along each arc chord and its transverse
+direction and applying Cauchy--Schwarz along the chords
+gives $T+R\le2/3$. With $m=\max(s,l)$, $z=\sqrt{sl}$,
+\[
+             k\le zT/2+m\sqrt{TR}/4.
+\]
+Indeed the first term uses the arithmetic mean of the
+two squared normalized chord lengths, and the second
+uses Cauchy--Schwarz. Finally
+\[
+   \frac z2+\frac{25m^2}{432}\le\frac{27}{100},
+ \qquad
+   \frac{m\sqrt{TR}}4\le\frac{25m^2T}{432}
+                                      +\frac{27R}{100}.
+\]
+For the first use $z\le1/2-(m-1/2)^2$ and complete
+the square in $m$. The second follows by squaring
+$25m\sqrt T-54\sqrt R$. Hence $k\le9/50$, contradicting
+the reference example. This proves Theorem~\ref{main}.
+
+\begin{corollary}
+The numbers of reversible prefix and suffix cuts of
+\cite{R} are bounded uniformly over all maximizers.
+\end{corollary}
+\begin{proof}
+Cuts of either fixed type have pairwise spacing greater
+than $\delta/2$ by \cite{R} and Theorem~\ref{main}.
+\end{proof}
+
+\texttt{Item20FourJoins.lean} checks scalar components
+of the pressure split and area bound, the numerical
+envelope and the final contradiction. The geometry,
+contact measures and compactness are written arguments.
+
+\begin{thebibliography}{9}
+\bibitem{H} P. Gaur, Strict increase of height along every
+spatial convex hull volume maximizing path, Paper 088 (2026).
+\bibitem{E} P. Gaur, The endpoint chord of a spatial hull
+volume maximizing path lies on the hull boundary, Paper 089 (2026).
+\bibitem{R} P. Gaur, Reversing a subarc at an end of a
+spatial volume maximizing path, Paper 090 (2026).
+\bibitem{V} P. Gaur, First variations of convex hull volume at the
+helix with cuts and branches, manuscript (2026), Paper 064.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

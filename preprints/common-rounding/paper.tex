@@ -1,0 +1,261 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}\emergencystretch=3em
+\title[Common rounding for polygon chains]{Common rounding for extremal chains\\ of odd regular polygons}
+\begin{abstract}
+We study the maximum convex hull area of $n$ edge-connected
+regular $k$-gons for even $n$ and odd $k\ge64n^{3/2}$.
+Let $g=\gcd(n,k)$ and $N=n/g$. For $g\ge105$ and
+$g\ge13N/2+16$ the maximizing shape is unique up to isometry.
+In fact all step offsets come from a single rounding interval.
+A discrepancy test can replace $N/2$ by a smaller quantity.
+The result allows arbitrarily many common prime factors.
+\end{abstract}
+\maketitle
+
+\section{The rounding criterion}
+Let an animal consist of $n$ congruent regular $k$-gons
+with disjoint interiors and connected graph of shared whole
+edges. We maximize the area of the convex hull, as in
+ \cite[II.9]{K}. We assume throughout that $n$ is even,
+$k$ odd and $k\ge64n^{3/2}$. Put
+\[
+ g=\gcd(n,k),\quad N=n/g,\quad K=k/g,\quad
+ A=N-K\bmod 2N, .
+\]
+Take $1\le A<2N$. Thus $N$ is even and $\gcd(A,2N)=1$. Write
+\[
+ f_j=\frac{2(Aj\bmod 2N)+1-2N}{2N},\quad
+ D=\max_{0\le a\le b\le 2N}
+                 \left|\sum_{j=a}^{b-1} f_j\right|.
+\]
+Equivalently $D$ is the range of the prefix sums in a period.
+Since the sum is zero this also bounds sums over arbitrary
+integer intervals. The sum of the positive terms is $N/2$,
+so $D\le N/2$.
+
+\begin{theorem}\label{main}
+Suppose $g\ge105$ and $g\ge13D+16$. Every maximizing
+animal is given by common rounding as defined below, and
+there is just one maximizing shape up to isometry.
+\end{theorem}
+
+Paper 036 \cite{Many} gives a network optimization and proves
+uniqueness if $2\varphi(g)>g$ or $g$ has at most three
+distinct prime factors. Here the optimization itself reduces
+to at most $4N+4$ explicit lists. For example, take
+$g=1155$, $N=100000$ and $A=123607$, choosing $K$ sufficiently
+large in the required residue. Then $D=71241/10000$ and
+$13D+16<109$, whereas $2\varphi(g)=960$. More generally
+any sufficiently large odd multiple of 1155 works for fixed
+$N$, without a restriction on its other prime factors.
+
+\section{The label problem}
+We recall the precise inputs from \cite{Many}. Put $t=\pi/k$.
+Use apothem $1/2$. The first $n-1$ labels are step angles
+$\beta_0=0,\ldots,\beta_{n-2}$ of the chain of centers, with
+$\beta_i/t\in i+2\mathbb Z$. The remaining label is
+$\alpha=(J+1/2)t$ for an integer $J$. In that order subtract
+$i\pi/n$ from label $i$ and divide by $t$ to get $q_i$.
+The windows are $|q_i|\le6\sqrt n$ for steps and
+$|q_{n-1}|\le7\sqrt n$. Set $x_0=0$ and
+$x_d=q_{d-1}-q_{n-1}$ for $1\le d<n$. Then
+\begin{equation}\label{grid}
+     x_d\equiv d A/N-J-1/2\pmod 2\qquad (1\le d<n).
+\end{equation}
+Conversely restore the anchor by $q_{n-1}=-x_1$ and
+$q_{d-1}=x_d-x_1$. Equation \eqref{grid} restores both
+the step parities and the chosen parity of $J$.
+
+For fixed parity maximize
+\[
+ G(x)=\sum_{0\le i<j<n} b_i b_j
+ \sin\left((j-i)\pi/n+t(x_j-x_i)\right).
+\]
+Here $b_0=\cos(t/2)/\cos t,\quad b_i=1\ (i>0)$.
+This cycles the extra label to the front using supplementary
+angles. For comparison between parities add
+$(-1)^J\sin t(1-\cos t)/(4\cos^2t)$. By the main theorem
+of \cite{Many} the resulting maximizing lists describe
+exactly all maximizing animals up to isometry. By its
+rigidity theorem all global optima have the same parity,
+are totally ordered in relative coordinates and differ by
+zero or two in each coordinate after ordering.
+Reflection $x_d\mapsto-x_{n-d}$ on physical indices reverses
+this order. Finally the field estimate of \cite[Section 9]{Many}
+gives, writing $m$ for the mean over all $n$ coordinates,
+\[
+          |m(x)|<0.626,\qquad |x_i-m(x)|<1.123\quad(i>0).
+\]
+Indeed the averaging field is within $0.12$ of the mean
+and the physical coordinates within $1.003$ of the field.
+
+For $c$ a multiple of $1/N$ in $[-1,1]$, form the lower
+list $y$ by taking the representative of \eqref{grid} in
+$[c-1,c+1)$ for every physical label. For the upper list
+use $(c-1,c+1]$. In both cases label zero stays zero.
+These are the common roundings. They meet the windows by
+their diameter. Consecutive pivots share the intervening
+list, giving at most $2N+2$ lists per parity.
+
+\section{Comparing a list with its rounding}
+Put $W_{ij}=\sin(\pi|i-j|/n)$, $S=\cot(\pi/(2n))\ge0.63n$
+and $T=W/S$. Then $T$ has row sums one and
+\begin{equation}\label{psd}
+          h^tTh\le (\textstyle\sum_i h_i)^2/n.
+\end{equation}
+Indeed the eigenvalues of $W$ at nonconstant Fourier modes
+$j$ are
+\[
+2\sin(\pi/n)/(4\sin^2(\pi/(2n))-4\sin^2(\pi j/n))<0,
+\]
+by taking cyclic second differences.
+
+\begin{lemma}
+For a lower list $y$ put $a=c-1/(2N)$. Then
+\[
+  |m(y)-a|\le (D+2)/n,\qquad
+  |(Ty)_i-a|\le (2D+2)/S .
+\]
+For an upper list the same estimates hold with $a=c+1/(2N)$.
+\end{lemma}
+\begin{proof}
+Extending the physical rule to label zero gives there a
+half integer of magnitude at most $3/2$. After centering
+at $a$ the extended list is a translate in the index of
+$f_j$, by invertibility of $A$ modulo $2N$. This proves
+the mean estimate. For the second estimate use the same
+interval bound against each row of $W$. At any level
+between zero and one a superlevel set of the row is the
+union of at most two ordinary intervals. Integration in the
+level gives $2D$ before replacing the extra label, and that
+replacement costs less than two.
+\end{proof}
+
+Take any maximizing list $x$. The mean of the first lower
+list is below $-0.626$ and that of the last upper list
+above $0.626$, by the lemma and $g\ge105$. Choose a pivot
+whose two lists bracket $m(x)$. They differ by two on one
+residue class modulo $2N$, of size $b\le(g+1)/2$. By
+reflection if necessary take $x$ closer in mean to the
+lower list $y$, since reflection exchanges lower and upper
+at opposite pivots. Write
+\[
+       h=(x-y)/2,\qquad r=\sum_i h_i,\qquad L=\sum_i|h_i|.
+\]
+Then $h$ is integral, $h_0=0$ and $0\le r\le b/2$.
+Put $B=n\sum_i h_i(y_i-c+h_i)$. For $h_i\ge1$ the
+summand is nonnegative. For $h_i\le-1$ it is at least
+$|h_i|/N$ since $y_i\le c+1-1/N$. Thus
+\begin{equation}\label{integer}
+                    B\ge g(L-r)/2.
+\end{equation}
+
+We estimate the actual sine score along the segment from
+$y$ to $x$. All intermediate diameters are at most three.
+At such a point $u$ the partial derivative with respect
+to any physical coordinate $i$ satisfies
+\[
+   \left|\partial_iG(u)+St^2(u_i-(Tu)_i)\right|
+                      \le (9n/2+1)t^3 .
+\]
+The constant terms of the unweighted cosine derivatives
+cancel by symmetry of the regular list. The Taylor error
+per cosine is at most $9t^2/2$, and the one exceptional
+weight differs from one by at most $t^2$.
+Integrating and using $S\ge0.63n$ gives
+\begin{align*}
+ 0\ge\frac{n(G(y)-G(x))}{2St^2}
+ &\ge n\left(h^t(y-Ty)+h^t(h-Th)\right)-9ntL\\
+ &\ge B+gr/2-r^2-eL,\qquad
+ e=\frac{2D+2}{0.63}+9nt .
+\end{align*}
+The second line uses \eqref{psd} and the field estimate
+for $y$. Since $n\ge210$ we have $0.63\cdot9nt<0.03$.
+Thus $g\ge13D+16$ implies $e<(g-1)/4$.
+By \eqref{integer} and $r\le(g+1)/4$ the last lower
+bound is at least
+\[
+      \big(g/2-e\big)(L-r)+\big((g-1)/4-e\big)r .
+\]
+It follows that $L=0$, proving the rounding assertion.
+
+\section{Why a tie gives only a reflection}
+Suppose there are at least three optimal lists. Take the least
+one $U$ and an interior one $V$ with $V\le RV$, where $R$
+is reflection. Let $P$ be the nonempty set on which $V-U=2$.
+It is disjoint from its index reflection because
+$U_d+U_{n-d}\ge-2$ and $V_d+V_{n-d}\le0$.
+Common rounding makes $P$ a union of entire physical
+residue classes modulo $2N$.
+
+We recall the exceptional identity of \cite[Corollary 10]{Many}.
+For each $0\le a<N$ put $d=a+jN$, $0\le j<g$, and
+$\rho=\exp(\mathrm i\pi/g)$. Then, omitting $d=0$,
+\[
+ \sum_j\rho^j
+ \left(e^{\mathrm i\pi V_d/2}-e^{\mathrm i\pi U_d/2}
+ +e^{-\mathrm i\pi V_{n-d}/2}-e^{-\mathrm i\pi U_{n-d}/2}
+ \right)=0 .
+\]
+The identity follows there by varying the angular mesh in
+a tied score and evaluating after cancellation of a cosine.
+The two parities of $j$ vanish separately. Indeed by
+\eqref{grid} after a common phase each bracket is an integer
+times $\mathrm i^{jA}$, $A$ is odd and $\mathrm i$ is not in
+$\mathbb Q(\rho)$ since $g$ is odd.
+
+Choose a parity and class meeting $P$. Throughout it the
+reflected terms cancel, while the first difference is the
+same nonzero number since $U$ is constant on that class.
+But the powers $\rho^j$ lie in an open semicircle, impossible.
+Thus there are at most two lists, interchanged if distinct
+by reflection. This proves Theorem~\ref{main}.
+
+\section{Computing the test}
+The file \texttt{verify.py} computes $D$ in $2N$ integer
+steps with a final division. One can also use the upper
+bound $D\le3\sum_i a_i$ for $A/(2N)=[0;a_1,\dots,a_s]$.
+Indeed a block of length a convergent denominator $q$ has
+absolute sum at most three. To see this write the terms
+as $2\{jA/(2N)+1/(4N)\}-1$. Keep the starting phase and
+replace the increment by the convergent $p/q$. The evenly
+spaced grid has sum of magnitude at most one. The changes
+before wrapping have one sign, individual magnitude less
+than $2/q$ and total magnitude at most one by
+$|A/(2N)-p/q|\le1/q^2$. At most one term wraps and its
+correction of magnitude two opposes the changes. Thus the
+sum changes by at most two. Decompose any length less than
+$2N$ greedily into convergent denominators. The recurrence
+$q_{i+1}=a_{i+1}q_i+q_{i-1}$ permits at most $a_{i+1}$
+copies of $q_i$, proving the bound.
+
+The file \texttt{Item21Rounding.lean} checks the grid cost,
+a summation by parts estimate, the numerical margin, the
+final comparison and the disjoint-class implication. The
+geometric reduction, spectral estimate, discrepancy argument
+and cyclotomic separation remain written proofs. This leaves
+open the other gcd regimes not covered by \cite{Many} and
+the intermediate range of side counts.
+
+\begin{thebibliography}{9}
+\bibitem{Many} P. Gaur, Maximum convex hulls of regular odd
+polygons with many sides, manuscript (2026), Paper 036.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

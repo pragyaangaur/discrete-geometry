@@ -1,0 +1,378 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{67pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=2em
+\title[A long seventh segment]{A long seventh segment in space}
+\begin{abstract}
+Fix six positive lengths and add a seventh length tending
+to infinity. We prove that eventually every connected system
+maximizing the volume of its convex hull in three dimensions
+is a strict convex polygonal path. The result is uniform on
+compact sets of the six lengths. Compressing the long segment
+leaves two planar chains. To compare the possible lifts we
+differentiate a cubic at its largest root and check integer
+coefficient certificates for 123 competing classes.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+For positive lengths $L$ write $M(L)$ for the largest volume
+of the convex hull of a connected union of segments in $\R^3$
+having these lengths. Write $C(L)$ for the corresponding
+maximum over injective polygonal arcs with one step per
+length, in arbitrary order, whose increasing affine
+four-point determinants are nonnegative and not all zero.
+A path is strict if the determinants of its forward step
+triples in increasing order are nonzero and of one sign.
+
+\begin{theorem}\label{main}
+For every compact $K\subset(0,\infty)^6$ there is a finite
+$T_K$ such that for $l\in K$ and $t>T_K$,
+\[
+                         M(l,t)=C(l,t).
+\]
+Every maximizer is a strict path. Up to Euclidean congruence
+the maximizers are indexed by the distinct orders of the
+length multiset modulo reversal.
+\end{theorem}
+
+This concerns the spatial restriction of Gori's conjecture
+\cite[Conjecture 1.9]{G}. Together with \cite{Short} it
+leaves a bounded intermediate range for each fixed six-tuple.
+The higher-dimensional example in \cite{Four} also has a
+long seventh segment. The difference here is that the
+compression gives two \emph{planar} components.
+
+We use the signed maximum theorem of \cite{Arc}. At fixed
+lengths the maximum of the absolute value of the sum of
+increasing step determinants is $6C$, independent of order.
+Equality forces strictness. The analogous planar signed
+maximum $B$ equals the maximum of the sum of the absolute
+pair determinants, by sorting directions after sign changes
+into a semicircle. At this maximum all pairs are independent.
+Appending a perpendicular step gives $6C(l,t)\ge tB(l)$.
+
+\section{Compression and face lists}
+By the sliding argument in \cite[Corollary 3]{Short} it
+suffices to prove strictness for maximizing endpoint trees.
+Indeed sliding every contact mark to an endpoint preserves
+the maximum. If an interior mark is left to last, both
+endpoint choices must work. Its segment must then be a leaf
+on the segment contact tree, since otherwise one choice
+creates a branch. The two paths have opposite last steps
+and identical other steps, contradicting strictness.
+The classification by orders then follows as in the same
+corollary from uniqueness of the signed maximizing row
+plane for a fixed order and minimizing weights.
+
+Suppose a sequence of non-strict maximizing trees exists
+with $t\to\infty$ and $l\in K$. Fix the abstract tree along
+a subsequence. Put the long step from zero to $te_3$ and
+take limits of all six other steps and lengths. Divide
+heights by $t$. The limiting hull has planar bases $P,Q$
+at heights zero and one, each the hull of a tree, possibly
+a point. The following argument recalls the compression of
+\cite[Sections 2 and 3]{Long} for six short steps.
+
+At fractional height $s$ the section is $(1-s)P+sQ$.
+Writing $A$ for area and $V$ for mixed area in the convention
+$V(P,P)=A(P)$, six times the limiting volume is
+\[
+                   2A(P)+2V(P,Q)+2A(Q).
+\]
+By the planar leaf projection bound the area terms are
+bounded by the respective absolute pair sums within each
+tree. The mixed term is bounded by the absolute cross sum,
+since each tree lies in a translate of the sum of its edge
+segments and twice mixed area for two segments is the
+absolute determinant. Thus the display is at most $B$ at
+the limiting lengths, with equality necessary by the lower
+bound and continuity. All projected lengths are full and
+all pairs independent, since extending the projections to
+full length gives a planar maximum with no zero pair.
+
+For two nontrivial trees equality in the mixed bound forces
+the transverse width of either tree against every opposite
+step to equal the sum of all its projected edge lengths.
+A width comes from a single path, so both trees are paths.
+If only one tree is nontrivial, equality in the planar
+bound after removing any leaf likewise forces the remaining
+tree to be a path by equality in width. A branch would
+survive some removal, since there are six edges.
+Successively removing end edges in the area bound forces
+the signs of all increasing pairs on each path to agree
+by the same width test from both ends. Orient each path to
+make them positive. Every row and column of cross signs is
+constant by the mixed test. Swap bases by height reflection
+if needed, so all cross signs are positive too.
+Use $h$ bottom edges and $6-h$ top edges in the order of
+the preceding paragraph. Write $A_0,\ldots,A_h$ and
+$B_0,\ldots,B_{6-h}$ for the two sets of path vertices.
+Each chain with at least two edges closes to a strictly
+convex counterclockwise polygon, since all increasing
+three-point determinants are sums of positive step
+determinants. All step directions lie in an open semicircle
+in the given order. The closing edge, up to reversal, lies
+in the angular interval of its own block, so no edge of
+one base is parallel to an edge of the other.
+
+Write $a=A_h$, $b=B_{6-h}$. The outward oriented side
+triangles are
+\begin{align*}
+ &(A_i,A_{i+1},B_0)\quad(0\le i<h),\qquad
+       (a,A_0,b)\quad(h>0),\\
+ &(B_{j+1},B_j,a)\quad(0\le j<6-h),\qquad
+       (B_0,b,A_0)\quad(h<6).
+\end{align*}
+Indeed each bottom forward edge sees the initial top vertex
+as unique maximizer of its outward horizontal normal, by the
+cross signs. The closing edge sees the final one. The top
+list follows by reversing the comparison. For a one-edge
+base use both orientations of that edge. This accounts
+for all side faces, since a side face touches both bases
+and cannot have two edges parallel across them.
+
+For each original tree take arbitrarily close generic
+perturbations of its edge vectors, allowing lengths to vary.
+General position is dense since the tree vertex coordinates
+apart from the root can be varied freely. For that tree fix
+one boundary list occurring arbitrarily close. Its signed
+volume formula holds at the original tree by continuity.
+Choose one such perturbation per tree so small that the
+compressed limits are unchanged. Pass to a fixed list along
+a subsequence. We use optimality only at the original trees.
+
+All these side triangles persist under sufficiently small
+perturbation. Any remaining triangle in the perturbed hull
+along our sequence must limit to a supporting triangle in a
+single base. The two caps triangulate their base polygons.
+To see this, their normals converge to the respective vertical
+normals since no three vertices of either polygon are collinear.
+Thus on each cap the projections of distinct face interiors
+are disjoint, being on the same upper or lower graph.
+The side triangles supply the entire boundary cycle there,
+so the projected triangles tile the polygon. For a segment
+or a point that cap is empty.
+
+Return to the uncompressed coordinates. Choose the two
+attachment vertices arbitrarily and denote the six ordered
+short steps by $v_0,\ldots,v_5$, the oriented long step by
+$v_6$. Translate the bottom attachment to zero. Each vertex
+is now a sum of signed steps from the attachment in its own
+path, with $v_6$ added at the top. Expanding the sum of the
+oriented face determinants gives six times the volume as
+\begin{equation}\label{expand}
+              \sum_{i<j<k} C_{ijk}\det(v_i,v_j,v_k).
+\end{equation}
+For every face list below $C_{ij6}=1$ for $i<j<6$.
+We include this check in the integer calculation.
+
+Before choosing weights, normalize the short triple array
+by signed permutations. A cyclic shift with every wrapped
+step negated preserves the long-step pair coefficients.
+Reversal with the long step negated does too, as does
+negating all short steps together. The last operation
+negates the short triple array. Take the lexicographically
+largest transformed array in increasing triple order.
+We use the new vectors and lengths from here on. This
+changes neither the value in \eqref{expand} nor the convex
+benchmark, which is independent of order.
+
+\section{A comparison of slopes}
+For positive weights $w_0,\dots,w_6$ put $w_I=\prod_{i\in I}w_i$.
+The comass of an alternating form is the maximum absolute
+evaluation on an orthonormal frame. Choose the minimizing
+weights from \cite{Arc}, so that
+\[
+      \sum_i\|v_i\|^2/w_i=3,\qquad
+      \left\|\sum_{|I|=3}\sqrt{w_I}\,e^I\right\|_{\rm com}=6C(l,t).
+\]
+Here $e^I$ denotes the increasing coordinate wedge.
+The matrix with columns $v_i/\sqrt{w_i}$ has row volume
+at most one by arithmetic-geometric mean. Hence the comass
+with extra coefficients $C_I$ must be at least the displayed
+comass, by \eqref{expand} and maximality. All six short
+weights stay bounded away from zero and $w_6\ge t^2/3$.
+Testing coordinate triples gives $w_iw_jw_6\le (6C)^2=O(t^2)$
+for $i<j<6$, using the signed sum bound term by term.
+Thus the six weights converge to positive limits after
+extraction and $X=1/w_6\to0$.
+
+On the first six coordinates put
+\[
+ \Omega=\sum_{j<k<6}\sqrt{w_jw_k}\,e^{jk},\qquad
+ F_c=\sum_{i<j<k<6} c_{ijk}\sqrt{w_iw_jw_k}\,e^{ijk},
+ \quad c_{ijk}=C_{ijk}.
+\]
+After dividing our form by $\sqrt{w_6}$ it becomes
+$\Omega\wedge e^6+\sqrt X F_c$. Its squared comass is
+\begin{equation}\label{max}
+ \max_{p,q}\big(\Omega(p,q)^2+X\|F_c(p,q,\cdot)\|^2\big),
+\end{equation}
+over orthonormal pairs in $\R^6$. Every three-plane has
+such a pair, and the best third vector is obtained by taking
+the norm of the contraction, perpendicular to the pair.
+
+Write $1$ for the constant array. If at limiting weights
+the slope in \eqref{max} for $c$ on every maximizing pair
+of the leading term is strictly less than the slope for $1$
+on every such pair, this list is impossible. Indeed choose
+a maximizing pair for \eqref{max} and another maximizing
+the leading term at each set of weights. Since the former
+value dominates the objective for $1$ at the second pair,
+its slope is at least the latter slope. By compactness both
+pairs have subsequential limits maximizing the leading term,
+a contradiction.
+
+\section{The leading plane}
+Write $d=e_2(w)$, $g=e_4(w)$ and $f=e_6(w)$ for elementary
+symmetric functions of the six short weights. The three
+squared skew singular values, counted once per block, are
+the roots of
+\[
+                     \phi(y)=y^3-dy^2+gy-f .
+\]
+Indeed the corresponding coefficients of the characteristic
+polynomial are sums of squared principal Pfaffians. On each
+even set $I$ the principal Pfaffian is $\sqrt{w_I}$ by
+expanding along the first row and summing alternating signs.
+Maclaurin's inequality gives $15g\le d^2$, so
+$\phi(9d/10)<0$. The largest root $Y$ exceeds $9d/10$,
+is at most $d$ and is simple by the sum of the roots.
+There is a unique maximizing plane by skew block form.
+
+Let $p,q$ span it with $\Omega(p,q)=\sqrt Y$. Write
+$\epsilon(L)$ for the sign of sorting a list $L$, and
+$H$ for the increasing list complementary to $j,k$.
+Define
+\[
+ D_{jk}(y)=y^2-y\sum_{a<b\text{ in }H}
+       \epsilon(j,k,a,b)w_aw_b+\epsilon(j,k,H)w_H .
+\]
+Then
+\begin{equation}\label{plucker}
+ p_jq_k-p_kq_j=\frac{\sqrt{w_jw_k}\,D_{jk}(Y)}
+                         {\sqrt Y\,\phi'(Y)}.
+\end{equation}
+To see this, vary the upper entry $j,k$ of the skew matrix,
+varying the lower one by skew symmetry. The squared maximum
+touches the squared evaluation on the fixed pair from above,
+so their derivatives agree. The evaluation gives
+$2\sqrt Y(p_jq_k-p_kq_j)$. Implicit differentiation at
+the simple root gives $2\sqrt{w_jw_k}D_{jk}(Y)/\phi'(Y)$,
+since the derivative of each Pfaffian containing the pair
+is the complementary Pfaffian times the sorting sign.
+
+\section{Integer certificates}
+Extend $c$ by alternation and form the polynomial
+\[
+ L_c(y)=\sum_i w_i\left(\sum_{\substack{j<k<6\\i\notin\{j,k\}}}
+                 c_{ijk}w_jw_kD_{jk}(y)\right)^2 .
+\]
+By \eqref{plucker}, $L_c(Y)$ is the slope multiplied by
+$Y\phi'(Y)^2$. Reduce $L_1-L_c$ modulo $\phi$ to
+$Ry^2+Qy+P$. To get strict positivity on $[9d/10,d]$
+it suffices to prove positivity of
+\[
+       U_{ab}=ab\,d^2R+5(a+b)dQ+100P,\qquad
+       (a,b)=(9,9),(9,10),(10,10).
+\]
+Indeed at $y=(9+s)d/10$ the quadratic times 100 is their
+weighted sum with weights $(1-s)^2,2s(1-s),s^2$.
+
+The accompanying \texttt{verify.py} enumerates all splits
+$0\le h\le6$, triangulates each cap recursively at its
+closing edge and tries every pair of attachment vertices.
+It expands \eqref{expand} by integer minors of the vertex
+coefficient rows. There are 756 different short arrays
+before normalization. The following are the complete counts.
+\[
+\begin{array}{lrr}
+\toprule
+ \text{test}&\text{classes}&\text{lists}\\\midrule
+ c=1 &1&11\\
+ \text{direct coefficients}&113&1087\\
+ \text{one square}&6&24\\
+ \text{two squares}&4&16\\\midrule
+ \text{total}&124&1138\\\bottomrule
+\end{array}
+\]
+In the direct test every $U_{ab}$ has nonnegative coefficients
+and at least one positive coefficient. The other ten tests
+subtract $ab$ times one or two polynomials of the form
+\[
+ w_u^4 w_h\left[S\left(S E_2-E_3-Sw_u\sum_{j\in J}w_j
+                 \right)\right]^2,
+ \qquad S=E_1,\quad E_i=e_i((w_k)_{k\in G}).
+\]
+Here $G,u,J,h$ are specified in the dictionary
+\texttt{squares}, indexed from zero in the sorted list of
+representatives. The same direct coefficient test succeeds
+on every remainder. All variables are positive. For
+reproduction, monomials use the integer key
+$\sum_i16^i\alpha_i$ for exponent vector $\alpha$. Total
+degree never exceeds 13 after assigning degree two to $y$,
+so additions of keys in multiplication have no carries.
+
+\section{Equality}
+Only $c=1$ remains. The signed maximum theorem makes every
+triple independent and the sum of absolute determinants
+equal to six times volume, also for the original tree.
+For clarity we detail the last implication of the peeling
+argument in \cite{Short}. Removing a spatial leaf bounds its
+volume contribution by a third of its length times the
+remaining projected area. In that plane each leaf contributes
+at most half its projected length times the remaining width.
+Bounding width by the sum of projected lengths assigns each
+triple once, at its first spatial and then first planar
+removal. Thus equality must hold for every choice of peeling.
+
+Retain three edges at any branch. Remove three outside
+leaves successively in space toward this subtree, then the
+last outside leaf in the plane for the third removal. The
+three retained edges cannot all occur on a width path,
+losing a nonzero determinant. Hence the tree is a path.
+Compare two increasing triples differing in just one index
+by one position. Peel a shared extreme from its end in
+space after clearing that end, then the other shared index
+from an end in projection, retaining both varying indices.
+The width equality gives equal signs for the two forward
+determinants. These moves connect all increasing triples,
+contradicting the choice of a non-strict maximizer.
+This proves Theorem~\ref{main}.
+
+The file \texttt{Item20LongSeven.lean} checks the compact
+comparison including ties, the scalar root bound, reduction
+and interpolation identities and the sign transfer. The
+geometric and spectral arguments and integer enumeration
+remain outside the formalization. No effective threshold
+is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Convex polygonal arcs with prescribed
+step lengths in arbitrary dimension, manuscript (2026), Paper 029.
+\bibitem{Long} P. Gaur, A long sixth segment and two planar
+trees, manuscript (2026), Paper 056.
+\bibitem{Short} P. Gaur, Equality for six spatial segments
+and insertion of a seventh, manuscript (2026), Paper 060.
+\bibitem{Four} P. Gaur, A counterexample to Gori's conjecture
+on the convex hull of connected segments, manuscript (2026), Paper 061.
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, J. Convex Anal. \textbf{14}
+(2007), 49--68.
+\end{thebibliography}
+\end{document}

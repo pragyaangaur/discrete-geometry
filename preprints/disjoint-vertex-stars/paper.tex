@@ -1,0 +1,125 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\addtolength{\textheight}{28pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Large coefficients at a balanced junction]{Unbounded determinant coefficients at a balanced spatial junction}
+\title[Disjoint stars and alternating bends]{Projected area of disjoint vertex stars and alternating bends on spatial trees}
+\begin{abstract}
+We remove the angle hypothesis in a necessary condition for finite attainment of the spatial connected hull problem. At a polygonal maximum, the vector sum of the tangent jumps on an independent set of hull vertices has norm at most $2/\sqrt3$. This follows by charging the positive projected areas of the incident triangles. In a polygonal maximizer with the fewest segments, successive bends on the connecting chain must therefore alternate between two regions of the hull cut out by the leaf tetrahedron. We also obtain the jump estimate for spatial path maximizers at finitely many labels with no common facet in pairs.
+\end{abstract}
+\maketitle
+
+\section{The two problems}
+Use $W=6\vol_3(\conv E)$ and consider a maximum $M$ at length one. In the connected problem we use Hausdorff length of compact connected sets, and in the path problem traversal length. In either case $k=3M\ge1/(\sqrt3\pi)$ by the one-turn helix. The two maxima may differ. We do not know whether either exceeds the helical value.
+
+Assume first that the connected problem admits a polygonal maximizing tree and choose one with the fewest segments. We use the reduction of \cite{Ends,Blocks}. Two balanced trivalent junctions are joined by a chain with at least four internal bends. At either junction there are two further straight segments terminating at leaves. Every segment has open interior inside the hull. The hull vertices are the leaves and the internal bends. Every facet is triangular, and the six edges of the leaf tetrahedron are hull edges. They divide the boundary into four open triangular regions named by their bounding leaves.
+
+\begin{theorem}\label{main}
+Bends two places apart in the connecting chain are joined by a polytope edge. Label the leaves at one junction $A,B$ and the leaves at the other $C,D$, swapping names within the pairs as needed. The triangles $ABC$ and $ACD$ are facets. The chain bends alternate between the regions $ABD$ and $BCD$.
+\end{theorem}
+Paper 127 \cite{Blocks} gave this conclusion under an angle hypothesis. We will only use its local implication for a block where the first and third bends are assumed to lack a hull edge.
+
+\section{The projected area bound}
+Write $K$ for the hull in either problem and $Q(z)$ for its projected area perpendicular to a unit vector $z$. We have
+\[
+                  2Q(z)\le\frac{2}{3\pi}.
+\]
+Indeed for an embedded polygonal tree, or for a polygonal traversal, the projected area is at most half the sum of $|\det(z,v_i,v_j)|$ over unordered pairs of edge vectors. When adjoining a segment, the new area is bounded by half its projected length times the previous transverse width. This follows by summing the triangles on the visible edges, bounding each altitude by the positive outward component of the new segment. The width is at most the sum of absolute transverse increments on the previous connected graph. The argument includes a degenerate initial hull by the elementary area formula for a triangle.
+
+By the absolute sine estimate of \cite{Strain}, the pair sum is at most $S^2/\pi$, where $S$ is the projected traversal length or sum of projected edge lengths. For rectifiable paths the argument passes to inscribed polygons by hull convergence and the projected length bound. For the maximizing path or tree write $\tau$ for the unit tangent. Isotropy $\int\tau\tau^t\,ds=I/3$ follows by linear variation of the normalized volume. Thus $S^2\le\int(1-(z\cdot\tau)^2)\,ds=2/3$ by Cauchy--Schwarz.
+
+For a chain bend $p$ put $J_p=u_{\rm in}-u_{\rm out}$ using the forward unit directions. For a leaf put $J_p$ equal to its unit direction pointing away from the tree. At each such vertex stationarity under displacement gives
+\[
+                 kJ_p=\sum_{F\ni p} 2|F|n_F,
+\]
+where $n_F$ is the outer unit normal and $|F|$ is area. The gradient formula follows by differentiating the oriented triangle sum, as in \cite{Pressure}. The derivative of the total length is $J_p$.
+
+\begin{lemma}\label{budget}
+For every set $I$ of pairwise nonadjacent hull vertices,
+\[
+                       \left|\sum_{p\in I} J_p\right|\le 2/\sqrt3.
+\]
+\end{lemma}
+\begin{proof}
+Choose $z$ along the sum if it is nonzero. Each facet occurs at most once among the incident triangles, since any two of its vertices are adjacent. Consequently
+\[
+ k\left|\sum_{p\in I} J_p\right|
+ \le 2\sum_F |F|\max(0,n_F\cdot z)=2Q(z)\le2/(3\pi).
+\]
+The equality follows from the upper boundary graph in direction $z$. Divide by the helical lower bound on $k$.
+\end{proof}
+
+\section{Three successive bends}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take successive bends $P,Q,R$ with forward directions $u_1,u_2,u_3,u_4$ through them. Neither $PQ$ nor $QR$ is a polytope edge since the segments pass through the interior. Suppose $PR$ is also absent. Apply Lemma~\ref{budget} to the pairs $P,Q$ and $Q,R$, then to the whole triple. Telescoping and squaring give
+\[
+             u_1\cdot u_3,\ u_2\cdot u_4,\ u_1\cdot u_4\ \ge 1/3.
+\]
+The local Steiner comparison of \cite{Ends} gives $u_2\cdot u_3\ge1/2$, and also ensures both bisectors below are defined. Hence
+\[
+  \frac{(u_1+u_2)\cdot(u_3+u_4)}
+       {|u_1+u_2|\,|u_3+u_4|}\ \ge\ \frac{3(1/3)+1/2}{4}=\frac38 .
+\]
+This exceeds $1/4$, so Theorem 1 of \cite{Blocks} forces $PR$, a contradiction.
+
+The parity conclusion now uses just the final region argument of \cite{Blocks}. Each parity stays in a single region by its polytope edges. At least two regions are empty. Empty regions sharing a sibling edge would force the opposite sibling distance $D_0$ to satisfy $16D_0^2\ge27k^2$ by the strain estimate on the shared edge. But each terminal length is below $27/200$, so the cosine law gives $16D_0^2<48(27/200)^2<27/30$. Therefore exactly two regions are empty, with shared edge joining different junctions. This gives the indicated labels.
+\end{proof}
+
+Here is a geometric consequence useful for locating the remaining candidates. Let $\alpha,\beta,\gamma,\delta$ be barycentric coordinates in the leaf tetrahedron in the order $A,B,C,D$. A bend $X$ in $ABD$ has $\gamma(X)<0$ and the other three coordinates positive. Indeed the ray from an interior tetrahedron point towards $X$ exits the tetrahedron through the relative interior of $ABD$, by radial projection. The same argument from every interior point shows no other coordinate is negative. A zero among those three would put the point in the plane of another leaf triangle. For the empty faces this violates triangularity. For the remaining coordinate $\alpha$, the two equations $\alpha=0$, $\gamma<0$ with $\beta,\delta>0$ would allow a segment from $X$ to $C$ to hit the relative interior of the hull edge $BD$, which is impossible. The symmetric signs hold for $Y$ in $BCD$.
+
+Write $(\alpha,\gamma)(X)=(x,-b)$ and $(\alpha,\gamma)(Y)=(-a,y)$. Then $ab<xy$. To see this, equality would make $XY$ meet the relative interior of $BD$. If $ab>xy$, an interior point of $XY$ would have both coordinates negative. A segment joining that point to a suitable point of $AC$ would again meet the relative interior of $BD$. Thus every such pair has a point between them with both coordinates positive.
+
+\section{An estimate for rectifiable path maximizers}
+Let $\eta$ be a unit-speed maximizing path in the traversal problem. Use the bounded variation tangent and pressure construction of \cite{Height}. At an interior label use $J_s=\tau(s-)-\tau(s+)$. At the ends use $J_0=-\tau(0+)$ and $J_1=\tau(1-)$.
+
+\begin{theorem}
+If $I$ is a finite set of labels and no planar facet of the hull contains the images of two of them, then $|\sum_{s\in I} J_s|\le2/\sqrt3$. In particular, if a straight interior chord joins two boundary contacts at labels $s<t$ with $0<s<t<1$, then $\tau(s-)\cdot\tau(t+)\ge1/3$.
+\end{theorem}
+\begin{proof}
+Fix a projection direction $z$. Triangulate the boundaries of inscribed hulls on meshes tending to zero. Assign to each label of a triangle its outward vector of magnitude twice the area. Along a subsequence these measures converge weakly to a measure with vector atom $kJ_s$ at each label \cite{Height}. The path is injective by strict height.
+
+We need a transversality observation only for planar facets. A facet of area $F$ through a label $s$ and with outward unit normal $n$ satisfies
+\[
+              -k\,n\cdot\tau(s+)\ge F
+\]
+whenever the right tangent exists, and the reversed inequality with the left tangent and positive sign. Here is a proof to include endpoints as well. At the cut keep both copies of the joint and translate the closed suffix by $tv$. At $t=0$ the right derivative of $W$ is at most $k|v|$ by inserting a connector. For a lower bound it is at least
+\[
+                    k\tau(s+)\cdot v + 2F n\cdot v.
+\]
+Indeed use the supporting slope assigning the entire joint to the prefix, except that on the indicated facet its weight goes to the suffix. More explicitly, in projection along $v$ each upper or lower boundary point has unique barycentric weights in the original path labels. This follows from extremality of each boundary contact \cite{Smooth} and the three-contact property of facets \cite{Height}. On each fibre transport the attaining representations by assigning the cut label as indicated. Their height difference bounds the new width from below. Integration gives the pressure of the strict suffix, which telescopes to $k\tau(s+)$ including the terminal atom, plus the facet share $2Fn$ since the mean barycentric weight is $1/3$. This is the graph argument of \cite{Boundary}. For clarity, the strict suffix pressure uses the surface formula assigning $6n\,dS$ by barycentric weights. This formula agrees with the sample limit by testing continuous label functions on projected graphs, since at interior projected points graph heights converge and all limiting representing probabilities are unique. The bounded weights permit dominated convergence. A facet parallel to the motion has zero projected contribution. Thus $|k\tau(s+)+2Fn|\le k$ and squaring proves the observation. Reversal gives the left version $k n\cdot\tau(s-)\ge F$.
+
+Choose the samples to include every selected label. Use continuous weights between zero and one equal to one on $I$ and supported within distance $\epsilon$ of $I$. The projected weighted sum is at most twice the projected area plus four times the sum of positive projected areas of triangles with at least two labels in these neighbourhoods. This allows for two extra charges. The positive projected triangles have disjoint interiors on the upper graph.
+
+We show the extra area tends to zero as mesh and $\epsilon$ tend to zero together. Take a converging subsequence of such triangles and their outward normals. Every limiting triangle belongs to a supporting face. If the two limiting labels are different, that face is the fixed segment between their images, by the hypothesis on $I$ and extremality. If the two limiting labels agree at $s$, the limiting plane contains a one-sided tangent line at $s$. Indeed for two distinct sample labels on the same side, the secant direction tends to the one-sided tangent by bounded variation. This includes the case of a label equal to $s$. For labels on opposite sides, the sample plane has both their heights in its normal direction at least the height of the included point $\eta(s)$. Division by their distances in parameter from $s$ and support in the limit give zero normal component for each one-sided tangent.
+
+For a fixed line through $\eta(s)$ in one of these tangent directions, the union of all supporting faces whose planes contain the line is contained in finitely many segments. To see this, project along the line. A supporting line at the projected point containing any other projected point must follow one of the at most two bounding rays of the planar tangent cone there. Their lifted planes have no planar facet by transversality, hence give at most two segments or points. All remaining contacts lie on the fixed spatial line itself.
+
+Consequently all limiting triangles lie in a fixed finite union of segments or points. By compactness the exceptional projections eventually lie in every neighbourhood of that projected union, proving the area assertion. First take the weak limit for each fixed weight, then let $\epsilon$ decrease to zero. The joint area estimate controls this iterated limit as well, by taking a diagonal subsequence if necessary. The resulting bound is $k\sum_{s\in I} J_s\cdot z\le2Q(z)$. Choose the direction of the sum to conclude. The chord assertion follows by cancellation of its constant tangent in the two jumps, since no supporting plane can contain the two ends of an interior chord.
+\end{proof}
+
+The file \texttt{Item20Stars.lean} verifies the finite charge inequality and scalar estimates, including the bisector and two-region calculations. The surface pressure argument and the passage to limits are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Strain} P. Gaur, Length transfers and tangent directions at a spatial convex hull volume maximum, Paper 084 (2026).
+\bibitem{Ends} P. Gaur, Boundary segments and flat ends of spatial convex hull volume maximizers, Paper 085 (2026).
+\bibitem{Pressure} P. Gaur, A quantitative obstruction to branching at a spatial convex hull volume maximum, Paper 086 (2026).
+\bibitem{Height} P. Gaur, Strict increase of height along every spatial convex hull volume maximizing path, Paper 088 (2026).
+\bibitem{Smooth} P. Gaur, Every continuously differentiable unit-speed spatial hull volume maximizer is a one-turn helix, Paper 099 (2026).
+\bibitem{Boundary} P. Gaur, Strict radial speed on spatial volume maximizing paths carried by the hull boundary, Paper 110 (2026).
+\bibitem{Blocks} P. Gaur, Short blocks of bends on a polygonal tree of maximum hull volume, Paper 127 (2026).
+\end{thebibliography}
+\end{document}

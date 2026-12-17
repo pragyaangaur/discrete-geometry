@@ -1,0 +1,163 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[One fan suffices]{One endpoint fan and an arbitrary opposite triangulation}
+\begin{abstract}
+Consider a polygonal path in three dimensions which closes by its chord to a simple cycle through the vertices on its hull boundary. If one side of the cycle is triangulated by a fan from a path endpoint, the hull volume cannot exceed the optimum for convex arcs with the same step lengths. No restriction on the triangulation of the other side is needed. We prove a weighted comparison for a recursive sum of ordered determinants, using perpendicular initial data and two auxiliary columns. The argument depends on a previous polynomial coefficient verification.
+\end{abstract}
+\maketitle
+
+\section{The result}
+Write $C(l)$ for the largest hull volume of an injective spatial polygonal arc of positive step lengths $l$ with nonnegative ordered affine determinants, some positive. The value is independent of the order by \cite{Arc}.
+\begin{theorem}\label{main}
+Let a path of these lengths and its closing chord form a simple cycle in a triangulation of the boundary of its three-dimensional hull, with all triangulation vertices on this cycle at the given labels. If the triangles on one side form a fan from either path endpoint then the hull volume is at most $C(l)$.
+\end{theorem}
+The bound is attained by the convex arc of \cite{Arc}. This treats a restricted case of Gori's spatial conjecture \cite{G}. In particular the theorem does not show that an arbitrary maximizer has such a fan.
+For steps $v_i$ let $D=\sum v_i$, $Y=\sum_{i<j}v_i\times v_j$ and $H=D\cdot Y$. Use subscripts for consecutive blocks, always computing their data from zero. A rooted binary tree $T$ on the ordered steps gives a cubic by starting at zero on single steps and using
+\begin{equation}\label{tree}
+          F_T=F_L+F_R+Y_L\cdot D_R
+\end{equation}
+at each division into left and right children. Each increasing triple has coefficient zero or one, according as the first split separating it puts one or two on the left.
+
+To see the connection, reverse the path if necessary so the terminal endpoint is the fan apex. Root the other disk at the closing chord. A triangle incident to a root divides the steps into two successive children, recursively. Put $P_0=0$ and let $A_T$ be the sum of $\det(P_i,P_j,P_k)$ over its triangles, with labels increasing. Then $F_T=H-A_T$. Indeed translation of the second child adds $D_L\cdot Y_R$ to its triangle sum by cancellation along internal edges, the root triangle contributes zero, and
+\[
+ H=H_L+H_R+Y_L\cdot D_R+D_L\cdot Y_R .
+\]
+The terminal fan contributes $H$, so the absolute difference $|F_T|$ is sixfold volume by opposite orientation.
+
+For weights $w_i>0$ use the energy constraint $\sum |v_i|^2/w_i\le E$. Let
+\[
+ V(X,Z)=\max\{|H|+X\cdot Y+Z\cdot D\}
+\]
+under that constraint and all permutations of the weights. We prove for the original order
+\begin{equation}\label{claim}
+                   |F_T|+X\cdot Y+Z\cdot D\le V(X,Z).
+\end{equation}
+Taking zero data and the weights minimizing the prescribed-length bound of \cite{Arc} gives Theorem~\ref{main}. Indeed $E=3$ for those weights and the signed comass bound is symmetric in the weights.
+
+\section{A comparison for two blocks}
+Let $A,B$ now label two consecutive blocks. For $\sigma,\tau\in\{-1,1\}$ put
+\[
+             G=\sigma H_A+\tau H_B+Y_A\cdot D_B .
+\]
+\begin{lemma}\label{two}
+For every $X,Z$, we have $|G|+X\cdot Y+Z\cdot D\le V(X,Z)$.
+\end{lemma}
+By \cite[Theorem 1]{Support} it suffices to take $X\perp Z$, since the coefficients of $G$ have magnitude at most one. By continuity take both vectors nonzero, and by negating all steps and changing the sign of $Z$ it suffices to bound $G$ itself plus the linear terms. We may assume $E>0$ and both blocks have at least two steps. For the last reduction add a step of weight tending to zero to each singleton, using the zero vector there. The comparison value converges by compactness in coordinates $v_i/\sqrt{w_i}$ and the finite number of orders. This also treats very short lists.
+
+\section{Two auxiliary columns}
+Use the optimizing $\mu$ of \cite[Section 3]{Support}. Divide weights by $\mu$ and multiply the energy budget by $\mu$, using $N$ for the sum of the new weights and $E'$ for the new budget. Put
+\[
+ q=\pi-\sum_i\arctan(w_i/\mu),\qquad
+ x=|X|,\qquad \delta=|Z|/x ,
+\]
+where the $w_i$ in the sum are the original weights. In the notation of that scalar optimization
+\[
+ V(X,Z)=\max_{s\ge0,\ |c|\le x}
+ s\left[\delta\sqrt{x^2-c^2}+
+ \tfrac12\left(E'-(s-c)^2/N+\cot q\,(x^2-c^2)\right)\right].
+\]
+At the maximum $s>c>0$ and $c<x$ since $\delta>0$. Set
+\[
+ r=\sqrt{x^2-c^2},\quad h=(s-c)/N,\quad C=c/h,\quad S=N+C .
+\]
+Angular and radial differentiation give respectively
+\begin{align*}
+ h&=c\cot q+\delta c/r,\qquad
+ g:=1-C\cot q=\delta C/r>0,\\
+ sh&=\delta r+\tfrac12(E'-h^2N+\cot q\,r^2),\qquad V=s^2h .
+\end{align*}
+In particular $s=hS$, and substitution gives
+\begin{equation}\label{energy}
+                  E'+x^2/C+g r^2/C=3sh .
+\end{equation}
+
+On adjoining two orthogonal coordinate axes $d_C,e_C$ to the step index space, assign to them spatial columns $X/\sqrt C$ and $b$, where $b\perp X$ is chosen so
+\[
+                 \sqrt g\,(X/\sqrt C)\times b=Z .
+\]
+This is possible by perpendicularity and $|b|=\delta\sqrt{C/g}=\sqrt g\,r/\sqrt C$. Keep the original spatial columns divided by the square roots of the new weights. By \eqref{energy} the total squared row norms sum to at most $3sh$. Consequently a three-form of comass at most $\sqrt S$ on this enlarged space evaluates in absolute value to at most
+\[
+                           \sqrt S(sh)^{3/2}=s^2 h .
+\]
+
+\section{Eliminating the internal signs}
+Identify vectors and covectors in the index space. Denote the square-root weight vectors of the two blocks by $a_A,a_B$ and put $a_C=\sqrt C\,d_C$. Write $K_A,K_B$ for the skew forms with entries the products of the corresponding square roots above the diagonal, and take $K_C=\sqrt g\,d_C\wedge e_C$. The form giving $G+X\cdot Y+Z\cdot D$ on the enlarged rows is
+\begin{align}
+ &(\sigma a_A+a_B+a_C)\wedge K_A+
+       (\tau a_B+a_C)\wedge K_B\notag\\
+ &\hspace{12mm}+(a_A+a_B)\wedge K_C+a_A\wedge a_B\wedge a_C .
+ \label{form}
+\end{align}
+Indeed the last term is $X\cdot(D_A\times D_B)$, and the term containing $K_C$ gives $Z\cdot D$.
+
+Divide by $\sqrt S$ and use the compression lemma of \cite[Section 2]{Block} on $A$ and $B$ successively. The coefficient vectors of $K_A,K_B$ after division have norm at most one, for either sign. Apart from the term being compressed, the block occurs only through its own weight vector. Thus it suffices to prove strict comass below one for the twice compressed normalized form. To describe it put
+\[
+ M_I=|a_I|^2,\quad d_I=a_I/\sqrt{M_I},\quad
+ g_I=1-M_I\cot p_I,\quad I=A,B,
+\]
+where $p_I$ is the sum of the arctangents of the new weights on the block. Each compression replaces $K_I$ by $\sqrt{g_I}\,d_I\wedge e_I$ with a new unit axis $e_I$, by \cite[Section 3]{Block}. In particular $a_I\wedge K_I$ now vanishes. Both internal signs disappear.
+
+\begin{lemma}\label{virtual}
+The resulting normalized form has comass strictly below one.
+\end{lemma}
+\begin{proof}
+We detail how the pencil calculation of \cite{Pair,Block} applies to the auxiliary axes. In the notation of \cite{Pair} the pair is the compressed block $B$, the outer blocks are $A,C$, and the order is $B,C,A$ by cyclic shift. The pair has mass $m=M_B$, coefficient $\sqrt{g_B}$ and angle $r_0=p_B$. The outer masses are $M_A,C$ and their angles are $p_A,q$. These three angles sum to $\pi$. On removing the axis $e_B$ the remaining form before normalization is the wedge of the sum of all three weight vectors with the skew form having diagonal blocks $K_A,0,K_C$ and the usual ordered cross terms of the weight vectors. The extra term is $\sqrt{g_B}\,a_C\wedge d_B\wedge e_B$. This is precisely the starting decomposition of \cite[Section 2]{Pair}, choosing the sign of the extra axis appropriately.
+
+In the determinant expansion of \cite[Section 3]{Pair}, for an outer block of mass $M$ and angle $p$ use
+\[
+              Z_I=1-\frac{1-M\cot p}{U}
+                           +\frac{\mathrm i M}{\sqrt U}.
+\]
+Indeed the even divided powers yield the two squared coefficients $1,1-M\cot p$ in degrees zero and two. Wedging with the weight vector gives only the odd coefficient of squared norm $M$ in degree one. All cross terms use that same vector, so the odd and even expansions, including the alternating sums at the appended coordinate, are unchanged. More explicitly, one external factor on the block selects $d_I$, two such factors vanish, and the internal two-form exhausts both axes. This gives exactly the same parity rule as for an ordered block. Thus the determinant formula holds, and the imaginary parts are positive. The block functions in the next section of \cite{Pair} satisfy the affine bounds with equality:
+\[
+          \sqrt U\frac{\Re Z_I}{\Im Z_I}=\cot p+(U-1)/M.
+\]
+
+For completeness, if $g_B>1$ then $p_A+q<\pi/2$. We have $M_A\le\tan p_A$ by tangent addition and $C<\tan q$ by $g>0$. Hence $g_B(M_A+C)<S$ as required in the pencil argument. For $g_B\le1$ this is automatic. The coefficient check of \cite[Section 4]{Block} uses $M_A\ge\sin p_A$, the upper bound $M_A\le\tan p_A$ when acute, and
+\[
+     \max(0,\cos p_B)<\sin p_B/M_B<1.
+\]
+These hold for the actual blocks. No lower bound on $C$ beyond positivity is used: the polynomial comparison in \cite[Section 4]{Pair} separates the constant and linear terms in $C$, retaining the nonnegative reciprocal term. Consequently that quartic is positive, giving the asserted strict comass bound.
+\end{proof}
+This proves Lemma~\ref{two} by the row estimate and the orthogonal-data reduction.
+
+\section{Recursion}
+We prove \eqref{claim} by induction on the number of steps. For a single step there is nothing to prove. Fix the two children with their actual energy budgets and write $\epsilon=\pm1$ so that $\epsilon F_T=|F_T|$. In
+\[
+ \epsilon(F_L+F_R+Y_L\cdot D_R)+
+ X\cdot(Y_L+Y_R+D_L\times D_R)+Z\cdot(D_L+D_R)
+\]
+all terms involving the left child are $\epsilon F_L$ plus linear terms in $D_L,Y_L$. By induction replace the left child by an attaining signed list for these data, with its own weights possibly permuted. Replace $\epsilon F_L$ by the new $|H_L|$. This cannot decrease the expression. With this list fixed do the same for the right child, replacing $\epsilon F_R$ by $|H_R|$. The resulting cubic part is
+\[
+                  |H_L|+|H_R|+\epsilon Y_L\cdot D_R .
+\]
+It is bounded above by $|\sigma H_L+\tau H_R+Y_L\cdot D_R|$ by taking $\sigma,\tau$ to be $\epsilon$ times the signs of the two internal sums, with either choice at zero. Lemma~\ref{two} applies, since the two budgets sum to at most $E$ and the comparison permits all permutations. This proves \eqref{claim}.
+
+The file \texttt{Item20OneFan.lean} checks energy and scalar comparison identities. The compression and recursive arguments are written proofs. The coefficient verification used here is the integer calculation accompanying \cite{Block}.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Pair} P. Gaur, Deleting a block of determinants through two consecutive steps, Paper 103 (2026).
+\bibitem{Block} P. Gaur, Compressing a consecutive block in a spatial determinant sum, Paper 104 (2026).
+\bibitem{Support} P. Gaur, Reducing weighted determinant comparisons to orthogonal initial data, Paper 105 (2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, \emph{J. Convex Anal.} \textbf{14}
+(2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\end{thebibliography}
+\end{document}

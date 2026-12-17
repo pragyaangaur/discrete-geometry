@@ -1,0 +1,283 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Endpoint cones and the helix]{Endpoint cones and a $C^1$ volume bound\\ for perturbations inside a helix}
+\begin{abstract}
+Among spatial curves agreeing with a one-turn helix on fixed
+end arcs, we prove a strict local maximum of hull volume
+divided by cubed length in the $C^1$ topology, modulo
+reparametrization. We give a quadratic deficit in axial
+coordinates. To estimate the extra volume due to loss of
+convexity we project from both endpoints and bound the area
+between a planar graph and its convex envelope. The resulting
+cost uses at most three quarters of the quadratic length
+penalty on the part of the perturbation that converges
+weakly to zero.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Set $T=2\pi$, $b=1/\sqrt2$,
+$P(t)=(\cos t-1,\sin t)$, and $r(t)=(P(t),bt)$ on $[0,T]$.
+For a curve $\gamma$ write $V$ for its hull volume and $L$
+for its length, with subscript zero for $r$. Then
+$6V_0=bT^2$ and $L_0=T\sqrt{3/2}$. The unrestricted
+fixed length problem appears in \cite[II.4]{K}. The local
+bound in \cite{L} uses a Lipschitz estimate on the tangent
+error. The absolute determinant method behind that estimate
+can fail for rapidly oscillating perturbations \cite{O}.
+Here we work directly with convex hulls.
+
+\begin{theorem}\label{main}
+Fix $0<\sigma<T/2$. There exist $c,\delta>0$ depending
+only on $\sigma$ such that for
+\[
+        \gamma(t)=(P(t)+f(t),bt),\qquad \|f\|_{C^1}<\delta,
+        \quad f=0\text{ on }[0,\sigma]\cup[T-\sigma,T],
+\]
+one has
+\[
+        6V_0(L/L_0)^3-6V\ge c\int_0^T |f'|^2 .
+\]
+\end{theorem}
+A sufficiently $C^1$-close curve agreeing with $r$ near
+both ends has increasing height and admits this axial
+parametrization. The theorem imposes no bound on the second
+derivative but keeps the two end arcs fixed.
+
+\section{Two planar projections}
+Use $X=P+f$ and let $\theta(t)$ be its planar polar angle,
+continued from $\pi/2$ to $3\pi/2$. It is strictly increasing
+for small perturbations since the reference angle has
+derivative $1/2$ and both ends are fixed. Put
+\[
+ \ell_0(t)=t,\quad\ell_1(t)=T-t,\qquad q_e=X/\ell_e
+                 \quad(e=0,1).
+\]
+Take limits at removable ends. Denote by $R_e(\theta)$
+the radial function of the planar convex hull of $q_e$
+including zero. At height $bh$ the horizontal section of
+the spatial hull lies in both planar hulls scaled respectively
+by $h$ and $T-h$. This follows by taking convex combinations,
+since $X=\ell_e q_e$ and $\ell_e$ is affine.
+
+For direction $\theta(t)$ integrate the first radial bound
+up to height $bt$ and the second above it. The resulting
+volume estimate is
+\begin{equation}\label{bound}
+    6V\le bT\int_0^T\det(X,X')\,dt+
+    b\sum_e\int \ell_e^3
+           \left(R_e^2-|q_e|^2\right)\,d\theta .
+\end{equation}
+Indeed the uncorrected radial terms sum to
+$T|X|^2\,d\theta$. Each correction divided by $2b$
+including its prefactor is the weighted planar area between
+the projected trace and its convex hull. On a fixed ray
+the weight is $\ell_e(t)^3$.
+
+Write $q=P/\ell_e$ for a reference projection. Directly,
+\[
+   \det(q',q'')=(\ell_e-\ell_e'\sin t)/\ell_e^3>0
+                    \qquad(0<t<T).
+\]
+The trace closes by a vertical segment and bounds a convex
+set. To see this for $e=0$, the tangent turns strictly
+from pointing left at zero to pointing up at $T$ through
+the lower half-plane. There is no extra revolution because
+the tangent makes angle strictly between zero and $\pi$
+with the increasing radial vector. The vertical closing
+segment continues upward to the initial point. The other
+case follows by reflection and reversal. Each interior
+trace point has a unique supporting contact. Thus the
+corrections vanish for $f=0$. The radial sections used
+in the estimate are then attained by segments from the
+endpoints to the trace and the vertical chord, giving
+the stated reference volume.
+
+\section{The cost of bridging a planar graph}
+Suppose $g$ lies above its endpoint chord $l$ on an
+interval $J$, and $g_*$ is a smooth comparison graph with
+$g_*''\ge k>0$. Put $z=g-l$. Integration by parts gives
+\[
+   k\int_J z\le-\int_J z'g_*'
+       =\int_J z'(g'-g_*')-\int_J(z')^2
+       \le\frac14\int_J(g'-g_*')^2 .
+\]
+We used $\int_J z'=0$. In particular the comparison graph
+need not match the endpoint data.
+
+We apply this to an arbitrary sequence $f_j\to0$ in $C^1$
+under the hypotheses of Theorem~\ref{main}, with
+$\eta_j=\|f_j'\|_2>0$. Write $F_j=f_j/\eta_j$.
+After passing to a subsequence, $F_j$ tends uniformly and
+weakly in $H^1$ to $F$, by the fixed zero boundary values
+and the Cauchy--Schwarz modulus of continuity.
+Write $U=P'$, $W=P''$, an oriented orthonormal frame.
+For each endpoint the correction in \eqref{bound}, including
+$b$, is bounded above by
+\begin{equation}\label{estimate}
+ \frac{b\eta_j^2}2\int_0^T
+          \frac{\ell_e\,\det(q',F_j'-F')^2}
+               {\det(q',q'')}\,dt +o(\eta_j^2).
+\end{equation}
+
+Here are details of the passage to graphs. The closed planar
+region swept from zero to the projected trace has boundary
+the trace and closing segment. Its convex hull replaces
+open parts of that boundary by supporting chords. Indeed
+on every ray of positive correction the outer point lies
+inside a straight face with endpoints on the original
+boundary. Consecutive contacts along that face delimit
+the open intervals of correction, by the strict polar
+order. These intervals all lie in
+$[\sigma/2,T-\sigma/2]$ for large $j$, and their maximum
+parameter length tends to zero. To verify this, an interval
+must meet the perturbed central part, since a chord between
+unchanged points of the convex reference region cannot
+bulge beyond its trace. A sequence of long intervals would
+limit to a supporting chord with distinct endpoints by
+compactness of unit normals. The only such reference face
+is the closing segment. Its outward normal points right,
+so it cannot provide outer radial points in directions
+through the central part, which have negative first
+coordinate. In particular a face on the closing line cannot
+cause a central correction. This proves both assertions.
+
+On each such short arc use the reference unit tangent at
+its left end for the horizontal coordinate $x$, and the left
+normal for the vertical coordinate. The trace is a graph
+$g$ above its supporting chord. As comparison take the graph
+$g_*$ of $q+\eta_j G/\ell_e$, where $G$ is fixed, smooth
+and zero near the ends. Use a slightly larger chart to
+cover the graph interval. On the compact central range the
+reference speed is bounded below, and the comparison second
+derivative is uniformly
+\[
+            \det(q',q'')/|q'|^3+o(1)
+\]
+at the corresponding parameter, as the chart widths shrink.
+Thus its infimum on each interval may replace that quantity
+with uniform $o(1)$ error. The same uniform freezing applies
+to the area weight $\ell_e^3$ and to $dx/dt=|q'|+o(1)$.
+
+More explicitly, if $\xi$ is the parameter on the comparison
+graph at the same horizontal coordinate as $t$, then
+$|\xi-t|\le C\eta_j\|F_j-G\|_\infty$. Subtract the two
+slopes first at equal parameter, using the quotient of
+vertical and horizontal derivatives, and then move the
+comparison parameter to $\xi$. This gives
+\[
+ \frac{g'-g_*'}{\eta_j}
+    =\frac{\det(q',F_j'-G')}{\ell_e|q'|^2}+\mathcal E_j ,
+ \qquad
+ \|\mathcal E_j\|_2\le C\|F_j-G\|_\infty+o(1)
+\]
+on the union of disjoint parameter intervals. Indeed the
+equal-parameter numerator uses $(F_j-G)'/\ell_e$ plus
+a term bounded by $C\|F_j-G\|_\infty$. The horizontal
+derivatives in the denominator converge uniformly to
+$|q'|$, and the comparison slopes have bounded derivatives.
+For each fixed $G$ the latter bounds eventually depend
+only on the reference chart, since $\eta_j G\to0$ in $C^2$.
+
+Apply the graph inequality, sum the weighted areas, and
+extend the nonnegative slope bound to the central range.
+The factors from the weight, curvature, horizontal measure
+and slope square reduce to
+$\ell_e/\det(q',q'')$. Approximate $F$ in $H^1$ and
+uniformly by smooth $G$ supported inside the central range,
+taking the limit in $j$ first. The triangle inequality for
+the weighted $L^2$ norms removes the error above and proves
+\eqref{estimate}.
+
+For $f_*'=uU+vW$ the sum of the two integrands in
+\eqref{estimate} with $f_*'=F_j'-F'$ is
+\[
+  \frac{(pv-cu)^2}{p}+\frac{(q_1v+cu)^2}{q_1}
+       =T\left(v^2+\frac{c^2}{p q_1}u^2\right),
+\]
+where $p=t-\sin t$, $q_1=T-t+\sin t$, $c=1-\cos t$
+(here $q_1$ denotes a scalar). The identity uses
+$P=\sin t\,U-cW$. Now $p q_1\ge2c^2$. Indeed the
+difference vanishes at zero, is symmetric about $\pi$
+and has derivative $c(T-2t-2\sin t)\ge0$ on $[0,\pi]$.
+Consequently the total correction is bounded by
+\begin{equation}\label{saving}
+   \frac34 bT\eta_j^2 A(F_j-F)+o(\eta_j^2),\qquad
+   A(f_*)=\int_0^T(v^2+u^2/3).
+\end{equation}
+
+\section{The quadratic deficit}
+For $f_*'=uU+vW$ put
+\[
+   Q(f_*)=A(f_*)-\int_0^T\det(f_*,f_*')
+                         +\frac4{3T}\left(\int_0^T u\right)^2 .
+\]
+Taylor expansion at speed $\sqrt{3/2}$ gives
+\[
+ 6V_0(L/L_0)^3-bT\int_0^T\det(P+f_j,P'+f_j')
+                  =bT\eta_j^2 Q(F_j)+o(\eta_j^2).
+\]
+Indeed the speed change for $f'=uU+vW$ is
+$(u+(v^2+u^2/3)/2)/\sqrt{3/2}+O(|f'|^3)$.
+The linear change of the planar integral is
+$2\int\det(f,U)=2\int u$, by integration by parts since
+$U'=W$. Cubing the length gives the last term in $Q$.
+
+Write $f_*=xU+yW$ with zero endpoint values. Then
+$u=x'-y$, $v=y'+x$, and integration of $(xy)'$ gives
+\[
+ Q(f_*)=\int_0^T\left(y'^2-y^2+u^2/3\right)
+                         +\frac4{3T}\left(\int_0^T y\right)^2.
+\]
+The periodic Wirtinger inequality gives nonnegativity,
+with equality requiring $u=0$ and $y$ a first harmonic
+of zero mean. When $f_*$ vanishes on the end arcs this
+forces $y=0$ and then $x=0$.
+
+By weak convergence and uniform convergence,
+$Q(F_j)=Q(F)+A(F_j-F)+o(1)$. Combining with
+\eqref{bound} and \eqref{saving}, the normalized deficit
+after division by $bT\eta_j^2$ is bounded below by
+\[
+                      Q(F)+\tfrac14 A(F_j-F)+o(1).
+\]
+If the theorem failed one could take a sequence with
+normalized deficit bounded above by $1/j$. This would
+force $F=0$ and then $A(F_j)\to0$, contradicting
+$\|F_j'\|_2=1$. This proves Theorem~\ref{main}.
+
+The fixed arcs keep each bridge in a compact regular part
+of the projections. The proof supplies no estimate uniform
+as $\sigma\downarrow0$. The module \texttt{Item20ConeGap.lean}
+checks the scalar graph inequality, combination of the cone
+terms, rotating frame identity and deficit comparisons.
+The geometric and functional analytic arguments are outside
+Lean.
+
+\begin{thebibliography}{9}
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\bibitem{L} P. Gaur, A quantitative local maximum at the
+helix for the volume of a convex hull, manuscript (2026),
+Paper 065.
+\bibitem{O} P. Gaur, Oscillating tangents and the absolute
+determinant bound for convex hull volume, manuscript (2026),
+Paper 067.
+\end{thebibliography}
+\end{document}

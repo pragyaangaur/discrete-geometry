@@ -1,0 +1,127 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Block compression for spatial volume]{Compressing a consecutive block in a spatial determinant sum}
+\begin{abstract}
+For a cyclically ordered list of spatial steps take three consecutive nonempty blocks. Delete from the sum of increasing determinants every term with one step from the first block and two from the second. We prove strict comparison with the original maximum at prescribed lengths when the second block contains at least two steps. The proof replaces its internal area by one additional coordinate with a coefficient given by the sum of its arctangent angles. This extends the adjacent-pair comparison and treats simultaneous changes of a whole interval of triangles in an endpoint fan.
+\end{abstract}
+\maketitle
+\section{A shifted fan}
+Write $C(l)$ for the maximal volume of the hull of a convex spatial polygonal arc with prescribed positive step lengths $l$, in the terminology of \cite{Arc}. The maximum absolute sum of increasing step determinants is $6C(l)$. Index the steps in consecutive blocks $\mathcal A,\mathcal B,\mathcal C$.
+\begin{theorem}\label{main}
+Suppose the outer blocks are nonempty and the middle block has at least two steps. After deleting exactly the terms with one index in $\mathcal A$ and two in $\mathcal B$, the absolute sum is strictly smaller than $6C(l)$ for every choice of the step directions.
+\end{theorem}
+For example let the path start at zero and end at $D$, with vertices $P_0,\ldots,P_n$. Suppose its closing chord gives a simple boundary cycle through all hull vertices. In a boundary triangulation assume one side is the terminal fan and the other is the initial fan except for the following change. Over the interval $[i,j]$ of the middle block, with $0<i<j<n$, retain the triangle $(0,i,j)$ and use the fan from $i$ between $i$ and $j$ in place of the original triangles. The terminal fan contributes $D$ dotted with the path area vector. The other contributes
+\[
+ \sum_{k=i}^{j-1}\det(P_i,P_k,P_{k+1})
+ = P_i\cdot\sum_{i<a<b\le j}v_a\times v_b ,
+ \qquad v_a=P_a-P_{a-1}.
+\]
+Taking the absolute difference gives sixfold hull volume by opposite orientation. Thus Theorem~\ref{main} gives a strict upper comparison for this change, of arbitrary interval size.
+
+\section{Compression of a skew block}
+Use the Euclidean identification of vectors and covectors. Let $H$ be a Euclidean space, $d$ a unit vector in it and $I$ an additional orthogonal space. Let $F$ be any alternating three-form on $H$ and $U\in H$ with $|U|\le1$. Let $K$ be a two-form on $\R d\oplus I$, with restriction $J$ to $I$ and $p$ the vector representing $K(d,\cdot)$ on $I$. Suppose $\|J\|<1$ in operator norm. In skew normal form split $I$ into rotation planes with frequencies $s_j$ and a kernel. Denote projections of $p$ by $p_j,p_0$ and put
+\[
+ g=|p_0|^2+\sum_j\frac{|p_j|^2}{1-s_j^2}.
+\]
+\begin{lemma}\label{transfer}
+If the form $F+\sqrt g\,U\wedge d\wedge e$ on $H\oplus\R e$, with $e$ a new unit axis, has comass strictly below one, so does $F+U\wedge K$ on $H\oplus I$.
+\end{lemma}
+\begin{proof}
+Choose orthonormal rows $x,y,z$ spanning a test three-plane with $y,z$ perpendicular to $U$, possible by the dimension count. Let $x_0,y_0,z_0$ denote their $H$ projections. Set $t=U\cdot x_0$, $u=d\cdot y_0$, $v=d\cdot z_0$. In particular $|t|\le1$. Evaluation of the original form is $F(x_0,y_0,z_0)+tK(y,z)$.
+
+On a rotation plane choose axes putting $p_j$ along the first with component $p'$ and orient so $J$ has entry $s$. Write $(a,b),(c,d')$ for the components of $y,z$. Then
+\begin{align*}
+ &2t\big[p'(uc-va)+s(ad'-bc)\big]\\
+ &\qquad\le a^2+b^2+c^2+(d')^2+t^2(u^2+v^2)\frac{(p')^2}{1-s^2}.
+\end{align*}
+Indeed complete squares in $d',b$ leaving $(1-t^2s^2)(a^2+c^2)$, then use $1-t^2s^2\ge1-s^2$ and complete two more squares. For a kernel coordinate use the same calculation with $s=0$ and the second components zero. Summing yields
+\[
+ 2tK(y,z)\le |y-y_0|^2+|z-z_0|^2+t^2g(u^2+v^2).
+\]
+When both $H$ projections vanish the direct bound $|tJ(y,z)|<1$ suffices. Otherwise set
+\[
+ y'=y_0-t\sqrt g\,v e,\qquad z'=z_0+t\sqrt g\,u e .
+\]
+The compressed form on $x_0,y',z'$ evaluates to $F(x_0,y_0,z_0)+t^2g(u^2+v^2)$. Twice that value is strictly less than $|y'|^2+|z'|^2$ by comass, $|x_0|\le1$ and arithmetic-geometric means. Subtracting $t^2g(u^2+v^2)$ and applying the preceding bound gives twice the original evaluation strictly below two. Switching orientation and compactness finish the proof.
+\end{proof}
+\section{The coefficient for an ordered block}
+As in \cite{Pair}, normalize positive weights by $\sum_i\arctan w_i=\pi$, put $S=\sum_i w_i$, and take coefficients $\sqrt{w_iw_jw_k}$ on retained triples. We must prove that the comass after division by $\sqrt S$ is strictly below one. This suffices by the minimizing weights and row volume argument in \cite[Section 2]{Pair}.
+
+Write $r_I$ for the vector of square roots of weights on block $\mathcal I$, extended by zero elsewhere. Set
+\[
+ m=|r_B|^2,\quad d=r_B/\sqrt m,\quad
+ U=(r_B+r_C)/\sqrt S,\qquad
+ r_0=\sum_{i\in\mathcal B}\arctan w_i .
+\]
+Take $I$ to be the subspace in the middle block perpendicular to $d$, and $H=I^\perp$. Let $F$ be the normalized ordered form with $\mathcal B$ replaced by a single coordinate $d$ of weight $m$. The original normalized partial sum is
+\[
+ F+U\wedge K,\qquad K_{ij}=\sqrt{w_iw_j}\quad
+ (i<j,\ i,j\in\mathcal B)
+\]
+with $K$ skew and supported on the middle block. Indeed $F$ handles terms with at most one middle index. In the second term three middle indices give coefficients with multiplier $1-1+1=1$, and two middle indices retain precisely the terms with remaining index in $\mathcal C$.
+
+For $Z=\prod_{i\in\mathcal B}(1+\mathrm i w_i)$ the two determinant identities are
+\[
+ \det(1+\mathrm i K)=\Re Z,\qquad
+ \det(1+\mathrm i J)=\Im Z/m.
+\]
+For the first expand principal minors, using the Pfaffian one of the skew matrix of even size with ones above the diagonal, by alternating expansion. For the second, wedge each divided exterior power with $d$ as in \cite[Section 3]{Pair}. On each odd subset the coefficient is the product of square roots divided by $\sqrt m$, again by alternating expansion. Replacing $K,J$ by $\rho K,\rho J$ gives the same second formula with factors $1+\mathrm i\rho w_i$ and denominator $\rho m$. Since $r_0<\pi$, this determinant is positive for $0<\rho\le1$, so $\|J\|<1$. Taking the Schur complement of $1+\mathrm i J$ in $1+\mathrm i K$ now gives
+\[
+ 1-g=\frac{\Re Z}{\Im Z/m},\qquad g=1-m\cot r_0.
+\]
+Indeed $p^t(1+\mathrm i J)^{-1}p$ is exactly the plane sum in Lemma~\ref{transfer}. It is positive since the first coordinate of $Kd$ is nonzero for a block of size at least two, and $Kd$ is perpendicular to $d$.
+
+\section{An extended angle range}
+The compressed comparison in Lemma~\ref{transfer} is exactly the weighted form in \cite[Section 2]{Pair} after cycling the blocks to $\mathcal B,\mathcal C,\mathcal A$. In fact $U\wedge d\wedge e=e\wedge d\wedge r_C/\sqrt S$ up to the choice of sign of $e$. Its coefficient $\sqrt g$ need not be the geometric mean of two positive weights of sum $m$. We record the necessary extension of that proof.
+
+In Sections 2--4 of \cite{Pair} after combining the two coordinates, the data used are $m>0$, $g>0$, the angle $r_0\in(0,\pi)$ complementary to the outer block angles $p,q$, and $\cot r_0=(1-g)/m$. In particular $g(A+C)<S$ still follows by tangent addition for $g>1$, with $A,C$ the outer weight sums. Thus the pencil, determinant and quartic calculations apply unchanged. The coefficient lemma there uses the pair hypothesis only to bound $h=\sin r_0/m$ from above by $\cos^2(r_0/2)$. We now have
+\[
+             \max(0,\cos r_0)<h<1,
+\]
+since $g>0$ and $m\ge r_0>\sin r_0$.
+
+Use the same three rows and multipliers as in \cite[Section 5]{Pair}, with one substitution changed. For clarity $T_0/n=\cot(r_0/2)$, $E_0=n^2+T_0^2$, $Z_0=1+z$ and $h=H_0/(E_0 Z_0)$. Use
+\[
+ H_0=\begin{cases}
+ T_0^2(1+z)+n^2(z-1),& r_0\le\pi/2,\\
+ (n^2+T_0^2)z,& r_0>\pi/2 .
+ \end{cases}
+\]
+The range as $z>0$ varies is exactly the displayed interval. The numerator of $g$ over $H_0$ is $H_0-Z_0(T_0^2-n^2)$. Repeating the integer calculation with these polynomials gives the following counts of positive coefficients. There are no negative coefficients.
+\[
+\begin{array}{c|rrr}
+ \text{cleared expression of Paper 103}&1&2&3\\\hline
+ D&103&103&173\\
+ B&436&484&784\\
+ E_*L_0-1&1164&1487&2142\\
+ L_0B+E_*v/(wu)-A-m&3843&5022&7601
+\end{array}
+\]
+The file \texttt{verify.py} implements this check. Thus the coefficient lemma holds in the enlarged range. The strict comass conclusion of the quartic comparison and Lemma~\ref{transfer} prove Theorem~\ref{main}.
+
+The file \texttt{Item20BlockMask.lean} checks plane and kernel estimates, summation and scalar comparisons. The comass reduction, spectral identities and use of the preceding paper are written arguments. The calculation over integer polynomials is a separate check.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Pair} P. Gaur, Deleting a block of determinants through two consecutive steps, Paper 103 (2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, \emph{J. Convex Anal.} \textbf{14}
+(2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\end{thebibliography}
+\end{document}

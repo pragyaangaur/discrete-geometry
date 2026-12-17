@@ -1,0 +1,675 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\title[Minimum hulls for odd multiples of three]{The exact leading term for minimum hulls\\ of odd polygon animals with $3\mid k$}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\ee}{\mathrm e}
+\begin{abstract}
+Let $k$ be a sufficiently large odd multiple of three.
+For regular $k$-gons of apothem one half, connected by
+whole sides and with disjoint interiors, the least hull
+area for $n$ cells is
+\[
+ \frac{\sqrt3}{2}\left(1+
+       \frac{1-\cos(\pi/k)}{\cos(\pi/3-\pi/k)}\right)n+
+                          \Theta_k(\sqrt n).
+\]
+The leading coefficient is unchanged if only consecutive
+cells of a path may touch. The lower bound uses projected
+distances. The angular error in one projection is charged
+to a surplus on another edge of a triangle. We construct
+exact connections between rows by differences of roots
+of unity, and strict connections to arbitrary fixed order
+in $1/k$ by finite differences.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Write $H_k(n)$ for the minimum convex hull area of $n$
+congruent regular $k$-gons of apothem $1/2$ with disjoint
+interiors and a connected graph of whole-side contacts.
+Other boundary contacts are allowed in this definition.
+Write $H_k^p(n)$ for the minimum when the cells form a
+path of whole-side contacts with nonconsecutive cells
+disjoint even on their boundaries. The minimum hull question
+is posed by \cite[II.10 and II.11(6)]{K}. See also
+the enumeration study \cite{KK}. To convert to cell units divide
+by $(k/4)\tan(\pi/k)$.
+
+Throughout the paper $k$ is an odd multiple of three. Put
+\[
+ t=\pi/k,\quad D=\sqrt3/2,\quad
+ h=\frac{1-\cos t}{\cos(\pi/3-t)},\quad Y=1+h,\quad
+ d=\varphi(k)/2 .
+\]
+Our starting point is the estimate
+$Dn(1+t^2)+O(\sqrt n+nt^3)$ of \cite{S}. The angular errors
+in that estimate are of the same order as the next term.
+
+\begin{theorem}\label{main}
+For all sufficiently large $k$ as above and all $n\ge1$,
+\begin{align*}
+ H_k(n)&=DYn+\Theta_k(\sqrt n)\qquad(n\to\infty),\\
+ DYn+c\sqrt n-C&\le H_k(n)\le H_k^p(n)
+             \le DYn+C_k n^{1/2+1/(2d)}
+\end{align*}
+with $c>0$ and $C$ absolute. For the ordinary minimum
+there is also an absolute upper estimate
+$H_k(n)\le DYn+C' k\sqrt n$. Moreover, for every fixed
+positive integer $m$, uniformly in $n$ as $k$ tends to
+infinity,
+\[
+      DYn-O(1)\le H_k(n)\le H_k^p(n)
+                     \le DYn+O_m(\sqrt n+nt^m).
+\]
+\end{theorem}
+
+It follows that $H_k(n)=DYn+O_\epsilon(n^{1/2+\epsilon})$
+uniformly for all sufficiently large $k$, for every
+$\epsilon>0$. Indeed use $k\sqrt n$ when $k\le n^\epsilon$
+and take $m>1/(2\epsilon)$ otherwise. Finitely many
+smaller $k$ above the absolute threshold can be covered
+by increasing the constant.
+
+In particular $DY=D+Dt^2-\tfrac32t^3+O(t^4)$, giving
+a negative third-order term. The first assertion concerns
+a fixed polygon, whereas the last estimate permits an
+expansion to any fixed order in the number of sides.
+We do not determine the finite minimizers or the optimal
+boundary error under strict separation.
+
+\section{Good centres and projected lengths}
+We recall the geometric estimates used below. The centres
+have mutual distances at least one. Put $R=1/\sqrt3$,
+let $P$ be their hull, and let $B$ be the unit disk.
+Intersect each Voronoi cell with the disk of radius $R$
+about its centre $z$, and write its area as $D+\delta_z$.
+By the cap lemma in \cite{S}, $\delta_z\ge0$, and except
+at $O(1)$ centres the part in $P+\tfrac12B$ has area at
+least $D+\min(\delta_z,c_0)$ for an absolute $c_0>0$.
+For small $\delta_z$ there are exactly six neighbours
+within $2R$, with distances $1+O(\delta_z)$ and successive
+angles $\pi/3+O(\delta_z)$. These statements require only
+unit separation and a unit neighbour at every centre.
+We may suppose $n\ge2$.
+
+Fix $K=100$. Call $z$ good if $\delta_z\le Kt^2$ and bad
+otherwise. Let $b$ be the number of bad centres. Here
+and below take $t$ sufficiently small in terms of this
+fixed $K$. At a good centre use the \emph{full} Voronoi
+cell. Indeed the six nearby bisectors cut out a hexagon
+inside the disk of radius $R+O(t^2)$, with all other
+bisectors inactive. To see the latter with a uniform gap,
+any further neighbour of distance at most $1.3$ is within
+angle $\pi/6+O(t^2)$ of one of the six and hence closer
+than one to it. The hexagon lies inside $P$ since the
+convex hull of the six neighbours contains the concentric
+disk of radius $D-O(t^2)$.
+
+Choose a spanning tree of the whole-side contacts. The
+cells have two types differing by a half-turn, interchanged
+across tree edges. At a good centre anchor an ideal regular
+hexagon of rays on a tree edge. The three alternate rays
+are side normals, called allowed, and the others forbidden.
+Indeed $\pi/3$ is an odd multiple of $t$. All actual
+neighbour rays differ from their ideal rays by $O(t^2)$,
+so every incident tree edge uses its ideal ray exactly.
+The global grid of multiples of $t$ also shows that rays
+at the ends of a good pair agree up to reversal. Such
+neighbourhoods are reciprocal.
+
+For a neighbour vector $v$ with ideal unit ray $u$ put
+\[
+            r_e=\langle u,v\rangle-1,\qquad
+            z_e=\det(u,v).
+\]
+Both errors are $O(t^2)$. For like types the difference
+body of the two centred cells has supporting distance
+$(1+\sec t)/2$ on either kind of ray. For unlike types
+it is twice the polygon at the first centre. Consequently
+\begin{equation}\label{basic}
+\begin{array}{ll}
+ \text{like types:}& r_e\ge(\sec t-1)/2,\\
+ \text{unlike, allowed:}& r_e\ge0,\\
+ \text{unlike, forbidden:}& r_e+\tan t\,|z_e|\ge \sec t-1.
+\end{array}
+\end{equation}
+For clarity, to obtain lower bounds from these supports
+one uses the facets met by rays within $O(t^2)$ of $u$.
+The like-type body is a regular $2k$-gon with the stated
+apothem. In the last case the two possible facet normals
+are at $\pm t$ from $u$. This proves \eqref{basic} also
+when only the first centre is good. In particular every
+projection error is nonnegative. The identity
+\begin{equation}\label{angle}
+       \sec t-1=(1/2+D\tan t)h
+\end{equation}
+will determine the coefficient.
+
+\section{Charging the oblique pairs}
+Let $\mathcal E$ denote the set of unordered neighbouring
+good pairs and let $f_e$ count forbidden ends, so the
+three cases in \eqref{basic} have $f_e=1,0,2$ respectively.
+
+\begin{lemma}\label{improve}
+There is a set $W$ of like-type pairs in $\mathcal E$
+with $r_e\ge h$ on $W$ and
+\[
+        |W|\ge n-4-21b+U,
+\]
+where $U$ counts the leaves unused in the construction
+below. Each triangle on a pair in $W$ with third vertex
+one of its two common near neighbours contains a tree edge.
+\end{lemma}
+\begin{proof}
+Use the incident pairs of tree edges as in the wedge
+argument of \cite{S}. At a good centre $A$ take two of
+them, and let $X$ be the intervening neighbour. Assume
+$X$ good. Put $A=0$, write the tree neighbours as
+$B_\pm=(\pm D,-1/2)$ and let $X=(a,-1-u)$.
+If $X$ is like $A$, the vectors $X-B_\pm$ are on forbidden
+rays up to $O(t^2)$. For the one with smaller horizontal
+magnitude the two possible facet projections are
+\[
+ \cos t+u\cos(\pi/3\pm t)-|a|\sin(\pi/3\pm t).
+\]
+At least one is at least one. Thus $u\ge h$, and we
+include $AX$ in $W$. It is forbidden only at $A$, so
+there is no repetition. The two triangles have third
+vertices $B_\pm$, respectively, proving the last claim.
+
+If $X$ is unlike $A$, its two allowed directions towards
+$B_\pm$ cannot be tree edges, since those cells have its
+type. Its sole tree edge points away from $A$. This uses
+a leaf, uniquely since the ray opposite its tree edge
+determines $A$ and then the pair of edges there.
+
+If $L$ is the number of leaves, the number of incident
+pairs is at least $n-4+L$ by summing
+$\binom j2\ge2j-3+{\bf1}_{j=1}$ over the degrees.
+At most $15b$ pairs have bad central vertex, and at most
+$6b$ more have bad intervening neighbour, by angular
+separation at distance $1+O(t^2)$. Subtracting $L-U$
+proves the count.
+\end{proof}
+
+For each like-type good pair define its surplus
+\[
+ E_e=r_e-\begin{cases} h &e\in W,\\ h/4 &e\notin W.\end{cases}
+\]
+Write $E$ for their sum and $J$ for the number of like-type
+good pairs outside $W$. By \eqref{angle},
+\begin{equation}\label{slack}
+              E\ge \tfrac12 D h\tan t\, J .
+\end{equation}
+
+\begin{lemma}\label{project}
+For sufficiently small $t$,
+\[
+ \sum_{e\in\mathcal E} r_e\ge
+ \tfrac32h(n-2-12b)+\tfrac34 hU+
+                  (1-O(t))E-O(t^3)(b+U).
+\]
+\end{lemma}
+\begin{proof}
+Consider a good pair $AX$ with two forbidden ends and
+$r=r_{AX}<h/2$. An incident tree edge at either end
+either goes directly away on the opposite ideal ray or
+makes angle $\pi/3$ with the ideal ray towards the other
+end. Suppose one such adjacent tree edge $AB$ exists.
+If $B$ is good, $BX$ is a like-type good pair and
+$\rho=r_{BX}\le h+E_{BX}$. Indeed the ideal vector for
+$BX$ is the difference of the ideal vectors for $AX$ and
+$AB$, by the angular spacing. Taking projections gives
+\[
+          \rho=r/2\pm D z_{AX},\qquad
+          D|z_{AX}|\le h+E_{BX}-r/2,
+\]
+using $\rho\ge0$ and $0\le r<h/2$. Set $x=\tan t/D$.
+From \eqref{basic} and $D^2=3/4$ we obtain
+\[
+       h/2+3xh/4\le r+x(h+E_{BX}-r/2),
+       \qquad (1-x/2)(h/2-r)\le x E_{BX}.
+\]
+Thus only $O(t)$ of the surplus is required. Each edge
+can be used boundedly often by the six-neighbour property.
+
+There are $O(b)$ choices with bad $B$. If neither end
+has an adjacent tree edge, both ends are leaves with
+their sole tree edges pointing away from each other.
+Neither was used in Lemma~\ref{improve}, since that would
+require the other end to have two tree edges. There are
+$O(U)$ such cases. In these exceptions \eqref{basic}
+and $z_{AX}=O(t^2)$ still give $r\ge h/2-O(t^3)$.
+
+Finally $\sum f_e\ge3n-9b$ since each good centre has
+three forbidden rays and at most $6b$ good incidences
+are lost at bad neighbours. Sum the base charges $hf_e/4$,
+the improvements $3h/4$ on $W$ and the remaining surpluses.
+Lemma~\ref{improve} yields the assertion.
+\end{proof}
+
+\section{An exact area comparison}
+The preceding estimate cannot simply be inserted in a
+first-order area formula. An error of order $nt^4$ would
+remain even for a perfect array of rows. We show that
+the error can be confined to triangles with surplus or
+with a bad vertex.
+
+\begin{lemma}\label{area}
+The sum of the full Voronoi areas at good centres is at least
+\[
+       D(n-b)+\frac1{\sqrt3}\sum_{\mathcal E}r_e
+                        -O(t^4)(J+b).
+\]
+\end{lemma}
+\begin{proof}
+For successive neighbours at a good centre take the
+triangle they form with that centre. It is acute and
+nearly equilateral. The intersection of its two incident
+bisectors is the corresponding Voronoi vertex. All six
+vertices and their cyclic order persist from the regular
+hexagon by the strict gaps to the other bisectors. In
+particular at three good vertices the same triangle
+occurs in all three stars.
+
+Let $a,b'$ be its incident side lengths at the centre,
+$\alpha,\beta$ the angles opposite these sides, and
+$\gamma$ the angle there. Its portion of the Voronoi
+area is the sum of two right triangles, namely
+$(a^2\cot\alpha+(b')^2\cot\beta)/8$. Subtract
+$(\gamma-\pi/3)/6$ from each portion. These adjustments
+sum to zero about every good centre and on every complete
+triangle. Since $\cot'(\pi/3)=-4/3$, the adjusted portion is
+\[
+           D/6+(r_1+r_2)/(4\sqrt3)+O(t^4)
+\]
+for the incident projection errors. Here lengths and
+axial projections differ by $O(t^4)$, and the linear
+angle term cancels. Use this estimate at incomplete
+triangles, of which there are $O(b)$ by angular separation.
+
+For a complete triangle take the linear map $I+F$
+from its unit equilateral model to its actual edge vectors.
+The ideal rays are consistent at all three vertices since
+they are on the same grid and differ from the actual
+directions by $O(t^2)$. Then $F=O(t^2)$ and the three
+projection errors sum to $\tfrac32\operatorname{tr}F$,
+by summing the outer products of the three unit directions.
+The area is exactly
+\[
+        D/2+(r_1+r_2+r_3)/(2\sqrt3)+(D/2)\det F .
+\]
+If there is a tree edge then $F$ kills its unit direction
+and the last term vanishes. Otherwise two of the vertices
+have like types, and their edge lies outside $W$ by
+Lemma~\ref{improve}. Thus at most $2J$ triangles need
+the error bound on the determinant. Each good pair occurs
+in two triangles at each end. Discarding the nonnegative
+projections to bad neighbours gives the claimed inequality.
+\end{proof}
+
+Let $V$ denote the hull area. Include also the truncated
+parts at bad centres inside $P+\tfrac12B$. Apart from a
+bounded total loss, each contributes at least $D+Kt^2$.
+By Lemmas~\ref{project} and \ref{area} and \eqref{slack}
+we obtain, for some absolute $c>0$,
+\begin{equation}\label{lower}
+             V\ge DYn+c t^2 b-O(1).
+\end{equation}
+Indeed $O(t^4)J$ is absorbed by $O(t)E$, the unused-leaf
+term absorbs its error, and $K>12D$ since $h/t^2\to1$.
+
+For the perimeter correction let $p$ be the perimeter
+of $P$, counted twice for a segment. Write $b'$ for the
+number of bad centres whose disk of radius $R$ is not
+contained in $P$. Their deficits are bounded below by
+an absolute positive constant: if $\delta_z$ is sufficiently
+small the six neighbours enclose a disk of radius
+$D-O(\delta_z)>R$. Thus the cap lemma allows us to add
+$c' b'-O(1)$ to \eqref{lower} for an absolute $c'>0$.
+All full Voronoi cells at good centres lie in $P$, so
+we can further add $\max(0,p/2-\pi R^2 b')$ from the
+outer strip. According as $\pi R^2 b'$ is at least $p/4$
+or smaller, the combined improvement is an absolute
+positive multiple of $p$ up to a bounded error. The
+disjoint inscribed disks fit in a disk of radius $p/2+1/2$,
+so $p\ge\sqrt n-1$. This proves both lower bounds.
+
+\section{Rows and their separation}
+Use type $A$ with normals $-\pi/6+2t\mathbb Z$ and type
+$B$ with opposite normals. In particular the upward vertical
+is allowed at $A$ and the downward vertical at $B$.
+Write $V=(2MD+x,y)$, with $M$ a large positive integer.
+For $0\le j<J$ put $P_j=jV$. From the right end $P_j$
+take a row to the left with centres
+\begin{equation}\label{rows}
+ P_j+(-2iD,0),\qquad P_j+(-(2i+1)D,-1/2),
+                           \qquad 0\le i\le L ,
+\end{equation}
+of types $A,B$ respectively. These are whole-side steps
+by oddness of $k/3$.
+
+Take initially $x=0,y=Y$. Within a row the nonconsecutive
+distances are at least $2D$. Rows at least two apart are
+separated vertically by at least $2Y-1/2$. In adjacent
+rows the like-type distances are at least $Y>\sec t$.
+Only opposite types with relative vector $(\pm D,Y-1/2)$
+from $A$ to $B$ need checking. In the facet normal tilted
+towards the vertical by $t$ from the ideal ray the projection
+is exactly
+\[
+                \cos t+h\cos(\pi/3-t)=1 .
+\]
+This proves nonoverlap and explains why incidental
+boundary contacts occur in the exact array. Increasing
+$y$ slightly, with $y-Y>3|x|$, makes all these inequalities
+strict because $\cos(\pi/3-t)>1/2$. These tests remain
+valid if a right end is extended by the step $(D,-1/2)$
+or a left end by its half-turn counterpart.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.52]
+\pgfmathsetmacro{\ang}{180/15}
+\pgfmathsetmacro{\rad}{.5/cos(\ang)}
+\pgfmathsetmacro{\pitch}{1+(1-cos(\ang))/cos(60-\ang)}
+\foreach \j in {0,1}{
+\foreach \i in {0,1,2}{
+\begin{scope}[shift={({sqrt(3)*\i},{\pitch*\j})}]
+\filldraw[fill=blue!8,thin] (90+\ang:\rad)
+ \foreach \q in {1,...,14}{-- ({90+\ang+24*\q}:\rad)} --cycle;
+\fill (0,0) circle(0.018);
+\end{scope}
+}
+\foreach \i in {0,1}{
+\begin{scope}[shift={({sqrt(3)*(\i+.5)},{\pitch*\j-.5})}]
+\filldraw[fill=orange!16,thin] (-90+\ang:\rad)
+ \foreach \q in {1,...,14}{-- ({-90+\ang+24*\q}:\rad)} --cycle;
+\fill (0,0) circle(0.018);
+\end{scope}
+}
+\draw[semithick] (0,{\pitch*\j})
+ --({sqrt(3)/2},{\pitch*\j-.5}) --({sqrt(3)},{\pitch*\j})
+ --({3*sqrt(3)/2},{\pitch*\j-.5}) --({2*sqrt(3)},{\pitch*\j});
+}
+\draw[dashed] (0,0)--({sqrt(3)/2},{\pitch-.5})--({sqrt(3)},0);
+\draw[<->] (-.75,0)--node[left]{$Y$}(-.75,\pitch);
+\end{tikzpicture}
+\caption{Two rows at the critical separation for $k=15$.
+Solid segments join centres across whole sides. The dashed
+segments correspond to additional boundary contacts.}
+\end{figure}
+\section{Connections below the rows}
+For the right ends of two consecutive rows we construct
+two descending paths called legs. Each begins with the step
+$(D,-1/2)$ and then 39 steps as close as possible to the
+downward vertical, alternating the signs of ties at $A$.
+After this common part both ends have type $A$.
+The remaining steps of each leg are grouped in blocks
+of four, with alternating types of departure $A,B,A,B$.
+A standard block uses angles $t,0,-t,0$ relative to the
+downward vertical. In a modified block replace one step
+by any strictly downward direction allowed at that position.
+Keep at least two standard blocks before and after the
+modified part and between modifications. Standard blocks
+have zero horizontal displacement.
+
+Let $W_1,W_2$ be the displacements of the legs from the
+lower and upper row ends, respectively. We need
+\begin{equation}\label{legs}
+                     W_1-W_2=(x,y).
+\end{equation}
+Indeed the bottoms then differ by $(2MD,0)$ and may be
+joined from left to right by $M$ pairs with angles
+$-\pi/6,\pi/6$. Read the second leg backwards. The
+connection is legal and preserves both endpoint types.
+
+\begin{lemma}\label{join}
+Suppose the horizontal deviations of both legs from
+their starting points are bounded by $B_0\ge10$. Take
+$M>10B_0$, $|x|<1/10$, $1<y<1.1$. If the two legs
+have at most $F$ steps each and $L$ is sufficiently
+large compared to $(M+F)M$, the rows can be joined
+alternately on the right and on the left. The only
+possible additional contacts are those in the row test
+above. The doubled counting of endpoints is avoided by
+using each endpoint once.
+\end{lemma}
+\begin{proof}
+Consecutive pairs of downward steps have resultant length
+at least $\sqrt{2-2\sin t}$, since at least one is
+within $t$ of the vertical, apart from the initial pair
+which has length $\sqrt3$. Any three successive steps
+after the first advance vertically by at least $2\cos t$.
+The legs themselves are separated by horizontal distance
+at least $2MD-2B_0-1/10$. The horizontal joining path
+lies at the bottom level or half a unit below. The first
+and last oblique steps have distance $\sqrt3$ in combination
+with the neighbouring vertical step up to $O(t)$.
+From the second step inwards on this path the horizontal
+separation from the corresponding bottom is at least
+$2D$, and points two or more steps above the bottom on
+a leg are already separated vertically. This also covers
+the case of long legs.
+
+Beyond its initial extension a leg begins one vertical
+step below it. That point has distance $\sqrt3$ from its
+own original endpoint and greater distances to earlier
+points of the same row. All points from the next step
+onward are separated vertically from that row. Earlier
+rows end far to the left by the horizontal increment,
+and later rows lie at least two units above the first
+point below the extension. The bottom path itself lies
+below both joined rows and later rows, and far to the
+right of all earlier ones. Different right joins start
+at indices at least two apart, so their horizontal spans
+are disjoint with clearance greater than two.
+
+For left joins use the half-turn
+$z\mapsto(J-1)V+U-z$, where $U=(-(2L+1)D,-1/2)$.
+It interchanges the cell types and reverses the row
+indices. Use the images of the right joins of the
+corresponding reversed pairs. The two lines of endpoints
+parallel to $V$ have distance $|\det(V,U)|/|V|$, of
+order at least $L/M$ under the hypotheses. Each connection
+lies within $2F+2M$ of an endpoint, so the two sides
+cannot interfere. All strict margins above exceed the
+circumdiameter $\sec t$ for sufficiently small $t$.
+\end{proof}
+
+We take $J=\lceil\sqrt n\rceil$ and
+$L=\lceil n/(2J)\rceil$. The rows alone have at least
+$n$ cells, so truncate the path when it reaches $n$.
+For fixed $M$ and $F=o(\sqrt n)$ the construction
+applies for sufficiently large $n$. All cells lie in
+an $O(M+F)$ enlargement of the parallelogram spanned by
+$(-2LD,0)$ and $(J-1)V$. Its area is $2LD(J-1)y$ and
+its perimeter is $O_M(\sqrt n)$. Consequently the
+resulting area is at most
+\begin{equation}\label{cost}
+                 Dny+O_M((1+F)\sqrt n).
+\end{equation}
+
+\section{Exact vertical displacement}
+Use the complex plane with upward vertical $\mathrm i$.
+Put $\omega=\exp(2\pi\mathrm i/k)$, and partition the
+powers of $\omega$ into $\mathcal P,\mathcal N$ according
+as their real part is positive or negative. There are
+no zeros. Strictly downward choices are $\mathrm i w$
+at $A$ for $w\in\mathcal N$ and $-\mathrm i w$ at $B$
+for $w\in\mathcal P$. Thus replacing one step in each
+of two corresponding blocks realizes $\mathrm i$
+times any difference within one part, with either sign.
+
+\begin{lemma}\label{ideal}
+The additive group generated by the within-part differences
+is $(1-\omega)\mathbb Z[\omega]$. It contains $Y$.
+\end{lemma}
+\begin{proof}
+One inclusion is immediate. Every element of the ideal
+has a representation by integer coefficients on powers
+with total sum zero. The relation on three equally spaced
+powers $1,\omega^{k/3},\omega^{2k/3}$ has part sums
+$(1,2)$. Rotate it by the power nearest to $-1$ to get
+part sums $(2,1)$ for sufficiently large $k$. Their
+difference adjusts the two sums by $(1,-1)$ without
+changing the element. Hence both can be made zero,
+which proves the other inclusion.
+
+For $u=\exp(\mathrm i(\pi/3-t))$ we have $u$ a power
+of $\omega$ of odd order $q>1$. The denominator
+$u+u^{-1}$ is a unit since the inverse of $1+u^2$ is
+the negative sum of odd powers of $u^2$ from exponent
+one through $q-2$. Also $- \exp(\mathrm i t)$ is a
+power of $\omega$. Thus
+\[
+ Y=1+\frac{2-2\cos t}{u+u^{-1}}\in\mathbb Z[\omega].
+\]
+Modulo the ideal, $3=0$ by the three-term relation,
+$u+u^{-1}=2$ and $2\cos t=-2$. Therefore $2Y=6=0$
+there and $Y$ belongs to the ideal.
+\end{proof}
+
+\subsection*{Length and width of the legs}
+In fact $O(k)$ paired modifications suffice. Expand the
+inverse in the proof to get an integer representation of
+$Y$ of coefficient norm $O(k)$, where the norm is the sum
+of absolute coefficients. If $3$ divides $q$, the total
+coefficient sum $1-4(q-1)/2$ is divisible by three.
+Otherwise add zero, one or two copies of the vanishing
+geometric sum on the powers of $u^2$ to achieve this.
+For part sums $p,n'$ of total $3a$ subtract $n'-a$
+copies of the first three-term relation and $p-a$ of
+the rotated one. The part sums now vanish and the norm
+remains $O(k)$. Pair positive and negative copies within
+each part. The script \texttt{legs.py} gives these pairs
+and checks the result by multiplication by $u+u^{-1}$
+and reduction modulo the cyclotomic polynomial. For example
+$k=21$ takes eight pairs. This algebraic check alone gives
+no numerical threshold for the geometric lower bound.
+
+Order the pairs so the partial horizontal differences
+of the legs stay in $[-2,2]$. Indeed they sum to zero,
+each has magnitude at most two, and one can always choose
+the next term of opposite weak sign. To keep the average
+horizontal coordinate bounded as well, insert identical
+modified blocks on both legs. In a standard block a
+vertical step departing at $B$ can instead be taken near
+either $30^\circ$ tilt, giving a horizontal change of
+either sign with magnitude between $0.4$ and $0.6$.
+After each pair restore the average relative to the
+start of the blocks to $[-1,1]$ in boundedly many such
+moves. Keep the standard buffers throughout. This does
+not change the displacement difference. Hence the
+horizontal deviation is absolutely bounded, $M$ can be
+fixed independently of $k$, and $F=O(k)$.
+
+This realizes \eqref{legs} with $x=0,y=Y$. For
+$n\ge C_1 k^2$ with a sufficiently large absolute $C_1$,
+the separation in Lemma~\ref{join} holds and the
+parallel-body estimate in \eqref{cost} applies since
+$F^2=O(F\sqrt n)$. For smaller sizes a single row costs
+$O(n)=O(k\sqrt n)$. This proves the uniform upper
+estimate with other boundary contacts permitted.
+
+\section{Avoiding all additional contacts}
+We give two methods. The first supplies a power saving
+for each fixed $k$. The second gives any prescribed order
+uniformly as $k$ tends to infinity.
+
+\subsection*{A small positive difference}
+For a within-part difference add its conjugate, realizing
+the second difference with the reflected directions at
+the same positions of another block. This gives a vertical
+change with zero horizontal displacement on each leg
+over the two blocks. The corresponding real numbers
+$2\Re(w-w')$ span the real cyclotomic field over the
+rationals. Indeed the ideal of Lemma~\ref{ideal} spans
+$\mathbb Q(\omega)$ and the trace to the real subfield
+is onto. Select $d$ independent numbers.
+
+For a positive integer $Q$, the $(Q+1)^d$ sums with
+coefficients from zero to $Q$ are distinct in an interval
+of length $O_k(Q)$. Two consecutive sums have a positive
+difference at most $O_k(Q^{1-d})$. Append the block
+pairs for this difference, using at most $O_k(Q)$ steps.
+The horizontal deviation stays bounded independently of
+$Q$ by completing each reflected pair before starting the
+next. Choose $M$ once for all these paths. Now
+$x=0$ and $0<y-Y=O_k(Q^{1-d})$. Taking
+$Q=\lceil n^{1/(2d)}\rceil$ in \eqref{cost} proves the
+claimed power saving, enlarging the constant for bounded
+$n$. Straight zigzag rows suffice for those sizes.
+
+\subsection*{Uniform adjustment by finite differences}
+Fix $m\ge1$. Target the vector $\mathrm i(Y+10t^m)$.
+For each $j=0,\ldots,m-1$ we can produce displacements
+\begin{equation}\label{difference}
+              w(\ee^{2\mathrm i t}-1)^j
+\end{equation}
+for $j\ge1$, where $w$ is a downward unit vector legal
+at $A$ and all its displayed rotations in the binomial
+expansion remain downward. Indeed the integer coefficients
+in the expansion sum to zero, so the positive and negative
+copies can be paired in corresponding modified blocks.
+For $j=0$ use differences $w-w'$ of two such directions.
+
+Here is the accuracy argument. On an open arc about the
+downward vertical of width, say, $\pi/2$, differences of
+two unit vectors have an image containing an open disk
+by the inverse function theorem at any two nonparallel
+directions. Subtract another copy of that disk. Hence
+boundedly many signed differences fill a neighbourhood
+of zero, and by repetition any fixed bounded disk. We
+may use a smaller open arc to leave room for rounding.
+For the zeroth step approximate the target within $O(t)$
+by rounding each chosen direction to its nearest legal
+direction. Inductively a residual of size $O_j(t^j)$
+divided by $(\ee^{2\mathrm i t}-1)^j$ is bounded.
+Represent the quotient by boundedly many signed
+differences as above. Round their directions and realize
+the corresponding differences of \eqref{difference}.
+The new error is $O_j(t^{j+1})$. There is sufficient
+angular room for all the rotations for small $t$.
+
+For the final accuracy we perform this procedure also
+at $j=m$, obtaining error $O_m(t^{m+1})$. Thus
+$y-Y>3|x|$ with $y-Y=O_m(t^m)$. The legs have bounded
+length and width depending only on $m$, and the same
+is true of the required $M$. Equations \eqref{legs}
+and \eqref{cost} give the last upper estimate of
+Theorem~\ref{main}, again using one row at bounded sizes.
+
+\section{Scope of the verification}
+The accompanying \texttt{Item21Third.lean} verifies
+the algebraic projection transfer and surplus, the trace
+and determinant identities, the edge count inequality,
+the strip estimate and several identities for the
+cyclotomic and finite-difference constructions. The
+Voronoi argument, the geometry of the connections and
+the limiting estimates are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{S} P. Gaur, Minimum hulls of odd polygon animals
+to second order, manuscript (2026), Paper 046.
+\bibitem{KK} Enumeration of generalized
+polyominoes, \href{https://arxiv.org/abs/math/0605144}{arXiv:math/0605144} (2006).
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

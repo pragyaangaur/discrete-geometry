@@ -1,0 +1,365 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Hausdorff stability of the helix]{Hausdorff stability of the helix\\ among connected sets of fixed length}
+\begin{abstract}
+We give a local form of the hull volume problem for spatial
+continua. At fixed length the one-turn helix is a strict
+local maximum modulo isometry, with deficit at least a
+constant times squared Hausdorff distance to the isometry
+class. We assume only closeness of the images. A measure
+on polygon vertices and supporting normals controls the
+cost of restoring misaligned pieces of a path. Retracting
+all leaves at once reduces nearby trees to paths with a
+strict saving per unit of removed length. The proof uses
+the endpoint estimate of Paper 064 and the local $C^1$
+inequality of Paper 069.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Use $T=2\pi$, $b=1/\sqrt2$ and
+\[
+      r(t)=(\cos t-1,\sin t,bt),\qquad 0\le t\le T .
+\]
+Write $H$ for its image, $\ell=T\sqrt{3/2}$ for its length,
+$h:[0,\ell]\to H$ for its unit-speed parametrization
+and $\tau=h'$. Use
+\[
+  W(E)=6\vol_3(\conv E),\qquad
+  B=\frac{1}{3\sqrt3\pi},\qquad k=3B\ell^2 .
+\]
+Then $W(H)=B\ell^3$ and $k=T\sqrt3$.
+Let $d(E)$ be the infimum of Hausdorff distance to
+isometric copies of $H$.
+
+\begin{theorem}\label{main}
+There are constants $c,\delta>0$ such that every compact
+connected $E\subset\R^3$ with $\mathcal H^1(E)\le\ell$
+and $d(E)<\delta$ satisfies
+\[
+                       W(E)+c\,d(E)^2\le B\ell^3 .
+\]
+The statement includes images of rectifiable paths of
+parametrized length at most $\ell$.
+\end{theorem}
+The isometry orbit is closed by compactness after bounding
+translations. In particular equality in the helical volume
+bound within this neighborhood requires an isometric copy.
+Scaling gives the corresponding fixed length assertion at
+any length.
+
+The proof uses two earlier results. We state the precise
+inputs, as both matter for the scope of the claim.
+First, \cite{Free} proves a quadratic deficit for $C^1$
+curves sufficiently close to $r$ after chord alignment,
+rotation about the chord and parametrization by height.
+Second, \cite{Var} proves an integral bound for the normals
+on the family of rulings through either endpoint.
+The latter uses a finite rational interval calculation.
+No regularity of the competing continuum is assumed.
+
+\section{A measure of first variation}
+Let a finite labelled configuration span a three-dimensional
+polytope. Triangulate each facet with its extreme vertices
+and choose one label at each vertex. Give that label a
+measure on the unit sphere by assigning it mass $2|F|$
+at the outward normal of each incident triangle $F$,
+where $|F|$ denotes area. Other labels receive zero.
+Write $M_i$ for these nonnegative measures,
+$G_i=\int n\,dM_i(n)$ and
+\[
+                       M=\sum_i\delta_{x_i}\otimes M_i .
+\]
+The total mass is six times surface area and $\sum_i G_i=0$.
+
+For points moving affinely with velocities $v_i$, almost
+every time admits such a triangulation with
+\begin{equation}\label{variation}
+                        W'=\sum_i G_i\cdot v_i .
+\end{equation}
+Indeed the signs of the finitely many affine minors are
+fixed on finitely many open time intervals, ignoring
+identically zero minors. Include minors of smaller orders
+to track persistent coplanarities and coincidences.
+There one may keep the same labels and triangulation.
+Differentiating oriented cone determinants gives the
+formula, since on the closed triangulation the terms
+from oriented edges cancel. Equivalently, the normal
+speed of a triangle is affine in barycentric coordinates
+and each coordinate integrates to a third of area.
+The volume is continuous and piecewise polynomial, so
+the derivative can be integrated.
+
+\begin{lemma}\label{limit}
+Suppose the configurations have all labels at distance
+$o(1)$ from $H$ and their hulls converge to $\conv H$.
+Then $M$ converges weakly to the following measure,
+independent of triangulations. On a ruling
+$Y=(1-u)r(e)+u r(t)$ from $e=0,T$ put six times surface
+area at its outward unit normal, distributing this mass
+to $r(e)$ and $r(t)$ with weights $1-u,u$.
+\end{lemma}
+\begin{proof}
+The two surfaces cover the reference boundary up to
+area zero. At an interior ruling point the unique supporting
+plane touches $H$ only at the two indicated points, as
+proved in \cite{Var} by counting zeros of an affine
+function on the helix. Use rays from a fixed interior
+point. The radial points converge by the common inscribed
+ball and Hausdorff convergence. On almost every ray the
+triangle normals converge to the unique supporting normal
+by compactness. The area density over solid angle is squared
+radius divided by the radial direction cosine, uniformly
+bounded by the same ball. In the integral of a continuous
+test function, interpolate its values on the triangle
+at the fixed triangle normal by barycentric coordinates
+and multiply by six. This gives precisely the prescribed
+measure. In any subsequential limit of the three vertices
+and their coefficients all vertices with positive limiting
+weight are reference contacts. Their total weights at
+the two contacts are uniquely fixed by $Y$. Dominated
+convergence proves the claim.
+\end{proof}
+
+Call the limit $M^*$ and denote its two endpoint restrictions
+on the sphere by $M^*_0,M^*_\ell$, now indexed by arclength.
+The spatial marginal has no other atoms. We need
+\begin{align}
+ \int_{h((s,\ell])\times S^2} n\,dM^*&=k\tau(s)
+                  &&(0<s<\ell),\label{tail}\\
+ \int (a\cdot n)_+\,dM^*_e(n)&\le k
+                  &&(e=0,\ell,\ |a|=1).\label{ends}
+\end{align}
+For \eqref{tail}, the outward vector area elements are
+$u n_e(t)\,du\,dt$ with $n_0=-r\times r'$ and
+$n_T=(r-r(T))\times r'$. Thus the endpoint vector at
+$\ell$ is $\int_0^T n_T=(0,\sqrt2 T,T)$. Adding the
+interior tail starting at parameter $t$ adds
+$2r(T)\times r(t)$, as required.
+Equation \eqref{ends} is precisely the endpoint lemma
+of \cite{Var}, since $6\int_0^1 u(1-u)\,du=1$.
+Equality requires $a=-\tau(0)$ at zero and $a=\tau(\ell)$
+at the other endpoint. In that direction $a\cdot n>0$
+almost everywhere for the corresponding measure by the
+strict positivity calculation in that lemma. Hence
+\begin{equation}\label{sub}
+ 0\le M'\le M^*_e,\quad \left|\int n\,dM'\right|=k
+                        \quad\Longrightarrow\quad M'=M^*_e .
+\end{equation}
+
+\section{Trimming a polygonal path}
+First consider paths of length exactly $\ell$ parametrized
+by arclength converging uniformly to $h$. Write $u_j$
+for the velocities. They converge strongly in $L^2$ to
+$\tau$, since integration by parts gives convergence of
+$\int u_j\cdot\tau$ to $\ell$ and the speeds are one.
+We prove a uniform quadratic deficit for these paths
+when polygonal. All estimates below are uniform over
+sequences with this convergence.
+
+Choose a fixed small $\epsilon>0$. Subdivide to mesh
+tending to zero, assigning times to all vertices. Call a
+step bad when its unit direction has distance at least
+$\epsilon$ from $\tau$ at its starting time. Their total
+length $a_j$ tends to zero by strong convergence and uniform
+continuity of $\tau$. Multiply all bad steps by the same
+factor $z\in[0,1]$, keeping their positions in the list.
+Every vertex remains uniformly close to its labelled
+point on $H$, and the hulls converge uniformly in $z$.
+
+\begin{lemma}
+There exists $\xi>0$, depending on $\epsilon$, such that
+for all sufficiently large $j$ the original and trimmed
+paths satisfy
+\[
+                  W_{\rm original}\le W_{\rm trimmed}
+                                      +(k-\xi)a_j .
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{variation} it suffices to bound the scalar product
+of each bad unit direction with the sum of $G_i$ over all
+vertices after that step, including its terminal vertex.
+Suppose along a subsequence these products approach or
+exceed $k$ in the limit. Take limits of the unit direction
+and starting time, denoted by $a,s$. Then
+$|a-\tau(s)|\ge\epsilon$.
+If $0<s<\ell$, the limiting vector is $k\tau(s)$ by
+Lemma~\ref{limit} and \eqref{tail}, impossible. Indeed
+labels converge uniformly to their assigned positions and
+$h$ is a homeomorphism onto its image, with no limiting
+atom at the cut. If $s=\ell$, the downstream measures
+have a subsequential limit dominated by $M^*_\ell$.
+By \eqref{ends} the product can reach $k$ only for
+$a=\tau(\ell)$. At $s=0$ use the negative of the upstream
+sum and $M^*_0$, again impossible. This proves a uniform
+gap by compactness. Integrate from $z=0$ to $1$.
+\end{proof}
+
+We detail the consequence of \cite{Free} for the trimmed
+path. For $l>0$ let $d_l$ denote distance to isometric
+copies of $(l/\ell)H$. For a path of length $l$ near
+$\ell$ whose velocity in normalized arclength time is
+uniformly close in essential supremum to $h'$, with the
+speed factor $l/\ell$ understood, one has
+\begin{equation}\label{smooth}
+                         W+c_1 d_l^2\le B l^3 .
+\end{equation}
+For smooth paths the chord normalization and axial change
+of variable of \cite{Free} give the small graph perturbation
+there. Its squared supremum is bounded by $T$ times the
+squared derivative integral. The length difference from
+the reference in these coordinates is also bounded by a
+constant times the derivative norm, by the triangle
+inequality. Thus the distance to the copy rescaled to
+the actual length is bounded by that norm times a constant.
+All scaling factors stay bounded above and below.
+For polygonal paths smooth the velocities by convolution
+after constant extension at the ends. They remain uniformly
+close to the reference velocities for small smoothing
+radius by uniform continuity of $h'$. Their integrals
+converge uniformly and their lengths converge by $L^1$
+convergence. The same constants therefore work.
+The trimmed path compressed to arclength and rescaled in
+time has the required proximity for small fixed $\epsilon$,
+since the times shift by $O(a_j)$.
+
+Now $B(\ell-a_j)^3+(k-\xi)a_j\le B\ell^3-\xi a_j/2$
+for large $j$. The Hausdorff change of image is at most
+$a_j$, and rescaling the comparison copy about one of its
+points costs at most $a_j$ more. Thus
+$d_{\rm original}\le d_{\ell-a_j}(\text{trimmed})+2a_j$.
+Squaring proves the required uniform quadratic deficit
+for the original polygonal paths.
+
+The same bound holds for polygonal paths with length $l$
+tending to $\ell$ from either side and images converging
+to $H$, using $B l^3$ and $d_l$. Indeed normalize the
+length by a dilation close to identity. After extracting
+a subsequence the arclength parametrizations converge
+uniformly to a one-Lipschitz surjection onto $H$.
+This must be $h$ or its reverse. The portion between the
+visits to the two ends already requires length $\ell$,
+and the same argument on subarcs fixes the speed.
+The preceding proof therefore applies after reversal if
+necessary. This sequential argument gives uniform constants
+on a neighborhood by contradiction.
+
+\section{Simultaneous retraction of leaves}
+Consider finite abstract trees realized by straight segments,
+allowing geometric intersections. Length means the sum
+over edges. Assume length at most $\ell$ and images tending
+in Hausdorff distance to $H$. Choose two points tending to
+the respective endpoints of $H$, subdividing edges as
+necessary. The simple tree path between them has length
+tending to $\ell$. Otherwise constant-speed parametrizations
+on a common interval would yield a shorter limiting path
+in $H$ joining its endpoints. Thus the length off this
+distinguished path is $o(1)$.
+
+\begin{lemma}\label{leaf}
+For finite vertex configurations as in Lemma~\ref{limit},
+the average of $|G_i|$ over any collection of at least
+three distinct labels is bounded by $k-\xi'$ for some
+uniform $\xi'>0$ and all sufficiently close configurations.
+\end{lemma}
+\begin{proof}
+If the number of labels selected tends to infinity the average
+tends to zero, since the total mass stays bounded. Otherwise
+pass to a fixed number and limiting positions with weakly
+convergent individual measures. The sum of these nonnegative
+measures with their spatial labels is dominated by $M^*$.
+Only endpoint limits can be nonzero, and each vector norm
+is at most $k$ by \eqref{ends}. An average reaching $k$
+would require every norm to reach $k$, so each limiting
+measure would exhaust one endpoint by \eqref{sub}.
+Two must use the same endpoint, contradicting domination.
+This proves the asserted uniform bound.
+\end{proof}
+
+While the tree has at least three leaves, shorten every
+leaf edge from its free end at speed one until an edge
+vanishes. Delete vanished edges and repeat, retaining
+degree-two vertices. Initial zero edges can be contracted.
+This process has finitely many stages. When there are
+$n\ge3$ leaves, at most two shrinking edges belong to the
+distinguished path, since the remaining abstract subtree
+meets that path in a connected interval or not at all.
+As $n\le3(n-2)$, the total removed length $a$ is at most
+three times the original length off the path. Thus $a=o(1)$,
+and throughout the process the remaining tree stays close
+to $H$, since every removed point is within distance $a$
+of the remainder. Its vertices also approximate $H$:
+subdivide initially at arbitrarily small mesh and keep
+the subdivision vertices until reached. In particular the
+hypotheses of Lemma~\ref{leaf} hold uniformly at every stage.
+The process ends at a path of length $l\to\ell$.
+
+During each stage \eqref{variation} bounds the rate of
+volume loss in $W$ by $(k-\xi')n$ since only leaves move.
+Integration and the path estimate give
+\[
+   W_{\rm tree}\le B l^3-c_2 d_l(\text{path})^2+(k-\xi')a .
+\]
+Here $a\le\ell-l$, and we may take $0<\xi'<k$. For $l$
+close to $\ell$ this is at most
+\[
+          B\ell^3-c_2 d_l(\text{path})^2-\xi'(\ell-l)/2.
+\]
+Finally $d(\text{tree})\le d_l(\text{path})+2(\ell-l)$.
+This gives Theorem~\ref{main} for finite trees by the same
+squaring argument. All arguments apply along any sequence
+approaching the reference. In particular if uniform constants
+failed, take violations with $c=\delta=1/j$ and apply the
+proof along the resulting sequence after near-optimal
+isometries.
+
+\section{Passage to continua}
+A finite-length continuum admits an injective rectifiable
+arc between any two distinct points \cite[Proposition 3.4]{AO}.
+Join a finite net successively to the preceding tree by
+such arcs, stopping at first contact. After subdivision the
+arcs have disjoint interiors and total length at most the
+length of the set. Replace them by inscribed polygonal
+arcs, preserving attachment vertices and taking arbitrarily
+small mesh in arclength. This gives finite trees of no
+greater length converging to the continuum in Hausdorff
+distance as the net spacing and mesh tend to zero.
+Both $d$ and hull volume are continuous under this limit.
+This proves the theorem.
+
+The file \texttt{Item20Hausdorff.lean} checks the endpoint
+count, interior angular gap, retraction rate inequality,
+cubic comparison and scalar distance estimates. The contact
+measure convergence, the geometric argument and the two
+earlier inputs are not fully formalized.
+
+\begin{thebibliography}{9}
+\bibitem{AO} G. Alberti and M. Ottolini, On the structure of
+continua with finite length and Go\l\k{a}b's semicontinuity
+theorem, \href{https://arxiv.org/abs/1705.09941}{arXiv:1705.09941}.
+\bibitem{Var} P. Gaur, First variations of convex hull volume
+at the helix with cuts and branches, manuscript (2026), Paper 064.
+\bibitem{Free} P. Gaur, A local isoperimetric inequality for
+spatial convex hull volume near the helix, manuscript (2026),
+Paper 069.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

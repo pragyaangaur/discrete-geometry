@@ -1,0 +1,94 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{55pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Two lengths from a reversible cut]{Reversible cuts force interior chords and counterexamples with two prescribed step lengths}
+\begin{abstract}
+On a unit speed spatial path maximizing hull volume, a zero right derivative of distance from the start forces a straight interval entering the hull interior immediately after that cut. We extend the boundary case using continuity of the barycentric representation of a boundary point and connectedness of a strict cap. We then show that any straight interval on a maximizing path gives prescribed-length counterexamples using only two rational lengths. The longer length is $1/n$, the shorter $1/(Jn^2)$ for a fixed integer $J$, and the sixfold volume advantage is at least a positive constant times $n^{-2}$. Both conclusions are conditional on the indicated geometric events.
+\end{abstract}
+\maketitle
+
+\section{A local obstruction}
+Let $M$ be the maximum of six times hull volume $W$ for spatial paths of length one, with arclength parameter on $[0,1]$. A prefix reversal at $s$ means traversing the prefix backwards from $p=\gamma(s)$ to $\gamma(0)=0$ and then translating the suffix by $-p$ to join it there. Call the reversal admissible if it preserves the maximum.
+\begin{theorem}\label{chord}
+If a prefix reversal at $0<s<1$ is admissible, the suffix begins with a nontrivial straight segment from $p$ into the interior of the original hull. Its other end is on the boundary. The analogous statement holds in the reversed traversal for a suffix reversal.
+\end{theorem}
+By \cite{Radial} admissibility is equivalent to vanishing of the outgoing radial speed from zero. The boundary theorem of \cite{Boundary} assumed the entire maximizing path lay on its hull boundary. Here other interior intervals are allowed. No existence of such a cut is asserted.
+
+Write $K=\conv\gamma$, $D=\gamma(1)$ and $b=\tau(s+)$ for the one-sided unit tangent. As in \cite{Boundary}, $A,B$ denote the prefix and suffix, $p=(P,0,0)$, $D-p=(q_x,d,0)$ with $P,d>0$, and $b\cdot p=0$. The notation $L,O,Q$ refers to projection of $K,0,D$ on the last two coordinates. In particular $O=(0,0)$ and $Q=(d,0)$. We rely on the strict height and pressure results of \cite{Height}, and on the extreme contact lemma of \cite{Smooth}, valid also for maximizing paths with interior intervals. Every interior component of the path in $K$ is straight by chord replacement. The point $p$ is a corner by \cite{Radial}, hence on the boundary.
+
+\section{A connected set of contact directions}
+Suppose there are boundary contacts along the suffix arbitrarily close to its start, at positive parameter distances. The common representation and tangent cone arguments of \cite[Sections 2--3]{Boundary} apply. Indeed they need extremality only at actual contacts and the direction at $p$ can be obtained along the contact sequence. Thus the supporting line through $O$ parallel to the projection of $b$ meets $L$ only at $O$. Take the last coordinate so $b_z>0$. Both graph functions in projection are affine during the translation $B-tp$, $0\le t\le1$, even on the outline by radial limits.
+
+Call a boundary point pure on one side if its unique representing probability on the path labels uses only labels strictly on that side of $s$. Uniqueness follows because every supporting face is a vertex, segment or triangle with only its vertices as path contacts, by \cite{Height,Smooth}. The probability varies weakly continuously on $\partial K$. Indeed along any converging sequence a subsequential weak limit still represents the limit point and hence equals its unique probability. The same fact allows us to use probabilities or finite barycentric combinations interchangeably on a face.
+
+If a pure point lies on one of the two first-coordinate graphs, its projection cannot lie in the convex hull of the projection of the opposite arc, including the cut. For example, a pure suffix point would initially be strictly above any prefix point on its fibre, by strict increase along $D$, with $D_x>0$. In the other configuration it would be strictly below, by strict increase in the new traversal along $D-2p$, with $D_x-2P<0$. But an upper graph representation transfers with its labels by affine dependence, and the original representation uses only strict suffix labels. A pure prefix point gives the reversed argument. We will only use such points on the graphs. In particular points interior to a vertical edge require care.
+
+In particular no pure suffix point has the same projected direction from $O$ as an extreme point on the open prefix. If the prefix point projects no farther, its projection belongs to the projected suffix hull and it is on a graph by extremality. Otherwise the pure suffix projection is on the open radial segment to the prefix projection. Such a segment is interior to $L$ unless a supporting line through $O$ contains the prefix projection. In that exceptional case the supporting plane already contains $0,p$ and this prefix contact. It cannot contain any strict suffix contact by the three-contact property. In the interior case the pure suffix point is on a graph and the exclusion applies. Projections of pure suffix points differ from $O$ by the strict supporting line there.
+
+The projections of pure suffix points give a connected interval of directions. To see this take the strict cap
+\[
+                   \{x\in\partial K:D\cdot x>D\cdot p\}.
+\]
+It is connected. For instance radially project from an interior point at height $D\cdot p$ onto the unit sphere. The cap maps homeomorphically to the open hemisphere. Such a centre exists by the strict endpoint heights. In each representing probability multiply the weights by the continuous function $\max(0,D\cdot\gamma(t)-D\cdot p)$ and renormalize by the positive sum. The new barycentre is continuous and lies on the same supporting face, using only strict suffix labels. Every pure suffix point is in the image: on its finite support first divide the weights by the positive function and renormalize. Thus we have connectedness without requiring boundary traversal between the contacts.
+
+Angles measured from $OQ$ towards positive $z$ lie in the open semicircle ending at the angle of the projected $b$. The pure suffix directions contain zero and approach that upper endpoint. Every open prefix contact therefore has strictly negative last coordinate. The same holds on the whole open prefix by interpolation over interior components, since there is at least one open prefix contact by the absence of straight terminal intervals \cite{Chord}.
+
+Now $OQ$ has interior relative points inside $L$. As in \cite[Section 3]{Boundary}, the two endpoint chords and transfer show that the section in $z=0$ is the triangle $0,p,D$. The section in the second configuration is $0,p,D-p$. This excludes even an interior chord crossing the section on the suffix. In fact a suffix point $(P+m,rd,0)$ must have $0\le r\le1$. In the original section $P+m\le P+r q_x$. In the second section its translate satisfies $m\ge r q_x$. Thus $m=r q_x$, placing the original point on the edge $[p,D]$. As $[p,D]$ lies on the hull boundary, no interior suffix label is possible by extremality and injectivity. Consequently the open suffix has positive last coordinate.
+
+We have recovered the separation used in Sections 4--6 of \cite{Boundary}. Those sections require only this separation, common graph representations, the two triangular sections and the pressure and isotropy identities. In particular the first moment integral on the lower hull still uses $-k\,d\tau$ on the open prefix: a straight interior part carries zero pressure and zero tangent derivative there. Thus the same contradiction applies. The suffix must have an open initial interval in the interior, which continues straight to its next boundary contact by shortening. This proves Theorem~\ref{chord}.
+
+\section{Just two rational lengths}
+Here is a quantitative consequence of a straight interval anywhere on a maximizing spatial path. The prescribed length problem asks for comparison with the best convex arc, allowing reordering as in \cite{G,Arc}. Write $C(l)$ for the optimum sixfold volume of a convex polygonal arc with positive steps $l$, with the nonnegative affine determinant convention of \cite{Arc}.
+\begin{theorem}
+Suppose a maximizing arclength path contains a straight interval of positive length. There are a positive rational $\rho<1$, an integer $J>0$ and a constant $\delta>0$ such that for every sufficiently large integer $n$ there is a spatial polygonal path of sixfold hull volume at least $C(l)+\delta/n^2$ with the following entire length list $l$:
+\[
+ \begin{array}{c|c}
+       \text{length}&\text{multiplicity}\\ \hline
+       1/n&m=\lfloor \rho n\rfloor\\
+       1/(Jn^2)&(n-m)Jn
+ \end{array}
+\]
+The sum of the lengths is one. Both multiplicities are positive.
+\end{theorem}
+\begin{proof}
+Fix $\rho$ strictly smaller than the straight interval length. Use grid spacing $h=1/(Jn^2)$ on $[0,1]$. Starting at the first grid point of the straight interval, take $m$ successive long steps there. They end on the grid and fit for large $n$. Elsewhere use single grid intervals. This gives the stated counts.
+
+Take successive chord directions on this partition but use the full elapsed times as step lengths. For a short interval $I$ let $v_I$ be the variation of the unit tangent on its open interior. Its almost everywhere values differ from their mean by at most $v_I$. The chord therefore has length at least $h(1-v_I)$, and the correction displaces all subsequent points by at most $hv_I$. There is no error on a long interval and no zero chord by strict height. Total displacement error at grid vertices of the partition is at most $h V$, with $V$ total tangent variation. Between consecutive vertices add at most $2h$ on a short interval and nothing on a long one. Thus the new hull has Hausdorff distance at most $(V+2)h$ from the original.
+
+For a fixed ball of radius $r>0$ inside the original hull, contraction about its centre by factor $1-(V+2)h/r$ puts that hull inside the new one for small $h$, by support functions. Hence the new sixfold volume is at least $M-Lh$ with $L=3M(V+2)/r$, independent of $J,n$. Put $B_*=1/(3\sqrt3\pi)\le M$. The discrete penalty of \cite{Curvature} gives, for large $n$,
+\[
+ C(l)\le B_*\left(1-\frac{\pi^2\sum_i l_i^3}{3(1+\pi^2/n^2)}\right)
+       \le B_*\left(1-\frac{\rho}{12n^2}\right),
+\]
+since $\sum_i l_i^3\ge m/n^3\ge\rho/(2n^2)$. Fix an integer $J>12L/(B_*\rho)$. This proves the claim with $\delta=B_*\rho/12-L/J$.
+\end{proof}
+In particular a reversible cut forces such two-length exceptions. Conversely if the spatial comparison holds for every such choice of $J,\rho$ along an unbounded sequence of integers for each choice, then every maximizing path lies on its boundary and has strictly positive radial speeds. This does not certify the comparison for those lists.
+
+The module \texttt{Item20TwoScale.lean} checks scalar ordering, counts, contraction and margin estimates. The connectedness argument, pressure reduction and geometric approximation are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Height} P. Gaur, Strict increase of height along every spatial convex hull volume maximizing path, Paper 088 (2026).
+\bibitem{Chord} P. Gaur, The endpoint chord of a spatial hull volume maximizing path lies on the hull boundary, Paper 089 (2026).
+\bibitem{Radial} P. Gaur, Reversing a subarc at an end of a spatial volume maximizing path, Paper 090 (2026).
+\bibitem{Curvature} P. Gaur, A curvature test for counterexamples to the spatial convex arc problem, Paper 096 (2026).
+\bibitem{Smooth} P. Gaur, Every continuously differentiable unit-speed spatial hull volume maximizer is a one-turn helix, Paper 099 (2026).
+\bibitem{Boundary} P. Gaur, Strict radial speed on spatial volume maximizing paths carried by the hull boundary, Paper 110 (2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull of connected systems of segments, \emph{J. Convex Anal.} \textbf{14} (2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,474 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{36pt}
+\raggedbottom
+\begin{document}
+\title[Minimum hulls for $k=6h+1$]{Sheared rows and the minimum hull area\\ of regular polygon animals with $6h+1$ sides}
+\newcommand{\area}{\operatorname{area}}
+\begin{abstract}
+We determine the first correction to the triangular packing
+term for whole-side connected arrangements of regular
+$k$-gons when $k$ tends to infinity through integers
+congruent to one modulo six. At apothem one half the least
+hull area of $n$ cells is
+$\sqrt3\,n/2+\pi n/(4k)+O(\sqrt n+n/k^2)$, even for paths
+with no additional contacts. In the lower bound we divide
+a distance excess between the two ends of each edge and
+transfer part of it at a pair of contacts making nearly
+$120^\circ$. The upper bound uses nearly straight rows
+whose stagger differs from a half step to first order.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Consider $n$ regular $k$-gons of apothem $1/2$ with
+disjoint interiors and connected through whole sides.
+Let $H_k(n)$ be the least area of the convex hull of their
+union. For $H_k^p(n)$ require a path, with no intersection
+between any two nonconsecutive cells. See the authors of the enumeration study
+\cite{KK} for polygon animals and \cite[II.10 and II.11(6)]{K}
+for the extremal question. We use
+\[
+                   D=\sqrt3/2,\qquad t=\pi/k.
+\]
+
+\begin{theorem}\label{main}
+For $k=6h+1$ tending to infinity, uniformly for $n\ge1$,
+there is an absolute constant $C$ such that
+\[
+ n(D+t/4)-C(1+nt^2)\le H_k(n)\le H_k^p(n)
+                      \le n(D+t/4)+C(\sqrt n+nt^2).
+\]
+\end{theorem}
+
+Together with \cite{S,F} this identifies the first nonzero
+correction in all odd residues in the range where it
+dominates the boundary error. More precisely, for either
+minimum $H$, if $k\to\infty$ in a row of the table, then
+$H/n=D+c/k^a+o(k^{-a})$ under the condition shown.
+\[
+\begin{array}{cccl}
+\toprule
+ k\bmod6 & a & c & \text{condition}\\ \midrule
+ 1 & 1 & \pi/4 & n/k^2\to\infty\\
+ 3 & 2 & D\pi^2 & n/k^4\to\infty\\
+ 5 & 1 & \pi/6 & n/k^2\to\infty\\
+\bottomrule
+\end{array}
+\]
+ To express an area in
+cell units divide by $(k/4)\tan t$.
+
+The sign of the angular error for $k=6h+1$ is the reverse
+of that in \cite{F}. The relevant distances are now on
+the rays inside a sector of the tree. Giving each end
+of an edge half its weight almost suffices. A narrow
+sector may need more, and the issue is whether the other
+end can spare it. We show that acyclicity and the grid
+of allowed angles together guarantee the transfer.
+
+\section{Distance excess and tree angles}
+We recall the local estimates used in \cite{S,F}.
+Let $n\ge2$ and choose a spanning tree of the whole-side
+contacts. The centres have unit separation, the tree edges
+have length one, and the maximum tree degree is six.
+At each centre $z$ cut its Voronoi cell by the disk of
+radius $1/\sqrt3$ centred at $z$. Write the area of this
+intersection as $D+\delta_z$. By \cite[Lemma 2]{S},
+$\delta_z\ge0$ and, with at most a bounded number of
+exceptions, at least $D+\min(\delta_z,c_0)$ of this area
+lies inside the hull of the polygons for an absolute
+$c_0>0$. That lemma requires only unit separation and
+the existence of a unit neighbour at each centre.
+For small $\delta_z$ there are six neighbours within
+distance $2/\sqrt3$, with distances $l_i=1+O(\delta_z)$,
+successive angles $\pi/3+O(\delta_z)$, and
+\[
+       \delta_z\ge\frac1{2\sqrt3}\sum_i(l_i-1)-O(\delta_z^2).
+\]
+In brief, the six directions come from comparing the areas
+of the disjoint circular caps removed by neighbours with
+the areas of caps of half-angle $\pi/6$. The linear term
+comes from differentiating the cap area in the distance.
+
+Call a centre good if $\delta_z\le40t$, and write $b$ for
+the number of remaining centres. Use a centre as a sector
+centre if every centre within distance two of it, including
+itself, is good. At most $25b$ centres are omitted, by
+packing disks of radius $1/2$. For the set $\mathcal E$ of
+pairs of good centres at distance less than $2/\sqrt3$,
+put
+\[
+       s_e=\sqrt3(l_e-1)/t,\qquad S=\sum_{e\in\mathcal E}s_e .
+\]
+These weights are nonnegative and uniformly bounded. Each
+such distance contributes at both ends, so for the hull
+area $H$ we get
+\begin{equation}\label{area}
+           H\ge Dn+tS/3+40tb-O(1+nt^2).
+\end{equation}
+
+At each sector centre take the six triangles formed with
+successive neighbours. All their edges belong to $\mathcal E$,
+since the outer lengths are $1+O(t)$ by the cosine law.
+Group these triangles into sectors between consecutive tree
+edges. At a leaf there is one full sector. In a sector of
+$m$ triangles write $I$ for the sum of the weights on
+its $m-1$ internal rays and $W$ for the sum on the $m$
+outer edges. The angle is $2at$ for some integer $a$,
+as both tree edges point along side normals. Set
+$j=a-mh$. A triangle of radial weights $u,v$ and
+opposite weight $w$ has angle
+$\pi/3+(2w-u-v)t/3+O(t^2)$ at the centre by the cosine law.
+The bounding tree edges have weight zero. Adding gives
+\begin{equation}\label{sector}
+             I-W=m/2-3j+O(t).
+\end{equation}
+At a vertex of tree degree $d$, the sums of $a,m$ are
+$k,6$ respectively, so $\sum j=1$ and
+\begin{equation}\label{dem}
+          \sum_{\text{sectors here}}\tfrac34(1-j)=\tfrac34(d-1).
+\end{equation}
+We call $\tfrac34(1-j)$ the demand of the sector. Only
+sectors with $j\le0$ have positive demand.
+
+\section{Sharing an edge between two sectors}
+Give each end of an edge $e\in\mathcal E$ the amount
+$s_e/2$. Use the amount at a sector centre in the sector
+having the edge as an internal ray. Tree edges have zero
+weight. Amounts at omitted centres are initially unused.
+The total is $S$.
+
+A one-triangle sector has $I=0$ and hence $j\ge1$ by
+\eqref{sector}. For $m\ge3$ and $j\le0$ the amount
+available in the sector satisfies
+\begin{equation}\label{spare}
+ I/2\ge \tfrac34(1-j)+\tfrac14(m-3)-O(t).
+\end{equation}
+This follows by dropping $W\ge0$ in \eqref{sector}.
+It allows a quarter to be given away on each internal
+ray except the first and last.
+
+For $m=2$ there is just one internal edge $ZX$. When
+$j<0$ its half weight exceeds the demand for small $t$,
+since $(1-3j)/2>3(1-j)/4$. For $j=0$ its weight is
+at least $1-O(t)$, whereas its half must cover $3/4$.
+When $j=0$ and $s_{ZX}<3/2$, transfer $1/4$ from the
+end $X$ to the end $Z$.
+
+\begin{lemma}\label{transfer}
+After these transfers, each sector has at least its demand
+up to $O(t)$, and any unused amounts remain nonnegative.
+\end{lemma}
+\begin{proof}
+Take a transfer to $Z$ with bounding tree edges $ZB,ZC$.
+The points $B,C$ are the two common near neighbours on
+opposite sides of $ZX$. More precisely the triangles $ZBX$
+and $ZCX$ have all sides $1+O(t)$, and at $X$ the rays
+towards $B,C$ are the immediate neighbours of the ray
+towards $Z$. This follows from the six directions at the
+good centre $X$ and the near-equilateral angles.
+
+Neither $XB$ nor $XC$ can be a tree edge. Indeed if $XB$
+is a tree edge, $BZ$ and $BX$ are contacts making an angle
+$\pi/3+O(t)$ at $B$. Since the angle is $2at$ for an
+integer $a$, the single-triangle calculation gives
+\[
+                   s_{ZX}=3(a-h)-1/2+O(t).
+\]
+Nonnegativity forces $a-h\ge1$ and hence $s_{ZX}>3/2$
+for small $t$, a contradiction. The same applies at $C$.
+This calculation uses only the two contacts, even if
+$B$ or $C$ is not a sector centre.
+
+\begin{figure}
+\centering
+\begin{tikzpicture}[scale=2.4]
+\coordinate (Z) at (0,0);
+\coordinate (X) at (1,0);
+\coordinate (B) at (.5,.866);
+\coordinate (C) at (.5,-.866);
+\draw[very thick,blue!65!black] (B)--(Z)--(C);
+\draw[dashed] (B)--(X)--(C);
+\draw[gray] (X)--(1.5,.866) (X)--(2,0) (X)--(1.5,-.866);
+\draw[->,thick,red!70!black] (.93,0)--(.07,0);
+\node[above] at (.5,0) {$1/4$};
+\foreach \p/\where in {Z/left,X/right,B/above,C/below}{
+ \fill (\p) circle (.018);
+ \node[\where,fill=white,inner sep=1pt] at (\p) {$\p$};}
+\end{tikzpicture}
+\caption{A transfer from $X$ to $Z$. Neither dashed edge
+can belong to the spanning tree. The ray towards $Z$ is
+therefore separated from the bounding contacts at $X$ by
+at least one other internal ray on each side.}
+\end{figure}
+
+It follows that at $X$ the edge cannot be the first or
+last internal ray of any sector. In particular there is
+no reverse request. When $X$ is a sector centre with
+positive demand in this sector, \eqref{spare} pays for
+all requests, since they use distinct rays among the
+$m-3$ available. Otherwise the half weight on the edge
+itself is at least $1/2-O(t)$ and can pay $1/4$ without
+becoming negative. Every two-triangle sector requesting
+a transfer now has at least $3/4-O(t)$. This proves the
+assertion.
+\end{proof}
+
+There are at most $2n-2$ sectors. Summing the lemma and
+\eqref{dem}, and using $\sum(d-1)=n-2$ over the whole
+tree, gives
+\[
+                 S\ge \tfrac34(n-2-125b)-O(nt),
+\]
+since at most $25b$ omitted vertices have degree at most
+six. The term $40tb$ in \eqref{area} absorbs the cost
+$125tb/4$. This proves the lower bound in
+Theorem~\ref{main}; the case $n=1$ follows by increasing
+the constant.
+
+\section{Choosing a stagger}
+Write $c=\cos(t/2)$ and $s=\sin(t/2)$. Use type $A$
+with outward normals $-t/2+2t\mathbb Z$ and type $B$
+with the opposite normals. Along an almost horizontal row
+the successive centres of types $A,B$ can be taken at
+\[
+                      (2ic,0),\qquad ((2i+1)c,-s).
+\]
+They share whole sides because $k$ is odd.
+
+Suppose the next row is translated by
+$((2r+1/2)c+\beta t,D+\alpha t)$ with $r$ an integer.
+For like types the smallest squared distance between the
+infinite rows is $1+(\beta+2D\alpha)t+O(t^2)$.
+For unlike types it is
+$1+(-\beta+2D(\alpha-1/2))t+O(t^2)$. Both first-order
+coefficients must be nonnegative for a packing, forcing
+$\alpha\ge1/4$. Equality requires $\beta=-D/2$. Thus a
+half-step stagger without a correction would lose a factor
+of two in the excess.
+
+\begin{lemma}\label{rows}
+Take $r=12$ and translation
+\[
+ V=((24+1/2)c-Dt/2+x,\ D+t/4+y),
+\]
+with
+\[
+ |x|\le400000t^2,\quad 600000t^2\le y\le1400000t^2.
+\]
+In a family of rows translated by successive multiples of
+$V$, nonconsecutive centres in one row and all centres in
+different rows are farther apart than $\sec t$ for small $t$.
+\end{lemma}
+\begin{proof}
+The same-row separation is at least $2c$, and two rows
+apart the vertical separation is at least $2D-s$. For
+adjacent rows the two smallest squared distances, by type,
+are
+\[
+ (c/2-Dt/2+x)^2+(D+t/4+y)^2,\qquad
+ (c/2+Dt/2-x)^2+(D+t/4+y-s)^2 .
+\]
+Using $c/2\ge1/2-t^2/16$ and $s\le t/2$, expansion
+and dropping the nonnegative squares of increments from
+$1/2,D$ bound both below by
+$1-|x|-t^2/16+2Dy>\sec^2 t$.
+\end{proof}
+
+\section{Realizing the translation}
+The freedom of order $t^2$ in Lemma~\ref{rows} permits
+a bounded number of whole-side steps to give the required
+translation. We include the construction since rounding
+the target displacement to first order would affect the
+answer.
+
+\begin{lemma}\label{link}
+There is a walk of $34$ steps from type $A$ to type $A$
+with displacement $V$ as in Lemma~\ref{rows}. The first
+four steps are within $30^\circ$ of the downward vertical
+and the last four within $30^\circ$ of the upward vertical.
+The central $26$ steps approach two repetitions of a
+downward oblique direction, $22$ horizontal steps to the
+right and two repetitions of an upward oblique direction.
+\end{lemma}
+\begin{proof}
+Let $p=(5/2,D)/4$, of length $\sqrt7/4$. Choose unit
+vectors $u_-,u_+$ of mean $p$ with negative and positive
+vertical components, respectively. Explicitly they are
+$p\pm(3/\sqrt7)Jp$ where $J$ rotates by $\pi/2$.
+The horizontal components are positive, the first greater
+than $0.8$ and the second greater than $0.3$.
+The first vertical component is less than $-0.4$ and
+the second greater than $0.9$.
+The limiting central steps in the statement, with these
+oblique vectors, add to $(24.5,D)$. Round each to the
+nearest grid direction available at its step. The resulting
+sum $V_0$ changes by at most $26t$.
+
+We use the paired rotations of \cite{F}. Put
+\[
+   W=\big((24.5c-Dt/2,D+t/4+10^6t^2)-V_0\big)/t .
+\]
+For small $t$ its norm is less than $30$. Write
+$W=\lambda_1w_1+\lambda_2w_2$ with $w_1,w_2$ unit vectors
+at angles $20^\circ$ to either side of the upward vertical.
+Then $|\lambda_i|\le30/\sin40^\circ<50$. Let $R_\theta$
+be rotation by $\theta$ and choose $|\eta_i|<5^\circ$
+with $-800\sin\eta_i=\lambda_i$.
+For each $i$ round the two directions
+$R_{\eta_i}w_i,R_{-\eta_i}w_i$ to their available grids
+as steps of the final group of four. Before modifying
+these four steps use their negatives in reverse order for
+the initial four steps. This respects the grids because
+the parity reverses. Now rotate the first step of each
+final pair by $400t$ and the second by $-400t$.
+Both changes are allowed. The first variation for the
+unrounded pair is
+\[
+   400tJ(R_{\eta_i}w_i-R_{-\eta_i}w_i)=t\lambda_i w_i.
+\]
+For each of the four changed steps rounding affects this
+linear term by at most $400t^2$, and the Taylor remainder
+is at most $(400t)^2/2$. Hence
+$|V-V_0-tW|<400000t^2$, giving the required displacement.
+\end{proof}
+
+\section{A single path}
+Take $M=\lceil\sqrt n\rceil$ and
+$L=\max(5000,\lceil n/(2M)\rceil)$. Start the rows at
+$P_j=jV$, $0\le j<M$. Relative to $P_j$ use centres
+\[
+                     (-2ic,0),\quad (-(2i+1)c,-s)
+                      \qquad(0\le i\le L)
+\]
+of types $A,B$ respectively. For even $j$ with $j+1<M$
+extend both right ends by identical forty-step links,
+taking each direction nearest to the downward vertical.
+The two link bottoms are of type $A$ and differ by $V$.
+Connect them by the walk of Lemma~\ref{link}. For odd
+$j$ join the corresponding left ends by a half-turn
+of the same construction.
+
+\begin{figure}
+\centering
+\begin{tikzpicture}[scale=.097]
+\foreach \j in {0,1,2,3}{
+ \begin{scope}[shift={({24.5*\j},{.8660254*\j})}]
+  \draw[very thick,blue!70!black] (-41,0)--(0,0);
+  \fill (0,0) circle (.5) (-41,0) circle (.5);
+ \end{scope}
+}
+\foreach \j in {0,2}{
+ \begin{scope}[shift={({24.5*\j},{.8660254*\j})}]
+  \draw[thick] (0,0)--(0,-40) (24.5,.866)--(24.5,-39.134);
+  \draw[thick,red!70!black] (0,-40)--(0,-44)--(1.74,-44.98)
+    --(23.74,-44.98)--(24.5,-43.134)--(24.5,-39.134);
+ \end{scope}
+}
+\draw[thick] (-16.5,.866)--(-16.5,40.866) (8,1.732)--(8,41.732);
+\draw[thick,red!70!black] (-16.5,40.866)--(-16.5,44.866)
+ --(-15.74,46.712)--(6.26,46.712)--(8,45.732)--(8,41.732);
+\end{tikzpicture}
+\caption{Alternating connections, shown schematically with
+shortened rows. The central walks are shown in red.}
+\end{figure}
+
+Here are the clearance checks beyond Lemma~\ref{rows}.
+All the following comparisons have fixed positive margins
+above one in the limit. The limiting right links descend
+vertically. Their noninitial points are at horizontal
+distance at least $24.5$ from earlier rows and at vertical
+distance at least $1+D$ from later rows. Within their
+own row the closest nonconsecutive distance to the link
+is $\sqrt2$. The four-step groups below the links stay
+within two units of the vertical link lines, advancing
+at least $D$ vertically per step in absolute value. They
+therefore stay apart and have clearance from the rows.
+
+The central walk has increasing horizontal coordinate in
+the limit. On its first two steps and the horizontal run,
+vertices other than the start lie at least $0.4$ below
+the start, hence more than $D+0.4$ below any strictly
+higher vertex of the initial group. The last two steps
+are horizontally more than twenty units from that group.
+The reverse comparison at the final group uses the vertical
+component greater than $0.9$. Within the central walk any
+two successive steps make an angle less than $90^\circ$
+with each other, hence have resultant length greater than
+$\sqrt2$. Every three successive steps advance horizontally
+by more than $1.5$. These facts also show that points two
+or more steps apart within a link and its adjacent four-step
+group have the required clearance, by vertical advance.
+
+Each right connection is within three horizontal units of
+the interval between its row ends in horizontal projection.
+Different right connections therefore have a gap of at
+least $24.5-6$ in the limit. The parts below the links
+are well to the right of earlier rows and well below
+the remaining rows. These checks hold uniformly for small
+$t$ because a connection has fixed length, the row
+increments stay above $23$ horizontally and $0.8$ vertically,
+and the four-step groups obey uniform angle bounds.
+
+To justify the left connections put $U=(-(2L+1)c,-s)$.
+The half-turn $z\mapsto(M-1)V+U-z$ preserves the family
+of rows, reversing indices and exchanging types. Take
+the images of the right connections for the corresponding
+reversed pairs. The preceding checks use only the spacing
+of at least two between starting indices. Each connection
+lies within $74$ of its line of row ends, and these two
+lines have distance
+\[
+       |\det(V,U)|/|V|\ge
+       \big((2L+1)0.9\cdot0.8-26\big)/26>150.
+\]
+Thus connections on opposite sides cannot interfere.
+
+All undesired separations exceed $\sec t$ for small $t$.
+This gives a path, since $\sec t$ is twice the circumradius.
+Every cell is within bounded distance of the parallelogram
+generated by $(-2Lc,0)$ and $(M-1)V$. Its perimeter is
+$O(\sqrt n)$ and its area is
+\[
+             2Lc(M-1)(D+t/4+y)
+              \le n(D+t/4)+O(\sqrt n+nt^2).
+\]
+Enlarging by a disk of bounded radius costs $O(\sqrt n)$.
+The rows alone contain at least $n$ cells. Truncation to
+$n$ cells proves Theorem~\ref{main}.
+
+\medskip
+The accompanying file \texttt{Item21First.lean} checks the
+angular arithmetic, sector inequalities, the numerical
+exclusion at the opposite end, conservation and aggregation
+of transfers, the area implication and stagger identities.
+The geometric assignment and the construction are written
+proofs.
+
+\begin{thebibliography}{9}
+\bibitem{F} P. Gaur, Minimum hulls of regular polygon animals
+with $6h+5$ sides, companion manuscript (2026), Paper 047.
+\bibitem{S} P. Gaur, Minimum hulls of odd polygon animals to
+second order, companion manuscript (2026), Paper 046.
+\bibitem{O} P. Gaur, The cost of whole-side connectivity for
+odd regular polygons near the disk limit, companion manuscript
+(2026), Paper 045.
+\bibitem{KK} Enumeration of generalized
+polyominoes, \href{https://arxiv.org/abs/math/0605144}{arXiv:math/0605144} (2006).
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

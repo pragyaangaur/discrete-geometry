@@ -1,0 +1,99 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Three spatial layers]{Two prescribed lengths beyond the convex arc bound in every dimension at least five}
+\begin{abstract}
+For every $d\ge5$ and $n\ge d+3$, we propose a counterexample to the prescribed-length convex arc comparison with only two lengths. We group the short steps in three spatial paths in different layers of a five-dimensional hull. Certifying the volume requires only scalar triple products. The directions and supporting faces for 24 steps work for every larger count after an integer redistribution of the steps. We give the finite certificate and an exact verifier.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Write $W_d=d!\vol_d$ of the convex hull. The question is whether a connected system of $n$ segments with prescribed lengths can always be matched or exceeded in volume by a convex polygonal arc \cite[Conjecture 1.9]{G}. Such arcs are injective with nonnegative increasing affine determinants and some positive, in a suitable orientation. Lengths may be reordered.
+
+\begin{theorem}\label{main}
+Fix integers $m\ge2$ and $s\ge6$. In dimension $d=m+3$ take $s$ segments of length one and $m$ of length $R\ge6s\sqrt m$. There is a polygonal path on this list with strictly larger $W_d$ than every convex arc supported by the list.
+\end{theorem}
+
+Indeed $n=d+s-3$. For example, six unit steps and two steps of length 51 suffice in dimension five. Theorem~\ref{main} reduces the dimension in \cite{Lift} by allowing several nonparallel short steps at the same base vertex. Paper 115 \cite{Subdivision} treats dimension four with three lengths.
+
+\section{The benchmark}
+By the signed volume estimate in \cite{Lift}, every competing arc satisfies
+\[
+ \left(\frac{W_d}{R^m s^3}\right)^2\le
+ \frac{\cot^2(\pi/s)}{27s^2}+\frac{540}{539\cdot27\cdot108\cdot24}.
+\]
+This estimate only requires the bound on $R$, not the number of layers in that paper's example. In brief, scale the short columns by $\sqrt{3/s}$ and the long ones by $1/R$. Cauchy--Binet bounds the norm of the maximal minors by one. The part using every long column is decomposable in the three remaining indices, so its signed sum costs at most $\sqrt s\cot(\pi/s)$ times its norm by \cite{Arc}. Restoring scales and applying Cauchy--Schwarz to the remaining parts gives a squared error at most
+\[
+ \frac1{27}\sum_{j\ge1}\frac{(s^2m/(3R^2))^j}{j!(3+j)!}
+\]
+in the squared bound, as in \cite{Lift}. Using the exact value $\cot(\pi/6)=\sqrt3$ for six steps and the estimate of \cite{Lift} otherwise gives
+\[
+           W_d/(R^m s^3)<B_s=
+ \begin{cases}0.05570 & s=6,\\
+                0.06141-0.20/s^2 &s\ge7.
+ \end{cases}
+\]
+
+\section{Three layers}
+Use three paths in $\R^3$ starting at zero with respective step counts $\lfloor(s+i)/3\rfloor$ for $i=0,1,2$. Place them at the vertices $0,e_1,e_1+e_2$ of a triangle in two additional coordinates. Carrying the endpoint of one spatial path forward as the start of the next makes a single path with the two indicated connectors. The spatial translations have no effect on volume, since they are restrictions of a shear and a translation over the base triangle. Thus we calculate using zero starts. Denote the normalized five-volume by $H$. Stretch the two new coordinates by $R$ and append $m-2$ orthogonal steps of length $R$ in fresh dimensions. Each gives a pyramid, so $W_d/R^m=H$.
+
+It suffices to use short steps of length at most one. For a nonzero step of length less than one vary its signed length in $[-1,1]$. The convex hull is the hull of a fixed prefix and a translating suffix. On each line parallel to the motion the top endpoint is the supremum of affine functions of the parameter, one for each convex combination with that projection. Similarly the bottom is an infimum, and the set of projected lines is fixed. Integration shows volume is convex in the parameter. Taking a better endpoint and iterating realizes all lengths exactly. The same argument works in the five-dimensional model before stretching. The resulting chain need only be a connected system.
+
+\section{A lower bound by cones}
+Keep any suffix of $h$ layers, $1\le h\le3$, in its natural ambient dimension $h+2$. Let the apex be the start of the first retained layer. The hull of the remaining layers lies in a supporting hyperplane, and coning it from the apex contributes its own normalized volume. This follows by expanding determinants in the base coordinates, since the retained base simplex has normalized volume one in its coordinates. For one layer take this contribution as zero.
+
+Additionally, use lists of $h+2$ distinct points omitting the apex and meeting all $h$ layers. Anchor each layer at its first listed point. Subtraction of anchors from the remaining listed points gives exactly two spatial differences $a,b$. For another point $p$ let $z(p)$ be its spatial displacement from the anchor in its layer. Test
+\[
+                      D(p)=\det(a,b,z(p)).
+\]
+If all unlisted points give the same strict sign, the listed points span a simplex facet. Indeed expansion along the base triangle or edge gives the affine determinant up to one common sign, and the apex gives a nonzero value. The cone to this facet has normalized volume $|D(\text{apex})|$. Distinct such cones have disjoint interiors, also from the cone over the remaining layers, by radial projection from the apex. The bound follows recursively, and no completeness claim about the facet lists is needed.
+
+\section{The exact certificate}
+The file \texttt{certificates.json} contains nineteen records indexed by $n=6,\ldots,24$ here, where $n$ counts direction rows, not all segments. Each gives $n$ integer triples followed by three facet lists for suffixes of three, two and one layers. Divide the triples by $10^6$ to get directions of norm at most one. Split the rows in order into lengths $\lfloor(n+i)/3\rfloor$, $i=0,1,2$. Facet indices start at zero within each suffix, concatenating the layer vertex lists with each zero start included. Only endpoints of runs in the same direction are used. The records were found by numerical optimization of hull volume and facet enumeration, followed by truncation. The verifier uses no numerical hull routine.
+
+For $6\le s<24$ take $n=s$ with each row used once. For $s\ge24$ take $n=24$ and write
+\[
+                 s=24(1+x)+r,\qquad 0\le r<24,\quad x\ge0 .
+\]
+Within layer $i$ let $e=\lfloor(r+i)/3\rfloor$, and use row $j$ in this layer, starting at zero, with multiplicity
+\[
+      1+x+\left\lfloor\frac{(j+1)e}{8}+\frac12\right\rfloor
+          -\left\lfloor\frac{je}{8}+\frac12\right\rfloor .
+\]
+The rounded differences are zero or one, sum to $e$, and give the required counts. In each residue class the vertices depend affinely on $x$. The last record uses the same 144, 69 and 6 facets for all such classes.
+
+For clarity, here are the operations and quantitative checks performed by \texttt{verify.py}.
+\begin{enumerate}
+\item Work with the unscaled integer rows. For each listed face use the sign of the constant term of $D(\text{apex})$ to orient every $D(p)$. Require positive constant and nonnegative higher coefficients on every omitted point. This certifies strict support for all $x\ge0$. Compute a cubic by choosing either the constant or linear part from each of the three differences and accumulating by total degree.
+\item Sum the oriented apex polynomials over all three lists to get $T$, so $10^{18}H\ge T$. Subtract $10^{18}s^3B_s$. For the eighteen constant cases each difference exceeds $10^{16}$. For the 24 residue classes each of the four coefficients exceeds $2\cdot10^{18}$.
+\end{enumerate}
+For example the first record uses seven five-dimensional cones and two four-dimensional ones, with
+\[
+                   T=12053945920877952994.
+\]
+Thus $H>s^3B_s$ throughout, proving Theorem~\ref{main}.
+
+The companion \texttt{Item20MixedLift.lean} checks the integer directions, prefix sums, support products and volume sum for six steps. It also checks scalar and counting lemmas. The other certificates are verified in Python. The volume interpretation, signed comparison and passage to exact lengths are written arguments.
+
+\begin{thebibliography}{9}
+\bibitem{Lift} P. Gaur, Two lengths beyond the convex arc bound by separating spatial directions, Paper 116 (2026).
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Subdivision} P. Gaur, Three integer lengths for every dimension and segment count beyond corank two, Paper 115 (2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull of connected systems of segments, \emph{J. Convex Anal.} \textbf{14} (2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\end{thebibliography}
+\end{document}

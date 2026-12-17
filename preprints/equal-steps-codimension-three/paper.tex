@@ -1,0 +1,109 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Equal steps beyond convex arcs]{Equal steps beyond the convex arc bound in codimension three}
+\begin{abstract}
+For every $n\ge1655$ we construct a path of $n$ unit segments in dimension $n-3$ whose convex hull has greater volume than that of every convex polygonal arc supported by $n$ unit segments. We specify the kernel of the step matrix by alternating runs of signed integer directions separated by zero rows. The Gale transform of the vertices then gives an exact absolute determinant sum. Both the length normalization and the strict comparison reduce to elementary estimates on a frame with 24 rows.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+The prescribed-length comparison of Gori \cite[Conjecture 1.9]{G} asks whether some maximizing connected system is supported on an injective nonnegative convex polygonal curve. Here nonnegative convexity means that the increasing affine determinants have one weak sign with some nonzero. Write $W_d=d!\vol_d$ of the hull.
+
+\begin{theorem}
+For $n\ge1655$ and $d=n-3$, a polygonal path of $n$ unit steps in $\R^d$ has strictly greater $W_d$ than any such convex arc supported by a union of $n$ unit segments.
+\end{theorem}
+Thus no length disparity is required in sufficiently high dimension. We use the three-dimensional kernel of the step matrix. The extra dimensions permit many repetitions of each direction there, with no repetitions required in the physical path.
+
+\section{The signed bound}
+For a convex arc use the signed volume formula \cite[Theorem 1.3]{G}, the sum of the increasing maximal step determinants up to global sign. Even if supporting segments overlap, one may take $n$ steps of length at most one. Indeed their preimages in the injective parametrization are closed intervals. At each current endpoint take the covering interval reaching farthest ahead, so none is used twice. Straight pieces recombine by multilinearity, and unused segments give zero columns.
+
+The $d$ rows of this step matrix have squared norms summing to at most $n$, hence row volume at most $(n/d)^{d/2}$. On a unit simple $d$-vector the sum of coordinates has absolute value at most $\sqrt n\cot(\pi/n)$. Indeed complementary minors of an orthogonal matrix agree up to a global sign and the sign of the sorting permutation, the latter a constant times the product of $(-1)^i$ over omitted indices. Negating alternate columns reduces the bound to the signed three-form comass of \cite{Arc}. Consequently every competitor satisfies
+\begin{equation}\label{upper}
+       W_d\le(n/d)^{d/2}\sqrt n\cot(\pi/n)
+              < e^{3/2}n^{3/2}/\pi .
+\end{equation}
+
+\section{Volume from the kernel}
+We give the identity for $d=n-k$. Let $V$ be any real $d$ by $n$ step matrix of full row rank and let $F$ be an $n$ by $k$ orthonormal column frame for its kernel. Write $f_i$ for row $i$, with $f_0=f_{n+1}=0$, and let $h_i=f_i-f_{i+1}$ for $0\le i\le n$. Choose $y\in\R^k$ outside the spans of all collections of fewer than $k$ of these rows. For a set $I$ of $k$ indices let $H_I$ be the corresponding matrix of rows $h_i$.
+\begin{lemma}\label{gale}
+For the path with successive steps given by $V$,
+\[
+ W_d=\sqrt{\det(VV^t)}
+   \sum_{\substack{|I|=k\\y\in\operatorname{pos}(h_i:i\in I)}}|\det H_I|,
+\]
+where $\operatorname{pos}$ denotes the nonnegative cone.
+\end{lemma}
+\begin{proof}
+Use columns $(1,p_j)$ for the successive vertices $p_j$, starting at zero. The resulting matrix is $A=\operatorname{diag}(1,V)T$, where $T$ has ones on and above its diagonal and zeros below. Its kernel basis $H=T^{-1}(0;F)$ has precisely the indicated rows. The normalized volume of the simplex on the complementary vertices $J=I^c$ is
+\[
+         |\det A_J|=\sqrt{\det(VV^t)}\,|\det H_I|.
+\]
+To see the factor, first orthonormalize the rows of $V$ by left multiplication by $(VV^t)^{-1/2}$. Stack the transpose of $(0;F)$ under the resulting block matrix $\operatorname{diag}(1,(VV^t)^{-1/2}V)$ to get an orthogonal matrix. After right multiplication by $T$ its absolute determinant is still one, and its inverse has last $k$ columns $H$. The complementary minor identity gives the formula.
+
+To see the subdivision directly, minimize $c^t\lambda$ over nonnegative barycentric vectors with $A\lambda=(1,p)$, choosing $H^tc=y$. Outside the finite union of lower dimensional vertex hulls an optimum of minimal support has exactly $d+1$ independent columns. Indeed a dependence on the support allows motion in both directions, preserving the objective at an optimum, until a coordinate vanishes. Denote its support by $J$. All perturbations are $Hz$, and the ones feasible for small positive multiples have $H_Iz\ge0$. As $H_I$ is invertible, optimality is equivalent to $y=H_I^t b$ for $b\ge0$. Genericity forces $b>0$, giving uniqueness of the optimum. Conversely, on the interior of any simplex passing this cone test its barycentric vector is uniquely optimal by the same calculation. Hence these simplices cover up to measure zero and have disjoint interiors.
+\end{proof}
+
+\begin{lemma}\label{runs}
+Suppose the rows of $F$ consist of runs of the form $u,-u,u,\ldots$ with at least one zero row between runs, allowing additional zeros anywhere between runs or at the ends. Let the representative rows be $u_a$ and lengths $b_a$. Then
+\[
+ \frac{W_d}{\sqrt{\det(VV^t)}}=
+       \sum_{a_1<\cdots<a_k}\left(\prod_{j=1}^k b_{a_j}\right)
+                      |\det(u_{a_1},\ldots,u_{a_k})|.
+\]
+\end{lemma}
+\begin{proof}
+A run of length $b$ contributes successive differences along $u$ of absolute coefficients $1,2,\ldots,2,1$ with $b-1$ twos. Their signed sum is zero and the positive and negative totals in absolute value are each $b$. The separating zeros ensure no difference mixes runs. A nonsingular selection uses distinct runs. For any independent $k$ representatives the coordinates of $y$ in this basis prescribe exactly one choice of signs. Summing the possible magnitudes in Lemma~\ref{gale} gives the product claimed.
+\end{proof}
+
+\section{The integer frame}
+Take the 24 rows $v_a$ obtained by permuting $(16,9,4)$ and then independently signing the second and third entries. The row squared norm is 353, and
+\[
+ \sum_a v_a^t v_a=2824 I_3,\qquad
+ D=\sum_{a<b<c}|\det(v_a,v_b,v_c)|=5873456.
+\]
+The first identity follows by symmetry. For the second, the sum for a fixed first row over unordered pairs of other rows is the same by signed permutation symmetry of the lines. Alternatively enumerate all $\binom{24}3=2024$ triples as in the exact verifier.
+
+Take
+\[
+ b=\lfloor(n-23)/24\rfloor,\quad s=24b,\quad z=n-s.
+\]
+Then $b\ge68$ and $23\le z\le46$. Use a run of length $b$ for each representative $u_a=v_a/\sqrt{2824b}$, with one zero between consecutive runs and the remaining zeros at the end. These rows form $F$ with $F^tF=I_3$. Each nonzero row has squared norm $3/s$.
+
+Take an orthonormal row basis for the orthogonal complement of the columns of $F$ in $\R^n$. Its column norms are $\sqrt{1-3/s}$ on the runs and one otherwise. Multiply every run column by $(1-3/s)^{-1/2}$ to obtain $V$. This preserves the kernel because the scaling is constant on the support of $F$. All steps now have length one. In the complement the $z$ zero-row coordinate axes are unchanged and the other $s-3$ dimensions undergo the same dilation. Lemma~\ref{runs} yields
+\[
+       W_d=(1-3/s)^{-(s-3)/2}\frac{b^3D}{(2824b)^{3/2}} .
+\]
+
+\section{Strict comparison}
+By $-\log(1-3/s)\ge3/s$ the first factor is at least $e^{3/2}(1-3/s)^{3/2}$, using the logarithm inequality on the exponent $-s/2$ before multiplying by $(1-3/s)^{3/2}$. Thus the square of the ratio to the last bound in \eqref{upper} is at least
+\[
+ \frac{\pi^2D^2}{2824^3\,24^3}
+               \left(\frac{s-3}{n}\right)^3
+ \ \ge\ \frac{3.1415^2D^2}{2824^3\,24^3}
+               \left(\frac{1629}{1678}\right)^3>1 .
+\]
+Here $s\ge1632$ and $n\le s+46$. This proves the theorem.
+
+The Lean companion \texttt{Item20EqualGale.lean} verifies the frame identities by kernel reduction, the integer threshold and scalar estimates. The kernel formula, volume comparison and construction are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull of connected systems of segments, \emph{J. Convex Anal.} \textbf{14} (2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\end{thebibliography}
+\end{document}

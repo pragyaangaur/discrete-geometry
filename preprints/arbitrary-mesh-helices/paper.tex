@@ -1,0 +1,453 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Polygonal helices on arbitrary meshes]{Removing the length ratio restriction in local rigidity of polygonal helices}
+\begin{abstract}
+For fine prescribed spatial steps we extend the local
+hull volume bound at the optimal convex arc to arbitrary
+positive length ratios. A projected angle change can be
+exceptionally small immediately after a long interval.
+We retain its exact dependence on the three neighboring
+knot positions and sum the errors of supporting planes
+over disjoint intervals. As a consequence, uniqueness of
+the continuum helix among connected maximizers would imply
+Gori's spatial assertion for all sufficiently fine lists,
+including the classification of all maximizing systems.
+\end{abstract}
+\maketitle
+
+\section{Result}
+Let $l$ be an ordered list of positive lengths of sum one
+and $H_l$ the optimal signed polygonal arc of \cite{Arc}.
+Write $W$ for sixfold spatial hull volume.
+\begin{theorem}\label{main}
+There exist $h_0,\epsilon>0$ such that whenever
+$\max_i l_i<h_0$, a path of these ordered lengths with
+all forward unit directions within $\epsilon$ of those
+of $H_l$ after a common orthogonal map satisfies
+$W\le W(H_l)$. Equality requires a congruent labelled
+path.
+\end{theorem}
+We give the changes to the proof in \cite{Mesh}, on
+which the theorem depends. The only restriction on
+lengths now is small maximum. In particular an arbitrarily
+large number of tiny steps may precede one large step.
+
+\begin{corollary}\label{all}
+Suppose every compact connected set of Hausdorff length
+at most one maximizing $W$ in space is a unit-length
+one-turn helix of pitch angle $\arcsin(1/\sqrt3)$ up to
+isometry. Then for all sufficiently small $\max l_i$
+every maximizing connected system with the prescribed
+lengths is an optimal signed polygonal arc, for some
+order and up to isometry. All orders work.
+\end{corollary}
+This is a conditional result on the spatial problem of
+\cite{K}.
+
+\begin{proof}[Proof of Corollary~\ref{all}]
+Otherwise first consider optimizing endpoint trees of
+mesh tending to zero. After translation, any sequence
+has a subsequence converging in Hausdorff distance to a
+maximizing continuum. Indeed by \cite{Fine} their values
+converge to the continuum value and their leaf counts
+are bounded. Suppress degree two vertices and take
+a fixed remaining tree along a subsequence. The
+constant-speed parametrizations of its arcs have
+uniformly convergent subsequences with sum of limiting
+lengths at most one. Their union is the required limit.
+By hypothesis it is a helix. Theorem on limiting directions
+in \cite{Fine} now gives paths with uniform direction
+convergence in arclength. The same convergence holds
+for $H_l$ without a ratio bound by the clock calculation
+of \cite[Section 2]{Mesh}. Thus Theorem~\ref{main}
+forces eventual equality with $H_l$, since that arc
+is itself a competitor. The argument by subsequences
+gives a uniform threshold. The sliding argument of
+\cite[Corollary 3]{Short} now applies: if an interior
+contact mark is left to last both endpoint choices must
+give strict paths, whereas they either allow branching
+or reverse just one terminal step, impossible for the
+common strict determinant sign when there are at least
+four steps. The signed value is independent of order
+by \cite{Arc}.
+\end{proof}
+
+\section{Which estimates need replacing}
+We use the notation of \cite{Mesh}. In height coordinates
+the reference polygon has knots
+$(P(\theta_i),t_i)$, $P(t)=(\cos t-1,\sin t)$ on
+$[0,T]$, $T=2\pi$, with
+\[
+ d_i=t_{i+1}-t_i,\quad
+ \theta_{i+1}-\theta_i=2\arctan(d_i/\lambda),\quad
+ \theta_0=0,\quad\theta_n=T.
+\]
+Here $h=\max d_i\to0$ and $\lambda=2+O(h^2)$.
+Add $\eta I_h G$ to obtain $R$, with $G$ fixed smooth
+and compactly supported in the open interval and $I_h$
+linear interpolation. The actual curve is $R+g$ with
+$g$ polygonal, zero at both ends, $\|g'\|_2\le3\eta$,
+$\eta\to0$ and $\|g'\|_\infty=o(1)$. We retain the
+order of limits in \cite{Mesh}.
+
+The energy expansion and compactness use only $h\to0$.
+In the middle projected charts and the two end profiles
+of \cite{Mesh}, at each knot $t_i$ replace the angular
+argument locally on the two incident steps by
+\[
+                  \theta_i+(2/\lambda)(t-t_i).
+\]
+This changes the two neighboring angular values by
+$O(d_{i-1}^3)$ and $O(d_i^3)$ respectively. The error
+in each secant slope is $O_\sigma(d_j^2)$ on its own
+interval, which is $o(d_{i-1}+d_i)$ on the pair.
+The smooth local comparison has derivatives through
+order two converging uniformly to those for the limiting
+circle. This proves the same lower bounds on slope
+jumps relative to the two adjacent abscissa steps,
+including ratios tending to zero. Nothing in the
+trapezoid, midpoint or mixed area arguments uses
+comparability once these bounds hold.
+
+For the radial change of variables the reference
+velocities still have bounded total variation: before
+the smooth field their horizontal parts are rotated
+circle side midpoints times $2/\lambda$, and changes
+of successive averages of $G'$ sum to a bounded amount.
+We justify the reference fans directly by their projected
+edge supports below, without requiring convex position
+of all perturbed velocity points. The only remaining
+estimate to replace is that for rays on a fan close
+to its own apex.
+
+\section{Projected angles at the lower apex}
+Write $Q(s)=R_{\rm hor}(s)/R_3(s)$ for $s>0$.
+On a fixed small initial interval use the negative
+first coordinate as abscissa. In the following comparisons
+constants are absolute for sufficiently large indices
+depending on $G$. For an edge with times $0<a<b$ on
+this interval the projected abscissa increment is
+comparable to $b-a$. The unnormalized fan normal
+$R(a)\times R'$ has norm comparable to $ab$.
+At three consecutive positive knots $a,b,c$, write
+$d=b-a$, $e=c-b$. The absolute jump $J_b$ of projected
+slope satisfies
+\begin{equation}\label{jump}
+              J_b\asymp (d+e)\frac{a+e}{c}.
+\end{equation}
+The jumps are all in the direction of convexity.
+
+Here is a proof. First omit the field. Horizontal velocities
+are rotated side midpoints as above, and $Q(a)$ is their
+time-weighted prefix average. For two adjacent velocities
+the increase of abscissa is comparable to the sum of
+their time steps by the midpoint formula. More generally
+the abscissa difference is comparable to the difference
+of time midpoints by summation. Thus for the velocity
+$v$ on $[a,b]$, the abscissa difference from $Q(a)$
+is comparable to $b$, by averaging. Since
+$Q(b)-Q(a)=(d/b)(v-Q(a))$, this proves both size
+assertions, using bounded graph slopes.
+
+For the following velocity $w$, the doubled area of the projected triangle with vertices $Q(a),Q(b),Q(c)$ equals
+\[
+                  \frac{de}{bc}|\det(v-Q(a),w-Q(a))|.
+\]
+The line through the two side midpoints before rotation
+is parallel to the circle chord from angular knot $a$
+to angular knot $c$, halfway between that chord and
+the intervening vertex at $b$. The vertex distance
+from the chord is comparable to $de$. The preceding
+vertices at times $x\le a$ are on the opposite side
+with distances comparable to $(a-x)(c-x)$, by the
+product of the two half-angle sines. Averaged at both
+ends of the preceding intervals with time weights
+these latter quantities are comparable to $ac$.
+Indeed the trapezoid sum dominates the integral by
+convexity, whose average is at least $ac/3$, and
+$ac$ bounds every term. Therefore the determinant is
+comparable to
+\[
+              (d+e)(de+ac)=(d+e)b(a+e).
+\]
+Dividing the doubled area by the two abscissa increments
+proves \eqref{jump} with consistent orientation.
+For the field, on a sufficiently short initial interval
+it vanishes identically. On the rest use the local
+two-step comparison of the preceding section away from
+zero, including knots at the transition. The limiting
+projected curve has nonzero abscissa derivative and
+curvature bounded above and below right up to zero
+by Taylor expansion of $P(t)/t$. On any fixed compact
+subinterval away from zero the factor $(a+e)/c$
+tends uniformly to one, proving the claim with the
+same type of absolute constants.
+
+The two projected fans indeed support $R$. Near the
+apex use the convex graph just proved, with the distant
+parameters strictly separated by the limiting tangent
+at zero ($\sin t<t$). In compact interior charts use
+the strict limiting supports and the secant argument
+above. For edges tending to the opposite endpoint,
+the limiting support can meet the trace at the apex
+as well. But both end neighborhoods are unchanged by
+the field, and the unperturbed fans are supporting
+by \cite{Arc} or direct positivity of midpoint triples.
+The remaining compact middle has strict separation
+from the limiting line $x=0$. This subsequence argument
+covers every edge. The first interval at the apex
+has zero fan area, and its projected point is the
+first positive knot. Reversal and reflection give the
+second fan. Thus the signed reference volume and radial
+identity of \cite[Section 4]{Mesh} hold.
+
+\section{Support losses}
+Take each complete mesh edge $[a,b]$ with $0<a<\sigma$,
+$b\le2\sigma$, and put $d=b-a$. Let $N$ be the outward
+unit normal of its lower fan triangle. We only have to
+test supporting inequalities at knots $s\le4\sigma$.
+For $s\ge4\sigma$ there is uniform strict separation
+for fixed sufficiently small $\sigma$ and large indices,
+by convergence to the limiting supports for
+$0\le t\le2\sigma$ including the limiting tangent at
+zero. The tilts below are uniformly $o(1)$.
+
+The loss $-N\cdot R(s)$ is bounded below by a fixed
+positive constant times the following quantities:
+\begin{align}
+ s(s-b)(s-b+ad/b)&\qquad (s>b),\label{right}\\
+ s(a-s)(a-s+d)&\qquad (a/2\le s<a),\label{left}\\
+ s a(d+L_a)&\qquad (0<s<a/2).\label{far}
+\end{align}
+Here $L_a$ is the smaller of $a/4$ and $a-y$, where
+$y$ is the last right endpoint of an interval of length
+at least $a/4$ ending by $a$. Use $L_a=a/4$ if none
+exists.
+
+Indeed the horizontal part of $N$ has norm bounded
+below and the projected abscissa increments are comparable
+to the time increments. For the right side \eqref{jump}
+at $b$ dominates both the next length and $ad/b$.
+Every subsequent jump dominates the following length.
+Weighting by the distance to $s$ and summing gives
+at least a constant times $(s-b)^2$ from the left
+rectangle sum of the decreasing distance. On the left
+the jump at $a$ dominates $d$ whenever a positive knot
+precedes it. For $s\ge a/2$ the jumps after $s$ up
+to $a$ also dominate their preceding lengths, since
+the first of the three times is then at least half
+the central one. This gives the second bound. For
+$s<a/2$ sum instead the following lengths times the
+distances of their left ends from $s$. On $[s,a]$
+this sum equals
+\[
+             \tfrac12\big((a-s)^2-\sum d_j^2\big)
+       \ge \tfrac12(a-s)(a-s-\max d_j).
+\]
+The last factor is at least $L_a$: either the largest
+length is below $a/4$ or the distance after that
+interval alone suffices. Multiplication by the height
+comparable to $s$ proves the three estimates.
+
+\section{Tilting one plane}
+Write $f=|g'|$, $H(x)=\int_0^x f$, and
+\[
+         E=E_{ab}=H(a)/a+f|_{(a,b)} .
+\]
+We have $\sup E=o(1)$ and
+\begin{equation}\label{hardy}
+       \sum_{[a,b]}\frac{ad}{b} E^2\le C\eta^2 .
+\end{equation}
+Indeed $(ad/b)(H(a)/a)^2=H(a)^2(1/a-1/b)$ is
+bounded by $\int_a^b(H(x)/x)^2dx$. The Hardy inequality
+bounds the total by $4\int f^2$, also obtained by
+integration by parts and Cauchy--Schwarz. The other
+term is immediate.
+
+Use a functional $N_*=N+D$ vanishing at $(R+g)(b)$.
+When $E\le c_0 ad$ for a sufficiently small fixed
+$c_0$, take the plane through the actual edge and
+the apex, with unchanged horizontal normal length.
+Then $|D|\le C E/b$. Indeed at the two knots the
+projected changes are $O(E)$ and their difference is
+$O(d E/b)$. For the latter assertion divide the two
+position vectors by their own times before taking
+horizontal to vertical ratios. The difference of
+$g(a)/a,g(b)/b$ is at most $dE/b$ by linearity.
+The reference divided positions have bounded Lipschitz
+constant since the prefix velocities vary by $O(t)$
+up to time $t$ and the field is smooth. Thus the
+projected edge direction changes by $O(E/b)$ and
+the intercept satisfies the same bound. This tilt is
+uniformly small, since $E/b\le\min(\sup E/b,c_0 b)$.
+
+When $E>c_0 ad$, change just the vertical component
+to obtain vanishing at $b$. Then $|D|\le C H(b)/b$
+and the absolute residual at $a$ is at most
+\[
+                 C ad E/b\le C E^2/b
+\]
+by the same divided-position estimate, now subtracting
+the vertical corrections needed at the two ends.
+In both cases the residual on the whole actual edge
+is therefore at most $C E^2/b$. This suffices for
+the linear term in the radial identity of \cite{Mesh}:
+on a reference ruling point $Y=\alpha R(t)$,
+$a\le t\le b$, the value of $N_*$ is
+$-\alpha N_*\cdot g(t)+O(E^2/b)$. Dividing by the
+tilted support distance from the fixed interior point
+costs at most $C|D||g(t)|\le C E^2$ in this linear
+term. Thus it suffices to bound the positive maximum
+of $N_*\cdot(R+g)$, together with $C E^2/b$, summed
+with weights $abd$ by the fan area estimate.
+
+For $s>b$ subtract the residual at $b$. In addition
+to $-N\cdot R(s)$ the errors to cover are at most
+\[
+               C\int_b^s f + C E(s-b)(1+s/b).
+\]
+Indeed $|D\cdot R(b)|\le CbE$ and the divided positions
+are Lipschitz. For $a/2\le s<a$ use $a$ instead, at
+cost $C E^2/b$ plus
+\[
+                         C\int_s^a f + C E(a-s).
+\]
+Here $|D\cdot R(a)|\le Ca E$ by the projected tilt
+or the purely vertical choice. For $s>b$ the term
+in $E$ is absorbed by half of \eqref{right} with
+remainder at most $C E^2 s/b^2$ by completing the square.
+For $a/2\le s<a$ the analogous remainder is at most
+$C E^2/b$. In fact when $d\le a$ use the square
+in \eqref{left}, and when $d>a$ use
+$a-s\le a$ and the term $a d(a-s)$ in that bound.
+All these remainders after summation cost at most
+$C\sigma\eta^2$ by \eqref{hardy}, since $s,b\le4\sigma$.
+
+For $0<s<a/2$ direct evaluation gives errors at most
+\[
+                    C H(s)+C s H(b)/b
+\]
+after using half of \eqref{far}. Indeed in the
+small-$E$ case $|D\cdot R(s)|\le Cs E$ by the
+divided-position bound from $b$, absorbed by choosing
+$c_0$ small. In the other case the tilt is vertical
+and gives precisely the second allowance.
+
+\section{Summing the nearby errors}
+For the integrals of $f$ to the right, the supremum of
+the residual after the remaining loss in \eqref{right}
+is bounded by
+\[
+ C\int_b^{4\sigma}
+        (f(x)-c[b(x-b)+ad])_+\,dx
+\]
+for an absolute $c>0$, by integrating the subtracted
+linear function only up to $s$ first. For the left
+range \eqref{left} the analogous bound is
+\[
+ C\int_{a/2}^a (f(x)-c a(b-x))_+\,dx .
+\]
+At fixed $x$ put $F=f(x)/c$. For the right integral,
+eligible intervals have $b\le x$ and
+\[
+                  a(x-a)\le b(x-b)+ad\le F.
+\]
+Those with $a\le x/2$ have $ab\le2F$, so their weights
+$abd$ sum to at most $2xF$. The others have starts
+within $2F/x$ of $x$, so disjointness gives the same
+bound. For the left integral $x\le a\le2x$ and
+$a(b-x)\le F$. If $b\ge2a$ then $ab\le2F$, and
+the weights sum to at most $4\sigma F$. Otherwise
+$ab\le8x^2$ and the intervals lie in $[x,x+F/x]$.
+This bounds the sum by $8xF$. The point $x=0$ does
+not affect the integrals. Fubini now gives total cost
+$C\sigma\int f^2=O(\sigma\eta^2)$.
+
+\section{Earlier knots and large preceding steps}
+The remaining quantity to sum with weights $abd$ is
+\[
+ \sup_{0<s<a/2}
+       \big(C H(s)+C s H(b)/b-c s a(d+L_a)\big)_+ .
+\]
+Since $H(s)+sH(b)/b\le6\eta\sqrt s$, this is at most
+$C'\eta^2/(a(d+L_a))$. When $b>2a$ the weighted cost
+is at most $C b\eta^2$, summable to $C\sigma\eta^2$
+by $b\le2d$. When $b\le2a$ and $L_a=a/4$ the weighted
+cost is at most $C d\eta^2$.
+
+In the remaining case group $a$ by dyadic ranges
+$r\le a<2r$ and by the preceding endpoint $y$ from
+\eqref{far}. There are at most eight possibilities for
+$y$ per range by disjointness and preceding lengths
+at least $r/4$. Now $d+L_a=b-y$ and the supremum
+is at most
+\[
+ \Phi(b-y),\qquad
+ \Phi(v)=\sup_{0<s\le r}
+       s\left(C H(s)/s+C'\eta/\sqrt r-c r v\right)_+ .
+\]
+The function is decreasing, so the weighted cost for
+this group is at most $C r^2\int_0^\infty\Phi(v)\,dv$
+by integrating over disjoint translated intervals
+$[a-y,b-y]$.
+
+Set $B(x)=\sup_{x\le s\le r}H(s)/s$ for $0<x\le r$.
+The uncentered maximal inequality gives
+$\int_0^r B^2\le C\eta^2$ since every interval $[0,s]$
+in this supremum contains $x$. For any fixed $s$ in
+the definition of $\Phi$, integrate its positive part
+over $0<x\le s$ and then enlarge the domain to obtain
+\[
+ \Phi(v)\le\int_0^r
+       \left(C B(x)+C'\eta/\sqrt r-c r v\right)_+dx .
+\]
+Integration in $v$ gives at most $C\eta^2/r$. The
+group cost is therefore $C r\eta^2$ and summing the
+dyadic ranges costs $O(\sigma\eta^2)$, with no factor
+depending on the number of scales.
+
+This proves the integrated apex estimate of \cite{Mesh}
+on arbitrary meshes. Complete intervals were used
+only to bound nonnegative allowances. The first edge
+has zero area on this fan. The opposite apex follows
+by reversal and reflection. The middle and chord
+bounds apply by Section 2, so the same weak-limit
+deficit argument of \cite[Sections 3 and 9]{Mesh}
+proves Theorem~\ref{main}.
+
+The module \texttt{Item20Graded.lean} verifies scalar
+identities and inequalities for the projected angles,
+the discrete Hardy weight, large tilt and interval
+estimates. The geometry and integral estimates are
+written arguments.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and
+the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Short} P. Gaur, Equality for six spatial segments
+and insertion of a seventh, Paper 060 (2026).
+\bibitem{Fine} P. Gaur, Uniform edge pressure for fine lists
+of prescribed spatial lengths, Paper 093 (2026).
+\bibitem{Mesh} P. Gaur, Local rigidity of the optimal
+polygonal helix on fine meshes of bounded length ratio,
+Paper 094 (2026).
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,100 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,tikz,hyperref}
+\emergencystretch=2em
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\title{Asymptotically optimal polyhexes with a triangular limit hull}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\begin{document}
+
+\begin{abstract}
+We give a family of polyhexes whose convex-hull area differs from the exact maximum by only a linear term, while their normalized hulls converge to a triangle. This answers negatively the proposed universal half-hexagon shape statement under the usual $o(n^2)$ area-deficit definition of asymptotic optimality. A square-grid cross provides an analogous example that is exactly optimal along an infinite subsequence.
+\end{abstract}
+\maketitle
+\section{Introduction}
+An extremal area formula and a theorem about the shape of extremizers ask different questions. A family can attain the correct quadratic area coefficient while losing a linear amount of area. Such a loss disappears after normalization by the square of the number of cells, although its geometry can remain visibly different from that of an exact maximizer.
+
+This distinction matters for arrangements of regular polygon cells. The construction following part of the boundary of a regular polygon supplies a natural candidate limiting hull. It does not follow from optimality of its leading coefficient that every asymptotically optimal arrangement has that hull. We give explicit square and hexagonal constructions showing the failure of this implication.
+
+For hexagons the comparison uses the exact maximum from~\cite{gaur}. The example consists of three straight arms with a common cell. Its deficit is exactly $t/3$ when the arms have length $t$, yet its limiting hull is a triangle. The familiar maximizing three-run path has a quadrilateral limiting hull. The difference therefore survives any normalization that keeps the limiting area positive.
+
+\section{Asymptotic optimality and the model}
+Let $P_j$ contain $n_j$ cells, where $n_j\to\infty$, and let $M_k(n)$ be the maximum normalized hull area for regular $k$-gon cells. We call the family asymptotically optimal if
+\[
+M_k(n_j)-\area(\conv P_j)=o(n_j^2).
+\]
+When $M_k(n)=c_kn^2+O(n)$ with $c_k>0$, this is equivalent to the ratio of its hull area to $M_k(n_j)$ tending to one. It allows a positive linear deficit.
+
+We compare shapes in the Hausdorff metric on nonempty compact sets. For sets $K,L$, this distance is the least $\varepsilon$ for which each set lies within distance $\varepsilon$ of the other. The metric can be computed using Euclidean coordinates on the tiling plane; any fixed invertible axial change of coordinates gives the same convergence statements. Rescaling by $t$ or by the number $3t+1$ of cells changes the limit only by a fixed scalar.
+
+\section{The three-arm polyhex}
+The monograph's discussion of regular polygons asks whether all asymptotically optimal even-polygon arrangements approach the half-regular-polygon construction \cite[II.9, p.~110]{source}. We interpret asymptotic optimality as an area deficit $o(n^2)$, with the number of cells tending to infinity. Exact maximizers form a narrower class.
+In axial coordinates with basis vectors at $60$ degrees, take the cell centres
+\[C_t=\{(i,0):0\le i\le t\}\cup\{(0,-i):0\le i\le t\}\cup\{(-i,i):0\le i\le t\},\quad t\ge1.\]
+These are three arms at $120$ degrees with a common central cell. Their union $P_t$ is an edge-connected polyhex with $n_t=3t+1$ cells and disjoint cell interiors.
+\begin{theorem}
+In units of the area of one hexagon,
+\[\area(\conv P_t)=\frac32t^2+3t+1,\qquad M(3t+1)-\area(\conv P_t)=\frac t3.\]
+The normalized hulls $t^{-1}\conv P_t$ converge to a nondegenerate triangle. The limiting triangle cannot be carried onto the half-regular-hexagon quadrilateral by any affine map.
+\end{theorem}
+\begin{proof}
+The centre hull has vertices $(t,0),(0,-t),(-t,t)$ and area $3t^2/2$. The central cell is the unit-area hexagon $H$ with vertices
+\[(2,-1)/3,(1,1)/3,(-1,2)/3,(-2,1)/3,(-1,-1)/3,(1,-2)/3.\]
+The hull of the cell union is $\conv C_t+H$. Each of the widths under $q+2r,q-r,2q+r$ is $3t$. The area formula from \cite[II.7]{source} therefore gives $3t^2/2+3t+1$. Substitution in $M(n)=\lceil n^2+14n/3\rceil/6$ gives $M(3t+1)=3t^2/2+10t/3+1$.
+The rescaled hull equals $\conv\{(1,0),(0,-1),(-1,1)\}+t^{-1}H$, so Hausdorff convergence to the stated triangle follows directly. The equal-three-run construction has centre-hull vertices $(0,0),(0,1),(1,1),(2,0)$ after its analogous normalization. Its hull has four extreme points and is not similar to the limiting triangle. If convergence up to rigid motion were possible, boundedness of translations and compactness of rotations would produce a limiting congruence, which is impossible.
+\end{proof}
+Since $\area(\conv P_t)/n_t^2\to1/6$, the family is asymptotically optimal. Its equal direction counts also satisfy the necessary equidistribution condition.
+
+\section{An explicit geometric comparison}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[fill=blue!10] (2,0)--(-1,-1.732)--(-1,1.732)--cycle;
+\draw[very thick] (0,0)--(2,0) (0,0)--(-1,-1.732) (0,0)--(-1,1.732);
+\node at (0,-2.2) {three arms};
+\begin{scope}[xshift=6cm]
+\draw[fill=blue!10] (0,0)--(1,1.732)--(3,1.732)--(4,0)--cycle;
+\draw[very thick] (0,0)--(1,1.732)--(3,1.732)--(4,0);
+\node at (2,-.5) {three runs};
+\end{scope}
+\end{tikzpicture}
+\caption{Centre hulls of the three-arm family and the three-run path, drawn in Euclidean coordinates. Both have the same leading area coefficient. The shaded polygons have three and four extreme points, respectively.}
+\end{figure}
+The Hausdorff convergence can be quantified. If $D=\max_{h\in H}\|h\|$, then
+\[
+d_H(t^{-1}\conv P_t,T)\le D/t,
+\qquad T=\conv\{(1,0),(0,-1),(-1,1)\}.
+\]
+Indeed $0\in H$, and every point of $T+t^{-1}H$ is within $D/t$ of $T$. This gives a direct rate of convergence without invoking a compactness theorem.
+
+For a sequence defined at every number of cells, write $n-1=3t+r$ with $0\le r\le2$ and give $r$ of the arms length $t+1$, the others length $t$. The number of additional cells is bounded independently of $t$. Each changes the centre hull by bounded Hausdorff distance, and its area by $O(t)$ because all diameters are $O(t)$. Thus the normalized hull still tends to $T$ and the deficit remains $O(n)$.
+
+The obstruction to identifying this limit with the three-run limit is invariant under similarities: an invertible affine map preserves extreme points and their number. A triangle cannot be carried onto the nondegenerate quadrilateral in the figure. Allowing different rotations and translations at each index does not remove the obstruction, since a convergent subsequence of the rotations and bounded translations would yield a congruence of the limiting sets.
+
+\section{Square cells}
+For $t\ge1$, take square-cell centres $(i,0)$ and $(0,i)$ for $-t\le i\le t$. There are $4t+1$ cells. The centre hull is a diamond of area $2t^2$, and its horizontal and vertical widths are both $2t$. Minkowski addition of a unit square gives hull area $2t^2+4t+1$. This is exactly the known square-cell maximum
+\[n+\frac12\left\lfloor\frac{n-1}{2}\right\rfloor\left\lfloor\frac n2\right\rfloor\quad(n=4t+1).\]
+The limiting hull is a diamond, whereas half a square has triangular hull. The hexagonal example suffices even if the intended question is restricted to $k\ge6$.
+\section{Deficits}
+The hexagonal construction has a nonzero linear deficit. The square construction attains the exact maximum along its subsequence.
+
+\section{Verification}
+The main hexagonal theorem is formalized in \texttt{Item16Arms.lean}: connectivity, cell count, centre hull, exact hull area, and deficit $t/3$. The actual normalized cell hulls converge in Hausdorff distance with bound $1/t$ in the coordinate norm; their areas divided by cell count squared tend to $1/6$. A four-extreme-point argument excludes every affine image of the limiting triangle from the reference quadrilateral.
+
+All these declarations use only the standard Lean axioms. The square example, extension to every cell count, and compactness argument for varying rigid motions remain written arguments. Exact rational hull checks for $1\le t\le200$ supplement both displayed area formulas.
+\begin{thebibliography}{9}
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\bibitem{gori} M. Gori, On a maximization problem for the convex hull of connected systems of segments, \emph{Journal of Convex Analysis} \textbf{14} (2007), 49--68.
+\bibitem{gaur} P. Gaur, \emph{The maximum area of the convex hull of a polyhex}, arXiv:2609.30310, 2026. The exact maximum and its short proof are also reproduced in \cite[II.7]{source}.
+\end{thebibliography}
+\end{document}

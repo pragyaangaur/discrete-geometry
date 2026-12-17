@@ -1,0 +1,317 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{44pt}
+\raggedbottom
+\emergencystretch=2em
+\begin{document}
+\title[A counterexample to Gori's conjecture]{A counterexample to Gori's conjecture
+on the convex hull of connected segments}
+\begin{abstract}
+We exhibit seven prescribed lengths in four-dimensional
+Euclidean space for which a connected polygonal path has
+strictly greater convex hull volume than every injective
+convex polygonal curve supported by segments of the given
+lengths. This refutes Conjecture 1.9 of Gori. Nine supporting
+tetrahedra certify a lower bound. For the upper bound we
+project perpendicular to a long segment and estimate a signed
+sum of three-dimensional determinants by five completions of
+squares. The example gives counterexamples for every
+$d\ge4$ and every $n\ge d+3$.
+\end{abstract}
+\maketitle
+
+\section{The problem and the example}
+Let $M(d,n;L)$ be the maximum $d$-dimensional volume of the
+convex hull of a connected union of $n$ segments of prescribed
+positive lengths $L$, allowing permutations. Gori
+\cite[Conjecture 1.9]{G} asks whether some maximizing union
+is the support of an injective nonnegative convex polygonal
+curve. This means that the affine determinants of its vertices
+taken $d+1$ at a time in order are all nonnegative and at least
+one is positive. Reflection allows the opposite sign.
+See also \cite[Section II.4]{K}.
+
+\begin{theorem}\label{main}
+For $d=4$, $n=7$ and any real $t\ge 200000$, the lengths
+\begin{equation}\label{lengths}
+   \sqrt{595},\quad \sqrt{2417},\quad \sqrt{56},\quad
+   \sqrt{2421},\quad t,\quad \sqrt{586},\quad 106
+\end{equation}
+give a counterexample to Gori's conjecture.
+\end{theorem}
+
+Write $V_d=d!\,\mathrm{vol}_d$ for normalized volume.
+Take the seven successive segments of the following eight
+points in the displayed order.
+\[
+\begin{array}{c|rrrr}
+ i&x&y&z&w\\\hline
+ 0&0&0&0&0\\
+ 1&-9&-17&15&0\\
+ 2&-5&-66&15&0\\
+ 3&-7&-72&11&0\\
+ 4&-3&-89&-35&0\\
+ 5&-3&-89&-35&t\\
+ 6&6&-97&-14&t\\
+ 7&112&-97&-14&t
+\end{array}
+\]
+The steps have lengths \eqref{lengths} by subtraction.
+We prove that the hull of this path has $V_4\ge807062t$,
+whereas every admissible convex curve has hull satisfying
+\[
+                   V_4<806900t+29827500 .
+\]
+At $t=200000$ these bounds are $161412400000$ and
+$161409827500$ respectively. In ordinary volume the gap
+exceeds $214375/2$. No determination of the actual maximum
+is needed.
+
+\section{A lower bound from nine faces}
+Write $p_i$ for the points. It suffices to work at $t=1$,
+since changing the fourth coordinate by a positive factor
+multiplies all four-volumes by that factor. For an increasing
+quadruple $a,b,c,d$ put
+\[
+ [abcd;j]=\det(p_b-p_a,p_c-p_a,p_d-p_a,p_j-p_a).
+\]
+The columns following the quadruple in the table are these
+determinants for the four omitted indices $j$ in increasing
+order. The first is always for $j=0$.
+\[
+\begin{array}{c|rrrr}
+\toprule
+ abcd & \multicolumn{4}{c}{[abcd;j]}\\\midrule
+ 1236&-3866&-6124&-926&-20776\\
+ 1267&-77910&-20776&-259700&-109074\\
+ 1345&-20660&-6124&-25456&-286428\\
+ 1356&-19194&-926&-25456&-125822\\
+ 2347&6958&6124&26002&22048\\
+ 2367&-37524&-20776&-22048&-16748\\
+ 3456&-42262&-25456&-3954&-76850\\
+ 3467&-370894&-260972&-22048&-76850\\
+ 4567&-227794&-202672&-93598&-76850\\\bottomrule
+\end{array}
+\]
+Every row has a strict common sign, so the four points
+span a tetrahedral facet. Coning these facets from $p_0$
+gives simplices inside the hull with disjoint interiors.
+Indeed a ray from $p_0$ through the relative interior of
+one such facet exits the hull there. The absolute values
+in the first numerical column sum to $807062$, proving
+the lower bound.
+
+\section{A signed bound in three dimensions}
+Put $(w_1,\ldots,w_6)=(13,30,4,30,13,100)$ and
+\[
+ m=\frac13\left(\frac{595}{13}+\frac{2417}{30}
+ +\frac{56}{4}+\frac{2421}{30}+\frac{586}{13}
+ +\frac{11236}{100}\right)=\frac{369011}{2925}.
+\]
+
+\begin{lemma}\label{signed}
+Let $v_1,\ldots,v_6$ be vectors in $\R^3$ in any order,
+each bounded in norm by its corresponding short length
+in \eqref{lengths}. Then
+\[
+          \left|\sum_{i<j<k}\det(v_i,v_j,v_k)\right|<806900 .
+\]
+\end{lemma}
+\begin{proof}
+Assign each vector the weight corresponding to its length
+bound, in the order displayed above for the six short
+lengths. The energy $\sum_i \|v_i\|^2/w_i$ with weights
+carried along in the given order is at most $3m$.
+
+We may put the weights in the displayed order while
+preserving the energy and the signed sum. For adjacent
+vectors $v,u$ with weights $a,b$, replace them by
+\[
+ v'=v+\tau(v+u),\qquad u'=u-\tau(v+u),\qquad
+ \tau=(b-a)/(a+b)
+\]
+and give them weights $b,a$ respectively. Direct expansion
+gives
+\[
+ \frac{\|v'\|^2}{b}+\frac{\|u'\|^2}{a}
+ =\frac{\|v\|^2}{a}+\frac{\|u\|^2}{b}.
+\]
+Their sum and exterior product are unchanged, so all terms
+using exactly one of the pair are preserved in sum and all
+terms using both are preserved individually. Adjacent swaps
+suffice. Individual length bounds are no longer needed.
+
+Choose orthonormal coordinates with the sum of the vectors
+along the first axis, choosing any axes if it is zero.
+Write $v_i=(x_i,y_i,z_i)$ and $p_i=(y_i,z_i)$. Then
+$\sum p_i=0$. Put
+\[
+ X=\sum_i x_i^2/w_i,\qquad P=\sum_i\|p_i\|^2/w_i,
+ \qquad A=\sum_{i<j}\det(p_i,p_j).
+\]
+The signed sum in these coordinates is $(\sum_i x_i)A$.
+Indeed it is the scalar product of $\sum_i v_i$ with
+$\sum_{j<k}v_j\times v_k$, by the signs $+,-,+$ on each
+increasing triple. Weighted Cauchy--Schwarz gives
+$(\sum_i x_i)^2\le190X$.
+
+We claim $2|A|\le rP$ with $r=4131/100$. Eliminate $p_6$
+by the zero sum. All its contributions to $A$ sum to zero,
+and its contribution to $rP$ is
+$b_0\|p_1+\cdots+p_5\|^2$ with $b_0=r/100$.
+For $i=1,\ldots,5$ set
+\[
+ d_i=r/w_i+b_{i-1},\qquad
+ b_i=b_{i-1}-(1+b_{i-1}^2)/d_i .
+\]
+The five pivots $d_i$ are positive. In order they are
+\begin{gather*}
+ \frac{466803}{130000},\quad
+ \frac{683439341}{466803000},\quad
+ \frac{2658957624459}{273375736400},\\
+ \frac{1690887809333113}{2658957624459000},\qquad
+ \frac{102623608543041}{219815415213304690}.
+\end{gather*}
+At step $i$ put $p=p_i$, $q=\sum_{i<j\le5}p_j$,
+$b=b_{i-1}$, and $J(q_1,q_2)=(q_2,-q_1)$. We have
+\begin{align*}
+ \frac r{w_i}\|p\|^2+b\|p+q\|^2-2\det(p,q)
+  &=d_i\left\|p+\frac{bq-Jq}{d_i}\right\|^2
+     +b_i\|q\|^2.
+\end{align*}
+Iterating proves $rP-2A\ge0$, since the last $q$ vanishes.
+Reflection in the plane gives the other sign.
+
+Finally $XP^2\le4m^3$ by arithmetic-geometric mean on
+$X,P/2,P/2$. The square of the signed sum is at most
+\[
+       190Xr^2 P^2/4\le 190r^2m^3<806900^2,
+\]
+the last inequality by integer multiplication.
+\end{proof}
+
+\section{Comparison with every convex support}
+For a nonnegative convex polygonal curve with ordered steps
+$u_1,\ldots,u_N$ in $\R^d$, Nudel'man's formula
+\cite[Theorem 1.3]{G} gives
+\begin{equation}\label{arc}
+          V_d(\conv\Gamma)=
+          \sum_{i_1<\cdots<i_d}\det(u_{i_1},\ldots,u_{i_d}).
+\end{equation}
+If the curve is injective and its image is a union of the
+prescribed segments, we may use one step per prescribed
+length, each of at most that length, in some order.
+Here is the justification even when overlaps are allowed.
+The parametrization is a homeomorphism onto the image.
+Each prescribed segment corresponds to a closed subinterval
+traversed monotonically along a line. Starting at the left
+endpoint choose a covering interval reaching farthest right,
+then repeat from its right endpoint. Finiteness and coverage
+ensure progress until the final endpoint. This uses each
+chosen interval only once. Each resulting subarc is a
+straight segment bounded by the corresponding length.
+Refining the original partition along a straight piece
+leaves the signed sum unchanged by multilinearity, as does
+combining successive collinear pieces. Thus the new list
+gives the same sum. Insert zero vectors for unused lengths.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take such a list in dimension four and distinguish the step
+of length at most $t$. Terms in \eqref{arc} omitting it have
+sum at most
+\[
+       e_4(25,50,8,50,25,106)=29827500
+\]
+by Hadamard's inequality, where $e_j$ denotes the elementary
+symmetric polynomial of degree $j$.
+
+In all remaining determinants move the distinguished step
+to the first slot. Each earlier short step contributes a
+minus sign exactly when it occurs, so negate those short
+steps once and for all. Project the six short steps onto
+the orthogonal complement of the distinguished one.
+The sum of the remaining terms is, up to a common sign,
+the length of the distinguished step times the signed sum
+of triples of the projected vectors. It vanishes if the
+distinguished step is zero. Projection cannot increase
+lengths. Lemma~\ref{signed} gives an upper bound $806900t$
+for this part. Since $162t>29827500$ for $t\ge200000$,
+the example beats every such support.
+\end{proof}
+
+\section{Larger dimensions and more segments}
+\begin{theorem}\label{extension}
+For every $d\ge4$ and $n\ge d+3$ there are positive lengths
+for which no maximizing system is the support of an injective
+convex polygonal curve.
+\end{theorem}
+\begin{proof}
+First let $n=d+3$. Use the six short lengths of
+\eqref{lengths} and $k=d-3$ copies of $t$. Starting with
+the example, append $d-4$ successive steps of length $t$,
+each perpendicular to the space so far in a new coordinate.
+At every stage the new hull is a pyramid with height $t$.
+Consequently its normalized volume is at least $807062t^k$.
+
+For a convex support the terms in \eqref{arc} containing
+all $k$ distinguished steps vanish if these are dependent.
+Otherwise put them first in their relative order. For each
+short step take the sign $(-1)^j$ with $j$ the number of
+distinguished steps following it. Project the short steps
+onto the three-dimensional orthogonal complement of the
+distinguished span. The sum in question is their signed
+triple sum times a common signed parallelotope volume of
+absolute value at most $t^k$. It is bounded by $806900t^k$.
+For $t\ge1$ the remaining terms have total absolute value at
+most $\binom{d+3}{d}106^6 t^{k-1}$ by Hadamard's inequality.
+Taking $t$ sufficiently large proves strict separation.
+
+For $n>d+3$ append the extra segments of length $\epsilon>0$
+to the constructed path. This cannot decrease hull volume.
+In the convex bound the terms omitting the extra steps obey
+the preceding estimates for any order. The other terms
+contribute at most $\binom nd\epsilon\max(t,106)^{d-1}$
+for $\epsilon\le1$. Choose $\epsilon$ small enough to
+preserve the strict gap.
+\end{proof}
+
+The argument uses unequal lengths. It leaves the spatial
+case and the general equal-length question separate. A
+failure at prescribed lengths gives no sharp constant for
+the problem with only the total length fixed.
+
+\section{Verification}
+The calculation can be checked directly from the two tables
+and the pivot recursion. The accompanying \texttt{verify.py}
+uses integers and fractions. The module
+\texttt{Item20Refutation.lean} checks the signs, squared
+lengths, normalized cone sum, exchange identities, planar
+bound, signed determinant estimate in ordered coordinates
+and final separation. The companion module
+\texttt{Item20SignedOrder.lean} proves Lemma~\ref{signed} in
+arbitrary coordinates and orders. It implements two plane
+rotations and an induction on list permutations preserving
+energy and the signed sum. The geometric interpretation,
+the projection from four dimensions, the use
+of \eqref{arc} and the extension remain written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, J. Convex Anal. \textbf{14}
+(2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

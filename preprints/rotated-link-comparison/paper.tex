@@ -1,0 +1,99 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Rotating a link]{Rotating a link in the seven-step volume comparison}
+\begin{abstract}
+We give a test for the comass of a three-form using contraction along any unit vector. The test absorbs the possible excess of the contraction norm by a strict inequality at a hypothetical violation. Choosing directions from subsets of the steps removes six more boundary-cycle cases from the prescribed length problem, leaving 52 reversal classes.
+\end{abstract}
+\maketitle
+\section{A comparison in an arbitrary direction}
+For a three-form $F$ on Euclidean seven-space write $Z=\|F\|_*^2$ for its squared comass, the maximum squared value on orthonormal triples. Fix a unit vector $v$. The contraction $L=\iota_v F$ annihilates $v$. Denote by $a\ge b\ge d\ge0$ the squared skew block parameters of $L$ on $v^\perp$, and write $P=ab+ad+bd$, $Q=abd$.
+
+\begin{theorem}
+Let $\|F\|_2^2=E-R$ in the exterior coefficient norm, with $E>0$, $R,C\ge0$. Suppose $5E/6\le Y\le E$ and $f(Y)=0$, where $f(t)=t^3-Et^2+Bt-C$. Then
+\[
+             BR+Q-C\le (RE+P-B)Y\quad\Longrightarrow\quad Z\le Y .
+\]
+\end{theorem}
+\begin{proof}
+We have $a\le Z$ by testing triples through $v$. Also $Z\le E-R-b-d$ by the orthogonal splitting in \cite{Link}, applied in a frame beginning with $v$. Indeed the component of a simple unit trivector containing $v$ tests $L$ on a simple bivector. The other component tests the remaining coefficients, whose squared sum is $E-R-a-b-d$. Cauchy--Schwarz gives the assertion.
+
+Suppose $Z>Y$. Then $b+d\le E-R-Z<Y$. Setting $T=Y(b+d)-bd$ gives $0\le T<Y^2$ and
+\[
+ PY-Q-Y^2(b+d)=(a-Y)T\le(Z-Y)T<(Z-Y)Y^2.
+\]
+With $z=b+d+Z-Y$ we obtain
+\begin{align*}
+ Y^3(Y-E+R+z)
+ &=(Y+R)f(Y)+CR\\
+ &\quad+Y\big((RE+P-B)Y-(BR+Q-C)\big)\\
+ &\quad+Y\big(Y^2z-PY+Q\big)>0.
+\end{align*}
+But $Y-E+R+z=Z-E+R+b+d\le0$.
+\end{proof}
+In particular the argument needs no preliminary comparison $a\le Y$. This removes the coordinate restriction of the planar rearrangement in \cite{Link}.
+
+\section{Weighted directions}
+Use seven positive weights $w_i$ indexed from zero and write $w_I=\prod_{i\in I}w_i$. Take increasing coefficients $c_{ijk}\sqrt{w_iw_jw_k}$ with $c_{ijk}\in\{-1,0,1\}$ and extend $c$ by alternation. For elementary symmetric polynomials in the weights put $E=e_3$, $B=e_1e_5$, $C=e_1^2e_7$. Then $R$ is the sum of $w_I$ over omitted triples. The full form with every increasing sign positive has squared comass $Y$ satisfying the hypotheses by \cite{Arc,Link}.
+
+For nonempty $S$ choose $M=\sum_{x\in S}w_x$ and
+\[
+ v=M^{-1/2}\sum_{x\in S}\sqrt{w_x}\,e_x,\qquad
+ K_{ij}=\sum_{x\in S}w_x c_{xij}.
+\]
+The matrix of $L$ has entries $\sqrt{w_iw_j/M}\,K_{ij}$. In dimension seven its characteristic polynomial is $t(t^2+a)(t^2+b)(t^2+d)$. Equating principal minor sums with coefficients gives
+\[
+ M^2 P=\sum_{|I|=4}w_I\operatorname{pf}(K_I)^2,\qquad
+ M^3 Q=\sum_{|I|=6}w_I\operatorname{pf}(K_I)^2.
+\]
+Take $A=M^3(RE+P-B)$ and $D=M^3(BR+Q-C)$. After collecting monomials write $D=U-V$ with disjoint nonnegative coefficient parts. For $H=5EA-6U+5V$, the inequality $H\ge0$ gives $A\ge (6U-5V)/(5E)\ge D/Y$, which suffices by the theorem.
+\section{Six disk pairs}
+\begin{corollary}
+Suppose seven spatial steps of prescribed positive lengths and the closing chord form a Hamiltonian edge cycle on the boundary of a simplicial three-dimensional hull with eight vertices. If the volume exceeds the optimal convex arc volume, the disk pair must be one of the 52 classes in \textnormal{\texttt{classes.json}}, up to exchange and reversal.
+\end{corollary}
+\begin{proof}
+We start with the 58 representatives of \cite{Link}. Number the disks by recursive splitting at the root triangle as in \cite{Oct}. Use for $c$ the difference of the increasing triangle coefficient arrays for the smaller and larger disk numbers. Thus the absolute evaluation on the step rows after dividing column $i$ by $\sqrt{w_i}$ equals six times volume. As in \cite{Link}, the bound $Z\le Y$ for every weight vector suffices by the minimizing weight formula of \cite{Arc}.
+
+The following table gives the successful directions. Each string lists the indices in $S$. The last column counts the terms subtracted before checking the remaining coefficients.
+\[
+\begin{array}{ccr}
+\toprule
+\text{Disk pair}&S&\text{Terms}\\
+\midrule
+(48,39)&0123&1\\
+(74,30)&01&0\\
+(83,11)&3456&4\\
+(83,30)&3456&2\\
+(87,34)&012&2\\
+(97,2)&0456&1\\
+\bottomrule
+\end{array}
+\]
+In each case the checker confirms coefficientwise nonnegativity after subtracting from $H$ a sum of terms
+\[
+                kM\big(w^\alpha+w^\beta-2w^{(\alpha+\beta)/2}\big)
+\]
+with $k$ a positive integer, both exponents of degree eleven and integral midpoint. Each term is nonnegative by arithmetic--geometric means. These six classes account for twelve pairs, leaving 101 pairs.
+\end{proof}
+
+Run \texttt{python3 verify.py} in the directories of Papers 108, 130 and this paper in order. Each record of \texttt{cert.json} lists the disk pair, the subset and triples $(\alpha,\beta,k)$, with monomials encoded by repeated variable indices. Only the standard library and exact integers are needed. The module \texttt{Item20RotatedLink.lean} checks the scalar comparison including the signed polynomial implication. The form identities and geometric application are written proofs. The surviving cases are undecided by this calculation.
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Oct} P. Gaur, Seven spatial steps on a boundary cycle, Paper 108 (2026).
+\bibitem{Link} P. Gaur, Pfaffian link estimates for seven spatial steps, Paper 130 (2026).
+\end{thebibliography}
+\end{document}

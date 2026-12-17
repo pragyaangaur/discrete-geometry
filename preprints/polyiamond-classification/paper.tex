@@ -1,0 +1,237 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{14pt}
+\begin{document}
+\title[Polyiamonds with maximum convex hull]{The classification of polyiamonds with maximum convex hull}
+\begin{abstract}
+We prove that every polyiamond of at least six cells with maximum convex hull area is a straight row with up to four straight arms at its ends or is obtained from such a figure by adding one cell. This is Claim C of the monograph. We also prove the stated gap conjecture for bimonotone equality pairs with at most four leaves. The new case is a tree with two branch cells. We use the parity of the distance between them to reduce deviations from the proposed family to two configurations of slack one. The argument for at least 21 cells is uniform. We include a finite verification below this threshold.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A polyiamond is a finite collection of unit triangles of the triangular tiling connected across common sides. Measure area in triangles. The maximum area of the convex hull of $n$ cells is
+\[
+ F(n)=\left\lfloor (n^2+10n+4)/12\right\rfloor
+\]
+by ~\cite[II.8]{source}. The attaining figures appear much more rigid than this scalar bound suggests. Our purpose is to establish the classification proposed in \cite[pp.~108--109]{source}.
+
+Let $H$ denote the family of straight rows of at least four cells with up to four arms, as in \cite[pp.~86--87]{source}. At each end both the end cell and the next cell may carry a straight arm leaving across the side parallel to the row and leaning outwards. Write $H^+$ for the figures obtained by adjoining one cell across a side to a member of $H$. We include congruent copies in both families.
+
+\begin{theorem}[Claim C]\label{class}
+Every polyiamond with $n\ge6$ cells and convex hull area $F(n)$ belongs to $H\cup H^+$.
+\end{theorem}
+
+We prove a stronger separation statement. For a spanning tree $T$ of the cell graph of $S$, label each edge by the parallel class of the side crossed. Let $a_i$ count edges of label $i$, $w_i$ count occupied unit strips parallel to this side, and $b_i=a_i+1-w_i$. Write $m=n-1$ and let $\iota$ be the number of up triangles less the number of down triangles. The potential of the monograph satisfies
+\[
+ |\conv S|\le\Psi=n+\sum_{i<j}a_i a_j-\frac{m^2-1+\iota^2}{4}\le F(n).
+\]
+Call $(S,T)$ an equality pair if the first inequality is an equality, and bimonotone if at least two $b_i$ vanish.
+
+\begin{theorem}[Conjecture C$'$]\label{gap}
+If $n\ge13$ and a bimonotone equality pair has at most four leaves, then
+\[
+ S\notin H\cup H^+\quad\Longrightarrow\quad F(n)-\Psi\ge2.
+\]
+\end{theorem}
+
+By Propositions E1 and E3 and Theorem L10 of \cite{source}, at the maximum we have an equality pair, the cell graph is a tree with at most four leaves, and $|\iota|\le1$. Bimonotonicity follows from \cite{mono}. Thus Theorem~\ref{gap} implies Theorem~\ref{class} for $n\ge13$. The smaller sizes are dealt with in the last section.
+
+The proof of Theorem~\ref{gap} for paths and tripods is given in \cite{paths}. A tree of maximum degree three with four leaves has precisely two vertices of degree three. Call them $L,R$, the path between them the bridge $B$, and the other four paths to the leaves the legs. Leg words are read outwards. We will show that the bridge is straight. The main difficulty is that a change of direction inside it can be consistent with the two monotone labels. We will keep the slack zero while successively shortening selected legs, until the change of direction becomes impossible.
+
+\section{Tools for shortening the tree}
+
+Throughout the proof for four leaves suppose $m\ge20$, $F(n)-\Psi\le1$, and denote the two monotone labels by $x,y$, the remaining one by $k$. A label is monotone if $b_i=0$. We allow $b_k=0$. Positions start at one. We record the rules from \cite[Lemmas 2--6]{paths}.
+\begin{enumerate}
+\item On every path a monotone label occurs in a single parity. Equivalently all crossings of the corresponding parallel lines have the same sign. In paths leaving one vertex in different directions the outward parities of this label must be opposite. Indeed the traversal of one path is reversed when they are joined. Conversely, opposite crossing signs on any one path imply $b_i>0$.
+\item A leaf of monotone label can be deleted preserving equality. Trimming two edges from the tip of a leg of length at least two also preserves equality. If $b_k>0$ before a trim, the pair must contain $k$. Monotone labels stay monotone. In particular an entire leg starting with $x$ or $y$ can be removed by pairs and, if necessary, one final leaf.
+\item In an equality path on which $k$ occurs in both parities the word is
+\[
+ (kp)^u(qp)^t(qk)^v,\qquad \{p,q\}=\{x,y\},\quad u,v\ge1,\quad t\ge0.
+\]
+\item Suppose a leg starts with a monotone letter. For each outward parity in which $k$ occurs on it, suppose that along some other path from its base the first $k$ has that outward parity. Then all $k$'s on the leg occupy a consecutive sequence of odd positions from the tip starting at one, if any occur. The witnessing paths may pass through the other branch. Indeed the innermost $k$ has an opposite next crossing when followed through the base towards its witness. Such a reversal is impossible at an even position from the tip by strict support of the inner cell of a pendant domino. The same argument propagates odd parity back to the tip. While any $k$ remains the witness forces $b_k>0$, so each trimmed pair contains $k$.
+\item For each label we have
+\begin{equation}\label{ceiling}
+ 2a_i<m-3 .
+\end{equation}
+This follows from $4(m^2-3\sum_{i<j}a_i a_j)\le16$ and the lower bound $(3a_i-m)^2$ for its left side.
+\end{enumerate}
+
+Only the original tree is subject to \eqref{ceiling}. We use the bound by adding lower bounds for twice a letter count on the five segments. Alternation on a segment of length $d$ contributes at least $d-1$ for either of its letters, and $d+1$ for a letter occupying the odd positions when $d$ is odd.
+
+For reading off the family, a row alternating $x,y$ with end edge $y$ admits an outer arm alternating $k,y$ and an inner arm alternating $k,x$, both starting with $k$. This follows by crossing the indicated sides of the first two row triangles, as in \cite[Section 2]{paths}.
+
+\section{Two obstructions}
+
+\begin{lemma}\label{bad}
+For $a,b\ge1$ neither of the following trees is an equality pair.
+\begin{enumerate}
+\item A path with word $y(xk)^a(xy)^b xk$.
+\item A bridge $(xy)^a(ky)^b$ with left legs $yk,k$ and right legs $x,k$.
+\end{enumerate}
+In both cases the slack $\Psi-|\conv S|$ is one.
+\end{lemma}
+
+\begin{proof}
+Use axial coordinates with basis vectors at $60^\circ$. An up triangle at $(i,j)$ has vertices $(i,j),(i+1,j),(i,j+1)$ and a down triangle replaces the first by $(i+1,j+1)$. Start at the up triangle at the origin, at the first path vertex or the left branch respectively. The displacements of the cell indices across $x,y,k$ from an up triangle are $(0,-1),(-1,0),(0,0)$, respectively. Reverse these from a down triangle. The choice is possible by lattice symmetry.
+
+Put $s=a+b$. For the path, the successive vertices of the convex hull, allowing collinear subdivisions, are
+\begin{gather*}
+ (0,0),\ (1,0),\ (0,a+1),\ (-b,s+2),\\
+ (-b-1,s+2),\ (-b-1,s+1),\ (-1,1).
+\end{gather*}
+For the bridge they are
+\[
+ (-1,0),\ (a,-a),\ (s+1,-a-1),\
+ (s+1,1-a),\ (1,1),\ (-1,1).
+\]
+Here are details for checking the lists. Write $U,D$ for up and down triangles with the indicated indices. In the path start with $U(0,0),D(-1,0)$. The two repeated blocks add, respectively,
+\[
+\begin{array}{ll}
+ U(-1,j),D(-1,j)&1\le j\le a,\\
+ U(-j,a+j),D(-j-1,a+j)&1\le j\le b .
+\end{array}
+\]
+Finish with $U(-b-1,s+1),D(-b-1,s+1)$. In the second case the initial cell and legs give
+\[
+ U(0,0),D(-1,0),U(-1,0),D(0,0),D(s,-a-1),D(s,-a).
+\]
+The bridge adds
+\[
+\begin{array}{ll}
+ D(j-1,-j),U(j,-j)&1\le j\le a,\\
+ D(a+j-1,-a),U(a+j,-a)&1\le j\le b .
+\end{array}
+\]
+All listed polygon vertices occur. For containment it suffices to keep the first and last index of each repeated block by linear interpolation. For every directed polygon edge $P Q$ and every retained triangle vertex or polygon vertex $V$, the polynomial $\det(Q-P,V-P)$ has nonnegative coefficients in $a-1,b-1$. The accompanying certificate checks this expansion. Thus the lists are supporting boundaries in positive order.
+
+The triples of counts and colour imbalances are
+\[
+ (s+1,b+1,a+1;0),\qquad (a+1,s+1,b+3;-2).
+\]
+In either case the sum of determinants of consecutive polygon vertices, including the closing edge, is $\Psi-1$. The normalization by one triangle cancels the usual factor of one half.
+\end{proof}
+
+\section{The ends of the bridge}
+
+If the bridge starts with $k$, both $x,y$ can occur only in even positions because they start the left legs. If it ends with $x$, its length is even, which is impossible since the $y$ legs at both ends then have the same outward sign when viewed from $L$. The same applies to $y$. If both ends are $k$, every odd position is $k$ and the length is odd (the next letter after the first, if present, must be even from either end). On the left $x$ leg, $y$ could only occur at an even position, but the right $y$ leg already gives an even occurrence reached through the bridge. Thus the leg alternates $x,k$. The same holds for all four legs with their respective initial letters. Twice the number of $k$'s is at least $m+1-4=m-3$, a contradiction.
+
+We can therefore suppose that the bridge begins with $x$ and ends with $x$ or $y$. In the first case the length is odd by monotonicity of $x$. In the second it is even since the left $y$ leg starts with $y$. At either end the leg starting with $k$ alternates $k$ with the incident bridge letter. Indeed at the left end $y$ is unavailable on this leg, since an even $y$ is reached through the bridge, either at its last edge or on the right $y$ leg. The same argument applies on the right.
+
+Call these two legs $K_L,K_R$ and the others $D_L,D_R$. Remove both $D$ legs by rule 2. The resulting equality path $K_L,B,K_R$ will determine the possible bridge words.
+
+\section{An even bridge}
+
+Suppose $B$ has even length. Viewed from $L$, both $K_L$ and the route through $B$ to $K_R$ have an odd occurrence of $k$. Thus the path obtained above has both parities of $k$. By rule 3 it starts and ends with $k$, so both $K$ legs have odd length. The second and penultimate letters are $x,y$ respectively. Removing the two alternating end portions from the word in rule 3 gives
+\begin{equation}\label{even}
+ B=(xk)^a(xy)^{t+1}(ky)^b,\qquad a,b,t\ge0 .
+\end{equation}
+Indeed each $K$ leg stops before the change to the other non-$k$ letter, since the next bridge edge still continues its alternation.
+
+Return to the original tree. While either $D$ leg is trimmed the two $K$ legs alone ensure $b_k>0$. Each $D$ leg therefore has at least half its length rounded down in $k$. If $t=0$ the bridge has twice its $k$ count equal to its length minus two. The two odd $K$ legs together contribute their total length plus two, so $2a_k\ge m-2$, impossible. Hence $t\ge1$.
+
+We next show that $D_L$ cannot have an odd $k$. If it did, it would force $b_k>0$ together with $K_L$. Remove $D_R$ and trim from the tip of $K_R$ along the bridge towards $L$. These trims would have to include $k$ in every pair. The middle block of \eqref{even} contains at least four consecutive letters different from $k$, an impossibility. The same applies to $D_R$. Since every terminal pair in the original trimming of either $D$ leg contained $k$, and these pairs cover all even positions, $D_L$ alternates $y,k$ and $D_R$ alternates $x,k$.
+
+At least one $D$ leg has even length. Otherwise all four legs have odd length and both branches have the same colour. The bridge contributes a surplus of one of that colour and each leg a deficit of one. Thus $|\iota|=3$, which costs two in the potential compared with the minimum imbalance of one. In fact the formal value with imbalance one is bounded by $F(n)$ by balancing the label counts, whether or not a figure realizes those counts. This contradicts the gap hypothesis. Interchange ends and rename letters if necessary so that $D_L$ is even.
+
+We have $a=0$. Otherwise the occurrence of $k$ at the second position of $B$ and the second edge of $D_L$ force $b_k>0$ as long as both are present. Remove $D_R$ and trim from $K_R$ as above. A pair wholly inside the middle block would be removed before reaching this second position, a contradiction. If $b>0$ the symmetric argument forces $D_R$ to be a singleton, since even a longer odd leg would have a second edge $k$. Trim the two odd $K$ legs down to one edge each and $D_L$ to two edges. We obtain exactly Lemma~\ref{bad}(2), with exponents $t+1,b$. Thus $b=0$ too.
+
+The bridge, extended by the first edge of each $D$ leg, is the row. Its two outer arms are the remainders of the $D$ legs and its inner arms are the $K$ legs. This proves membership in $H$.
+
+\section{An odd bridge}
+
+Now both end letters of $B$ are $x$. On the path remaining after removal of both $D$ legs, $k$ is monotone. Otherwise rule 3 would imply that both $K$ legs have odd length and the whole path has even length, contrary to the odd bridge. Thus all $k$'s in $B$ are even from $L$ by comparison with $K_L$. The letter $y$ is also confined to even positions by the original $D_L$. Consequently
+\[
+ B=x z_1 x z_2 x\cdots z_h x,\qquad z_j\in\{y,k\}.
+\]
+This includes $B=x$.
+
+On either $D$ leg the letter $y$ is odd and $x$ even whenever present. Rule 4 applies to $k$, since the local $K$ leg witnesses odd parity and the first $k$ along the bridge towards the far $K$ leg witnesses even parity. Hence each $D$ leg consists of an alternating $y,x$ prefix and possibly a tail starting with $k$ and alternating with the last letter of the prefix.
+
+If neither $D$ leg has an even $k$, all even positions in both are $x$. Together with the $K$ legs and the odd positions of $B$ this gives $2a_x\ge m-4+1=m-3$. Hence after reversing ends if necessary
+\begin{equation}\label{left}
+ D_L=(yx)^p(yk)^q,\qquad p\ge0,\quad q\ge1 .
+\end{equation}
+In particular the tree has $b_k>0$, by comparison of this even $k$ with the even $k$ reached by following $B$ towards $K_R$.
+
+\subsection{Order on the bridge}
+Read the bridge from $R$ towards $L$. All its $k$'s precede all its $y$'s. Indeed remove $D_R$ and trim from $K_R$ towards $L$. As long as a bridge $k$ remains, it and $D_L$ force $b_k>0$. A $y$ before a later $k$ would be paired with an adjacent $x$ while that $k$ still remained. Both neighbours of any bridge $y$ are $x$, so the parity of the initial trim is immaterial.
+
+If $D_R$ has an even $k$, the same argument in reverse shows that all $z_j$ coincide. In this case each $D$ leg forces $b_k>0$ independently of the other, using the path to the opposite $K$ leg. Trimming either $D$ leg therefore gives a $k$ in every pair. Both legs have even length by rule 4 and alternate $y,k$. If no $z_j$ is $y$, twice the $k$ count is at least $m-1$ from the five segments, a contradiction. Hence every $z_j$ is $y$, and extending the bridge by the first edge of each $D$ leg gives the row of $H$.
+
+If $D_R$ has an odd $k$, it and $K_R$ force $b_k>0$ even after deleting $D_L$. Trim from $K_L$ into the bridge. No $y$ is possible there because it would be paired with $x$. But now every terminal pair of either $D$ leg also contains $k$, by the independent witnesses just used for $D_R$ and in \eqref{left} for $D_L$. The bridge contributes its length minus one to twice the $k$ count, the $K$ legs at least their lengths, and the $D$ legs at least their lengths minus one each. This contradicts \eqref{ceiling}.
+
+\subsection{A singleton at the far end}
+The remaining $D_R$ contains no $k$ and so is a singleton $y$ by the terminal pair rule. If both $y,k$ occur on the bridge, read from $R$ it is $x(kx)^a(yx)^b$ for $a,b\ge1$. Remove $D_L$. Now all labels are monotone, since the path through the two $K$ legs has this property and the added edge is a monotone $y$. We can delete $K_R$ and shorten $K_L$ to its first edge by single leaf deletions. The path from $D_R$ has word
+\[
+ yx(kx)^a(yx)^b k=y(xk)^a(xy)^b xk,
+\]
+contradicting Lemma~\ref{bad}(1).
+
+If $p>0$ in \eqref{left}, then $K_L$ is a singleton. Otherwise it and $D_L$ both have an even $x$. We finish by specifying the rows.
+\begin{itemize}
+\item If $B$ has no $k$, join the prefix $(yx)^p y$ of $D_L$ to $B$ and the edge $D_R$. This gives at least three row edges. The rest of $D_L$ is an outer arm and $K_R$ an inner arm. When $p=0$, $K_L$ is the other inner arm. When $p>0$ it is a single extra cell.
+\item If $B$ has a $k$ and no $y$, then $p>0$. Otherwise $D_L$ alternates $y,k$ and $D_R$ is a singleton, giving $2a_k\ge m-3$ as above. Ignore $D_R$ and take $(yx)^p y$ followed, on reading back through $L$, by the first bridge edge $x$ as the row. Its outer arms are the rest of $D_L$ and the rest of $B$ continued by $K_R$. Its inner arm at $L$ is the singleton $K_L$. Restoring $D_R$ gives a member of $H^+$.
+\end{itemize}
+This proves Theorem~\ref{gap} for $n\ge21$.
+
+\section{Small sizes and verification}
+
+For clarity we include the checks for both theorems. Starting with the one-cell and two-cell trees, attach a new cell and one or both of its forward neighbours. Discard cycles and retain precisely the figures with integer hull area equal to $\Psi$. The recursion following Proposition E3 of \cite{source} ensures completeness. Identify figures by translation and the twelve lattice symmetries. Generate the full family $H$ independently by compositions of $n-4$ into the excess row length and the four arm lengths. For each tested tree we find a match either directly or after removing one leaf.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & Equality pairs & Maximum & Gap test\\
+\midrule
+6&10&5&--\\
+7&17&5&--\\
+8&35&11&--\\
+9&54&19&--\\
+10&95&5&--\\
+11&134&25&--\\
+12&207&15&--\\
+13&278&11&72\\
+14&395&17&56\\
+15&500&35&74\\
+16&680&5&52\\
+17&826&42&83\\
+18&1083&19&71\\
+19&1276&18&112\\
+20&1631&22&76\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The maximum column tests all extremal figures. The last column tests bimonotone equality pairs with at most four leaves and $F(n)-\Psi\le1$, including any overlap with the preceding column. This completes both proofs.
+
+\subsection{Reproduction}
+The two scripts are in the directory \texttt{results/code}.
+\begin{itemize}
+\item \texttt{item14\_small.py} generates the finite enumeration.
+\item \texttt{item14\_obstructions.py} checks the two polygons in Lemma~\ref{bad}. There are 301 and 288 determinants, respectively. The script uses the six arguments
+\[
+ (0,0),\ (1,0),\ (0,1),\ (2,0),\ (0,2),\ (1,1)
+\]
+in the shifted variables to recover all coefficients exactly. This suffices because the coordinates are affine.
+\end{itemize}
+The Lean module \texttt{Item14Bridges} verifies the two shoelace identities and some count inequalities. The tree reductions and the classification theorems remain written proofs with the stated computational checks.
+
+\begin{thebibliography}{9}
+\bibitem{mono} P. Gaur, \emph{Bimonotonicity of extremal polyiamonds by deletion of pendant dominoes}, manuscript, 2026.
+\bibitem{paths} P. Gaur, \emph{Paths and tripods in the equality case of the polyiamond hull bound}, manuscript, 2026.
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,149 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Excluding reversible boundary cuts]{Strict radial speed on spatial volume maximizing paths carried by the hull boundary}
+\begin{abstract}
+In the problem of maximizing spatial hull volume at fixed length, a zero one-sided radial speed permits reversing the initial part of a path and translating the rest while preserving optimality. We exclude this event when the path lies on its hull boundary. Constancy along a translation interval forces two common boundary graphs and a triangular section. We compute the change of pressure at one vertex from these graphs and compare it with a second moment identity on one side of the section. A scalar contradiction uses the helical lower bound.
+\end{abstract}
+\maketitle
+\enlargethispage{3pt}
+\section{Statement and notation}
+Let $M$ be the maximum of six times hull volume $W$ on spatial paths of length one, and $k=3M$. By the one-turn helix $k\ge1/(\sqrt3\pi)$, in particular $k^2>1/30$. We consider any maximizing arclength path $\gamma$ starting at zero and ending at $D$.
+\begin{theorem}
+If the image lies on the boundary of its convex hull, distance from either endpoint, measured away from it, has both one-sided speeds bounded below by a positive constant depending on the path. No reversal of a proper terminal subarc as in \cite{Radial} preserves maximality.
+\end{theorem}
+For a path entering the hull interior, the entry requires an interior straight chord by the shortening argument in \cite{Smooth}.
+
+Use the strict height, isotropy and bounded variation results of \cite{Height}. Write $\tau$ for the unit tangent. In particular
+\[
+                     \int_0^1\tau\tau^t=I/3 .
+\]
+By \cite{Radial} it suffices, allowing reversal of the whole traversal, to exclude a cut $0<s<1$ with
+\[
+      p=\gamma(s),\quad q=D-p,\quad b=\tau(s+),\qquad b\cdot p=0.
+\]
+Write $A,B$ for the initial and final arcs including the cut. The volume function
+\[
+                 G(v)=W(A\cup(B+v))
+\]
+is convex on lines, with $G(v)\ge M+kb\cdot v$ by \cite{Height}. At $v=-p$ the reversed prefix gives a path of length one from $p$ to $q$. Consequently $G(-tp)=M$ for $0\le t\le1$ and both end configurations maximize. Strict height for their two chords implies $|p\cdot q|<\min(|p|^2,|q|^2)$ and $b\cdot q>0$.
+
+\section{Pressures and the two graphs}
+In either maximizing configuration a supporting face has unique barycentric representations by path labels. Indeed the path is injective, each contact is extreme by \cite{Smooth}, and planar facets have exactly three contacts by \cite{Height}. Initially merge the two copies of the joint. At the second configuration the joint is zero. For surface area $dS$ and outward unit normal $n$ assign to each label its barycentric share of $6n\,dS$. This is the pressure measure of \cite{Height,Four}. On open arcs it is $-k\,d\tau$, with endpoint vectors given by $k$ times the outgoing direction away from the arc. In particular at $p$ the vector in the first configuration is $k(\tau(s-)-b)$ and in the second it is $k\tau(s-)$. Its change is $kb$.
+
+No planar facet through $p$ in the original configuration has normal perpendicular to $b$. Here is a useful detail. For any translation direction $v$ the right derivative of $G$ at zero is
+\[
+ kb\cdot v+\int (n\cdot v)_+\,d\mu_p(n),
+\]
+where $\mu_p$ records the positive scalar shares $6\lambda_p\,dS$ of the joint, $\lambda_p$ its barycentric weight. Indeed project along $v$ and maximize upper heights and negative lower heights over the fixed compact five-point representations (by convex hull reduction in position and translated weight) on the projected fibres. Their right derivatives use the best slope on the attaining representations by compactness, and are bounded by $|v|$. Besides the fixed contribution of labels strictly after the cut, whose integrated vector is $kb$, the joint weight can be assigned entirely to either copy. Conversion from projected area to surface area gives the formula, with vertical sides contributing zero. As $G(v)\le M(1+|v|)^3$, any portion of the joint vector added to $kb$ has norm at most $k$. A facet of area $F$ thus satisfies $|kb+2Fn|\le k$, giving $-kb\cdot n\ge F$.
+
+Use orthonormal coordinates with first axis along $p$ and second in the direction of the perpendicular projection of $q$. Write
+\[
+      p=(P,0,0),\qquad q=(q_x,d,0),\qquad P,d>0.
+\]
+Project along the first coordinate to the $(y,z)$ plane. The projected hull $L$ is fixed, with $O=(0,0)$ and $Q=(d,0)$ the projections of the two ends. Let $g_t$ denote the largest first coordinate on a fibre and $h_t$ the smallest. At each interior point of $L$ both are affine functions of $t\in[0,1]$. Indeed $g_t,-h_t$ are convex and their sum integrates to a constant. Equality in chord interpolation follows pointwise in the interior by continuity there. Any attaining representation at $t=1/2$ on either graph therefore attains on that same graph at both ends, retaining its labels and weights including the arc assignments.
+
+\section{A triangular section}
+Let $\bar b$ denote the projection of $b$, a unit vector. It is a boundary direction of the tangent cone of $L$ at $O$. Otherwise the projections of $\gamma(s+\epsilon)$ for small $\epsilon>0$ lie in the interior and can be written as convex combinations of $O$ and points of $L$ with weights $1-O(\epsilon)$ and $O(\epsilon)$ respectively. This follows by taking two fixed rays of $L$ straddling the direction, also if $O$ is interior. These path points are extreme in the original hull. Thus they are on one of its two graphs, and the common representation property forces their translates by $-p$ to lie on the corresponding graph at $t=1$. The original lower graph is at most $O(\epsilon)$ there by interpolation from zero, whereas their first coordinate tends to $P$. The final upper graph is at least $P-O(\epsilon)$ there by interpolation from $p$, whereas their translated first coordinate tends to zero. This is impossible.
+
+The resulting supporting line through $O$ parallel to $\bar b$ contains no other projected point of $L$, since otherwise its lifting plane gives a facet through $0,p$ perpendicular in its normal to $b$. Thus $O$ is exposed. Choose the sign of the last coordinate so that $b_z>0$, possible since $Q$ is off the line.
+
+In fact the affine graph property extends to the boundary of $L$. At a boundary point approach along a segment from a fixed interior point. Concavity and upper semicontinuity give radial convergence of $g_t$ and $-h_t$ for each fixed $t$. Thus the same common representations can be used there.
+
+We claim that no projected point of $A$ other than $O$ belongs to the convex hull of the projection of $B$, and vice versa. Along a common projected fibre every point of $\conv B$ is strictly above every point of $\conv A$ in first coordinate, except for the common joint. This follows by strict increase along $D$ in the original configuration and $D_x=P+q_x>0$. In the second configuration the order reverses by strict increase along $q-p$, whose first component is negative. If a point of $A$ projects into the other convex hull away from $O$, it is extreme in the original configuration so must lie on the lower graph. Its only representation uses that label. It must therefore still lie on the lower graph after the translation, which contradicts the reversed order. A point of $B$ would likewise have to remain on the upper graph.
+
+Away from $O$ the two sets of direction angles from $O$ are thus disjoint, since along the same ray the nearer point would belong to the other projected convex hull. They are intervals by continuity, as the only labels projecting to $O$ are $0,p$ by the supporting line argument. Measure angles from the positive $y$ axis toward positive $z$. They lie in the open semicircle ending at the angle of $\bar b$, since its supporting line strictly separates all other points and $Q$ is on the indicated side. The angles of $B$ include zero and approach that upper end. Thus the interior of $A$ has $z<0$. To settle the sign on the interior of $B$ we use the endpoint chords.
+
+The open segment $OQ$ lies inside $L$ because there are points on both sides. On it the lower graph at $t=0$ is the chord $[0,D]$, and the upper graph at $t=1$ the chord $[p,q]$. Indeed these chords lie on the respective boundaries by \cite{Chord}, and comparing with the other possible segment from the two prefix ends determines which graph. At each interior chord point the unique representation uses the two ends, so transfer gives the other two chords on the opposite graphs. In particular over $(r d,0)$ at $t=0$ the fibre runs from $r(P+q_x)$ to $P+r q_x$, for $0<r<1$. At $r=1$ its width vanishes by radial continuity. Concavity of width excludes any further extension. Consequently no interior point of $B$ can have zero last coordinate, by extremality. This proves the strict sign since $b_z>0$. The section in $z=0$ is the triangle $0,p,D$ and in the other configuration it is $0,p,q$.
+
+\section{The lower part}
+For either end configuration let $R=D$ or $q$ respectively. The portion in $z\le0$ is exactly $K_R=\conv(A\cup\{R\})$. Indeed a segment from the initial hull to the translated final hull crosses the plane in the triangular section. Likewise the upper portion uses just the final arc and the opposite prefix end. On the open lower surface the normal and barycentric weights can be computed in $K_R$, since it has the same surface there and the representation using its own labels is unique in the whole body.
+
+Let $F_p(R),F_R$ be the pressure vectors at $p,R$ for $K_R$ including the base, using six times barycentric surface integrals as above. Set $T=\int_0^s\tau\tau^t$ and $a=\tau(s-)$. The first moment of the surface measure, as in \cite{Four}, gives
+\[
+             W(K_R) I=kT+p(F_p(R)-ka)^t+R F_R^t .
+\]
+Indeed integrate position times transposed normal by the divergence theorem and integrate the open arc term $-k\,d\tau$ by parts. The third row gives $W(K_R)=kT_{zz}$. The second row shows that $F_R$ is independent of the configuration, since $R_y=d$. Denote it by $F$. The last two terms together are symmetric with zero third row, hence $F_z=0$. The first row now yields
+\begin{equation}\label{lower}
+        F_p(q)-F_p(D)=F,\qquad k(T_{zz}-T_{yy})=d F_y .
+\end{equation}
+The bases give identical contributions at $p$, so this is also the pressure change on the open lower side.
+
+\section{Evaluating the change at the prefix end}
+We calculate the change at $p$ using the upper first-coordinate graph $g_t$. The lower first-coordinate graph cannot use $p$ with positive weight since it could replace $p$ by zero. In common representations the label $p$ must belong to $A$, since the $B$ copy at $t=1$ is at zero. Likewise the copy at zero must belong to $A$ on a lower graph. Vertical sides with normals perpendicular to the first axis can contribute at $p$ only over a supporting line through $O$. Such a side of positive area has a third label besides $0,p$. On the lower side this would be in $A$, with unchanged triangle. On the upper side it would be in $B$, which is impossible: any supporting ray containing a point of $B$ with positive last coordinate must be the upper bounding ray parallel to $\bar b$, already excluded. More explicitly, any such face containing a third point is a facet, and the exceptional segment $[0,p]$ has zero surface area.
+
+On the projected interior let $\lambda$ be the common weight of $p$ on the upper graph and $f$ the total weight assigned to $B$, so $g_1-g_0=-P f$. At almost every projected point the area vector per unit projected area is $(1,-\nabla g_t)$. Thus the pressure change on either open side has zero first component and transverse components
+\[
+                        6P\int \lambda\nabla f\,dy\,dz .
+\]
+The gradients are integrable by finite surface area. In particular $F_x=0$.
+
+On the upper side $z>0$ we have $\lambda=1-f$. Only $p$ from $A$ can contribute there on this graph, by the upper part description and the replacement of zero by $p$. The trace of $\lambda$ on the base is $1-y/d$, and on the remaining outline it is zero almost everywhere. Indeed on a boundary fibre positive weight would force a supporting line through $O$ and an upper label. The traces follow also from $\lambda=1+(g_1-g_0)/P$ by radial continuity. Therefore
+\[
+             6P\int_{z>0}\lambda\nabla f
+                 =-3P\int_{z>0}\nabla(\lambda^2)=(0,Pd).
+\]
+One may integrate on homothetic contractions of this half domain about an interior point, where the functions are Lipschitz. Then use dominated convergence on the boundary by boundedness and radial limits, and integrability in the interior. Adding the two sides gives
+\[
+                kb=F+(0,0,Pd),\qquad F=(0,kc,0),\quad c=b_y.
+\]
+
+On the lower side $f$ is the weight of $D$ at $t=0$. Its gradient vanishes almost everywhere where it is zero, by local Lipschitz continuity. Where $\lambda f>0$ the graph point is in a face through $p,D$. Apart from the edge itself this requires a triangle through that edge, with third vertex $r$ on $A$ and $r_z<0$. There is at most one such triangle: projection along the edge has two possible bounding rays bracketing the base direction toward zero, with points on both sides of the base. On a nonvertical such triangle, $f$ is affine with values zero at $p,r$ and one at $D$. Its $y$ derivative is $1/d$, and the integral of $\lambda$ is one third of the projected area $d|r_z|/2$. It follows that $kc=P|r_z|$, or zero if no triangle occurs. With $E=T_{zz}$, the total variation of the last coordinate of $A$ is at least twice its greatest depth. Thus
+\[
+                      4k^2c^2\le P^2 s E .
+\]
+
+\section{The scalar contradiction}
+Cauchy--Schwarz and isotropy give
+\[
+ P^2\le s/3,\quad d^2\le(1-s)/3,\quad E\le1/3,\quad
+             (1-s)(E-dc)+d^2\le(1-s)/3 .
+\]
+For the last use $T_{yy}=E-dc$ from \eqref{lower} and apply Cauchy--Schwarz on the final arc. Since $k^2=k^2c^2+P^2d^2$ and $k^2>1/30$, we have
+\[
+   \tfrac25 c^2\le s^2 E,\qquad
+   1-c^2\le10s d^2,\qquad c^2\ge L:=1-10s(1-s)/3.
+\]
+In particular $s\ge1/3$ by the first and last bounds. Take $t=3/2$ if $s\le1/2$, and $t=2$ otherwise. Since $t(1-s)\le1$, combining the energy estimates and using $dc\le d^2+c^2/4$ gives
+\[
+                 E\le1/3+t(1-s)c^2/4-ts d^2 .
+\]
+Multiply by $s^2$ and substitute the preceding inequalities to get
+\[
+ 0\ge G=(2/5-t(1-s)s^2/4)L-s^2/3+ts^2(1-L)/10.
+\]
+The coefficient of $L$ after collecting is positive by $(1-s)s^2\le1/4$. In the first range, writing $x=1/2-s\in[0,1/6]$ gives
+\[
+ G=x^4/8+(3/4-5x^2/4)x^3+7x^2/8+43x/192+13/1920>0 .
+\]
+In the second range $x=s-2/3\in[-1/6,1/3]$ gives
+\[
+ G=(5x/3+14/9)x^4+(71/162-23x/54)x^2+4x/243+8/3645>0,
+\]
+since the second coefficient exceeds $1/4$ and the resulting quadratic has negative discriminant. This contradiction proves the theorem.
+
+The file \texttt{Item20NoReverse.lean} checks the scalar bounds and contradiction. The pressure formulas, hull geometry and analytical arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Height} P. Gaur, Strict increase of height along every spatial convex hull volume maximizing path, Paper 088 (2026).
+\bibitem{Chord} P. Gaur, The endpoint chord of a spatial hull volume maximizing path lies on the hull boundary, Paper 089 (2026).
+\bibitem{Radial} P. Gaur, Reversing a subarc at an end of a spatial volume maximizing path, Paper 090 (2026).
+\bibitem{Four} P. Gaur, Uniform chordwise speed for spatial hull volume maximizers by comparing four joins, Paper 092 (2026).
+\bibitem{Smooth} P. Gaur, Every continuously differentiable unit-speed spatial hull volume maximizer is a one-turn helix, Paper 099 (2026).
+\end{thebibliography}
+\end{document}

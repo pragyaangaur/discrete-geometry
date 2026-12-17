@@ -1,0 +1,400 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{14pt}
+\begin{document}
+\title[Six segments in space]{The convex hull of six connected segments in space}
+\begin{abstract}
+A connected system of six segments in three-space has hull volume
+at most twice the cube of the root mean square of the lengths.
+Equality is attained by six unit steps of a polygonal helix, after
+scaling. For prescribed lengths we prove Gori's conjecture whenever
+their product is at least $107/108$ of the sixth power of their
+root mean square. The proof retains the widths in successive
+projections to detect incompatible orientations. A finite sign
+calculation and a bound for alternating trilinear forms give a
+uniform gap for every branching tree and every path of mixed signs.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $l_0,\ldots,l_5>0$ and put
+\[
+ R=\left(\frac16\sum_{i=0}^5 l_i^2\right)^{1/2},
+ \qquad P=\prod_{i=0}^5 l_i .
+\]
+We are free to translate and rotate six segments of these lengths
+in $\R^3$, subject only to connectedness of their union.
+Write $V$ for the volume of the convex hull. A convex polygonal
+arc in the sense used here has the same weak orientation on every
+four vertices in their order along the arc, with some nonzero
+orientation. Reflection allows the positive convention.
+
+\begin{theorem}\label{main}
+Every such system satisfies $V\le 2R^3$. For six equal lengths
+the bound is attained. If
+\begin{equation}\label{range}
+ P\ge \frac{107}{108}R^6 ,
+\end{equation}
+some maximizing system for the prescribed lengths is an injective
+convex polygonal arc.
+\end{theorem}
+
+Gori \cite[Conjecture 1.9]{G} asks for the last assertion without
+a restriction on the lengths, in any dimension and for any number
+of segments. See also \cite[Section II.4]{K}. For $d+2$
+segments in dimension $d$, signing and ordering arbitrary directions
+suffices \cite{A}. Six segments in three dimensions are the first
+case where that method can fail. In particular the six lines from
+the opposite vertices of a regular icosahedron suggest the difficulty.
+Bounding the hull by the sum of absolute determinants alone loses
+information about the placement of the segments.
+
+Indeed, let $\phi=(1+\sqrt5)/2$ and take the unit directions obtained
+by normalizing
+\[
+ (0,\pm1,\phi),\quad(\pm1,\phi,0),\quad(\phi,0,\pm1).
+\]
+The twenty absolute determinants have two values, each ten times.
+Their sum is
+$10(2\phi+2\phi^2)/(1+\phi^2)^{3/2}>12$ by direct expansion.
+Gori's general bound divides this sum by six. Our argument improves
+the bound by following the directions in an actual tree.
+
+The improvement has a quantitative form. Set $\eta=\sqrt{107/108}$.
+A tree with any branch point satisfies $V\le 2\eta R^3$. The same
+estimate applies to a path whose increasing triples of directed
+edges have determinants of both signs. We prove these assertions
+before constructing the optimizing arc. The finite parts of the proof
+are given explicitly in Section~\ref{finite}.
+
+\section{From connected segments to widths}
+
+\begin{lemma}\label{tree}
+With fixed lengths and directions, one can arrange the segments
+as the edges of an abstract tree joined at endpoints without
+decreasing $V$.
+\end{lemma}
+\begin{proof}
+Choose a spanning tree in the intersection graph of the segments.
+For each adjacency in this tree choose a meeting point, and mark its
+parameter on each of the two segments. Once a root segment is placed,
+all other positions are determined recursively by the marks.
+Varying a single mark translates one side of the cut by a multiple
+of a fixed vector and leaves the other side fixed, up to translation
+of the whole system.
+
+The volume of the convex hull of the endpoints is convex in this
+parameter. To see this, project perpendicular to the translation.
+The projected hull stays fixed. Over each point of it the allowed
+convex combinations of projected endpoints are fixed as well.
+The upper height is a maximum of affine functions of the parameter
+and the lower height a minimum. Integrate their difference.
+Thus each mark can be moved to an endpoint without decreasing
+volume. Attaching each new segment by just its marked endpoint
+gives the claimed abstract tree, even if other coincidences occur.
+\end{proof}
+
+For vectors $a_i$ along the edges put
+$D_{ijk}=\det(a_i,a_j,a_k)$. The following rules apply to any
+leaf removal order. We use generic directions first, so that all
+triples are independent. All estimates involving only fixed trees
+and volumes extend by continuity.
+
+\begin{lemma}\label{width}
+Remove a leaf edge $k$ of a spatial tree. The increase in six
+times volume when it is restored is at most $2l_k$ times the
+area of the orthogonal projection of the remaining hull onto
+$a_k^\perp$. In this projected tree remove leaf edges $j$ one at
+a time. For each removal the contribution to that area multiplied
+by $2l_k$ is bounded by
+\begin{equation}\label{line}
+ \left|\sum_{i\in B}\epsilon_i D_{ijk}\right|,
+\end{equation}
+where $B$ is a simple path in the tree still left after removing
+$j$, and $\epsilon_i$ orients the edges along that path.
+\end{lemma}
+\begin{proof}
+If $p$ belongs to a convex polytope $K$ in dimension $m$, adjoining
+$p+v$ adds at most $\|v\|/m$ times the $(m-1)$-volume of the
+projection of $K$ perpendicular to $v$. For a full-dimensional
+polytope sum the pyramids over visible facets. For outer unit
+normal $\nu$ the height is at most $(v\cdot\nu)_+$.
+The facets facing $v$ project with disjoint interiors and cover
+the projection up to sets of measure zero. Approximation gives the
+lower-dimensional case. Apply this first with $m=3$ and then with
+$m=2$ in the projected plane.
+
+The remaining planar width is realized by two projected vertices.
+Their difference is the sum along the unique abstract path joining
+them. Multiplication by $l_k$ and the projected length of edge $j$
+converts the scalar width to \eqref{line} by the scalar triple
+product.
+\end{proof}
+
+Each triple occurs in exactly one available group of terms before
+the restriction to $B$. Its first removed spatial edge determines
+$k$, and the earlier planar removal of its two remaining edges
+determines $j$. The planar removal order is chosen afresh for each
+$k$. Bounding every group by its absolute sum gives
+$6V\le\sum_{i<j<k}|D_{ijk}|$.
+
+For a branching tree retain three edges incident to one vertex.
+Remove two other edges as successive spatial leaves while preserving
+this tripod. This is possible by pruning from the outside.
+After each of these two removals, choose the first planar leaf
+outside the tripod. The tree then remaining still contains the
+tripod. No simple path covers it, so at least one term is absent
+in each of two disjoint groups. Thus $6V$ is bounded by a sum of
+eighteen absolute determinants.
+
+For a path orient all edges forward and label them $0,\ldots,5$
+in order. After any spatial and planar end removals the remaining
+indices form an interval. For fixed $j,k$ the order of $i,j,k$
+relative to increasing order is constant as $i$ runs over this
+interval. The path in \eqref{line} traverses all its edges in the
+same sense. Hence the group is bounded by the larger of the positive
+mass and the absolute negative mass of its increasing determinants.
+In particular, if two terms have opposite signs, at least one of
+those two terms may be omitted in an upper bound by absolute values.
+Two mixed groups in one removal scheme again leave at most eighteen
+terms.
+
+\section{Trilinear estimates}
+
+Let $A$ have columns $a_i$. For a three-form $F$ on $\R^6$ with
+increasing coefficients $c_I$ put
+\[
+ \|F\|_*=\max_{u,v,w\ {\rm orthonormal}}|F(u,v,w)|.
+\]
+Evaluating on the rows of $A$ gives
+\begin{equation}\label{bound}
+ \left|\sum_I c_I D_I\right|
+ \le \sqrt{\det(AA^t)}\,\|F\|_*
+ \le (2R^2)^{3/2}\|F\|_* .
+\end{equation}
+The first inequality follows by orthogonalizing the rows and the
+second by the trace bound. Rank deficiency is immediate.
+
+\begin{lemma}\label{eighteen}
+If eighteen coefficients are signs and the other two vanish, then
+$\|F\|_*^2\le 107/6$.
+\end{lemma}
+\begin{proof}
+In the space of twenty coefficients, let $z$ be the unit vector
+of minors of an orthonormal triple of rows. Its norm follows from
+Cauchy--Binet. The squared distance from $c$ to the line spanned by
+$z$ is $18-\langle c,z\rangle^2$. We show that this distance squared
+exceeds $1/6$.
+
+Choose an index $i$ lying in at most one omitted triple. Among
+the remaining five indices choose four avoiding the simultaneous
+presence of the two partners of $i$ in that omitted triple, if any.
+All six coefficients $c_{ijk}$ on these four indices, with $i$
+placed first by antisymmetry, are signs. On the same coordinates
+every multiple of $z$ satisfies
+\[
+ y_{12}y_{34}-y_{13}y_{24}+y_{14}y_{23}=0,
+\]
+where the four indices have been relabelled. This is the planar
+minor identity after quotienting out the column at $i$.
+
+Group the six entries as $p=(y_{12},y_{13},y_{14})$ and
+$q=(y_{34},-y_{24},y_{23})$. Under the orthogonal change to
+$(p+q,p-q)/\sqrt2$ the equation becomes equality of the two norms.
+For the six signs the squared norms are $4,2$ or $6,0$ in some
+order. By the reverse triangle inequality the squared distance to
+the equal-norm locus is at least
+$(2-\sqrt2)^2/2=3-2\sqrt2>1/6$. Restricting to these coordinates
+can only decrease distance.
+\end{proof}
+
+For the remaining estimates define a symmetric matrix by
+\[
+ G_{ij}=\sum_{k<l}c_{ikl}c_{jkl},
+\]
+using alternating extension and zero coefficients for repeated
+indices. For an orthonormal triple $u,v,w$, Cauchy--Schwarz applied
+to $F(u,v,w)$ as a pairing with the unit bivector $v\wedge w$
+gives $|F(u,v,w)|^2\le u^tGu$. We may choose $u$ to be any unit
+vector in the three-space of the triple by changing its orthonormal
+basis. Consequently, if $G$ is bounded above by $bI$ on a
+four-dimensional subspace of $\R^6$, then $\|F\|_*^2\le b$.
+Indeed the two subspaces must intersect nontrivially.
+
+For all twenty increasing coefficients equal to one, $G$ is
+circulant with first row $(10,6,0,-2,0,6)$. Cyclic shift preserves
+the form since moving one entry of a triple past the other two
+has positive sign. The eigenvalues are
+$10+12\cos(k\pi/3)-2(-1)^k$ for $0\le k<6$, namely
+$20,18,2,0,2,18$. Thus $\|F\|_*^2\le18$.
+
+\section{Five choices of end removals}\label{finite}
+
+Index the twenty increasing triples lexicographically starting with
+index zero. Reflect the ambient space if needed so the last
+determinant is positive, and record negative determinants by a
+binary integer $x$ with bit $i$ of weight $2^i$. We do not impose
+any realizability restrictions on these nineteen bits.
+
+In Table~\ref{plans} an entry $k/w$ removes spatial edge $k$,
+then uses the digits of $w$ as successive planar removals in
+the resulting projection. Planar removals are temporary. Only the
+spatial removal persists into the next column. Groups of size one
+are immaterial and are suppressed. For instance, $0/123$ gives
+the groups with indices $(0,1,2,3)$, $(4,5,6)$ and $(7,8)$.
+Every digit removes an endpoint of the interval then present.
+\begin{table}[ht]
+\caption{Schemes and cumulative number of surviving words.}\label{plans}
+\centering
+\begin{tabular}{cccc}
+\toprule
+First & Second & Third & Survivors\\
+\midrule
+$0/123$ & $1/23$ & $2/3$ & 8704\\
+$5/432$ & $4/32$ & $3/2$ & 608\\
+$0/541$ & $1/52$ & $2/5$ & 44\\
+$0/125$ & $1/25$ & $5/4$ & 26\\
+$0/543$ & $1/23$ & $2/5$ & 23\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Discard a word if any one scheme has two mixed groups. By
+Lemma~\ref{width} and Lemma~\ref{eighteen} these words already
+give $6V\le(2R^2)^{3/2}\sqrt{107/6}$. The survivors are zero,
+the nineteen powers of two from $1$ to $2^{18}$, and
+$3,2^{18}-1,2^{19}-1$.
+
+For each nonzero survivor Table~\ref{cert} gives two opposite
+signs in the same group. At least one may be omitted. For
+each possible omission take $c_I$ equal to the determinant sign
+except for a zero in the omitted position. We certify that
+$107I-6G$ is positive definite on a coordinate four-space.
+The letters $A,B$ refer to coordinates $(0,1,2,4)$ and
+$(0,2,3,5)$ respectively. The first letter is for omitting
+the first index, the second for omitting the second.
+\begin{table}[ht]
+\caption{One-term omissions and coordinate certificates.}\label{cert}
+\centering
+\begin{tabular}{rrrc@{\qquad}rrrc}
+\toprule
+$x$ & $i$ & $j$ & spaces & $x$ & $i$ & $j$ & spaces\\
+\midrule
+1&0&1&BB&1024&10&11&BA\\
+2&0&1&AA&2048&10&11&BB\\
+3&0&2&AA&4096&10&12&AA\\
+4&0&2&AB&8192&13&14&AA\\
+8&0&3&AB&16384&13&14&AA\\
+16&4&5&AA&32768&9&15&AA\\
+32&4&5&AA&65536&16&17&BB\\
+64&4&6&AA&131072&16&17&AA\\
+128&7&8&AA&262143&9&18&AB\\
+256&7&8&AA&262144&9&18&AA\\
+512&9&15&BA&524287&9&19&AB\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For reproducibility the full computation is as follows. Loop over
+$0\le x<2^{19}$. A group with mask $m$ is mixed precisely when
+the bitwise intersection with $x$ is neither zero nor $m$.
+Apply the five tests in order. For each surviving nonzero $x$
+take the first mixed group in scheme order, breaking ties by
+removal order, and its lexicographically first pair of opposite
+bits. For either omission form $G$ by the displayed sum and try
+the two coordinate lists in order. Accept the first for which
+all four leading principal minors of the restricted $107I-6G$
+are positive. This is Sylvester's criterion, and only integer
+arithmetic is involved. The accompanying program
+\texttt{item20\_six.py} regenerates both tables.
+
+For these words the subspace bound gives $\|F\|_*^2\le107/6$.
+For zero the circulant calculation gives $18$. Thus all paths
+satisfy $V\le2R^3$ and those of mixed signs satisfy the stronger
+$V\le2\eta R^3$. The estimates extend by approximation to paths
+with zero determinants, since a strictly positive and a strictly
+negative determinant both persist under small perturbations.
+Branching trees satisfy the stronger bound by the eighteen-term
+argument, again by continuity.
+
+\section{The comparison arc}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The upper bound follows from Lemma~\ref{tree} and the estimates
+just proved. For a lower bound take the six unit directions
+\[
+ b_k=\frac{1}{\sqrt3}\big(\sqrt2\cos(k\pi/3),
+       \sqrt2\sin(k\pi/3),1\big),\qquad 0\le k<6 .
+\]
+Every increasing triple has positive determinant by the cyclic
+order on the horizontal circle. The volumes of the resulting
+arcs with steps $l_k b_k$ are therefore given by the sum of the
+increasing determinants divided by six \cite[Theorem 1.3]{G}.
+Indeed the height increases strictly and every affine vertex
+determinant expands into a sum of edge determinants from successive
+disjoint blocks.
+
+For unit lengths the determinant sum is $12$. To see this,
+the cyclic gaps of a triple are positive integers summing to six.
+The gap patterns $(1,1,4)$, $(1,2,3)$ and $(2,2,2)$ have multiplicities $6,12,2$
+and determinants $1/3,2/3,1$, respectively, by expansion in the
+last coordinate. This proves sharpness. Weighting the products
+$l_i l_j l_k$ by the unit determinants divided by $12$, each
+index has total weight $1/2$ by cyclic symmetry. The weighted
+AM--GM inequality gives $6V\ge12\sqrt P$ for this arc.
+
+Under \eqref{range} this is at least $12\eta R^3$.
+A maximizer exists by compactness of directions and the finite
+tree reduction. If its value is no greater than that of the
+comparison arc, we are done. Otherwise a maximizing tree must
+be a path whose determinants have one weak sign. Reflect if
+necessary. Its positive volume guarantees that its steps span.
+The results of Gori \cite[Proposition 4.1]{G} now give the claim.
+For completeness, greedy selection of an ordered basis on any
+interval gives a functional zero on the steps before the final
+pivot and positive at that pivot. Namely extend the basis by
+outside steps and vary the final pivot in the ordered determinant.
+The functional is nonnegative on the remaining interval steps.
+A repeated point would give a positive dependence on an interval,
+which is impossible. The block expansion above gives convexity
+also in this weak-sign case.
+\end{proof}
+
+For example, lengths $1,1,1,1,1,11/10$ satisfy \eqref{range}.
+ The
+endpoint reduction proves existence of a maximizing tree and
+does not classify all maximizing placements.
+
+\medskip
+\noindent\textit{Formal verification.}
+The file \texttt{Item20Six.lean} verifies the survivor list by
+branching on unassigned bits and pruning as soon as two groups
+in one scheme contain both signs. It checks the opposite bits,
+the integer principal-minor certificates for both omissions,
+the uniform first row and two scalar estimates. The interpretation
+of the masks and coordinate tables, the geometry, and the passage
+from these computations to the theorem are written arguments.
+
+\begin{thebibliography}{9}
+\bibitem{A} P. Gaur, The largest convex hull of a connected system
+of $d+2$ segments, companion manuscript (2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, \emph{J. Convex Anal.} \textbf{14}
+(2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

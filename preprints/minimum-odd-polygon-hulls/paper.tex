@@ -1,0 +1,400 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{36pt}
+\raggedbottom
+\begin{document}
+\title[Minimum hulls for odd polygons]{The cost of whole-side connectivity for\\ odd regular polygons near the disk limit}
+\begin{abstract}
+Let $H_k(n)$ be the least convex hull area of a connected
+arrangement of $n$ regular $k$-gons of apothem one half,
+with disjoint interiors and whole-side adjacencies. For odd
+$k$ we determine the order of the excess over $\sqrt3\,n/2$,
+uniformly in the two parameters. Up to an additive constant
+the excess has order $\sqrt n+n/k$ if three does not divide
+$k$, and $\sqrt n+n/k^2$ otherwise. The lower bounds follow
+from the angular defects of truncated Voronoi cells. In the
+second case the upper bound requires joining long rows with
+only a quadratic error in their relative position. We give
+an explicit thirty-step connection period. The same orders hold
+even for paths without any additional contacts.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A regular polygon animal consists of congruent cells with
+disjoint interiors, connected by whole shared sides
+\cite{KK,K}. Consider the minimum hull problem of
+ \cite[II.10 and II.11(6)]{K}. Normalize the apothem to
+$1/2$, so the distance between centres across a shared side
+is one. Divide the area by $(k/4)\tan(\pi/k)$ to express the
+answer in cells. Let $H_k(n)$ denote the minimum Euclidean
+area of the convex hull of the union. Put
+\[
+ D=\sqrt3/2,\qquad
+ q_k=\begin{cases}k^{-2}&3\mid k,\\k^{-1}&3\nmid k.\end{cases}
+\]
+
+\begin{theorem}\label{main}
+There are absolute constants $c,C>0$ such that for every odd
+$k\ge5$ and every $n\ge1$,
+\[
+ c(\sqrt n+nq_k)-C\ \le\ H_k(n)-Dn\
+                     \le\ C(\sqrt n+nq_k).
+\]
+The upper bound holds even if the contact graph must be a
+path and every contact a whole side.
+\end{theorem}
+
+In particular the transition between a boundary term and a
+term proportional to the number of cells occurs at order $k^4$
+for odd multiples of three, compared with $k^2$ for the other
+odd integers. This concerns the excess over the bulk disk term.
+For fixed $n$ the difference from the actual disk minimum is
+a different quantity \cite{W}. For even $k$ a reduction to
+translates is available \cite{E}. For odd $k$ two orientations
+are forced, and the local directions of the shared sides matter
+even far from the boundary.
+
+For comparison, if connectivity is dropped one can always put
+the centres on a triangular lattice of spacing $\sec(\pi/k)$.
+A nearly square patch of this lattice, truncated to size and
+enlarged by a circumdisk,
+has area at most $Dn+O(\sqrt n+n/k^2)$. Thus for $3\nmid k$
+and $n/k^2\to\infty$, as odd $k\to\infty$, the larger order
+$n/k$ is caused by the adjacency requirement. We do not
+determine the exact leading coefficient for fixed odd $k$
+or classify the finite minimizers.
+
+\section{A quantitative local packing estimate}
+All centres have mutual distances at least one. For any such
+finite set, cut each Voronoi cell by the disk of radius
+$R=1/\sqrt3$ about its centre $z$. Call the resulting area
+$D+\delta_z$. The following estimates include boundary cells.
+
+\begin{lemma}\label{local}
+One has $\delta_z\ge0$. If $\delta_z$ is sufficiently small,
+there are six other centres at distances $1+O(\delta_z)$
+from $z$, with directions differing from a rotated regular
+hexagon by $O(\delta_z)$. Every unit neighbour is among these six.
+All implied constants are absolute.
+\end{lemma}
+\begin{proof}
+Each centre at distance $l<2R$ cuts off an open cap of
+half-angle $a=\arccos(l/(2R))\le T=\pi/6$. The interiors
+of these caps are disjoint. Indeed a common interior point
+would be within distance strictly less than $R$ of three
+centres, impossible since some two of their directions there
+make an angle at most $2\pi/3$ and their distance would be
+less than one. The same argument on the bounding circle,
+with distance $R$ to $z$ and strictly less to the other two,
+excludes overlap of the open arcs.
+
+In units of $R^2$ a cap has area $g(a)=a-\sin a\cos a$.
+Put $h=g(T)/T$. Then $ha-g(a)\ge c_0 a(T-a)$ for some
+$c_0>0$. Indeed $g$ is strictly convex on this interval
+with $g(0)=g'(0)=0$ and $g'(T)>h$, so the ratio to $a(T-a)$
+extends with positive endpoint values. Since
+$R^2(\pi-6g(T))=D$,
+\[
+ \delta_z/R^2=h\Big(\pi-\sum a\Big)+\sum(ha-g(a)).
+\]
+Consequently $\pi-\sum a$ and $\sum\min(a,T-a)$ are both
+$O(\delta_z)$, using $T\min(a,T-a)\le2a(T-a)$.
+Rounding each half-angle to zero or $T$ therefore gives
+exactly six copies of $T$ when the deficit is small.
+These six arcs alone leave total gap $O(\delta_z)$,
+which proves the direction estimate. The distance estimate
+follows from $l=2R\cos a$, and unit neighbours have $a=T$.
+\end{proof}
+
+\section{Two obstructions}
+Write $t=\pi/k$. Reflection across a shared side takes the
+cell at the origin to a translate of its negative. Since $k$
+is odd the two orientations are distinct. Every cell thus has
+one of two types. Two of the same type have distance at least
+$(1+\sec t)/2$: the difference body of one cell has this
+apothem, since its side normals are the union of the original
+and opposite normals, with support $1/2+\sec(t)/2$ there.
+In the seven centres of Lemma~\ref{local} consider the central
+one and two successive neighbours. All three distances are
+$1+O(\delta_z)$ and two types coincide. It follows that
+\[
+                         \delta_z\gg k^{-2}
+\]
+for every centre, including those above the smallness threshold.
+
+Suppose now $3\nmid k$. At a centre incident to two whole
+sides shared with neighbours, their directed angular separation
+is $2at$ for some integer $a$. For small $\delta_z$ it differs
+from $b\pi/3$ for some $1\le b\le5$ by $O(\delta_z)$.
+But $|6a-bk|\ge1$ since $k$ is prime to six. Thus
+$\delta_z\gg k^{-1}$ at every such centre. A spanning tree
+has maximum degree at most six by the unit distance constraint.
+If $m$ vertices have degree at least two, then
+$2(n-1)\le n-m+6m$. In either residue class this proves
+\[
+                  \sum_z\delta_z\ge c_1 n q_k-O(1).
+\]
+
+Let $P$ be the hull of the centres, $p$ its perimeter
+(counted twice on a segment), and $H$ the hull area of the
+animal. The truncated cells have disjoint interiors and
+lie in the outer parallel body of $P$ of radius $R$. The
+hull of the animal contains the corresponding body of radius
+$1/2$. Hence
+\[
+ H\ge Dn+c_1 n q_k-(R-1/2)p-O(1).
+\]
+On the other hand Oler's inequality \cite{O} gives
+$|P|\ge D(n-1-p/2)$, so
+$H\ge Dn+(1-D)p/2-O(1)$. Take a convex combination giving
+positive coefficients to both $nq_k$ and $p$. Since the
+disjoint inscribed disks fit inside a disk of radius
+$p/2+1/2$ about any one centre, $p\ge\sqrt n-1$. This
+proves the lower bound.
+
+\section{Rows and their connections}
+It suffices for now to treat sufficiently large odd $k$.
+Choose $\alpha$ nearest to $\pi/6$ among odd multiples of
+$t/2$, so $|\alpha-\pi/6|\le t/2$. Write $c=\cos\alpha$,
+$s=\sin\alpha$. Orient the two types $A,B$ so that the
+available directions at $A$ are $-\alpha+2t\mathbb Z$
+and at $B$ they are $-\alpha+t+2t\mathbb Z$. In particular
+a pair of steps at angles $-\alpha,\alpha$ starting at
+$A$ translates it by $(2c,0)$. The rows will consist of
+repetitions of this pair.
+
+The challenge is to join the rows without accumulating an
+error of order $t$ per row when $3\mid k$. For that case
+the ideal row has $s=1/2$. The necessary relative translation
+of the rows will be produced far below their right ends,
+where a few steps can turn freely. All angles below are
+directed from the positive horizontal axis.
+
+\begin{lemma}\label{period}
+There is a walk of thirty whole-side steps starting at $A$,
+ending at $A$, with displacement $V=(28c+x,y)$ satisfying
+\begin{equation}\label{clear}
+ |x|\le E,\quad |s-1/2|\le E,\quad \sec t\le1+E,\quad
+          1+10E\le y=1+O(E),
+\end{equation}
+where $E=6t^2$ for $3\mid k$ and $E=160t$ otherwise.
+Its limiting angles, numbered from zero, are
+\[
+ \theta_i=
+ \begin{cases}
+ -\pi/2 & i=3,9,\\
+ -\pi/6 & 0\le i\le12,\ i\ne3,9,\\
+ \pi/6 & 13\le i\le29 .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Suppose $3\mid k$. Then $\alpha=\pi/6$ exactly.
+Use $\theta_i+a_i t$ with the offsets in this table.
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+ i&0&1&2&3&4&5&6&7&8&9&10&11&12\\ \hline
+ a_i&0&1&0&8&0&1&0&-1&0&-8&0&-1&0
+\end{array}
+\]
+For $13\le i\le29$ give odd positions offset zero, and
+the first four even positions offset $1$, the last four
+offset $-1$. Since $k/3$ is odd, the direction grids are
+respected at each step. There are seven unmodified descending
+oblique steps and nine unmodified ascending ones. Pairing
+the opposite offsets gives
+\[
+ V=\big(D(16+12\cos t),\,1+2\cos t-2\cos(8t)\big).
+\]
+Thus $x=-6Dt^2+O(t^4)$ and $y=1+63t^2+O(t^4)$, as required.
+The two almost vertical steps supply the additional height.
+
+Otherwise rotate all limiting steps by $100t$ and round each
+to the nearest direction available at that step. The total
+rounding error has norm at most $30t$. The unrotated limiting
+sum is $(28D,1)$, and $28|c-D|\le14t$. Thus
+$|x|\le144t+O(t^2)$ and
+$y\ge1+(2800D-30)t-O(t^2)$, proving \eqref{clear}.
+\end{proof}
+
+\begin{figure}
+\centering
+\begin{tikzpicture}[scale=.115,line join=round]
+\foreach \j in {0,1,2}{
+ \begin{scope}[shift={({24.24871*\j},\j)}]
+ \draw[very thick,blue!65!black] (0,0)
+   \foreach \i in {1,...,24}{-- ({-.8660254*(2*\i-1)},-.5) -- ({-1.7320508*\i},0)};
+ \draw[thick] (0,0)--(.866,-.5)--(.866,-39.5);
+ \fill (0,0) circle (.55) (.866,-39.5) circle (.55);
+ \ifnum\j<2
+ \draw[very thick,red!65!black] (.866,-39.5) -- ++(2.598,-1.5)
+ -- ++(0,-1) -- ++(4.330,-2.5) -- ++(0,-1)
+ -- ++(2.598,-1.5) -- ++(14.722,8.5);
+ \fi
+ \end{scope}
+}
+\node[above] at (0,2.5) {rows};
+\node[right] at (25.1,-18) {link};
+\node[below] at (14,-47) {two periods of the connecting path};
+\end{tikzpicture}
+\caption{Limiting centre paths. Consecutive rows are shifted
+fourteen pairs to the right. Only the right ends are connected.
+The limiting contacts between rows open for finite large $k$.}
+\label{fig}
+\end{figure}
+
+For integers $J,L\ge1$ take $J$ rows with right endpoints
+$P_j=jV$, $0\le j<J$. Relative to $P_j$ use the centres
+\[
+ (-2ic,0)\quad(0\le i\le L),\qquad
+ (-(2i+1)c,-s)\quad(0\le i<L),
+\]
+of types $A,B$ respectively. Attach to $P_j$ a link of forty
+steps, the first at $-\alpha$ and the remaining thirty-nine
+at the available directions nearest to $-\pi/2$ (break ties
+consistently). Its first new centre simply extends the row.
+Its last centre $Q_j$ has type $A$. Use Lemma~\ref{period}
+to join $Q_j$ to $Q_{j+1}$ for $0\le j<J-1$.
+See Figure~\ref{fig}.
+
+\begin{lemma}\label{separate}
+For all sufficiently large odd $k$, independently of $J,L$,
+all pairs of centres except the prescribed neighbours have
+distance greater than $\sec t$.
+\end{lemma}
+\begin{proof}
+Include the first link step in each row. Within a row
+nonconsecutive horizontal separations are at least $2c$.
+For rows at least two apart the vertical separation is
+at least $2y-s$. In adjacent rows, pairs of like type have
+vertical separation $y$. Unlike types have either vertical
+separation $y+s$ or separation $y-s$ with horizontal difference
+an odd multiple of $c$ plus $x$. In the latter case
+\[
+ (c-|x|)^2+(y-s)^2
+ \ \ge\ 1-2E+(1+10E)8E\ >\ (1+E)^2,
+\]
+using $c^2+s^2=1$ and $y-2s\ge8E$.
+
+We give details of the remaining separations in the limiting
+picture. All strict margins persist since the links and periods
+have fixed lengths. Relative to $P_j$, the extended row ends
+at $(D,-1/2)$ and the link continues vertically down to
+$(D,-39.5)$. The new points from height $-1.5$ downwards
+are separated from earlier rows by at least $28D$ horizontally,
+and from later ones by at least two vertically. In their own
+row only the top vertical step is incident to the extended
+end, and all other cross distances are at least $1.5$.
+Vertical links are spaced $28D$ apart. These comparisons
+are uniform: the horizontal increment between row ends stays
+above $23$, the vertical increment above one, and the row
+extends only to the left of its extended end.
+
+Each period lies in the horizontal interval between consecutive
+link bottoms. Its height relative to $P_j$ is at most $-38.5$.
+It stays far below rows of index at least $j$ and far to the
+right of earlier rows. Links outside its two endpoint lines are separated horizontally
+by at least $28D$, so only its two endpoint links need checking.
+The first step descends by $1/2$, the last ascends by $1/2$,
+and all vertices except the first and last neighbours of the
+endpoints have horizontal distance at least $2D$ from both
+endpoint lines. Thus the first and last neighbours are at
+vertical distance at least $1.5$ from the link vertices above
+the corresponding bottoms. Within the repeated periods any
+two consecutive steps advance horizontally by at least $2D$
+unless one is vertical. In the latter case their sum has
+length $\sqrt3$. Any three successive steps advance by at
+least $2D$, and the limiting horizontal advance is nonnegative
+at each step. For finite large $k$ these short comparisons
+persist, and blocks of three to five steps still advance by
+more than $1.5$, covering all longer intervals by concatenation.
+This proves all required clearances.
+\end{proof}
+
+\section{Counting cells and area}
+The preceding construction gives a tree. We can in fact
+join the rows into a single path at the same cost. Take
+$J=\lceil\sqrt n\rceil$, $L=\max(4000,\lceil n/(2J)\rceil)$,
+and extend every row on the left by one step to a centre
+of type $B$. Its position is $P_j+U$ with
+$U=(-(2L+1)c,-s)$. Keep the right links and connecting
+period only for the pairs $(0,1),(2,3),\ldots$ of complete
+row indices. For the pairs $(1,2),(3,4),\ldots$ join the
+left ends instead, as follows.
+
+The half-turn $z\mapsto (J-1)V+U-z$ takes the family of
+extended rows to itself, reversing the row indices and
+exchanging the types. Thus the whole-side condition is
+preserved. Take the half-turn images of the right connections
+of the corresponding reversed pairs. The proof of
+Lemma~\ref{separate} still applies on each side, since an extra
+half pair on the left does not change any row separation or
+bring it closer to the right connections of later rows.
+For clarity, the right-side construction with these rows
+is a subset of the one with $L+1$ pairs. The two sets of
+connections are disjoint with ample clearance: right connections
+lie within distance $70$ of some $P_j$, and left ones within
+$70$ of some $P_i+U$. All $P_j$ lie on the line through zero
+parallel to $V$, and its distance from the translated line
+is $|\det(V,U)|/|V|$.
+For large $k$ we have $c>0.8$, $y\ge1$ and $|V|<26$, giving
+\[
+       |\det(V,U)|/|V|\ge ((2L+1)0.8-26)/26> 141.
+\]
+The alternating connections give a path, with no other contacts.
+
+The rows alone supply at least $n$ cells. Every polygon lies
+within bounded distance of the parallelogram generated by
+$(-2Lc,0)$ and $(J-1)V$, since the link and period lengths
+are absolute constants. Its perimeter is $O(\sqrt n)$ and
+its area is
+\[
+       2Lc(J-1)y\le Dn+O(\sqrt n+nq_k)
+\]
+by Lemma~\ref{period} and the choice of $\alpha$. Enlarging
+by a fixed disk costs $O(\sqrt n)$. Truncating the path to
+$n$ cells proves the upper estimate for large odd $k$.
+
+Finally each bounded exceptional $k$ allows a path of alternating
+steps at angles $-t/2,t/2$ with the initial orientation chosen
+accordingly. Nonconsecutive centres are separated horizontally
+by at least $2\cos(t/2)>\sec t$ for $k\ge5$. Its hull lies
+in a rectangle of bounded width and length $O(n)$.
+Increasing the absolute constant for the finitely many small
+$k$ completes the proof of Theorem~\ref{main}.
+
+\medskip
+The accompanying file \texttt{Item21OddMinimum.lean} checks
+the period's parity and multiplicities, the modular obstruction,
+the degree estimate, and inequalities for rounding cap angles,
+separating rows and combining lower bounds. The Voronoi argument,
+trigonometric estimates, construction and limiting comparisons
+remain hand proofs.
+
+\begin{thebibliography}{9}
+\bibitem{E} P. Gaur, The leading term for minimum convex hulls
+of animals of even regular polygons, manuscript (2026), Paper 041.
+\bibitem{W} P. Gaur, Minimum convex hulls of regular polygon
+animals and finite disk packings, manuscript (2026), Paper 034.
+\bibitem{KK} Enumeration of generalized
+polyominoes, \href{https://arxiv.org/abs/math/0605144}{arXiv:math/0605144} (2006).
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\bibitem{O} N. Oler, An inequality in the geometry of numbers,
+\href{https://doi.org/10.1007/BF02559533}{Acta Math. \textbf{105}
+(1961), 19--48}.
+\end{thebibliography}
+\end{document}

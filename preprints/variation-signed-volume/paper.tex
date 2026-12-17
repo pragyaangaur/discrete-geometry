@@ -1,0 +1,312 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Variation of signed spatial volume]{Sharp total variation of the signed volume of initial spatial subarcs}
+\begin{abstract}
+For an absolutely continuous path in three dimensions
+starting at zero let $x$ be its position and let $y$
+be the accumulated integral of $x\times dx$. We prove
+that the total variation of $x\cdot y$ is at most
+$L^3/(3\sqrt3\pi)$, with equality for positive length
+only for the one-turn helix up to similarity and
+reparametrization. The terminal inequality follows directly
+from planar area. For variation we optimize the absolute
+terminal value over all continuations and compare two
+infinitesimal steps by reflection. An application bounds
+determinant sums built by successively adding a step
+at either end of a list.
+\end{abstract}
+\maketitle
+
+\section{An absolute integral with the signed constant}
+Let $x:[0,L]\to\R^3$ start at zero and be parametrized
+by arclength. Define
+\[
+       y(t)=\int_0^t x\times x'\,ds,\qquad H(t)=x(t)\cdot y(t).
+\]
+For a polygon with steps $v_i$, $H(L)$ is the sum
+of increasing step determinants since
+$y(L)=\sum_{i<j}v_i\times v_j$ and the three terms
+per triple have signs $+,-,+$. This signed functional
+agrees with sixfold hull volume on positively ordered
+convex arcs \cite{Arc}. It need not do so on arbitrary
+paths. We use it in connection with the spatial hull
+problems of \cite{K}.
+
+\begin{theorem}\label{main}
+For every such path of positive length
+\[
+       \operatorname{Var} H=\int_0^L |y\cdot x'|\,dt
+                      \le \frac{L^3}{3\sqrt3\pi}.
+\]
+Equality holds exactly for one-turn circular helices
+of pitch angle $\arcsin(1/\sqrt3)$ up to similarity,
+where reflections are allowed and the initial point is at the origin.
+\end{theorem}
+The formula for the derivative follows from
+$x\cdot(x\times x')=0$. Arclength reparametrization
+also gives the result for absolutely continuous
+traversals. The absolute value is taken after summing
+the preceding pair contributions for the current
+step. Taking absolute values of individual triple
+determinants is a different operation.
+
+\section{The terminal inequality}
+Write $B=1/(3\sqrt3\pi)$. For an initial point of
+zero and speed at most one we have $|H(L)|\le BL^3$.
+Indeed if $r=|x(L)|>0$, project perpendicular to $x(L)$.
+The planar projection $P$ is closed. Subtracting the
+mean and using Cauchy--Schwarz and periodic Wirtinger
+gives
+\[
+ |H(L)|=r\left|\int\det(P,P')\right|
+    \le\frac{r L}{2\pi}\int |P'|^2
+    \le\frac{r}{2\pi}(L^2-r^2)\le BL^3 .
+\]
+Equality forces $r=L/\sqrt3$, unit speed and constant
+axial velocity. In the plane equality forces a rotating
+first harmonic plus a constant, hence one circle
+traversed once at constant speed. These conditions
+give exactly the indicated helices, which attain
+equality.
+
+\section{Optimizing the remaining time}
+Consider the state $(x,y)$ with $h=x\cdot y$, and
+remaining time $t$. Put
+\[
+  V(t,x,y)=\sup\{|H_{\rm final}|:\ \text{paths of
+                          speed at most one for }t\}-|h| .
+\]
+Here continuation means $x'=u$, $y'=x\times u$ with
+$|u|\le1$. In local coordinates starting at zero let
+the continuation have displacement $z$ and area vector
+$w$. Then
+\[
+         H_{\rm final}=h+y\cdot z+x\cdot w+z\cdot w .
+\]
+Indeed the final area vector is $y+x\times z+w$.
+The pairs $(z,w)$ for duration $t$ are precisely
+$(t z_1,t^2 w_1)$ for a fixed compact set of attainable
+unit-time pairs. Compactness follows by uniform
+subsequence convergence of Lipschitz paths, since the
+area integral is continuous there by integration by
+parts and the uniform length bound. In particular the
+supremum is attained, and $V$ is locally Lipschitz by
+the displayed polynomial and the absolute values.
+Also $V(t,-x,y)=V(t,x,y)$ by negating the entire
+velocity of the continuation.
+
+Write $r=|x|$, $q=|y|$, $p=|x\times y|$, and for the
+continuation data let $a=|z|$, $b=|w|$, $c=|z\cdot w|$,
+$d=|z\times w|$. We claim
+\begin{equation}\label{value}
+ V(t,x,y)=\max_{z,w}\left\{
+       c+\sqrt{q^2a^2+r^2b^2+2|h|c+2p d}\right\}.
+\end{equation}
+In fact, reversing the order of the velocities gives
+$(z,-w)$ and negating them gives $(-z,w)$. Thus we
+may choose the sign of $z\cdot w$ to agree with $h$.
+At fixed signed inner product the maximum of
+$y\cdot z+x\cdot w$ over common proper rotations is
+the sum of the two largest singular values of
+$zy^t+wx^t$. To see this, diagonalize by two orthogonal
+frames and align the singular axes, adjusting the
+unused third axis for orientation. Both extremes have
+the same magnitude by the same freedom. The sum of
+squared singular values is $q^2a^2+r^2b^2+2h(z\cdot w)$
+by the Frobenius norm. Their product is $pd$ by the
+induced map on exterior squares. This proves
+\eqref{value}, since sign agreement simultaneously
+maximizes the constant term in absolute value and
+the magnitude of the linear part. When $h>0$ a
+maximizing pair in \eqref{value} can always be
+oriented to attain a positive terminal value.
+
+\section{Reflection of a decreasing step}
+Along a unit-speed trajectory with time variable $s$
+write $V_s=V(L-s,x(s),y(s))$. We show almost everywhere
+\begin{equation}\label{drift}
+                         V_s'\le-|H'(s)|.
+\end{equation}
+Take a common differentiability point with $s<L$,
+write $u=x'(s)$ and $v=y\cdot u$. A segment of duration
+$\delta$ at this velocity has new state
+\[
+                  x_u=x+\delta u,\qquad
+                  y_u=y+\delta x\times u ,
+       \qquad x_u\cdot y_u=h+\delta v .
+\]
+It differs from the actual next state by $o(\delta)$.
+The continuation principle gives
+\[
+ V_s\ge |h+\delta v|-|h|+V(L-s-\delta,x_u,y_u).
+\]
+This proves \eqref{drift} when $h=0$ or $hv\ge0$.
+
+In the remaining case negate $x,u$ if needed to
+have $h>0$, $v<0$, using the symmetry of $V$.
+Reflect the velocity,
+\[
+                   u_*=u-2v y/q^2 .
+\]
+It has the same norm and the new scalar is $h-\delta v$.
+Use subscripts $*,u$ for the two next states.
+Then
+\begin{align*}
+ q_*^2-q_u^2&=O(\delta^2),&
+ r_*^2-r_u^2&=-4\delta hv/q^2,\\
+ p_*^2-p_u^2&=O(\delta^2),&
+ h_*-h_u&=-2\delta v .
+\end{align*}
+The first follows from $y\cdot(x\times y)=0$ and
+the third by cancellation in $p^2=r^2q^2-h^2$.
+In fact $p_*-p_u=O(\delta^2)$. This is immediate
+when $p>0$. If $p=0$, $x$ is parallel to $y$, so
+$y_*=y_u$ and the cross products $x_*\times y_*$
+and $x_u\times y_u$ differ only to second order.
+
+For the same continuation data in \eqref{value}, the
+radicand at the reflected state minus that at the
+ordinary state is therefore
+\begin{equation}\label{increase}
+          -4\delta v(h b^2/q^2+c)+O(\delta^2).
+\end{equation}
+All remainders are uniform in the continuation data
+at this fixed state. Choose maximizing data for the
+ordinary next state. Their radicands are bounded away
+from zero as $\delta\to0$: otherwise compactness gives
+a maximizing pair at the present state with $a=b=0$
+since $h>0$ implies $r,q>0$. A straight continuation
+already gives positive value $q(L-s)$. Taking square
+roots now gives
+\[
+        V(L-s-\delta,x_*,y_*)\ge
+                        V(L-s-\delta,x_u,y_u)-O(\delta^2).
+\]
+Apply the continuation principle using $u_*$ instead
+of $u$. This proves \eqref{drift}. Moreover it gives
+strict inequality whenever all maximizing data at the
+present state have $b>0$, by compactness, bounded
+radicands and the strictly positive linear coefficient
+in \eqref{increase}.
+
+\section{Equality}
+Integrating \eqref{drift} proves Theorem~\ref{main}'s
+inequality since $V_0=BL^3$ by the terminal bound and
+$V_L=0$. If equality holds, then
+\[
+              V_s=BL^3-\int_0^s |H'|
+\]
+everywhere. Suppose $|H|$ decreases somewhere. The
+set of differentiability points considered above with
+$H H'<0$ and equality in \eqref{drift} then has positive
+measure by absolute continuity. Let $s_0<L$ be its
+essential infimum. We have $\int_0^{s_0}|H'|=|H(s_0)|$
+since the derivative vanishes almost everywhere on
+the zero set. Choose points of that set of decrease
+tending to $s_0$. At each there must be maximizing
+continuation data with $w=0$ by the strict conclusion
+after \eqref{increase}. Passing to the limit gives
+such data at $s_0$. By the definition of $V$ and the
+rotation calculation we can continue the original
+prefix to attain terminal magnitude $BL^3$ with the
+remaining part having area vector zero about its start.
+But the terminal equality case is a helix. On every
+positive length terminal part its area vector has a
+nonzero axial component: up to orientation it is
+$R^2(\theta-\sin\theta)$ for circle radius $R>0$ and
+angular duration $\theta>0$. This is impossible.
+Consequently $|H|$ is nondecreasing, and equality
+reduces to terminal equality. Conversely the terminal
+extremizers necessarily attain the variation bound.
+
+\section{Three positions for a sign}
+For a list $v_1,\ldots,v_n$ with positive lengths $l_i$
+and sum of lengths $L$, write $D_{ijk}=\det(v_i,v_j,v_k)$.
+The theorem implies
+\[
+      \left|\sum_{i<j<k}\epsilon_k D_{ijk}\right|
+                             \le BL^3,\qquad |\epsilon_k|\le1 .
+\]
+Indeed $H'$ is constant on each step and its integral
+there is precisely the sum with that last index.
+Reversing the list handles signs $\epsilon_i$.
+There is a different and sharper finite argument for
+the middle index. Write $C(l)$ for the maximum absolute
+unsigned-coefficient sum $|\sum_{i<j<k}D_{ijk}|$ over
+directions with those lengths, determined in \cite{Arc}.
+
+\begin{theorem}\label{middle}
+For any $|\epsilon_j|\le1$ we have
+\[
+           \left|\sum_{i<j<k}\epsilon_j D_{ijk}\right|
+                           \le C(l).
+\]
+\end{theorem}
+\begin{proof}
+Let $D=\sum v_i$ and $x_j=\sum_{i\le j}v_i$.
+The sum equals $\sum_j\epsilon_j D\cdot(x_{j-1}\times v_j)$
+by grouping at $j$. If $D=0$ it vanishes. Otherwise
+project the vertices onto $D^\perp$ to get a closed
+polygon $P_0=P_n=0$. We can realize the same radial
+distances $|P_j|$ and projected step lengths with
+every $\det(P_{j-1},P_j)$ nonnegative in an oriented
+basis. Indeed having placed one vertex, the triangle
+with the origin and the next vertex is determined
+up to reflection, and when the previous radius is zero
+one can choose any ray. The final radius is still zero.
+Restore the original axial increments. The new list
+has the original lengths and displacement, and its
+signed sum equals $|D|\sum_j|\det(P_{j-1},P_j)|$,
+which bounds the desired magnitude.
+\end{proof}
+
+Here is the application to an ordered list generated
+by starting with one step and adding one step at a
+time at either end. For each triple in final list order
+give its determinant sign $+1$ if its last inserted
+member entered on the right and $-1$ otherwise. The
+sum with these signs is bounded in magnitude by $BL^3$.
+Indeed in insertion order $i<j<k$ let $\sigma_j,\sigma_k$
+be the two insertion sides, with right positive.
+Reordering the triple contributes $\sigma_j$ from
+inserting $j$ and no sign from inserting $k$, since
+moving the last member to the front crosses two
+members. Thus the desired coefficient in insertion
+order is $\sigma_j\sigma_k$. Reorient every
+inserted vector $v_i$ by $\sigma_i$, with arbitrary
+$\sigma_1\in\{-1,1\}$. The coefficient relative to
+these new vectors becomes $\sigma_i$, since
+$\sigma_i^2=\sigma_j^2=\sigma_k^2=1$. The first-index
+inequality above applies. The distinction between
+the insertion rule and a middle-index sign is essential.
+
+These bounds do not control arbitrary patterns of
+triple signs. The file \texttt{Item20Swept.lean}
+checks scalar Gram identities, reflection, comparison
+and the terminal cubic estimate. The continuation
+argument, equality classification and polygonal
+applications are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and
+the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

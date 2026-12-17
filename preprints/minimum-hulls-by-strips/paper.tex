@@ -1,0 +1,327 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Exact minimum hulls by strips]{A subexponential algorithm for minimum convex hulls of regular polygon animals}
+\begin{abstract}
+For every fixed $k\ge5$ the minimum convex hull area of
+$n$ regular $k$-gons connected along whole sides can be
+computed in $\exp(O_k(\sqrt n\log(n+1)))$ bit operations.
+Within the same bound a directed acyclic graph represents
+all minimizers, with a unique path per normalized placement.
+The method also works for paths with no other contacts.
+A strip meets only $O(\sqrt n)$ centres in a suitable
+direction, even for very elongated hulls. Two hull edges
+across a cut suffice to certify the area locally. For
+fixed $k$ we also count all normalized placements at each
+possible area up to any fixed linear bound.
+\end{abstract}
+\maketitle
+
+\section{Problem and answer}
+Fix a regular $k$-gon $K$ of apothem $1/2$ with an east
+side normal. An animal consists of $n$ congruent cells
+with disjoint interiors and connected graph of shared
+whole sides. The minimum problem of the monograph
+\cite[II.10 and II.11(6)]{K} asks for the least area
+of the convex hull of their union and for the minimizers.
+A strict path requires a path of shared whole sides with
+nonconsecutive cells disjoint even at the boundary.
+
+Normalize by requiring a cell $K$ centred at zero.
+Count distinct sets of placed polygons, with no ordering
+of the cells. Each congruence class has a representative
+and at most $2kn$ such normalized placements, by choosing
+a cell and a symmetry. We make no division by this bound.
+The output may be taken modulo congruence by retaining
+the lexicographically first normalization upon expansion.
+
+\begin{theorem}\label{main}
+For each fixed $k\ge5$, either minimum and an acyclic
+graph representing all normalized minimizers can be
+computed in time and space
+\[
+                    \exp(O_k(\sqrt n\log(n+1))).
+\]
+Each source to sink path gives one normalized placement,
+without duplication, and records the cell choices.
+The bounds are in bit operations with algebraic output.
+More generally for each fixed $C>0$ rational, the
+normalized counts at every hull area at most $Cn$
+are obtainable within this bound.
+\end{theorem}
+The algorithm is for arbitrary finite sizes, including
+small odd polygons. Its dependence on the fixed polygon
+can be large. It gives neither a formula for the value
+nor a structural classification by congruence classes.
+The method does not require an asymptotic packing result.
+
+\section{Finite coordinates and a strip estimate}
+Across a whole side the next cell is the negative of
+the preceding centred shape, translated a unit along
+the side normal. Use one type if the two shapes agree.
+Every centre is reached by at most $n-1$ steps at angles
+in $(\pi/k)\mathbb Z$. List all sums using nonnegative
+multiplicities with sum at most $n-1$ in the $2k$
+directions, removing repeated positions. There are at most
+$\binom{n-1+2k}{2k}$ sums before removal. Attach each
+possible type, obtaining a polynomial list of candidates.
+For each, list its corners. This is a superset, and
+connectivity and actual shared sides will be tested.
+
+All calculations are exact in a fixed real number field,
+for instance the real subfield of the $4k$-th cyclotomic
+field. The step components and corner offsets belong to
+it by the trigonometric formulas. In a fixed rational
+basis their denominators divide a fixed integer, with
+numerators $O_k(n)$ for placed coordinates. Equality,
+orientation, overlap, contact and side coincidence are
+polynomial-time tests. For instance one may use the edge
+normals of both polygons for separation, distinguishing
+weak and strict separation. Signs of nonzero bounded-degree
+expressions with polynomially bounded integral coefficients
+and denominators take polynomial time by root isolation,
+or by clearing denominators and bounding the other
+conjugates in the field norm to bound the required precision.
+
+For minimization we may restrict to area $V\le4n$.
+For even $k$ use a horizontal chain. For odd $k$ use
+successive directions $0,\pi/k,0,\pi/k,\ldots$.
+They are available on alternating types. Along the
+mean direction the step projection is $\cos(\pi/(2k))$
+so nonconsecutive centres are farther apart than two
+circumradii. The transverse range of centres is at most
+$\sin(\pi/(2k))$. Since $\sec(\pi/k)<1.24$, the containing
+rectangle has area at most $(n-1+1.24)(0.31+1.24)<4n$.
+
+Choose the coordinate of greater hull width as horizontal,
+resolving equality in favour of the original horizontal.
+Run both choices and test this rule at the end by
+tracking the four original coordinate extrema. Apply a
+shear $(x,y)\mapsto(x+\delta y,y)$, $0<\delta<1/4$,
+so distinct candidate corner points have distinct new
+abscissas. Only polynomially many values are forbidden,
+so a rational with polynomial denominator suffices.
+Use a fixed choice per axis. Area is unchanged.
+Write $W$ for the resulting horizontal width. The vertical
+width is at most $2W$ since the new width is at least
+three quarters of the original larger width.
+
+\begin{lemma}
+In these coordinates any vertical strip of width four
+contains $O(\sqrt n)$ centres when $V\le4n$.
+The constant may depend on $C$ if $V\le Cn$ instead.
+\end{lemma}
+\begin{proof}
+Join the extreme corner points from left to right.
+The line through them has slope of magnitude at most
+two. Each site has vertical deviation at most $2V/W$
+from this line by the area of the triangle with these
+extremes. The vertical range $H$ of sites in a strip
+therefore satisfies
+\[
+                H\le\min(2W,8+4V/W)\le 24\sqrt n
+\]
+for $V\le4n$, splitting at $W=\sqrt n$. For general $C$
+replace $24$ by $8+4C$ increased to at least two.
+Disjoint open disks of radius $1/2$ about the original
+centres become disjoint ellipses of area $\pi/4$,
+lying in a rectangle of width six and height $H+1$.
+This proves the bound with explicit constants.
+\end{proof}
+
+Partition by vertical lines spaced four apart, with a
+fixed rational offset avoiding all candidate centres
+and corners, chosen as for the shear. There are $O_k(n)$
+relevant strips, with empty strips added at both ends.
+All pair interactions, including forbidden contacts,
+involve only the same or consecutive strips since the
+horizontal amplification is below two and the unsheared
+interaction distance is at most $1.24$. All corners
+in a strip come from centres there or in either neighbour.
+
+\section{A hull certificate}
+Guess the leftmost and rightmost corner points $L,R$
+of the placement, checking them against the actual
+corners as they are read. Use distinct corner points,
+even when several cells share a point. A cut strictly
+between $L,R$ carries two ordered edges, one on each
+of the upper and lower chains. Each edge consists of
+two candidate corner points in increasing abscissa order
+straddling the cut. Other cuts have empty records.
+These choices have polynomial cardinality, independent
+of the number of strips spanned by an edge.
+
+\begin{lemma}\label{local}
+Given the actual corners in one strip and the two
+boundary records, the hull chains there can be checked
+locally. Over a full placement precisely one sequence
+of records passes all checks.
+\end{lemma}
+\begin{proof}
+For each chain separately take the corners of the strip
+and the endpoints of its two recorded edges when
+present. Compute the corresponding upper or lower
+convex chain on this set, retaining only strict turns.
+For zero or one point allow the empty edge list.
+Test that its crossing edges at the two cuts agree
+exactly with the supplied records, including empty
+records. Require every supplied endpoint located in
+this strip to be an actual corner here. With no points outside the strip on a given
+side there is no crossing on that side.
+
+The true hull passes. A strict hull vertex of a finite
+set remains extreme in a subset containing it. Every
+edge of the true chain meeting the open strip has both
+endpoints in the test set. Its supporting line is still
+supporting, with the same extreme endpoints, so these
+edges are recovered.
+
+Conversely glue the computed chains inside the strips.
+The crossing edges agree, so each bend is at an actual
+corner in its own strip. This uses the explicit endpoint membership test. An edge
+crossing several cuts continues unchanged until its
+endpoint strip, since a local convex chain containing
+that edge cannot turn within it. The extreme corners
+were also checked. Hence the glued chains join $L$ to
+$R$, have only actual corner vertices, and their slopes
+are strictly decreasing above and strictly increasing
+below at turns. They enclose all actual corners by the
+local tests. The upper chain is concave and the lower
+one convex, so the region between them is convex.
+It lies inside the hull by its actual vertices and
+contains the hull by convexity. This proves uniqueness,
+as strict turns suppress any choice along collinear runs.
+\end{proof}
+
+For each computed lower edge $AB$ charge $\det(A,B)$
+in the strip containing $A$, and for an upper edge charge
+its negative by the same rule. Only charge edges of
+the chain meeting the open strip. The sum is twice the
+area by the oriented polygon formula. Long crossing
+edges are charged exactly once. Equivalently integrate
+the upper minus lower piecewise linear functions, where
+the endpoint products telescope. No intersection
+coordinates at cuts need be accumulated.
+
+\section{The sweep}
+In each strip choose a subset of the candidate cells
+up to the cap in the strip lemma. Test pair compatibility
+within this subset and against the preceding one.
+Record the number of chosen cells so far, the required
+root cell flag and the original extrema. For whole-side
+connectivity keep the partition of the most recent
+subset by connected components in the prefix. When
+adding a subset, join its vertices according to all new
+whole-side edges and restrict the resulting partition
+to it. A component lost in the restriction has no possible
+future neighbour. Count such completed components,
+rejecting if more than one is completed, and require
+exactly one after the last empty strip. This proves
+connectivity by induction on the strips.
+
+For a strict path additionally reject any touching pair
+without a common whole side and track degrees in the
+prefix at the retained sites, rejecting degrees above
+two. Require exactly two vertices of final degree one
+for $n>1$, counting when vertices are forgotten.
+With connectivity this excludes cycles and is sufficient.
+For $n=1$ no degree-one vertex is required.
+
+Keep the last two subsets so that on reading the next
+one we can perform the hull test for the middle strip.
+The needed left cut record is in the state and the
+right one is chosen at this step. Pad by empty strips to
+flush the tests and connectivity. Require exactly $n$
+cells, the prescribed normalization, correct axis choice
+and extrema, with $L,R$ both attained and no corner
+outside their abscissas. The state also stores the guesses
+that persist across strips. All operations within a
+transition are deterministic once the new cell set and
+the next cut record have been specified.
+
+This gives a layered directed acyclic graph with edge
+weights the local charges. Retain distinct choices as
+distinct edges, subdividing if necessary. By the tests,
+the accepting paths represent exactly the feasible
+normalized placements within the strip cap. No placement
+under the area bound is lost. By Lemma~\ref{local} and
+the deterministic axis choice each placement occurs once.
+In particular the component partition introduces no
+choices of spanning trees.
+
+Discard states from which no accepting sink is reachable.
+Append a single sink with zero final weights and compute
+suffix distances backwards, taking the minimum over
+all next edges of weight plus next distance. Retain all
+edges attaining the minimum at their tail. Every path
+from the source to the sink in this subgraph is optimal
+by telescoping, and every optimal path remains since
+the nonnegative differences from the minima must sum
+to zero. This also gives the number of normalized
+minimizers by ordinary path counting. A finite search
+tree for expansion can share its identical suffixes
+through the graph.
+
+\section{Complexity and the area distribution}
+Each subset has $O_C(\sqrt n)$ entries from a list of
+polynomial size for fixed $k$. Its partitions and degree
+records have at most $(O_C(\sqrt n)+1)^{O_C(\sqrt n)}$
+possibilities. All other records have polynomial
+cardinality. Even testing all pairs of consecutive
+states gives the bound of Theorem~\ref{main}. There are
+polynomially many strips and a transition is testable
+in polynomial time.
+
+For the distribution retain all feasible transitions
+before minimization. In a fixed basis of the coordinate
+field each charge is a sum of determinants of candidate
+corners. The denominators divide a fixed integer by
+the multiplication table of the basis, and numerators
+are polynomially bounded because there are polynomially
+many terms of polynomial size, even in a partial path.
+Hence the number of distinct partial charge sums is
+polynomial in $n$ for fixed $k$. Store a count for
+each sum at each state and propagate by addition of the
+edge charge. Counts have polynomial bit size since each
+path has polynomial length with at most exponentially
+many choices at each layer. Filter at the final sink by
+twice the requested bound, dividing the charges by two.
+This also justifies the bit bound for suffix distances.
+It proves Theorem~\ref{main}.
+
+\section{Verification scope}
+The accompanying \texttt{check.py} tests the two local
+chains on integer point sets against a direct convex
+hull computation. It tries all crossing records separately
+on each chain for $3^6$ assignments of ordinates to six
+abscissas and for 200 seeded twelve-point sets. It also
+replays the true records on 100 larger sets of 200 points
+and rejects an invented endpoint. These tests concern
+the hull certificate only. The file \texttt{Item21Strips.lean}
+checks the strip inequalities, shear and area identities,
+and the graph argument for attainment and preservation
+of all optimal paths given the distance recurrence.
+The geometric reduction and complexity proof are written
+arguments. The full animal algorithm is specified here
+but is not implemented by the test program.
+
+\begin{thebibliography}{9}
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

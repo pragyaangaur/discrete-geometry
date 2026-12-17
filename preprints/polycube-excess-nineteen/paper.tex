@@ -1,0 +1,197 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{24pt}
+\begin{document}
+\title[Excess nineteen]{The missing polycube volumes of excess nineteen and the three-dimensional spectrum}
+\newcommand{\Z}{\mathbb Z}
+\begin{abstract}
+We determine when $n$ face-connected unit cubes can have convex hull volume $n+19/6$. For $n\ge12$ the exceptional sizes lie in a single residue class modulo twelve and admit a test involving primality and the number of prime factors of a shifted integer. The first four exceptions are $69,81,117,141$. We prove a stronger classification by bounding box dimensions using an integer enumeration and 130 connected witnesses. Combining this result with earlier work gives a decision procedure for the full volume spectrum at each $n\ge12$.
+\end{abstract}
+\maketitle
+\section{The exceptional sizes}
+
+A polycube is a union $P=C+[0,1]^3$ for a finite set $C\subset\Z^3$ connected by unit coordinate steps. Let $n=|C|$ and put
+\[
+ V=6\vol(\conv P),\qquad m=V-6n.
+\]
+We say $m$ occurs at $n$ if such a polycube exists. ~\cite[II.6, Conjecture 3]{source} asks in particular whether nineteen occurs at every $n\ge12$. The first counterexample in \cite{runs} came from searching through possible layer sequences at 69 cells. We give the complete exceptional set. Write $\Omega(k)$ for the number of prime factors of $k$ with multiplicity.
+
+\begin{theorem}\label{main}
+For $n\ge12$, excess nineteen is absent if and only if all of the following hold:
+\begin{align*}
+ n&\equiv9\pmod{12},\\
+ n&\not\equiv3\pmod 9,\qquad n\not\equiv3\pmod 5,\\
+ (n+5)/2&\text{ is prime},\qquad \Omega(n+4)\le2.
+\end{align*}
+\end{theorem}
+
+For example at $141$ the two integers to test are $73$ and $145=5\cdot29$. The congruences hold, so this size is excluded. At $153$ the corresponding integers $79$ and $157$ are both prime and the congruence modulo five fails. A box of dimensions $2,5,16$ with seven sites removed realizes the required volume.
+
+The exceptions have natural density zero since each is of the form $2p-5$ with $p$ prime. Whether the test gives infinitely many exceptions is a different arithmetic question. For instance, simultaneous primality of $90t+37$ and $180t+73$ suffices at $n=180t+69$ for every integer $t\ge0$. We require no conjecture about primes.
+
+\section{Classification by dimensions}
+
+Write $2\le a\le b\le c$ for the dimensions of the bounding box in cells and $r=abc-n$ for the number of missing sites. A dimension one is impossible since planar lattice polygon areas are half-integral and nineteen is not divisible by three.
+
+\begin{theorem}\label{rows}
+An excess-nineteen polycube with these dimensions and $n$ cells exists precisely when $c\ge3$ and one of the following rows applies.
+\[
+\begin{array}{cl}
+\toprule
+ r&\text{condition}\\
+\midrule
+4 & b\ge3\\
+5 & a\le3\\
+6 & (a,b)\in\{(2,2),(2,3),(2,4),(3,3)\}\\
+7 & (a,b)\in\{(2,3),(2,5),(3,3)\}
+      \text{ or } (a,b,c)\in\{(2,2,5),(2,4,5)\}\\
+8 & (a,b)=(2,3)\\
+9 & (a,b)=(2,4)\text{ or }(a,b,c)\in\{(2,3,3),(2,3,4)\}\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{main}]
+First consider even $n$. If $n\equiv2\pmod4$, take $r=6$ and $(a,b)=(2,2)$. Otherwise write $n+4=4q$ with $q\ge4$. If $3\mid q$ and $q\ge9$, the factors $2,6,q/3$ give row four after sorting. For $q=6$ we have $n=20$ and row seven with $(3,3,3)$. If $q\equiv1\pmod3$ then $6\mid n+6$, and if $q\equiv2\pmod3$ then $6\mid n+8$. The corresponding row with $(a,b)=(2,3)$ applies.
+
+If $n\equiv3\pmod4$ use row five with $(a,b)=(2,2)$. For $n\equiv1\pmod4$, the residues one and two modulo three give respectively $6\mid n+5$ and $6\mid n+7$, again with $(a,b)=(2,3)$. Only $n\equiv9\pmod{12}$ remains.
+
+In this last class $n\ge21$. In row four the product is odd, so the condition is precisely $\Omega(n+4)\ge3$. In row five $n+5$ is even and not divisible by three, so the test is compositeness of $(n+5)/2$. Row six requires $9\mid n+6$, since the product is odd. In row seven $n+7$ is not divisible by three. Here $10\mid n+7$ suffices and is necessary. Indeed the exceptional product $20$ is too small, $40$ is listed separately, and every larger multiple of ten has the required ordered factors. Row eight is impossible by parity. Row nine fails since $n+9\equiv2\pmod4$ and the exceptional products are at most twenty-four. Negating these four possible tests gives the assertion.
+\end{proof}
+
+\section{Reduction to boxes of side seven}
+
+We recall the argument of \cite{compression,templates} to specify the scope of the computation. Put $Q=\conv C$ and $F=Q\cap\Z^3$. Filling $k$ missing sites leaves $V$ fixed and gives residual excess $M=19-6k\ge0$, since the expanded hull contains all the corresponding cubes. Call a layer full if every site in the corresponding plane of the bounding box is present.
+
+In any direction at most $\lfloor M/3\rfloor=6-2k$ layers of $F$ are incomplete by the layer bound of \cite{compression}. The full layers occur consecutively by convexity. In a direction of length at least eight, group the first $2k+2$ full layers into consecutive pairs. Some pair remains full in $C$. Identify the two layers, translating the part beyond them by one step. Connectivity is preserved since each edge maps to an edge or a point. The site hull loses a prism between the two full sections. The sections on both sides glue convexly because the joining rectangle contains both projections. Adding the transverse square expands the prism base to area $ab$ for a vertical operation, while the last vertical segment adds equal volumes before and after shortening. Thus both $V$ and $6n$ decrease by $6ab$, and $r$ is unchanged.
+
+Conversely a direction of length seven has at least one full layer even after removing the $k$ sites. Duplicating this layer preserves connectivity, excess and $r$. The same argument still applies to every other direction. It follows that the dimensions can be truncated independently at seven and subsequently restored. All tests of Theorem~\ref{rows} are unchanged by this truncation.
+
+\section{The upper list}
+
+We work in a shortened box and fill its hull. For the horizontal layer at height $i$ let $T_i$ be the convex hull of the planar sites and set
+\[
+ K_i=T_i+[0,1]^2,\quad A_i=2|K_i|,\quad d_i=A_i-2|T_i\cap\Z^2|.
+\]
+Here bars on planar bodies denote area. Write $D=\sum_i d_i$ and let $J$ count pairs of a layer and a transverse bounding side missed by it. We use two estimates:
+\begin{align}
+ 3D+3J&\le M,\label{global}\\
+ \sum_i(3d_i+l_i+t_i+\mathbf1_{\max(l_i,t_i)>0})&\le M.\label{local}
+\end{align}
+In~\eqref{local}, $U_i=\conv(K_i\cup K_{i+1})$ is the interface polygon, $l_i=2|U_{i-1}|-A_i$ and $t_i=2|U_i|-A_i$. At either exterior interface take the end polygon itself.
+
+For~\eqref{global} the square addition formula bounds the area gain in a slab below by the sum of its four coordinate support gains. Each support dominates the concave envelope of the layer values held constant across unit intervals. On sloping edges the fractional part of this envelope integrates to half the horizontal length since the endpoints are integral. On the maximum plateau each deficient interval costs at least one. This gives~\eqref{global} after normalization, as proved in \cite{compression}. For~\eqref{local}, integrate the Minkowski interpolation between the two interfaces. Twice their mixed area is at least $A_i$ and exceeds it by at least one when either polygon strictly enlarges $K_i$, by the integral edge support formula \cite{templates}.
+
+\subsection{Cuts specific to nineteen}
+Some neighbours have distinct polygons, for otherwise $M=3D$. Such a change costs at least two in~\eqref{local} beyond the defects. Thus $D\le5$. Also the two area gains at a join sum to at least $|A_{i+1}-A_i|$. In the presence of a full layer this gives
+\begin{equation}\label{full}
+ 2ab-A_i+3d_i\le19.
+\end{equation}
+In particular at most nine sites are missing from any layer since the left side equals twice the number missing plus $2d_i$.
+
+At height seven a full layer is mandatory. At height six there is a useful alternative. If no layer is full, every layer contributes at least one to $D+J$, since defect zero means the sites fill their own rectangle by \cite{compression}. By~\eqref{global} each then contributes exactly one. In particular each touches at least three bounding sides. When generating masks for $b=6$ we may consequently require either~\eqref{full} or a contribution at most one. For a partial stack without a full layer, let $s$ be its accumulated charge in~\eqref{local}, omitting the indicator of the last layer. If $s+2ab-A_i>19$ at the current layer $i$, no later layer can be full by the variation bound. At height seven the branch ends. At height six we require every layer so far to touch at least three sides.
+
+\subsection{Integer enumeration}
+Generate masks by assigning to each row the empty set or an interval, as required by saturation. Reject empty layers. For $b=7$ stop as soon as the rows processed lack more than nine sites. Use the defect and area cuts above. For each pair sharing a site in projection, precompute the two interface gains. Such overlap is necessary since some path in the connected set crosses each interface. Append masks, charging each defect on entry and each pair of gains at its join. Count the indicator once per layer when the two neighbouring interfaces become known. A positive incoming gain also forces that indicator in the pruning test. Reject charges above nineteen. At the last layer require all bounding sides to have been touched, and a full layer for height seven. Reversal permits the first mask index to be at most the last.
+
+For each surviving stack use the hull of the layer vertices. Successive addition of coordinate segments gives
+\[
+ V=6\vol Q+6\sum_{i<j}|\pi_{ij}Q|+6\sum_i w_i(Q)+6
+\]
+for projections $\pi_{ij}$ and spans $w_i$. The program sums pyramids over distinct supporting planes determined by noncollinear triples. For a face in $u\cdot x=d$ and fixed site $p$, multiply its doubled projected area by $|d-u\cdot p|/|u_j|$ after dropping a coordinate $j$ with $u_j\ne0$. The projection factor cancels the normal length in the pyramid height. All calculations use integer determinants and exact divisions.
+
+\[
+\begin{array}{crr}
+\toprule
+ c&\text{boxes}&\text{terminal tests}\\
+\midrule
+2&1&79\\
+3&3&19\,997\\
+4&6&134\,364\\
+5&10&523\,446\\
+6&15&916\,438\\
+7&21&2\,259\,646\\
+\midrule
+ &56&3\,853\,970\\
+\bottomrule
+\end{array}
+\]
+For $N$ sites retain the rows $(M,a,b,c,abc-N)$ with $M=V-6N$ in $\{1,7,13,19\}$. Only thirteen and nineteen occur. Adding $(19-M)/6$ to the final entry recovers $r$. The 142 rows give 131 distinct tuples $(a,b,c,r)$. The tuple $(2,2,2,5)$ would require three sites spanning three directions, impossible for a tree of two unit edges. The remaining 130 tuples agree exactly with the bounded table of Theorem~\ref{rows}.
+
+\section{Realizations}
+
+For each of the 130 tuples the file \texttt{witnesses.txt} gives $19,a,b,c,r$ followed by $c$ layer masks. Bit $x+ay$ of a mask indicates site $(x,y)$ in that layer, starting at bit zero. The Python checker from \cite{templates} verifies the size and dimensions, explores the unit-step graph, checks the required full layers and computes $V$ by a separate integer implementation of the same volume formula.
+
+For example the masks $16,52,63$ in a $2\times3\times3$ box give row eight. The bottom site is $(0,2)$, the middle sites are $(0,1),(0,2),(1,2)$, and the top is full. At height one the site hull section also contains the midpoint $(1/2,1)$ from the bottom and top. The resulting trapezoid has area $3/4$. The lower pyramid contributes $3/2$ to $6\vol Q$. The upper interpolant contributes $2(3/4+2+3/2)$ since the mixed area with the top rectangle is $3/2$. Thus $6\vol Q=10$. The doubled projection areas are $4,3,4$ and the spans sum to five, giving $V=79$ at ten cells. Duplicating the top layer gives the entire row.
+
+The upper list, the checked realizations and the independent extension of dimensions prove Theorem~\ref{rows}.
+
+\section{The full spectrum}
+
+Write $T(k)$ for $\Omega(k)\ge3$ and $B(k)$ for compositeness of the integer $k$. For $n-1=3q+s$, $0\le s<3$, the maximum excess of the monograph is
+\[
+ M(n)=(q+3)^{3-s}(q+4)^s-3(n-1)-21-6n.
+\]
+\begin{corollary}
+For $n\ge12$ the following table determines every attainable excess between zero and $M(n)$.
+\[
+\begin{array}{cl}
+\toprule
+m&\text{occurrence condition}\\
+\midrule
+0,6,9,12,15,18 &\text{always}\\
+1,2,4,7 &\text{never}\\
+3&B(n+1)\\
+5&T(n+1)\\
+8&n\equiv1\pmod4\\
+10&T(n+2)\\
+11&T(n+2)\text{ or }n\equiv2\pmod6\\
+&\quad\text{or }(n\text{ odd and }B((n+3)/2))\\
+13&4\mid n\text{ or }n\equiv1\pmod6\\
+14&\text{Theorem 1 of \cite{compression}}\\
+16,17&\text{Theorem 1 of \cite{templates}}\\
+19&\text{at least one test of Theorem~\ref{main} fails}\\
+20\text{ through }M(n)&\text{always}\\
+\bottomrule
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+\cite[II.6, pp.~64--65]{source} supplies the first five rows, using planar polyominoes for the positive multiples of three from six through eighteen. The next three rows combine his constructions with the necessity proofs of \cite{small,thirteen}. The remaining small values are given by the indicated results. The interval starting at twenty is proved in \cite{above}.
+\end{proof}
+
+In the range $12\le n\le143$ the exclusions beyond the possible exceptions listed in Conjecture~3 are therefore exactly
+\[
+ (119,16),\quad(82,17),(118,17),\quad
+ (69,19),(81,19),(117,19),(141,19).
+\]
+Here each pair is $(n,m)$. Since the first corollary covers every $n\ge12$, the original question for fourteen through 143 cells requires no separate interpolation between small and large sizes.
+
+\section{Verification}
+Run \texttt{python3 check.py} to rebuild the C++17 search and compare the upper list with \texttt{expected.txt}, the witnesses and the arithmetic rule. The option \texttt{--tables-only} skips regeneration of the upper list. The checker compares Theorem~\ref{main} with the factorization test through ten thousand cells. The program \texttt{spectrum.py} takes a cell count and reports the maximum and all missing excesses. It implements the corollary and inherits the proof obligations of its cited results.
+
+For a second search at $81,117,141$ cells, \texttt{runs.txt} records the output of the run enumeration of \cite{runs}, in that order. The two searches use different reductions and share volume arithmetic. Neither substitutes for independent review. The Lean theorem \texttt{DiscreteGeometry.Nineteen.spectrum} proves that the dimension table has exactly the four stated exclusions for nineteen from twelve through 143, using actual factor witnesses in the other cases. Lean also checks invariance under truncation. The reduction from polycubes to the table and the two computer searches remain outside Lean.
+
+\begin{thebibliography}{9}
+\bibitem{above} P. Gaur, \emph{Every normalized convex hull excess above nineteen occurs up to the maximum for polycubes}, accompanying manuscript, 2026.
+\bibitem{small} P. Gaur, \emph{Polycubes of normalized convex hull excess ten and eleven}, accompanying manuscript, 2026.
+\bibitem{thirteen} P. Gaur, \emph{The two residue classes for polycubes of convex hull excess thirteen}, accompanying manuscript, 2026.
+\bibitem{runs} P. Gaur, \emph{Missing convex hull volumes for polycubes of small excess}, accompanying manuscript, 2026.
+\bibitem{compression} P. Gaur, \emph{Compression of lattice layers and the polycubes of convex hull excess fourteen}, accompanying manuscript, 2026.
+\bibitem{templates} P. Gaur, \emph{Finite templates for polycube hull volumes and the spectra at excess sixteen and seventeen}, accompanying manuscript, 2026.
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\end{thebibliography}
+\end{document}

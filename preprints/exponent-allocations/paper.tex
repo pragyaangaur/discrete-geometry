@@ -1,0 +1,101 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\raggedbottom
+\addtolength{\textheight}{27pt}
+\begin{document}
+\emergencystretch=3em
+\title[Exponent allocations for spatial steps]{Exponent allocations and an obstruction for the second compound test}
+\begin{abstract}
+For a weighted determinant bound on seven spatial steps, we describe a finite allocation problem with a convex dual test. We give rational certificates for additional boundary cycles and exhibit a family of weights on which the sufficient polynomial of Paper 132 is negative for fifteen classes. Thus an unrestricted search for allocations for that polynomial cannot finish the comparison.
+\end{abstract}
+\maketitle
+\section{A finite alternative}
+Let $H$ be a polynomial in positive variables. Write it after collection as
+\[
+ H(w)=\sum_{u\in U}a_u w^u-\sum_{t\in T}b_t w^t
+\]
+with disjoint finite sets of exponents and positive coefficients $a_u,b_t$. Call a nonnegative array $q_{tu}$ an allocation if
+\[
+ \sum_u q_{tu}=b_t,\qquad
+ \sum_u q_{tu}(u-t)=0,\qquad
+ \sum_t q_{tu}\le a_u .
+\]
+\begin{theorem}
+Such an allocation exists if and only if every nonnegative convex function $g$ on the real exponent space satisfies
+\[
+                \sum_u a_u g(u)\ge\sum_t b_t g(t).
+\]
+It suffices to test maxima of zero and at most $|T|$ affine functions. In particular an allocation implies $H(w)\ge0$ on the positive orthant.
+\end{theorem}
+\begin{proof}
+For each $t$, Jensen's inequality with weights $q_{tu}/b_t$ gives $b_tg(t)\le\sum_u q_{tu}g(u)$. Sum and use nonnegativity and the column bounds. The exponential $g(x)=\exp(\sum_i x_i\log w_i)$ gives the polynomial assertion.
+
+For the converse add nonnegative slack variables to the column constraints. If there is no solution, the finite Farkas alternative gives scalars $c_u\ge0$, scalars $d_t$ and vectors $z_t$ with
+\[
+ c_u\ge d_t+z_t\cdot(u-t),\qquad
+ \sum_u a_uc_u<\sum_t b_td_t .
+\]
+Indeed these are the separating coefficients $c_u,-d_t,-z_t$ on the column, row and moment equations respectively. The inequalities on individual coefficients come from the slack columns and the $q_{tu}$ columns. Taking $g$ to be the maximum of zero and all the affine functions $x\mapsto d_t+z_t\cdot(x-t)$ contradicts the test, since $g(u)\le c_u$ and $g(t)\ge d_t$.
+\end{proof}
+The convex test can be stronger than testing exponentials. In one variable $(w-1)^2(w-2)^2$ is nonnegative but cannot admit an allocation. At $w=2$ all Jensen inequalities would have to be equalities, impossible by strict convexity and disjoint supports.
+
+\section{Searching without the full array}
+With many positive coefficients, forming every possible column can be expensive. We start with pairs differing by the transfer of a single unit between exponent coordinates. In the restricted problem allow each row to lose mass $s_t\ge0$, replacing $b_t$ by $b_t-s_t$ in the row sum and minimizing $\sum_t s_t$. Keeping the original centered moment equation permits a zero row. The dual has $c_u\ge0$, $d_t\le1$ and the displayed affine inequalities for included pairs only, maximizing $\sum b_td_t-\sum a_uc_u$. For each $t$ look for positive values of
+\[
+                    d_t+z_t\cdot(u-t)-c_u .
+\]
+Adjoin selected violating columns and repeat. In exact arithmetic adding at least one new column whenever a violation exists terminates by finiteness. A zero objective gives a primal certificate. A positive optimal objective without violations gives a convex obstruction by the proof above.
+
+Only the successful arrays are used below. For each proposed support we solve the row and moment equations together with selected tight column constraints by rational elimination. Verification uses the actual inequalities on every column and requires no assumption of optimality.
+\section{Seven spatial steps}
+Use the boundary-cycle problem of \cite{Oct}. Seven ordered spatial steps of prescribed positive lengths and their closing chord form a Hamiltonian edge cycle of a simplicial hull on eight vertices. The comparison is with the largest hull volume of a convex arc of those lengths. Paper 132 \cite{Second} reduces the list to 45 representatives up to exchange of disks and reversal. For each representative that paper constructs a homogeneous polynomial $H$ of degree eighteen in seven positive weights. Nonnegativity for all weights suffices to exclude a violation.
+
+\begin{theorem}
+A violation under these hypotheses must belong to the 32 classes of \textnormal{\texttt{classes.json}}, which account for 61 disk pairs. In fifteen of those classes $H$ takes negative values.
+\end{theorem}
+\begin{proof}
+For the disk pairs
+\[
+\begin{array}{rrrr}
+(44,36)&(44,40)&(47,39)&(84,6)\\
+(98,2)&(101,1)&(101,5)&(111,7)\\
+(112,6)&(112,8)&(115,7)&(123,3)\\
+(111,8)
+\end{array}
+\]
+the accompanying checker verifies all allocation equations and inequalities exactly. Applying the first theorem excludes those thirteen representatives. None is fixed by reversal. Subtracting their 26 pairs from 87 proves the count.
+
+For the second assertion take $w_i=\lambda^{s_i}$ where the seven exponents are a permutation of
+\[
+                 -40,\ -19,\ 0,\ 0,\ 0,\ 1,\ 1 .
+\]
+The file \texttt{obstructions.json} specifies an assignment for each of fifteen distinct remaining pairs. For example, for $(87,3)$ the vector in index order is $(0,0,-19,0,1,1,-40)$. In each case the checker groups terms of $H$ by the integer dot product of the exponent with $s$. After cancellation the highest power is $-9$, with coefficient $-43200$, and the sum of the absolute grouped coefficients is below $10^{11}$. Thus
+\[
+ H(w)\le -43200\lambda^{-9}+10^{11}\lambda^{-10}<0
+                   \qquad(\lambda\ge10^7).
+\]
+This proves the assertion.
+\end{proof}
+The negative evaluations exclude allocations even if every possible column is used. They do not establish failure of the comass inequality or of the volume comparison. The polynomial includes sufficient scalar estimates which may lose sharpness.
+
+\section{Reproduction}
+Follow the verification chain in Paper 132, then run \texttt{python3 verify.py} here. The checker calls that paper's polynomial constructor and reads the compressed JSON list of disk pairs and arrays. A record $(t,u,a,b)$ assigns $a/b$ from positive monomial $u$ to negative monomial $t$. Exponents use base-32 digits beginning with the units digit for index zero. The checker works with exact rational arithmetic and also verifies the obstruction data by Laurent polynomial substitution.
+
+The Lean module \texttt{Item20Transport.lean} proves the monomial inequality from the moment equations and the sum inequality using the column bounds. Duality is a written proof and the specific data are checked separately in Python.
+\begin{thebibliography}{9}
+\bibitem{Oct} P. Gaur, Seven spatial steps on a boundary cycle, Paper 108 (2026).
+\bibitem{Second} P. Gaur, A second compound estimate for weighted three-forms and seven spatial steps, Paper 132 (2026).
+\end{thebibliography}
+\end{document}

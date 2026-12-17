@@ -1,0 +1,158 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\raggedbottom
+\addtolength{\textheight}{20pt}
+\begin{document}
+\emergencystretch=3em
+\title[Second compounds and seven steps]{A second compound estimate for weighted three-forms and seven spatial steps}
+\begin{abstract}
+A link estimate for a three-form usually bounds the remaining component by its full coefficient norm. We instead keep the action of that component on the leading rotation plane of the link. The second compound matrix controls the error for a competing plane. We apply the resulting estimate to a finite list of boundary cycles in the prescribed length problem.
+\end{abstract}
+\maketitle
+\section{The plane test}
+Let $F$ be a real alternating three-form in Euclidean dimension seven. For a unit vector $v$, write $F=v^\flat\wedge J+M$ with $J,M$ supported on $v^\perp$. The coefficient norm uses increasing exterior coordinates. Denote the squared rotation parameters of the skew matrix of $J$ by $a\ge b\ge d\ge0$. Put
+\[
+ m=\|M\|_2^2,\quad P=ab+ad+bd,\quad
+ \Delta=(1-a)(1-b)(1-d).
+\]
+Regard $M$ also as the map from bivectors to vectors given by
+$\langle M(y\wedge z),x\rangle=M(x,y,z)$. Identify $J$ with a bivector and put $W=|M(J)|^2$.
+\begin{theorem}\label{plane}
+Suppose $a+b+d+m\le6/5$ and $m<1/4$. A sufficient condition for comass at most one is
+\[
+             (1-4m)\Delta\ \ge\ \tfrac43 W+4mP .
+\]
+\end{theorem}
+\begin{proof}
+The condition gives $\Delta\ge0$ and thus $a\le1$, since $b,d\le3/5$. In any test three-plane choose orthonormal $y,z$ perpendicular to $v$. Put $p=y\wedge z$. Maximizing over the remaining unit vector gives squared value
+\[
+                        J(p)^2+|M(p)|^2.
+\]
+The operator norm of the bivector map $M$ is at most $\sqrt m$. Indeed its transpose takes a unit vector to the contraction, of squared coefficient norm at most $m$ in a frame beginning with that vector.
+
+Assume a value above one. Then $a>1-m$ and $b+d<1/5$. Fix the leading oriented rotation plane with unit bivector $p_0$ such that $J=\sqrt a\,p_0+J'$ and $\|J'\|_2^2=b+d$. Write $q=\langle p,p_0\rangle^2$. The second compound $\bigwedge^2 J$ here means the map induced by the skew endomorphism. It gives
+\[
+ J(p)^2=\langle p,(\textstyle\bigwedge^2 J)p\rangle
+              \le aq+\tfrac12(1-q).
+\]
+Indeed the scalar product is the determinant of the skew compression to $y,z$. The leading bivector has eigenvalue $a$. On its orthogonal complement the operator norm is at most $\sqrt{ab}$, by taking products of singular values in the skew block basis. This is less than $1/2$ since $ab\le(6/5)(1/5)$.
+
+Put $h=|M(p_0)|^2$. By the triangle inequality and weighted Cauchy--Schwarz,
+\[
+ |M(p)|^2\le\big(\sqrt{qh}+\sqrt{m(1-q)}\big)^2
+             \le \frac{qh}{1-2m}+\frac{1-q}{2}.
+\]
+For $m=0$ the last inequality is immediate. A violation therefore requires $(1-a)(1-2m)<h$. On the other hand
+\[
+ ah\le(\sqrt W+\sqrt{m(b+d)})^2\le \tfrac43 W+4m(b+d).
+\]
+The first step follows by subtracting $M(J')$ from $M(J)$. Multiplying by $a$ gives $a^2h\le\tfrac43W+4mP$. Since $a^2(1-2m)\ge1-4m$ and $(1-b)(1-d)\le1$, we obtain
+\[
+ (1-4m)\Delta\le a^2(1-2m)(1-a)<a^2h,
+\]
+a contradiction.
+\end{proof}
+
+\section{Polynomial data}
+Use the notation of \cite{Link,Rot}. The seven positive weights $w_i$ start at index zero. Write $w_I=\prod_{i\in I}w_i$ and take elementary symmetric functions
+\[
+ S=e_1,\qquad E=e_3,\qquad B=e_1e_5,\qquad C=e_1^2e_7 .
+\]
+The full form with increasing entries $\sqrt{w_I}$ has squared comass $Y$ with $Y^3-EY^2+BY-C=0$ and $5E/6\le Y\le E$ by \cite{Arc,Link}. Now normalize the form under test by setting
+\[
+ F_{ijk}=c_{ijk}\sqrt{w_iw_jw_k/Y},\qquad
+ v_i=\sqrt{w_i/S}
+\]
+with alternating $c$ taking values in $\{0,\pm1\}$. Put $R=\sum_{c_I=0}w_I$ over increasing triples. Thus $\|F\|_2^2=(E-R)/Y\le6/5$.
+
+For an increasing quadruple $I=(i_0,\dots,i_3)$ let $r_I=\sum_{k=0}^3(-1)^kc_{I\setminus i_k}$. Set
+\[
+ n=\sum_{|I|=4} r_I^2 w_I,\qquad L=SR+n.
+\]
+Then $m=n/(SY)$ by computing $\|v^\flat\wedge F\|_2^2$. We check $|r_I|\le1$ in the application. Hence $n\le e_4\le SE/7$ by Newton's inequalities applied to $e_j/\binom7j$, giving $m\le6/35$.
+For $K_{ij}=\sum_x w_x c_{xij}$ define
+\[
+ U=\sum_{|I|=4}w_I\operatorname{pf}(K_I)^2,\qquad
+ V=\frac1S\sum_{|I|=6}w_I\operatorname{pf}(K_I)^2.
+\]
+Here $J_{ij}=\sqrt{w_iw_j/(SY)}K_{ij}$. The characteristic polynomial of this skew matrix gives $P=U/(S^2Y^2)$ and $abd=V/(S^2Y^3)$ as in \cite{Rot}. The division defining $V$ is verified exactly for each input by polynomial division.
+
+For $f_x=\sum_{i<j}w_iw_j c_{xij}K_{ij}$ put
+\[
+             W_0=S\sum_x w_x f_x^2-\Big(\sum_x w_x f_x\Big)^2 .
+\]
+Indeed the vector obtained by contracting $F$ with $J$ has coordinate $\sqrt{w_x/S}\,f_x/Y$. Projecting off $v$ gives $M(J)$, so $W=W_0/(S^2Y^2)$.
+
+\section{Clearing the root}
+Put
+\begin{align*}
+ A&=SLE+U-S^2B,& D&=SLB+V-S^2C,\\
+ T&=5SE-24n,& X&=3TA-20SEW_0,\\
+ Z&=3TD+60EnU .
+\end{align*}
+Write $X_+$ for the polynomial obtained by discarding negative coefficients after collecting terms. We claim that a sufficient test is
+\[
+                   H=5E(EX-Z)-6BX_+\ge0.
+\]
+Indeed $5E(E-Y)\le6B$ by $E-Y=B/Y-C/Y^2$. Thus $5E(E-Y)X\le6BX_+$, so the test gives $XY\ge Z$. Using $a+b+d=E/Y-L/(SY)$ and the cubic twice gives
+\[
+ S^2Y^3\Delta=AY-D+SLC/Y .
+\]
+Also $1-4m\ge T/(5SE)>0$ by the bounds on $Y,n$. Now $XY\ge Z$ gives
+\[
+ T(AY-D)\ge 5SE\left(\tfrac43 W_0Y+4nU/S\right).
+\]
+Consequently $\Delta\ge0$ and multiplication by $1-4m$ gives exactly the sufficient bound in Theorem~\ref{plane}.
+
+\section{The boundary cycles}
+\begin{corollary}
+For seven spatial steps of prescribed positive lengths, suppose the closing chord completes a Hamiltonian edge cycle of a simplicial three-dimensional hull with eight vertices. If the hull volume exceeds the optimal convex arc volume, the two disks belong up to exchange and reversal to the 45 classes of \textnormal{\texttt{classes.json}}.
+\end{corollary}
+\begin{proof}
+Use the disk numbering and triangle difference of \cite{Oct}. Start with the 52 representatives of \cite{Rot}. With $c$ given by this difference, the comass test for $F$ suffices for the comparison. Indeed choose weights minimizing $\sqrt Y$ with $\sum l_i^2/w_i=3$. This minimum is six times the optimal arc volume by \cite{Arc}. Dividing the step columns by $\sqrt{w_i}$ gives row volume at most one. Absolute evaluation of $F$ on those rows is six times hull volume divided by $\sqrt Y$.
+
+For the following pairs the degree-eighteen polynomial $H$ passes an exact weighted arithmetic--geometric mean test.
+\[
+\begin{array}{cr@{\qquad}cr}
+\toprule
+\text{Pair}&\text{Entries}&\text{Pair}&\text{Entries}\\
+\midrule
+(44,35)&1711&(86,11)&4410\\
+(101,6)&1598&(109,8)&9385\\
+(114,8)&4927&(120,3)&2348\\
+(120,6)&5659&&\\
+\bottomrule
+\end{array}
+\]
+Each entry gives two exponents $t,u$ and a positive rational $q_{tu}$. We verify that
+\[
+       H-\sum_{t,u}q_{tu}(w^u-w^t)
+\]
+has nonnegative coefficients and that for each $t$ the vector sum $\sum_u q_{tu}(u-t)$ vanishes. Dividing the weights by their sum for that $t$ gives a weighted geometric mean of $w^t$ for the numbers $w^u$. Thus each group contributes a nonnegative polynomial on positive inputs. This proves the test and leaves 45 classes covering 87 pairs.
+\end{proof}
+
+The remaining classes all have a five-index subset on which no coefficient is zero. This is a feature of the residual list, with no implication of a volume violation.
+
+\section{Reproduction}
+Run \texttt{python3 verify.py} with assertions enabled in the directories of Papers 108, 130, 131 and this paper in order. The last checker uses the standard library. In \texttt{cert.json.gz} each disk pair is followed by a list of records $(t,u,a,b)$ with $q_{tu}=a/b$. An exponent is encoded as an integer whose base-32 digit at position $i$ is the exponent of $w_i$, starting at the units digit. Since all products have total degree at most eighteen, integer addition implements monomial multiplication without carries. Numerical linear programming suggested the allocations. The checker uses exact integers and fractions.
+
+The Lean module \texttt{Item20SecondCompound.lean} proves scalar steps including the plane estimate from numerical hypotheses, the determinant bound and the transfer from $H$ to the root comparison. The exterior algebra, geometric reduction and finite certificate checks are outside this formalization.
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Oct} P. Gaur, Seven spatial steps on a boundary cycle, Paper 108 (2026).
+\bibitem{Link} P. Gaur, Pfaffian link estimates for seven spatial steps, Paper 130 (2026).
+\bibitem{Rot} P. Gaur, Rotating a link in the seven-step volume comparison, Paper 131 (2026).
+\end{thebibliography}
+\end{document}

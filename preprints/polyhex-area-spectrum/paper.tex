@@ -1,0 +1,261 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{24pt}
+\begin{document}
+\title[The area spectrum of polyhexes]{The convex hull area spectrum of polyhexes}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\bad}{\mathcal D}
+\begin{abstract}
+We determine the convex hull areas attained by connected unions of $n$ cells of a regular hexagonal tiling. The proof is computer-assisted. Besides a known gap just below the maximum, there are infinitely many gaps one step above the minimum. The first new omission occurs at 85 cells, where area 90 is impossible in units of one cell. We characterize the lower gaps by a ternary quadratic form. To fill the rest of the spectrum we use lattice hexagons with one corner removed, paths with two modified turns, and a finite collection of connected witnesses.
+\end{abstract}
+\maketitle
+
+\section{The spectrum}
+
+Measure area in units of one hexagonal cell. A polyhex is a finite nonempty union of cells of the regular hexagonal tiling, connected by shared edges. For a polyhex $P$ with $n$ cells write
+\[
+ V=6\area(\conv P),\;
+ h=\left\lceil\sqrt{12n-3}\right\rceil,\;
+ E=6n+h-3,\; U=n^2+\left\lceil14n/3\right\rceil .
+\]
+The integer $V$ lies between $E$ and $U$ by ~\cite[II.10]{source} and Gaur~\cite{max}. The lower bound can itself be missing. Define
+\[
+ \bad=\{9^k(3m+2):k,m\in\Z_{\ge0}\},\qquad
+ D_i=(h+i)^2-12n+3.
+\]
+
+\begin{theorem}\label{main}
+The spectrum of $V$ is the set of integers in $[E,U]$ with precisely the following deletions, ignoring any value outside this interval.
+\begin{enumerate}
+\item Delete $E$ if $D_0\in\bad$.
+\item Delete $E+1$ if $D_0<12$ and $D_1\in\bad$.
+\item Delete $U-1$ if $n\equiv2\pmod3$.
+\item Delete $29,31$ at $n=4$, $36,40$ at $n=5$, and $64$ at $n=9$.
+\end{enumerate}
+\end{theorem}
+
+The first deletion is the minimum theorem of the monograph. The third was proved in \cite{gap}. The finite spectra through fourteen cells suggested that the only interior gaps were the third and fourth deletions. The second deletion refutes this prediction. It arises because attaining the next value requires one of two very specific lattice hexagons. At the end of a range of constant $h$, one of them is too large and the other may be arithmetically impossible.
+
+For instance, $n=85$ gives $h=32$, $D_0=7$ and $D_1=72$. Thus $539$ is attained but $540$ is missing. The size $121$, discussed by the monograph for the failure of the perimeter prediction, gives instead $h=39$, $D_0=72$, $D_1=151$. Here it is the lower bound itself that fails.
+
+\begin{corollary}\label{families}
+For every integer $t\ge0$, the first value above the true minimum is missing at both sizes
+\[
+ n=243t^2+288t+85,\qquad n=243t^2+423t+184.
+\]
+\end{corollary}
+\begin{proof}
+The corresponding values of $h$ are $54t+32$ and $54t+47$, as follows by squaring the defining inequalities. The values of $D_0$ are seven and four, respectively. Those of $D_1$ are $9(12t+8)$ and $9(12t+11)$, both in $\bad$.
+\end{proof}
+
+We first settle the end obstructions. For existence we construct two overlapping ranges. A path with controlled losses at its turns covers the interval from $38n-296$ to the maximum for $n\ge34$, subject to the upper gap. Below this interval a lattice hexagon of a suitable size can be reduced to $n$ cells without changing the hull. This argument works for $V\ge4000$. The finite part below these thresholds is handled in Section~\ref{finite}.
+
+\section{Area formulas and the two ends}
+
+Use axial coordinates for the triangular lattice of centres. The unit steps are $\pm(1,0),\pm(0,1),\pm(1,-1)$. In these coordinates the fundamental parallelogram has area one. For the centre hull $Q$ put
+\[
+ B=2\area Q,\qquad W=w_{x+2y}(Q)+w_{x-y}(Q)+w_{2x+y}(Q),
+\]
+where $w_f$ denotes the range of $f$. The cell at the origin has vertices
+\[
+ \pm(1,1)/3,\quad \pm(-1,2)/3,\quad \pm(-2,1)/3.
+\]
+Up to translation it is the sum of the segments from zero to the three indicated positive representatives. Adding a segment $[0,v]$ to a planar convex body adds the width in the functional $\det(v,\cdot)$ to its area, by integration along parallel lines. Successive addition therefore gives
+\begin{equation}\label{area}
+ V=3B+2W+6.
+\end{equation}
+
+\subsection{The upper obstruction}
+For a spanning tree with direction counts $a,b,c$, let $s=a+b+c=n-1$, $m=\max(a,b,c)$ and $Q_0=ab+ac+bc$. The tree estimates of \cite[II.7]{source} give $B\le Q_0$ and $W\le3s+m$. For $s=3t+1$ the balanced triple $(t,t,t+1)$ gives $3Q_0+6+6s+2m=U$. Any other triple gives at most $U-3$. Indeed, if the largest and smallest counts differ by $r\ge2$, transferring a unit from largest to smallest increases $Q_0$ by $r-1$. A decrease in the maximum when $r=2$ would require the other two counts to be $m-2,m-2$ or $m-2,m-1$, incompatible with $s\equiv1\pmod3$. Thus each balancing step gains at least three. With balanced counts, $U-V$ is a sum of nonnegative multiples of three and two by~\eqref{area}. It cannot equal one. This is the argument of \cite{gap}.
+
+\subsection{Lattice hexagons}
+A lattice hexagon consists of all sites of a convex lattice polygon whose sides follow the three unit directions, allowing vanishing sides. Write $L$ for the sum of its side lengths in unit steps. We use the following results of \cite[II.10, pp.~114--118]{source}.
+\begin{enumerate}
+\item For $N$ sites of a lattice hexagon, $V=6N+L$. Put $D=(L+3)^2-12N+3$. Necessarily $D\ge0$ and
+\[
+ D=u^2+3v^2+3w^2
+\]
+for integers $u,v,w$. Conversely, if $D\ge0$, $D\notin\bad$ and $L^2\ge7D$, such a hexagon exists. Under strict inequality all six sides can be taken positive.
+\item The bound $E$ is attained exactly when $D_0\notin\bad$.
+\item By Theorem B of the monograph, $E+1$ can occur only for a lattice hexagon of $n$ sites and length $h-2$, or by removing one $120^\circ$ corner from a lattice hexagon of $n+1$ sites and length $h-3$.
+\end{enumerate}
+For the first assertion the representation is Lemma 10.1, the representation criterion is Dickson's theorem as quoted in Lemma 10.2, and the size estimate is Lemma 10.3. The proof there bounds three times every side below by $(L-\sqrt{7D})/2$. Necessity of the arithmetic obstruction is elementary. Modulo three the form never gives two. If nine divides the form, first $3\mid u$ and then $v^2+w^2\equiv0\pmod3$, so all three variables are divisible by three. Division by nine gives the same form.
+
+\begin{lemma}\label{pad}
+Start with a lattice hexagon of $N$ sites and length $L$ with nonempty interior. One may cut a single $120^\circ$ corner, or cut several such corners if both sides at each selected corner have length at least two. With $j$ cuts, including the option $j=0$, the value
+\[
+ V=6N+L-5j
+\]
+occurs for every $L\le n\le N-j$.
+\end{lemma}
+\begin{proof}
+Cutting a corner joins the two adjacent boundary sites by a chord, reducing $B$ by one. For the widths, rotate and translate the corner to zero with incident rays $(-1,0),(0,1)$. The maximum of $x-y$ drops from zero to $-1$, and the other two functionals take values on opposite sides of zero at the two neighbours. Thus $W$ drops by one. In the multiple-cut case both neighbours survive, so the same calculation applies successively. Equation~\eqref{area} gives the asserted loss five.
+
+The two neighbours of the removed site are connected through the site $(-1,1)$, which is in the original polygon: all supporting inequalities are bounds on $x,y,x+y$ and hold there because they hold at zero and the two neighbours. This site survives, since it is the sum of the two step vectors from the corner and in the multiple-cut case is the midpoint of the two sites at distance two along the sides. It cannot then be an extreme point. In the single-cut case it is distinct from the removed site.
+
+Consequently the original boundary walk of length $L$ can be rerouted around the deleted sites with two steps replacing two steps at each cut. It visits at most $L$ distinct sites and contains all new extreme points. The remaining sites are connected to this walk. Indeed any interior site can be followed along a horizontal row to its boundary endpoint. If that endpoint was removed, its preceding site is one of the three neighbours just used, since the other unit directions point outside the corner cone. The same argument applies to every row. Starting from the walk, add adjacent sites one at a time to reach the required count. The hull stays fixed.
+\end{proof}
+
+\subsection{The first step above the bound}
+If $D_1\in\bad$ the first alternative in Theorem B is impossible. The second requires $h^2\ge12(n+1)-3$, or $D_0\ge12$. This proves the second exclusion of Theorem~\ref{main}.
+
+For clarity we also give the converse directly for $h\ge32$. We have $D_0\le2h-2$ and $D_1\le4h-1$. Since $(h-2)^2>7(4h-1)$ for $h\ge32$, a representable $D_1$ gives the first alternative. Otherwise $3\mid h+1$, since $D_1\equiv(h+1)^2\pmod3$ and the obstruction must be divisible by nine. When $D_0\ge12$, the discriminant $D_0-12$ for $n+1$ sites is one modulo three and hence unobstructed. Also $(h-3)^2>7(D_0-12)$. A single corner cut now works by Lemma~\ref{pad}. The smaller cases will be included in the finite verification.
+
+\section{The lower construction}
+
+\begin{lemma}\label{low}
+Suppose $4000\le V<38n-296$ and $V\ge E+2$. Then $V$ occurs.
+\end{lemma}
+\begin{proof}
+Write $e=V-6n$. Set $j=1$ when $3\mid e$ and $j=0$ otherwise. Choose the least nonnegative $L\equiv e-j\pmod6$ for which
+\begin{equation}\label{disc}
+ D=(L+4)^2-2V-4-10j\ge0.
+\end{equation}
+The trial value $L=e-j$ works. At this value the expression is $(e-j+3)^2-12(n+j)+3$, nonnegative since $e\ge h-1$ and $(h+1)^2\ge12(n+1)-3$ in this range. Hence
+\[
+ N=n+j+(e-L-j)/6
+\]
+is an integer at least $n+j$. Substitution gives $D=(L+3)^2-12N+3$. The choice of $j$ makes $3\nmid L$, so $D\equiv1\pmod3$. This avoids the entire obstruction set.
+
+By~\eqref{disc} we have $L\ge86$. Minimality permits comparison with $L-6$, giving
+\[
+ (L-2)^2<2V+4+10j,\qquad D<12L+12.
+\]
+Thus $7D<L^2$. Also $n\ge114$ and $(L-2)^2<76n-578<(n-2)^2$, so $L\le n$. The lattice hexagon criterion supplies six positive sides, and Lemma~\ref{pad} realizes $6N+L-5j=V$.
+\end{proof}
+
+\section{Paths near the maximum}
+
+Let $s=n-1$ and define
+\[
+ F(a,b,c)=3(ab+bc+ca)+6+6s+2b,\qquad a+b+c=s.
+\]
+The basic path goes from $(c,-c)$ to the origin, then to $(0,b)$ and finally to $(a,b)$ by unit steps along each segment. We vary it in two ways. A branch changes the width sum while preserving centre area. Changing the order of steps at the two turns controls the centre area as well.
+
+\begin{lemma}\label{branch}
+For $n\ge34$ all values $U-g$, $0\le g\le18$, occur except $g=1$ when $n\equiv2\pmod3$.
+\end{lemma}
+\begin{proof}
+Write $s=3t+i$ with $0\le i\le2$. Use the following triples in order $(a,b,c)$.
+\[
+\begin{array}{cccc}
+\toprule
+i&\text{first}&\text{second}&\ell\\
+\midrule
+0&(t,t,t)&(t-1,t+1,t)&1\\
+1&(t,t+1,t)&(t-1,t+1,t+1)&3\\
+2&(t,t+1,t+1)&(t,t+2,t)&1\\
+\bottomrule
+\end{array}
+\]
+Substitution gives $F=U$ for the first triple and $F=U-\ell$ for the second.
+
+For $0\le d\le9$, shorten the last segment by $d$ steps and add a branch from zero to $(-d,0)$. The site count is unchanged. The centre hull in cyclic order is
+\[
+ (c,-c),\quad(-d,0),\quad(0,b),\quad(a-d,b).
+\]
+Indeed the segment on the vertical axis lies in the quadrilateral, as is seen by intersecting with $y=0$ and $y=b$. Summing determinants gives $B=ab+bc+ca$ independently of $d$. The three widths in the order of~\eqref{area} are
+\[
+ 2b+a-d+c,\qquad 2c+b,\qquad 2(a-d)+b+2d.
+\]
+Here $d\le c\le b$ and $a\le b$. The score is therefore $F-2d$. The even and odd progressions give the claim.
+\end{proof}
+
+\begin{lemma}\label{turns}
+Let $5\le a\le c\le b$ and $b\ge11$. Every integer in
+\[
+ [F(a,b,c)-3b-2,\ F(a,b,c)-19]
+\]
+occurs.
+\end{lemma}
+\begin{proof}
+Choose one of the following rows.
+\[
+\begin{array}{cccccl}
+\toprule
+k&l&u&v& &\text{loss}\\
+\midrule
+1&0&1\le u\le b&0&&3u+2\\
+1&1&1&1\le v\le b-1&&3(1+v)+4\\
+2&1&2&1\le v\le b-2&&3(4+v)+6\\
+\bottomrule
+\end{array}
+\]
+Take the path specified by the following successive turning points, omitting repetitions:
+\[
+\begin{aligned}
+ (c,-c)&\longrightarrow(k,-k)\longrightarrow(k,u-k)
+ \longrightarrow(0,u)\\
+ &\longrightarrow(0,b-v)\longrightarrow(l,b-v)
+ \longrightarrow(l,b)\longrightarrow(a,b).
+\end{aligned}
+\]
+The three step directions have multiplicities $c,b,a$. The functional $x+2y$ increases strictly at every step, giving $s+1$ distinct sites.
+
+The hull is obtained by omitting $(k,u-k)$ and $(l,b-v)$ from this list and closing the polygon. To check this, the left boundary as a function of height has successive slopes $-1,-k/(u+k),0,l/v$ with zero length pieces omitted. They are nondecreasing. The closing chord has horizontal coordinate at least $a$ throughout, and the two omitted points lie between that chord and the left boundary. The top side joins the left boundary to the closing chord. Summing determinants now gives
+\[
+ B=ab+bc+ca-ku-lv .
+\]
+As $u\ge k$ and $v\ge l$, the minimum of $2x+y$ is $k$, while the minimum of $x-y$ is $l-b$. The widths are consequently
+\[
+ 2b+a+c,\qquad 2c+b-l,\qquad 2a+b-k.
+\]
+The loss from $F$ is $3(ku+lv)+2(k+l)$, as displayed in the table. Its three rows cover the residues two, one and zero modulo three, respectively, throughout $[19,3b+2]$.
+\end{proof}
+
+\begin{theorem}\label{upper}
+For $n\ge34$ every integer in $[38n-296,U]$ occurs, subject only to the third deletion of Theorem~\ref{main}.
+\end{theorem}
+\begin{proof}
+Let $b$ run from $\lceil s/3\rceil$ to $s-11$ and take
+\[
+ a=\lfloor(s-b)/2\rfloor,\qquad c=\lceil(s-b)/2\rceil .
+\]
+The initial score is $U$. When $b$ increases by one the other two entries become $a,c-1$ in some order. The score drops by $3b+1-3c$, which is positive and at most $3b-17$ since $c\ge6$. The next interval of Lemma~\ref{turns} therefore starts below the preceding one and ends at most one integer short of its lower endpoint, or overlaps it. At the final triple $(5,n-12,6)$ the lower endpoint is $38n-296$. Lemma~\ref{branch} supplies the last eighteen steps and the maximum.
+\end{proof}
+
+\section{Finite verification}\label{finite}
+
+For $n\le9$ we enumerate the connected sets up to translation with the fixed-polyhex enumerator \texttt{hexes.c}. The root is the least site in row order. Each recursive call tries adjacent available sites in order, excluding already tried choices from later branches at that level. A connected extension has a first available site in it and is reached through that unique branch. The program evaluates the hull of all cell corners by integer determinants. This verifies the sporadic exclusions and the complete small spectra.
+
+For $n\ge10$ it remains to check candidates $V<4000$, restricting to $V<38n-296$ when $n\ge34$. Indeed $U<4000$ below 34 cells, and the two lowest values at $h<32$ are also below 4000. Since $V\ge6n$, we need only $10\le n\le666$. After the stated deletions there are $1\,056\,634$ candidate pairs in this check.
+
+We first use a finite list of axial polygons. In a lattice triangle of side $s$ cut off three corner triangles of side lengths $x,y,z$, where
+\[
+ 1\le s\le100,\qquad 0\le x\le y\le z,\qquad y+z\le s .
+\]
+The side lengths in order are $x,s-x-y,y,s-y-z,z,s-z-x$. Counting rows gives
+\[
+ L=3s-x-y-z,\qquad
+ 2N=(s+1)(s+2)-x(x+1)-y(y+1)-z(z+1).
+\]
+Retain $L\le100$. Apply Lemma~\ref{pad} with zero cuts, with one cut if any consecutive lengths are positive, and with up to as many cuts as there are consecutive pairs both at least two. A degenerate segment allows no cuts and has $N=s+1$, $L=2s$, so contributes no target with $n\ge10$.
+
+This leaves $11\,437$ pairs. Each line of \texttt{witnesses.txt} gives $n,V$ followed by $n$ axial coordinate pairs. The checker verifies the cardinality and traverses the unit adjacency graph. For each centre it takes the six actual corners in coordinates multiplied by three and forms their planar convex hull. The doubled area in these coordinates is $3V$, giving an exact check independent of the path formulas. No candidate remains uncovered.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The lower and upper estimates and the obstruction arguments give all stated exclusions, with the sporadic cases checked above. Values $E$ and $E+1$ are settled by the minimum theorem and the first-step argument or the finite check. Theorem~\ref{upper} covers the upper interval. Lemma~\ref{low} covers the remaining values at least 4000, and the finite verification covers the rest.
+\end{proof}
+
+\section{Reproduction and formal statements}
+Run \texttt{python3 check.py} from the paper directory with a C compiler. The checker uses integer arithmetic. Lean modules \texttt{Item10LowGap} and \texttt{Item10Bands} prove the descent for the forbidden discriminants, the arithmetic obstruction for both infinite families, the loss and overlap calculations, and inequalities for the lower construction. The previous Lean theorem of \cite{gap} concerns the upper exclusion for the actual polyhex. The new geometry, the invocation of the monograph's lattice hexagon results and the finite coverage check are outside Lean.
+
+\begin{thebibliography}{9}
+\bibitem{max} P. Gaur, \emph{The maximum area of the convex hull of a polyhex}, arXiv:2609.30310, 2026.
+\bibitem{gap} P. Gaur, \emph{A missing value in the convex-hull area spectrum of polyhexes}, accompanying manuscript, 2026.
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\end{thebibliography}
+\end{document}

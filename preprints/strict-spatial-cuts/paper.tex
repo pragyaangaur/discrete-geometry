@@ -1,0 +1,121 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Doubled coefficients]{Strict supporting planes and doubled coefficients for seven connected segments}
+\begin{abstract}
+We prove that a maximizing violation of the convex arc bound for seven connected segments in three-space would have no four labels in any supporting plane. We use the resulting strict inequalities together with path comparisons and quadratic determinant identities. Exact certificates exclude 10,133 of the 10,272 doubled cases in the preceding reduction.
+\end{abstract}
+\maketitle
+
+\section{Strict supporting planes}
+
+We retain the notation and the seven-segment reduction of \cite{Cuts}. The steps $v_i$ of an endpoint tree have prescribed positive lengths $l_i$. Let $M(l)$ denote the maximum volume of the convex hull of a connected union of these segments. Write $D_I$ for the determinant on an increasing triple of steps. Then $6C(l)$ is the maximum of $\sum_I D_I$ for these lengths. Suppose $M(l)>C(l)$ and take a maximizing tree. Root it and number the labels from zero, so step $i$ goes from the parent of $i+1$ to $i+1$. Denote vertex positions by $p_x$.
+
+We use two consequences of \cite{Cuts}. A plane perpendicular to any step strictly separates the labels in the two components after cutting it. Thus the labels are distinct. Also the parent is highest on its side and the child lowest on its side in the direction of the step, allowing ties within either side.
+
+\begin{theorem}
+No supporting plane contains four labels of this tree. In particular the hull is simplicial and every label on its boundary is a vertex.
+\end{theorem}
+\begin{proof}
+Triangulate the boundary by planar triangles, allowing marked points on it to be used or omitted when they are not extreme. For any such triangulation let
+\[
+               L=\sum_{(a,b,c)}\det(p_a,p_b,p_c)
+\]
+over outward triangles. Then $L=6M(l)$. On changing one tree step by $u$, its child component translates by $u$, so this polynomial is affine in the displacement. Six times the new volume is at least this affine function. Indeed project perpendicular to $u$ as in \cite{Path}. Over almost every point in the projection the original top and bottom triangles supply two heights in the new fiber by barycentric interpolation. Their signed difference is bounded above by the fiber length. Its integral is the moved triangle sum divided by six, by integrating the flux of the vertical field with magnitude equal to signed height. Equivalently the difference of this field and the radial field divided by three has zero divergence, so gives zero flux on the closed triangle chain by coning to the origin. This computation does not require an embedded moved surface.
+
+Maximality on each step sphere now forces every gradient of $L$ in a step to be parallel to that step. This holds separately for every triangulation under consideration.
+
+If a facet has at least four extreme vertices, triangulate using just extreme vertices and switch the diagonal in a quadrilateral of four consecutive vertices of that facet. The difference of the polynomials is, up to sign,
+\[
+          [a,b,c,d]=\det(p_b-p_a,p_c-p_a,p_d-p_a).
+\]
+For any other case of four labels on a supporting plane we can assume all facets triangular. The contact set must be a face. A nonextreme label $d$ then belongs to a triangular facet $abc$, possibly to an edge. For an interior point of the triangle use the difference between omitting $d$ and subdividing the triangle at $d$. This again gives the displayed determinant up to sign.
+
+For a label inside an edge, subdivide both incident triangles at $d$ or neither. The gradient of the difference with respect to $p_d$ is the sum of two nonzero outward normals with positive area factors (choose the subdivision minus the original). It is nonzero since the adjacent triangles are distinct facets of a full-dimensional hull. In this edge case the gradients at the two opposite vertices vanish since they involve the cross product of the collinear edge subsegments. All three remaining gradients are perpendicular to the edge. This also follows directly by writing the two affine determinants for the subdivisions.
+
+In each case consider the minimal subtree joining the labels with nonzero difference gradients in the point variables. There are at least two such labels by translation invariance. Take a leaf of this subtree and its incident subtree step. The step derivative of the difference equals up to sign the nonzero gradient at that leaf, by summing point gradients on one side. For the single determinant it is perpendicular to the common plane. In the edge case it is perpendicular to the common line. The step must be parallel to this derivative. Consequently all the selected labels have the same projection on the step, contradicting strict separation across its cut.
+\end{proof}
+
+The same cut argument also shows why coplanarity on a supporting plane cannot be handled simply by discarding all marked points that are not vertices. An interior junction may be essential to the tree even when it contributes no triangular face.
+
+\section{A certificate system}
+
+The faces of late generic approximations used in \cite{Cuts} are now exactly the faces at the optimum. All other labels are strictly interior. For a fixed tree and oriented face list expand $L=c\cdot D$ using the root paths. Set $g_i=\nabla_{v_i}L$, $G_{ij}=g_i\cdot v_j$. Each $G_{ij}$ is linear in the 35 determinants, obtained by replacing $v_i$ with $v_j$ in terms containing $i$.
+
+\subsection{Strict rows}
+For every oriented face $(a,b,c)$ and every remaining label $d$ use $-[a,b,c,d]>0$. At each hull vertex $a$, order its neighbors by following $b\mapsto c$ from the cyclically read triangles $(a,b,c)$. For any three neighbors $b,c,d$ in this cyclic order, again $-[a,b,c,d]>0$. Indeed a sufficiently close plane truncating just $a$ gives a convex polygon with these edge intersections as genuine vertices. The orientations of any three in cyclic order agree, and the sign is fixed by a consecutive pair in an outward face. Positive rescaling of the rays preserves it.
+
+We also have $L>0$, $G_{ii}>0$ and $L-G_{ii}>0$ by \cite{Cuts}. To these add $L-s\cdot D>0$ for signed orderings of the full determinant sum. We allow further comparison rows from \cite{Binary}. Order and reverse steps arbitrarily, and split the resulting list recursively into two consecutive sublists down to singletons. For a split write $p,q$ for the sums of ordered determinants using respectively two and one steps from the left child, with the remaining steps from the right. Choose $s,t\in\{-1,0,1\}$ with $st\ge0$ independently at each split. The sum of $sp+tq$ over all nodes is at most $6C(l)$, since each term is at most $\max(|p|,|q|,|p+q|)$ and the binary subdivision comparison bounds their summed maxima. Subtraction from $L$ therefore gives another strict row.
+
+\subsection{Weak rows}
+For a step from $a$ to $b$ the cut rows are
+\[
+ g_i\cdot(p_a-p_x)\ge0,\qquad g_i\cdot(p_y-p_b)\ge0
+\]
+for labels on the parent and child sides respectively, excluding the two endpoints. Interchanging two steps with or without negating both gives
+\[
+ G_{ii}+G_{jj}\pm(G_{ij}+G_{ji})\ge0.
+\]
+Indeed the changes are parallel, so the affine lower bound for volume under parallel motions proved above applies, and the length multiset is unchanged. Finally $g_i=\lambda_i v_i$ with $\lambda_i>0$, hence $G_{ij}G_{ji}\ge0$. We may branch into two children, adding both entries as weak rows in one child and both negatives in the other. Zero entries are covered.
+
+\subsection{Quadratic identities}
+A different certificate uses products of two rows, strict when both factors are strict. We also allow $G_{ij}G_{ji}$ directly as a weak quadratic. For an increasing pair $a$ and increasing quadruple $b$ use the identity
+\[
+ \sum_{r=0}^3(-1)^r D_{a_0 a_1 b_r}\,D_{b\setminus b_r}=0
+\]
+with alternating indices and zero on repetitions. This is the scalar triple product with the two steps in $a$ of the cofactor dependence among the four steps in $b$. The pair and quadruple may overlap. The identities supply signed equalities in the $630$ unordered products of determinant variables. They impose conditions not generally satisfied by an arbitrary point of the linear relaxation.
+
+\section{A two-row example}
+The first archived pair already illustrates why strictness matters. Its parent list is $(0,0,0,1,2,4,4)$. Step two joins the root to leaf 3. The three outward faces at 3 in cyclic notation are $(6,7,3)$, $(6,3,5)$ and $(5,3,7)$. Hence, taking $p_0=0$,
+\[
+             g_2=p_6\times p_7+p_5\times p_6+p_7\times p_5 .
+\]
+Label 5 is on the parent side. The attachment inequality gives
+\[
+          0\le -g_2\cdot p_5=[0,5,7,6].
+\]
+But the neighbor cycle at 6 is $(0,2,7,3,5,1)$. Its cyclic triple $(0,7,5)$ gives $[6,0,7,5]<0$. This is the same determinant by an even permutation. These are rows 37 and 125 in the zero-based verifier order, both with multiplier one. With weak face tests alone the two rows would only force a vanishing determinant.
+
+\section{Result and scope}
+\begin{theorem}
+Of the $10,272$ doubled tree and sphere pairs of \cite{Cuts}, at most 139 remain possible for a maximizing violation.
+\end{theorem}
+\begin{proof}
+The companion checker gives the following disjoint counts.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Certificate family & Pairs\\
+\midrule
+Linear using signed orders and geometry & 8,957\\
+Additional linear with subdivision available & 677\\
+Quadratic & 499\\
+Total exclusions & 10,133\\
+\bottomrule
+\end{tabular}
+\end{center}
+A linear certificate is a finite tree of the sign splits above. At each leaf a positive integer combination of nonnegative rows is identically zero with at least one strict summand. A quadratic certificate gives the same contradiction using products, with arbitrary integer multiples of the displayed identities allowed. For each certificate the checker expands every coefficient in integers and checks cancellation and strictness. We found candidate supports by numerical linear programming and reconstructed the multipliers over the rationals. The verification requires neither a solver nor tolerance choices. The archive contains the certified pairs and their proofs.
+\end{proof}
+
+The calculation applies specifically to doubled pairs. The file \texttt{Item20DoubleCuts.lean} verifies the quadratic identity, scalar parts of the switching and sign arguments, the local subdivision estimate and the positive sum contradiction. The geometry, earlier comparison theorems and certificate checker are separate proof obligations.
+
+\begin{thebibliography}{9}
+\bibitem{Binary} P. Gaur, Sharp variation over arbitrary binary subdivisions of spatial paths, Paper 107 (2026).
+\bibitem{Path} P. Gaur, Seven spatial steps on a hull boundary without a closing edge, Paper 135 (2026).
+\bibitem{Cuts} P. Gaur, Seven connected segments in space. A reduction by cuts and weighted three-forms, Paper 136 (2026).
+\end{thebibliography}
+\end{document}

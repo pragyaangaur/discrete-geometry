@@ -1,0 +1,197 @@
+\documentclass[11pt]{amsart}
+\usepackage{tikz}
+\pagestyle{empty}
+\setlength{\paperwidth}{960pt}\setlength{\paperheight}{470pt}
+\setlength{\textwidth}{960pt}\setlength{\textheight}{470pt}
+\setlength{\hoffset}{-1in}\setlength{\voffset}{-1in}
+\setlength{\oddsidemargin}{0pt}\setlength{\topmargin}{0pt}
+\setlength{\headheight}{0pt}\setlength{\headsep}{0pt}
+\setlength{\parindent}{0pt}
+\newsavebox{\picbox}
+\begin{document}
+\special{papersize=960pt,470pt}
+\offinterlineskip
+\vbox to 466pt{\vfil
+\hbox to 960pt{\hfil%
+% polyplet-maximum
+\hbox to 224pt{\hfil\begingroup
+\definecolor{ink}{HTML}{142B48}
+\definecolor{blue}{HTML}{166AE1}
+\definecolor{red}{HTML}{ED532E}
+\color{ink}
+\sbox{\picbox}{%
+\begin{tikzpicture}[scale=.65]
+\foreach \x/\y in {0/0,1/1,2/2,3/3,4/4,5/3,6/2,7/1}{\filldraw[fill=blue!32] (\x,\y) rectangle +(1,1);}
+\draw[dashed,thick] (0,0)--(4,4)--(7,1)--cycle;
+\end{tikzpicture}%
+}\ifdim\wd\picbox>\dimexpr(\ht\picbox+\dp\picbox)*11/9\relax
+\raisebox{-.5\height}{\resizebox{195pt}{!}{\usebox{\picbox}}}%
+\else
+\raisebox{-.5\height}{\resizebox{!}{158pt}{\usebox{\picbox}}}%
+\fi\endgroup\hfil}\hfil%
+% hendecagons-and-exact-hulls
+\hbox to 224pt{\hfil\begingroup
+\definecolor{ink}{HTML}{142B48}
+\definecolor{blue}{HTML}{166AE1}
+\definecolor{red}{HTML}{ED532E}
+\color{ink}
+\sbox{\picbox}{%
+\begin{tikzpicture}[scale=.44]
+
+\draw[fill=blue!68,line width=.4pt] (0.83125,1.43785)--(0.52662,1.91187)--(0.01407,2.14594)--(-0.54366,2.06575)--(-0.96949,1.69676)--(-1.12824,1.15612)--(-0.96949,0.61548)--(-0.54366,0.24649)--(0.01407,0.16630)--(0.52662,0.40037)--(0.83125,0.87439)--cycle;
+\draw[fill=blue!12,line width=.4pt] (2.79075,1.15612)--(2.63200,1.69676)--(2.20616,2.06575)--(1.64843,2.14594)--(1.13588,1.91187)--(0.83125,1.43785)--(0.83125,0.87439)--(1.13588,0.40037)--(1.64843,0.16630)--(2.20616,0.24649)--(2.63200,0.61548)--cycle;
+\draw[fill=blue!12,line width=.4pt] (3.02334,-0.46160)--(2.71871,0.01242)--(2.20616,0.24649)--(1.64843,0.16630)--(1.22259,-0.20269)--(1.06385,-0.74333)--(1.22259,-1.28397)--(1.64843,-1.65296)--(2.20616,-1.73315)--(2.71871,-1.49908)--(3.02334,-1.02506)--cycle;
+\draw[fill=blue!12,line width=.4pt] (1.80718,-2.19360)--(1.64843,-1.65296)--(1.22259,-1.28397)--(0.66486,-1.20378)--(0.15232,-1.43785)--(-0.15232,-1.91187)--(-0.15232,-2.47534)--(0.15232,-2.94935)--(0.66486,-3.18343)--(1.22259,-3.10324)--(1.64843,-2.73425)--cycle;
+\draw[fill=blue!12,line width=.4pt] (0.15232,-0.87439)--(-0.15232,-0.40037)--(-0.66486,-0.16630)--(-1.22259,-0.24649)--(-1.64843,-0.61548)--(-1.80718,-1.15612)--(-1.64843,-1.69676)--(-1.22259,-2.06575)--(-0.66486,-2.14594)--(-0.15232,-1.91187)--(0.15232,-1.43785)--cycle;
+\draw[fill=blue!12,line width=.4pt] (-1.06385,0.29415)--(-1.22259,0.83479)--(-1.64843,1.20378)--(-2.20616,1.28397)--(-2.71871,1.04990)--(-3.02334,0.57588)--(-3.02334,0.01242)--(-2.71871,-0.46160)--(-2.20616,-0.69567)--(-1.64843,-0.61548)--(-1.22259,-0.24649)--cycle;
+\draw[fill=red!38,line width=.4pt] (-0.83125,2.47534)--(-1.13588,2.94935)--(-1.64843,3.18343)--(-2.20616,3.10324)--(-2.63200,2.73425)--(-2.79075,2.19360)--(-2.63200,1.65296)--(-2.20616,1.28397)--(-1.64843,1.20378)--(-1.13588,1.43785)--(-0.83125,1.91187)--cycle;
+\end{tikzpicture}%
+}\ifdim\wd\picbox>\dimexpr(\ht\picbox+\dp\picbox)*11/9\relax
+\raisebox{-.5\height}{\resizebox{195pt}{!}{\usebox{\picbox}}}%
+\else
+\raisebox{-.5\height}{\resizebox{!}{158pt}{\usebox{\picbox}}}%
+\fi\endgroup\hfil}\hfil%
+% polycube-volume-interval
+\hbox to 224pt{\hfil\begingroup
+\definecolor{ink}{HTML}{142B48}
+\definecolor{blue}{HTML}{166AE1}
+\definecolor{red}{HTML}{ED532E}
+\color{ink}
+\sbox{\picbox}{%
+\begin{tikzpicture}[x={(.81cm,.12cm)},y={(-.49cm,.35cm)},z={(0cm,.8cm)}]
+\coordinate (a) at (0,0,0);
+\coordinate (b) at (0,-4,0);
+\coordinate (c) at (0,-4,-3);
+\coordinate (d) at (2,3,0);
+\coordinate (e) at (4,0,0);
+\coordinate (f) at (4,0,1);
+\coordinate (g) at (8,0,1);
+\coordinate (o) at (2,0,0);
+\fill[blue!30] (a)--(e)--(g)--(f)--cycle;
+\fill[orange!50] (a)--(b)--(c)--cycle;
+\draw[gray,dashed] (a)--(f) (e)--(g) (a)--(c);
+\draw[thick] (c)--(b)--(a)--(e)--(f)--(g);
+\draw[blue,very thick] (o)--(d);
+\foreach \p/\i/\pos in {a/1/left,b/2/right,c/3/below,d/4/above,e/5/below,f/6/above,g/7/right,o/0/below}
+ \fill (\p) circle(1.7pt);
+\end{tikzpicture}%
+}\ifdim\wd\picbox>\dimexpr(\ht\picbox+\dp\picbox)*11/9\relax
+\raisebox{-.5\height}{\resizebox{195pt}{!}{\usebox{\picbox}}}%
+\else
+\raisebox{-.5\height}{\resizebox{!}{158pt}{\usebox{\picbox}}}%
+\fi\endgroup\hfil}\hfil%
+% polyiamond-area-spectrum
+\hbox to 224pt{\hfil\begingroup
+\definecolor{ink}{HTML}{142B48}
+\definecolor{blue}{HTML}{166AE1}
+\definecolor{red}{HTML}{ED532E}
+\color{ink}
+\sbox{\picbox}{%
+\begin{tikzpicture}[x={(.55cm,0cm)},y={(.275cm,.4763cm)}]
+\foreach \x/\y in {0/0,1/0,2/0,0/1,2/1,2/2}{\filldraw[fill=teal!35] (\x,\y)--+(1,0)--+(0,1)--cycle;}
+\foreach \x/\y in {0/0,1/0,2/0,2/1,2/2}{\filldraw[fill=teal!35] (\x+1,\y)--+(0,1)--+(-1,1)--cycle;}
+\end{tikzpicture}%
+}\ifdim\wd\picbox>\dimexpr(\ht\picbox+\dp\picbox)*11/9\relax
+\raisebox{-.5\height}{\resizebox{195pt}{!}{\usebox{\picbox}}}%
+\else
+\raisebox{-.5\height}{\resizebox{!}{158pt}{\usebox{\picbox}}}%
+\fi\endgroup\hfil}\hfil%
+}\vfil
+\hbox to 960pt{\hfil%
+% large-odd-polygon-animals
+\hbox to 224pt{\hfil\begingroup
+\definecolor{ink}{HTML}{142B48}
+\definecolor{blue}{HTML}{166AE1}
+\definecolor{red}{HTML}{ED532E}
+\color{ink}
+\sbox{\picbox}{%
+\begin{tikzpicture}[scale=.56]
+\draw[line width=.8pt,fill=white] (0.500000,0.363271)--(-0.190983,0.587785)--(-0.618034,0.000000)--(-0.190983,-0.587785)--(0.500000,-0.363271)--cycle;
+\draw[line width=.8pt,fill=blue!46] (1.190983,0.587785)--(0.500000,0.363271)--(0.500000,-0.363271)--(1.190983,-0.587785)--(1.618034,-0.000000)--cycle;
+\draw[line width=.8pt,fill=white] (1.618034,1.175571)--(1.190983,0.587785)--(1.618034,0.000000)--(2.309017,0.224514)--(2.309017,0.951057)--cycle;
+\draw[line width=.8pt,fill=blue!46] (1.618034,1.902113)--(1.618034,1.175571)--(2.309017,0.951057)--(2.736068,1.538842)--(2.309017,2.126627)--cycle;
+\draw[line width=.8pt,fill=white] (2.309017,2.126627)--(2.736068,1.538842)--(3.427051,1.763356)--(3.427051,2.489898)--(2.736068,2.714412)--cycle;
+\draw[line width=.8pt,fill=blue!46] (2.736068,2.714412)--(3.427051,2.489898)--(3.854102,3.077684)--(3.427051,3.665469)--(2.736068,3.440955)--cycle;
+\draw[line width=.8pt,fill=white] (3.854102,3.077684)--(4.545085,3.302198)--(4.545085,4.028740)--(3.854102,4.253254)--(3.427051,3.665469)--cycle;
+\draw[line width=.8pt,fill=blue!46] (4.545085,4.028740)--(4.972136,4.616525)--(4.545085,5.204311)--(3.854102,4.979797)--(3.854102,4.253254)--cycle;
+\draw[line width=.8pt,fill=white] (4.545085,5.204311)--(4.545085,5.930853)--(3.854102,6.155367)--(3.427051,5.567582)--(3.854102,4.979797)--cycle;
+\draw[line width=.8pt,fill=blue!46] (4.972136,6.518638)--(4.545085,7.106424)--(3.854102,6.881910)--(3.854102,6.155367)--(4.545085,5.930853)--cycle;
+\draw[line width=.8pt,fill=white] (4.545085,7.832966)--(3.854102,8.057480)--(3.427051,7.469695)--(3.854102,6.881910)--(4.545085,7.106424)--cycle;
+\draw[line width=.8pt,fill=blue!46] (3.427051,8.645265)--(2.736068,8.420751)--(2.736068,7.694209)--(3.427051,7.469695)--(3.854102,8.057480)--cycle;
+\draw[line width=.8pt,fill=white] (2.736068,9.596322)--(2.309017,9.008537)--(2.736068,8.420751)--(3.427051,8.645265)--(3.427051,9.371808)--cycle;
+\draw[line width=.8pt,fill=blue!46] (1.618034,9.959593)--(1.618034,9.233051)--(2.309017,9.008537)--(2.736068,9.596322)--(2.309017,10.184107)--cycle;
+\draw[line width=.8pt,fill=white] (0.500000,9.596322)--(0.927051,9.008537)--(1.618034,9.233051)--(1.618034,9.959593)--(0.927051,10.184107)--cycle;
+\draw[line width=.8pt,fill=blue!46] (-0.190983,9.820836)--(0.500000,9.596322)--(0.927051,10.184107)--(0.500000,10.771892)--(-0.190983,10.547378)--cycle;
+\draw[line width=.8pt,fill=white] (-0.881966,9.596322)--(-0.190983,9.820836)--(-0.190983,10.547378)--(-0.881966,10.771892)--(-1.309017,10.184107)--cycle;
+\draw[blue!60!black,ultra thick](0.000000,0.000000)--(1.000000,0.000000)--(1.809017,0.587785)--(2.118034,1.538842)--(2.927051,2.126627)--(3.236068,3.077684)--(4.045085,3.665469)--(4.354102,4.616525)--(4.045085,5.567582)--(4.354102,6.518638)--(4.045085,7.469695)--(3.236068,8.057480)--(2.927051,9.008537)--(2.118034,9.596322)--(1.118034,9.596322)--(0.309017,10.184107)--(-0.690983,10.184107);
+\end{tikzpicture}%
+}\ifdim\wd\picbox>\dimexpr(\ht\picbox+\dp\picbox)*11/9\relax
+\raisebox{-.5\height}{\resizebox{195pt}{!}{\usebox{\picbox}}}%
+\else
+\raisebox{-.5\height}{\resizebox{!}{158pt}{\usebox{\picbox}}}%
+\fi\endgroup\hfil}\hfil%
+% polygon-hulls-five-mod-six
+\hbox to 224pt{\hfil\begingroup
+\definecolor{ink}{HTML}{142B48}
+\definecolor{blue}{HTML}{166AE1}
+\definecolor{red}{HTML}{ED532E}
+\color{ink}
+\sbox{\picbox}{%
+\begin{tikzpicture}[scale=2.25]
+\coordinate (A) at (0,0);
+\coordinate (B) at (1,0);
+\coordinate (C) at (.5,.866);
+\coordinate (F) at (.5,-.866);
+\coordinate (E) at (1.5,-.866);
+\draw[very thick,blue!65!black] (B)--(C)--(A)--(F)--(E);
+\draw[dashed] (F)--(B)--(E);
+\draw[red!75!black,thick] (A)--(B);
+\foreach \p/\where in {A/left,B/right,C/above,F/below,E/right}{
+ \fill (\p) circle (.022);
+ }
+\end{tikzpicture}%
+}\ifdim\wd\picbox>\dimexpr(\ht\picbox+\dp\picbox)*11/9\relax
+\raisebox{-.5\height}{\resizebox{195pt}{!}{\usebox{\picbox}}}%
+\else
+\raisebox{-.5\height}{\resizebox{!}{158pt}{\usebox{\picbox}}}%
+\fi\endgroup\hfil}\hfil%
+% polyiamond-area-spectrum
+\hbox to 224pt{\hfil\begingroup
+\definecolor{ink}{HTML}{142B48}
+\definecolor{blue}{HTML}{166AE1}
+\definecolor{red}{HTML}{ED532E}
+\color{ink}
+\sbox{\picbox}{%
+\begin{tikzpicture}[x={(.55cm,0cm)},y={(.275cm,.4763cm)}]
+\foreach \x/\y in {0/0,1/0,0/-1,1/1,1/2,2/0,3/-1}{\filldraw[fill=orange!48] (\x,\y)--+(1,0)--+(0,1)--cycle;}
+\foreach \x/\y in {0/0,1/0,0/-1,1/1,2/-1,3/-2}{\filldraw[fill=orange!48] (\x+1,\y)--+(0,1)--+(-1,1)--cycle;}
+\end{tikzpicture}%
+}\ifdim\wd\picbox>\dimexpr(\ht\picbox+\dp\picbox)*11/9\relax
+\raisebox{-.5\height}{\resizebox{195pt}{!}{\usebox{\picbox}}}%
+\else
+\raisebox{-.5\height}{\resizebox{!}{158pt}{\usebox{\picbox}}}%
+\fi\endgroup\hfil}\hfil%
+% hendecagons-and-exact-hulls
+\hbox to 224pt{\hfil\begingroup
+\definecolor{ink}{HTML}{142B48}
+\definecolor{blue}{HTML}{166AE1}
+\definecolor{red}{HTML}{ED532E}
+\color{ink}
+\sbox{\picbox}{%
+\begin{tikzpicture}[scale=.44]
+
+\draw[fill=blue!68,line width=.4pt] (-1.29553,2.04435)--(-1.60017,2.51837)--(-2.11271,2.75244)--(-2.67044,2.67225)--(-3.09628,2.30326)--(-3.25503,1.76262)--(-3.09628,1.22198)--(-2.67044,0.85299)--(-2.11271,0.77280)--(-1.60017,1.00687)--(-1.29553,1.48089)--cycle;
+\draw[fill=blue!12,line width=.4pt] (0.66396,1.76262)--(0.50521,2.30326)--(0.07937,2.67225)--(-0.47836,2.75244)--(-0.99090,2.51837)--(-1.29553,2.04435)--(-1.29553,1.48089)--(-0.99090,1.00687)--(-0.47836,0.77280)--(0.07937,0.85299)--(0.50521,1.22198)--cycle;
+\draw[fill=blue!12,line width=.4pt] (1.88012,0.59408)--(1.57549,1.06810)--(1.06294,1.30217)--(0.50521,1.22198)--(0.07937,0.85299)--(-0.07937,0.31235)--(0.07937,-0.22830)--(0.50521,-0.59729)--(1.06294,-0.67748)--(1.57549,-0.44340)--(1.88012,0.03061)--cycle;
+\draw[fill=blue!12,line width=.4pt] (3.53498,-0.72514)--(3.37623,-0.18450)--(2.95040,0.18450)--(2.39267,0.26469)--(1.88012,0.03061)--(1.57549,-0.44340)--(1.57549,-1.00687)--(1.88012,-1.48089)--(2.39267,-1.71496)--(2.95040,-1.63477)--(3.37623,-1.26578)--cycle;
+\draw[fill=blue!12,line width=.4pt] (1.88012,-1.48089)--(1.57549,-1.00687)--(1.06294,-0.77280)--(0.50521,-0.85299)--(0.07937,-1.22198)--(-0.07937,-1.76262)--(0.07937,-2.30326)--(0.50521,-2.67225)--(1.06294,-2.75244)--(1.57549,-2.51837)--(1.88012,-2.04435)--cycle;
+\draw[fill=blue!12,line width=.4pt] (0.07937,-1.22198)--(-0.07937,-0.68134)--(-0.50521,-0.31235)--(-1.06294,-0.23216)--(-1.57549,-0.46623)--(-1.88012,-0.94025)--(-1.88012,-1.50371)--(-1.57549,-1.97773)--(-1.06294,-2.21180)--(-0.50521,-2.13161)--(-0.07937,-1.76262)--cycle;
+\draw[fill=red!38,line width=.4pt] (-1.57549,0.09724)--(-1.88012,0.57125)--(-2.39267,0.80533)--(-2.95040,0.72514)--(-3.37623,0.35615)--(-3.53498,-0.18450)--(-3.37623,-0.72514)--(-2.95040,-1.09413)--(-2.39267,-1.17432)--(-1.88012,-0.94025)--(-1.57549,-0.46623)--cycle;
+\end{tikzpicture}%
+}\ifdim\wd\picbox>\dimexpr(\ht\picbox+\dp\picbox)*11/9\relax
+\raisebox{-.5\height}{\resizebox{195pt}{!}{\usebox{\picbox}}}%
+\else
+\raisebox{-.5\height}{\resizebox{!}{158pt}{\usebox{\picbox}}}%
+\fi\endgroup\hfil}\hfil%
+}\vfil
+}\end{document}

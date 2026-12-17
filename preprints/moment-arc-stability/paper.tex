@@ -1,0 +1,291 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Local stability of the trigonometric moment arc]{Local stability of the trigonometric\\ moment arc for convex hull volume}
+\begin{abstract}
+We prove a quadratic stability inequality for the signed
+determinant integral of unit tangent fields. For Lipschitz
+fields close to the extremal trigonometric field in the
+Lipschitz norm, the same conclusion holds for the absolute
+integral. Thus the classical maximizing convex arc is a
+strict local maximum among unit-speed curves, up to isometry,
+without imposing convexity. In bounding the sign error we
+integrate the nearest parameter first. This removes the
+singularity from a product of small circular distances.
+\end{abstract}
+\maketitle
+
+\section{Results}
+Fix $d\ge3$ and write $m=\lfloor d/2\rfloor$. Set
+\[
+ \omega_j=\begin{cases}
+ (2j-1)\pi&d=2m,\\
+ 2j\pi&d=2m+1,
+ \end{cases}\qquad
+ B=d^{-d/2}\prod_{j=1}^m(2/\omega_j).
+\]
+Let $w:[0,1]\to\R^d$ have successive pairs
+$\sqrt{2/d}(\cos\omega_j t,\sin\omega_j t)$ and in odd
+dimension one additional coordinate $1/\sqrt d$.
+Choose orientation so its increasing determinants are
+positive. For a measurable unit field $u$ write
+\[
+ D_u(t)=\det(u(t_1),\ldots,u(t_d)),\quad
+ J(u)=\int_\Delta D_u,\qquad I(u)=\int_\Delta |D_u|,
+\]
+where $\Delta$ is the ordered open simplex of times in
+$(0,1)$. Put
+\[
+ E(u)=\min_{Q\in O(d)}\int_0^1 |u(t)-Qw(t)|^2\,dt,\qquad
+ g=1-(\omega_m/\omega_{m+1})^2 .
+\]
+Use the same frequency progression at $m+1$.
+
+\begin{theorem}\label{main}
+For every measurable unit field,
+\[
+                     |J(u)|+BgE(u)/28\le B .
+\]
+There is $\epsilon_d>0$ such that if $u$ is within
+$\epsilon_d$ of some $Qw$ in supremum norm plus Lipschitz
+seminorm, then
+\[
+                   I(u)+BgE(u)/56\le B .
+\]
+\end{theorem}
+
+In particular the primitive of $w$ maximizes hull volume
+locally modulo isometries in the unit-speed $C^{1,1}$ class.
+Indeed for any curve with unit tangent $u$ the absolute
+determinant bound gives $d!$ times hull volume at most
+$I(u)$ \cite{T,O}. For $w$ equality holds by the convex
+arc formula \cite{N,O}. This addresses a neighborhood in
+the fixed length problem of \cite[II.4]{K}. The spatial
+calculation of \cite{L} gives a numerical neighborhood.
+Neither gives a global comparison for $I$.
+
+\section{A global gap for the signed integral}
+We quantify the signed integral argument of \cite{O}.
+The $d$ coordinate rows of $u$ in real $L^2[0,1]$ have
+Gram eigenvalues $\lambda_i$ summing to one. Orthogonally
+mix the rows to diagonalize the Gram matrix. If any eigenvalue
+vanishes then $J=0$ and $E\le4$ suffices. Otherwise write
+the new rows as $\sqrt{\lambda_i}f_i$ with $f_i$ orthonormal,
+spanning a space $F$. Let $F_*$ be the span of the rows
+of $w$ and let $p$ be the squared determinant of projection
+from $F$ to $F_*$. Write
+\[
+ a=d^{d/2}\prod_i\sqrt{\lambda_i},\qquad
+ q=\frac{|J(f)|}{\prod_{j=1}^m(2/\omega_j)} .
+\]
+Thus $|J(u)|=Baq$, and $a\le1$ by arithmetic-geometric mean.
+We will show $q\le1$ and
+\begin{equation}\label{spectral}
+                        g(1-p)\le6(1-q).
+\end{equation}
+
+Let $K$ have kernel $\operatorname{sgn}(t-s)$, mapping a
+function of $t$ to one of $s$. In even dimension $J(f)$
+is the Pfaffian of $(\langle f_i,Kf_j\rangle)$. In odd
+dimension border this matrix by a first row of means and
+the opposite column, with zero corner. Indeed expansion
+into matchings gives an integral over the cube of the product
+of the coordinate functions times the Pfaffian of the sign
+matrix, bordered by ones if necessary. This last Pfaffian
+is one for increasing times by expansion along the first
+row. Permuting times gives the determinant signs.
+
+In even dimension the singular values of $K$ occur in
+pairs $2/\omega_j$, with cosine and sine singular planes
+at the indicated frequencies. In odd dimension the same
+description with the odd-dimensional frequencies applies
+to $K$ compressed to mean-zero functions. This follows
+by direct integration and completeness of the Fourier basis,
+multiplying by $e^{\mathrm i\pi t}$ in the even case.
+
+First take an orthonormal frame of $2m$ rows for the
+applicable operator and let $q_0$ be the absolute Pfaffian
+of its compression divided by $\prod_{j\le m}(2/\omega_j)$.
+Let $p_0$ be the squared projection determinant to the
+leading $m$ planes. Then
+\[
+                q_0^4\le p_0+(1-g)(1-p_0).
+\]
+Indeed the fourth power before normalization is the squared
+determinant of the compression. Dropping the output projection
+can only increase squared volume. By Cauchy--Binet the latter
+is a sum of squared singular value products with weights
+the squared coordinate minors of the frame in the singular
+basis. These sum to one, by finite truncation and passage
+to the limit. The leading weight is $p_0$, and any other
+product loses a factor at least as large as the indicated
+gap. Hence $g(1-p_0)\le4(1-q_0)$.
+
+For even $d$ this suffices. For odd $d$ rotate the frame
+in $F$ to put all means on the first row, with mean
+$b=\|\operatorname{proj}_F 1\|$. The remaining rows give
+$q_0,p_0$ as above. Border expansion gives $q=bq_0$, and
+expansion at the constant column gives $p=b^2p_0$. Thus
+$g(1-p)\le2(1-b)+4(1-q_0)\le6(1-q)$ in this case also.
+
+The squared distance to the rows $f_i/\sqrt d$ is
+\[
+  2-\frac2{\sqrt d}\sum_i\sqrt{\lambda_i}\le2(1-a)
+\]
+by arithmetic-geometric mean and $a^{1/d}\ge a$. The
+singular values of projection between the two row planes
+are at most one and have squared product $p$, so each is
+at least $p$. Aligning orthonormal frames by the singular
+value decomposition gives mean squared row distance at most
+$2(1-p)$, which is the corresponding bound for the rows
+scaled by $1/\sqrt d$. Thus
+\[
+ E\le4(1-a)+4(1-p),\qquad gE\le28(1-aq)
+\]
+by \eqref{spectral}. This proves the first assertion.
+
+\section{The sign error}
+Rotate $u$ so that the minimizing comparison in $E$ is
+$w$ itself. In this alignment
+\[
+ e=u-w,\qquad \eta=\|e\|_\infty,\qquad
+ \epsilon=\eta+\operatorname{Lip}(e)
+\]
+give $\epsilon\to0$ whenever the distance to the orbit in
+the hypothesis tends to zero. Indeed the nearest $L^2$
+comparison and any uniformly good comparison approach
+one another in $L^2$, hence also in Lipschitz norm on
+the finite-dimensional space of matrix multiples of $w$.
+We may assume $0<\epsilon<1$. In particular
+\begin{equation}\label{peak}
+                          \eta^3\le8\epsilon E
+\end{equation}
+since from a maximum point one side of length
+$\eta/(2\epsilon)$ has $|e|\ge\eta/2$.
+
+Write $D=\binom d2$, $r_{ij}=\min(|t_i-t_j|,1-|t_i-t_j|)$
+and $V(S)=\prod_{i<j\text{ in }S}r_{ij}$. Constants in
+$\lesssim$ depend only on dimension. For the full label
+set $U$, we have on $\Delta$
+\begin{equation}\label{vand}
+  D_w\asymp V(U),\qquad
+  \left\|\bigwedge_{i\in S}w(t_i)\right\|\lesssim V(S).
+\end{equation}
+Indeed change coordinates to complex exponentials and
+remove a common unit phase from each column. The resulting
+rows are consecutive powers from zero through $d-1$ of
+$z_i=e^{2\pi\mathrm i t_i}$. The full determinant is a
+Vandermonde, and each smaller minor is divisible as a
+polynomial by the corresponding Vandermonde. The remaining
+factors are bounded on the unit torus. Chord and circular
+distances are comparable, and the full real sign is
+constant on the ordered simplex.
+
+We claim
+\begin{equation}\label{target}
+              \int_\Delta(-D_u)_+\lesssim
+                        \epsilon^{1/(D+1)} E
+\end{equation}
+for sufficiently small $\epsilon$. Put $\delta=\epsilon^{1/(D+1)}$.
+On $D_u<0$ some pair has circular distance below $\delta$,
+since the determinant changes by $O(\epsilon)$ whereas
+a separated tuple has $D_w\gtrsim\delta^D$.
+
+Expand $D_u-D_w$ in changed columns. On the negative set
+choose a term of largest magnitude. It dominates both
+$D_w$ and $-D_u$ up to a dimension factor. If at least
+two columns changed in this term its absolute value is
+bounded by a constant times $\sum_i |e(t_i)|^2$. Even with
+one time fixed, the other times giving some pair below
+$\delta$ have measure $O(\delta)$ by a union bound.
+This case contributes $O(\delta E)$.
+
+Otherwise let $i$ be the single changed column and
+$f=|e(t_i)|$. From \eqref{vand} we get
+\[
+      -D_u\lesssim fV(U\setminus\{i\}),\qquad
+      \prod_{k\ne i}r_{ik}\lesssim f .
+\]
+Take a nearest neighbor $j$ to $i$ and freeze every
+variable except $t_j$. With $P=\prod_{k\ne i,j}r_{ik}$
+the allowed length for $t_j$ is $O(f/P)$ since
+$r_{ij}P\lesssim f$. On the other hand
+$r_{jk}\le2r_{ik}$ for every remaining $k$, so
+$V(U\setminus\{i\})\lesssim P$. Thus integration in $t_j$
+costs at most $O(f^2)$ uniformly, even for very small $P$.
+All coincidences can be discarded as null sets.
+
+If any two frozen times are within $\delta$, this gives
+$O(\delta E)$ as before. Otherwise $P\ge\delta^{d-2}$
+and $r_{ij}\lesssim\eta/\delta^{d-2}<\delta/2$ for
+sufficiently small $\epsilon$. Every other pair is now
+at least $\delta/2$ apart. If $|t_i-t_j|=r_{ij}$, subtract
+column $i$ from column $j$ in both determinants. The
+difference column for $w$ has norm $O(r_{ij})$ and changes
+by at most $\epsilon r_{ij}$, so
+\[
+    |D_u-D_w|\lesssim\epsilon r_{ij},\qquad
+    D_w\gtrsim r_{ij}\delta^{D-1}.
+\]
+This precludes a negative sign. In the remaining case the
+pair crosses the ends, so $t_i$ lies within
+$O(\eta/\delta^{d-2})$ of an endpoint. Integrating the
+$O(f^2)$ bound there gives
+\[
+      O(\eta^3/\delta^{d-2})=O(\delta E)
+\]
+by \eqref{peak} and $D+1\ge d-1$. Summing over the finitely
+many choices proves \eqref{target}.
+
+Finally $I(u)=J(u)+2\int_\Delta(-D_u)_+$. For sufficiently
+small $\epsilon$ the second term is at most $BgE/56$.
+The signed bound proves Theorem~\ref{main}.
+
+\section{Scope}
+As in \cite{L}, the bound on $I$ also applies to a compact
+connected set of length one whose unoriented tangent law
+admits the indicated parametrization $u$. Its hull volume
+times $d!$ is bounded by $I(u)$ by the connected-set
+determinant inequality of \cite{O}. At equality with $B$
+the law is the trigonometric one, and the equality result
+of \cite{O} applies by \eqref{vand}. The result requires a restriction
+on the law. Hausdorff neighborhoods remain untreated.
+
+The module \texttt{Item20MomentStability.lean} checks the
+scalar compression gap, combination of factors, nearest
+neighbor product bound, cancellation and final comparison.
+The Hilbert space and integration arguments and the geometry
+are outside Lean.
+
+\begin{thebibliography}{9}
+\bibitem{O} P. Gaur, Ordering tangent lines and the volume
+of a convex hull, manuscript (2026), Paper 044.
+\bibitem{L} P. Gaur, A quantitative local maximum at the
+helix for the volume of a convex hull, manuscript (2026),
+Paper 065.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond,
+\href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\bibitem{N} A. A. Nudel'man, Isoperimetric problems for the convex hulls
+of polygonal lines and curves in multidimensional spaces,
+Math. USSR-Sb. \textbf{25} (1975), 276--294.
+\bibitem{T} P. Tilli, Isoperimetric inequalities for convex
+hulls and related questions, Trans. Amer. Math. Soc.
+\textbf{362} (2010), 4497--4509.
+\end{thebibliography}
+\end{document}

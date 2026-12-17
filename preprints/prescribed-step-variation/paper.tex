@@ -1,0 +1,158 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{51pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Variation with prescribed lengths]{Sharp variation of signed spatial volume with prescribed step lengths}
+\begin{abstract}
+For a spatial polygonal path consider the sum of the ordered step determinants over each initial subpath. We show that the largest total variation over all choices of the step directions equals the largest absolute terminal sum, with every step length fixed. The identity holds for a continuation from arbitrary displacement and vector area data. The proof compares two signs at one complete step by an optimization over a semicircle. It gives a sharp prescribed-length bound on hull volume for a class of paths with a prescribed structure on the two sides of a boundary cycle.
+\end{abstract}
+\maketitle
+\section{The variation identity}
+Let $l=(l_1,\dots,l_n)$ be positive and $v_i\in\R^3$ have lengths $l_i$. Start with arbitrary $x,y\in\R^3$ and update by
+\[
+ x_0=x,\quad y_0=y,\quad x_i=x_{i-1}+v_i,\quad
+ y_i=y_{i-1}+x_{i-1}\times v_i,\qquad H_i=x_i\cdot y_i.
+\]
+Thus $H_i-H_{i-1}=y_{i-1}\cdot v_i$. At zero initial data $H_i$ is the sum of $\det(v_j,v_k,v_m)$ over $j<k<m\le i$.
+\begin{theorem}\label{main}
+For every initial pair,
+\[
+ \max_{|v_i|=l_i}\sum_i|H_i-H_{i-1}|
+ =V_l(x,y):=\max_{|v_i|=l_i}|H_n-H_0|.
+\]
+\end{theorem}
+At zero initial data the right side equals $6C(l)$ for $n\ge3$, where $C(l)$ is the largest hull volume of a convex polygonal arc with these lengths, by the signed optimization of \cite{Arc}. In particular this value is symmetric in the lengths. For shorter lists set $C(l)=0$. The sharp signed estimate for fixed lengths improves on the length-only bound of \cite{Swept} whenever all lengths are positive and $n\ge3$, since equality there requires a circular helix. No subdivision of a prescribed step is needed.
+
+\section{An angular inequality}
+Fix $X,Z,G,\rho\ge0$, real $a,b,d,f$ and $\sigma=\pm1$. Define
+\begin{align*}
+ L&=(Za+Xd,Zb+Xf+G),\quad N=(ad-bf,af+bd),\\
+ U&=a^2+b^2,\quad Q=d^2+f^2,\quad K=U+Q .
+\end{align*}
+A subscript $+$ on the vectors means replacing $a,b,d,f$ by their absolute values. For $\xi=(c,s)$ with $c^2+s^2=1$, the radicand below is nonnegative since $|N|^2=UQ$.
+\begin{lemma}\label{angle}
+For every unit $\xi$,
+\[
+ L\cdot\xi+\rho\sqrt{K+2\sigma N\cdot\xi}
+ \le \max_{|\eta|=1,\ \eta_2\ge0}
+ \bigl(L_+\cdot\eta+\rho\sqrt{K+2 N_+\cdot\eta}\bigr).
+\]
+\end{lemma}
+\begin{proof}
+For $t\ge0$ we have $|L+\sigma t N|\le |L_++tN_+|$. Indeed, for any real $u$,
+\begin{align*}
+ |L+uN|^2
+ &=Z^2U+X^2Q+G^2+2XZ(ad+bf)+2G(Zb+Xf)\\
+ &\quad+2u\bigl(ZdU+XaQ+G(af+bd)\bigr)+u^2 UQ.
+\end{align*}
+Each term can only increase under absolute values including $u\mapsto|u|$.
+
+For now add $\epsilon>0$ to $K$ and assume $\rho>0$, $G>0$. For every $t>0$ an upper bound on the left with this regularization is
+\[
+ \Phi(t)=|L_++tN_+|+\tfrac12 t(K+\epsilon)+\frac{\rho^2}{2t},
+\]
+by $\rho q\le tq^2/2+\rho^2/(2t)$ and the norm comparison. This function tends to infinity at either end. At a minimizing $t$ the vector $L_++tN_+$ has positive second coordinate. Let $\eta$ be its unit direction. Differentiation gives
+\[
+    K+\epsilon+2N_+\cdot\eta=\rho^2/t^2 .
+\]
+Thus the positive data achieve $\Phi(t)$ at $\eta$, proving the regularized inequality. Pass to the limit by continuity on compact semicircles, also allowing $G$ or $\rho$ to vanish.
+\end{proof}
+
+\section{A whole step followed by a tail}
+Write $u$ for the first step and $(z,w)$ for the displacement and area vector of the remaining steps taken from zero. Explicitly, $z$ is their sum and $w$ is the sum of their increasing cross products. A continuation from $(x',y')$ has scalar change
+\[
+ y'\cdot z+x'\cdot w+z\cdot w.
+\]
+For fixed lengths the tail admits every simultaneous proper rotation of $(z,w)$. Negating all its steps gives $(-z,w)$, so either sign of the dot product is available, with arbitrary orientation for that Gram matrix. These operations keep the order of lengths fixed.
+
+\begin{lemma}\label{step}
+For a first length $l_1$ and remaining list $m$,
+\[
+ |y\cdot u|+V_m(x+u,y+x\times u)\le V_l(x,y)
+ \quad (|u|=l_1).
+\]
+\end{lemma}
+\begin{proof}
+Choose an attaining tail by compactness. To make its scalar change nonnegative we may, if necessary, negate $x$ and all steps including $u$, leaving $y$ unchanged. This operation negates every increment, and $V_l(-x,y)=V_l(x,y)$. Write $\sigma$ for a sign giving $\sigma y\cdot u=|y\cdot u|$. The quantity to bound becomes
+\begin{equation}\label{goal}
+ z\cdot w+y\cdot z+x\cdot w+u\cdot(\sigma y+w+z\times x).
+\end{equation}
+In a positive orthonormal frame put
+\[
+ x=X e_1,\quad z=Z(c,s,0),\quad
+ y=(a,b,p),\quad w=d(c,s,0)+f(s,-c,0)+q e_3
+\]
+with $X,Z,s\ge0$ and $c^2+s^2=1$. For zero or parallel vectors choose auxiliary axes freely subject to these formulas. Write $\rho$ for the planar length of $u$, $k=|u_3|$ and $G=kXZ$. The planar squared norm of $\sigma y+w$ is $K+2\sigma N\cdot(c,s)$ in the notation of Lemma~\ref{angle}. As $z\times x=-XZs e_3$, \eqref{goal} is at most
+\[
+ Z|d|+k(|p|+|q|)+L\cdot(c,s)+\rho\sqrt{K+2\sigma N\cdot(c,s)} .
+\]
+Now apply Lemma~\ref{angle}. Its upper bound together with the two constant terms is attainable as a single terminal change. Indeed choose the sign of the initial $x$ so $x\cdot y\ge0$, using the same symmetry of $V_l$ as before. In the displayed frame prescribe $a,b,d,f$ nonnegative with their old magnitudes and prescribe $p,q$ nonpositive with theirs. This is possible since we may choose the frame around $x$ to give $y$ these components, then orient the tail independently with either sign of its scalar product. When $X=0$ choose a frame carrying $y$ to the desired coordinates. Likewise $Z=0$ imposes only the length of $w$. Use the maximizing semicircle direction for $(c,s)$, set $u_3=-k$, and align the planar part of $u$ with that of $y+w$, choosing any direction if the latter vanishes. This attains every upper estimate for the positive data with $\sigma=1$. The length of $u$ remains $\sqrt{\rho^2+k^2}$. Hence the bound is at most $V_l(x,y)$.
+\end{proof}
+Theorem~\ref{main} follows by induction using Lemma~\ref{step}, starting with the empty list. The reverse inequality is the triangle inequality.
+
+\section{A consequence for boundary paths}
+Suppose a spatial path with vertices $P_0=0,\ldots,P_n=D$ and its closing chord form a simple cycle through all vertices on the boundary of its full-dimensional hull. Assume there is a triangulation of the boundary with these vertices and the cycle edges. It has two disks rooted at the closing chord. The triangle incident to a root splits its interval of steps into two consecutive children at the third label. Recurse, stopping at single steps. Say a child admits end removals if at each split in its subtree at least one part is a single step.
+\begin{corollary}
+If in both disks the two children of the root admit end removals, the hull volume is at most $C(l)$. The estimate is sharp.
+\end{corollary}
+\begin{proof}
+For a disk $T$ set
+\[
+ F_T= D\cdot Y-2\sum_{(i,j,k)\in T}\det(P_i,P_j,P_k),
+ \qquad Y=\sum_i P_{i-1}\times P_i ,
+\]
+with triangle labels increasing. At a split into blocks $A,C$ with displacement and area $(D_I,Y_I)$ computed from their own origins, expansion gives
+\[
+ F_T=F_A+F_C+Y_A\cdot D_C-D_A\cdot Y_C .
+\]
+Indeed translating the second disk by $D_A$ adds $D_A\cdot Y_C$ to its triangle sum by internal edge cancellation. Equivalently, on increasing triples of steps the coefficient is positive if the first separating split puts two on the left and negative otherwise.
+
+For a block with end removals take the steps in removal order, multiplying each by its side sign $\sigma$ (right positive, left negative). The last side can be chosen freely. Denote the resulting steps by $u_j$ and their prefix data from zero by $x_j,y_j$. As in \cite{Split},
+\[
+ D_I=\sum_j\sigma_j u_j,\quad
+ Y_I=-\sum_j\sigma_j x_{j-1}\times u_j,\quad
+ F_I=-\sum_j\sigma_j y_{j-1}\cdot u_j .
+\]
+For the pair identity the order sign is minus the first side. For a triple it is minus the second side, since moving the first removed member across two others is even. The separating sign is the first side. These signs give the identities upon reorientation.
+
+Consequently for any initial $(z,w)$,
+\[
+ |F_I+Y_I\cdot z-D_I\cdot w|\le V_{m_I}(z,w),
+\]
+where $m_I$ lists the lengths in removal order. Indeed the expression is the sum of the scalar increments from $(z,w)$ weighted by $-\sigma_j$. Either signed extreme on the right can be realized by a replacement block with the same multiset of lengths. Take a continuation attaining the absolute terminal change and use either constant side, recovering the physical steps by undoing the removal procedure. For a replacement $I'$ this gives $|F_{I'}|=|D_{I'}\cdot Y_{I'}|$.
+
+First replace $C$ at initial state $(-D_A,-Y_A)$ to reinforce $F_A$. This can only increase the magnitude. Apply the last estimate to $A$ to obtain
+\[
+ |F_T|\le |D_{C'}\cdot Y_{C'}|+V_{m_A}(D_{C'},Y_{C'})\le 6C(l).
+\]
+For the last step concatenate $C'$ and an attaining continuation and apply Theorem~\ref{main} to their total variation, using symmetry of the zero-state optimum in the lengths. Replacement blocks are auxiliary lists and need no support property.
+
+Finally the two disks have opposite outward orientations in increasing order, so sixfold volume is $\tfrac12|F_{T_1}-F_{T_2}|$. Equality is attained on the convex arc from \cite{Arc}, where positivity of ordered determinants gives the two endpoint fans.
+\end{proof}
+
+This covers a restricted class of the connected arrangements in Gori's conjecture \cite{G}. A single disk with further splits can exceed even the length-only bound \cite{Limit}.  The file \texttt{Item20DiscreteVar.lean} checks the angular expansion, sign majorization and scalar inequalities. The optimization and geometric arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Swept} P. Gaur, Sharp total variation of the signed volume of initial spatial subarcs, Paper 098 (2026).
+\bibitem{Split} P. Gaur, A two-block volume bound and exclusion of a single corner on a maximizing spatial path, Paper 100 (2026).
+\bibitem{Limit} P. Gaur, A supporting triangulation exceeding the helix bound, Paper 101 (2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, \emph{J. Convex Anal.} \textbf{14}
+(2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\end{thebibliography}
+\end{document}

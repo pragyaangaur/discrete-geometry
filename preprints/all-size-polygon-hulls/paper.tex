@@ -1,0 +1,479 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Maximum polygon hulls at all sizes]{Maximum convex hulls of regular polygon\\ animals at all sizes}
+\begin{abstract}
+We give a uniform polynomial algorithm in $n+k$ for the
+maximum convex hull area of $n$ regular $k$-gons joined
+along whole sides, for $k\ge5$, $k\ne6$. It gives an
+exact description of all maximizers. The new case is the
+intermediate range for odd polygons. We represent a chain
+by signed counts, in which a missing pair of consecutive
+singles gives a reward for a downward jump of the prefix
+sum. On a box of integer prefixes we prove that every
+optimum automatically satisfies the geometric constraints.
+This permits the use of short arc separation. The result
+is algorithmic. Its large constants and exponent make it
+unsuitable as a general numerical method.
+\end{abstract}
+\maketitle
+
+\section{Scope}
+An animal consists of $n$ congruent regular $k$-gons
+with disjoint interiors and connected graph of shared
+whole sides. The question of \cite[II.9 and II.11(3)]{K}
+asks for the maximum $M_k(n)$ of convex hull area in
+units of a cell area and the maximizing animals.
+\begin{theorem}\label{main}
+For all integers $n\ge1$, $k\ge5$, $k\ne6$, the maximum
+and a description of all maximizing animals can be
+computed in polynomially many arithmetic operations and
+comparisons in $n+k$ over real algebraic numbers.
+\end{theorem}
+The description uses lists and networks, with all minimum
+cuts of an attaining network allowed. We do not count
+printing an expanded list or claim a polynomial in the
+binary input length. Section~\ref{all} specifies how the
+other ranges are included. The proof depends in particular
+on the path and direction results of \cite{Side,Step} and
+the optimization lemma of \cite{Arc}. Our aim here is a
+uniform procedure, not a closed classification of the
+number of equality cases.
+
+\section{The intermediate range and the geometric inputs}
+Assume for now
+\begin{equation}\label{range}
+    k\ge10^7\text{ odd},\qquad k/64<n<4k .
+\end{equation}
+Use apothem $1/2$ and put
+\[
+ N=n-1,\; t=\pi/k,\; s=\sin t,\; c=\cos(t/2),
+ \; \rho=n/k,\; e(u)=(\cos u,\sin u).
+\]
+By \cite{Step}, an optimal animal has a path of centres
+with steps $e(h_i t)$, $0\le i<N$, where $h_0=0$,
+$h_i\in i+2\mathbb Z$ and for some $|\phi|\le24t$,
+\begin{equation}\label{angles}
+ |h_i t-\phi-i\pi/n|\le24t,\qquad h_i\le h_j+1\quad(i<j).
+\end{equation}
+Moreover all the angles are within $t$ of a nondecreasing
+list of span strictly below $\pi$ by the nearest-direction
+argument there. In particular for $L=\min h_i$, $R=\max h_i$,
+\begin{equation}\label{span}
+ -1\le L\le0,\qquad k-180\le R\le k+48,\qquad R-L\le k+1.
+\end{equation}
+The lower bound uses the last position and $k/n<64$.
+
+Compress each descent into a pair $(j+1,j)$ at level
+$j+1/2$. The other letters are singles at their integer
+levels. As in \cite{Tiles}, all tiles are then in order
+of level, with repetitions possible only for pairs.
+We recall the area rule for any such ordered word of
+correct parities. Write $v_i$ for its successive tile
+vectors, $T$ for their sum and $u,v$ for the numbers of
+singles and pairs. Put
+\[
+ \begin{gathered}
+ r=(2\cos t)^{-1},\quad A_0=k\tan(t)/4,\quad
+ \delta=r^2s(1-\cos t),\\
+ C=2rc+(-1)^{(k-1)/2}\delta,\qquad
+ D=4c h,\qquad
+ h=\begin{cases} r&k\equiv1\pmod4,\\
+                 1/2&k\equiv3\pmod4.\end{cases}
+ \end{gathered}
+\]
+For odd $n$ take $\alpha=jt$ with $j$ odd, $B=2r$ and
+$\sigma=0$. For even $n$ take $\alpha=(j+1/2)t$ with
+$j$ integral, $B=2rc$, $\sigma=(-1)^j$. Twice the area is
+the maximum over $\alpha$ modulo $2\pi$ of
+\begin{equation}\label{area}
+  2A_0+Cu+Dv+\sum_{i<j}\det(v_i,v_j)
+                   +B\det(T,e(\alpha))+\sigma\delta .
+\end{equation}
+
+For clarity we justify the change of constants in this
+use of \cite[Lemma 2]{Tiles}. We allow error $6000t$ in
+the first bound of \eqref{angles} and no anchor, keeping
+the parity grids. The error is below $0.002$ radians
+and $\pi/n<64t$. Thus the separation estimate for a
+subchain of $l\ge2$ steps is $l(2/\pi-0.002)>\sec t$.
+The total angle error is below $\arcsin(0.002\pi/2)$
+for the direction of $T$. The first and last tile angles
+are within $0.01$ of $\phi$ and $\phi+\pi$, respectively,
+so the closing turns are within $0.03$ of $\pi/2$.
+At the intermediate cell of a pair the possible winning
+normals are still within $t/2$ of the left normal of
+the pair vector. In the projection onto such a normal,
+the longer subpath to an endpoint of length $l\ge N/2$
+gives at least
+$(2/\pi)l\sin(l\pi/(2n))-0.005l>r-1/2$.
+These are the only window and size estimates needed
+for the support comparisons and shoelace formula there.
+Thus all words used with this tolerance are feasible,
+and \eqref{area} applies to them.
+
+\section{Signed counts}
+Use indices $L\le j<R$. Let $x_j$ be the number of pairs
+at index $j$ if positive. At an empty index consider the
+parity of the next position after the tiles of level at
+most $j$. Put $x_j=0$ if a pair could be inserted there
+with the right parity, and $x_j=-1$ otherwise.
+Put $x_{L-1}=0$ if $L$ is even and $-1$ otherwise, and
+$x_R=0$ if $N\equiv R+1\pmod2$ and $-1$ otherwise.
+Write $z_j=[x_j=-1]$, $p_j=x_j+z_j$ including the
+exterior indices where $p_j=0$.
+
+\begin{lemma}\label{encoding}
+The number of singles at $j$ is $1-z_{j-1}-z_j$ and the
+total letter count at $j$ is
+\[
+                  c_j=1+x_{j-1}+x_j\qquad (L\le j\le R).
+\]
+Conversely the conditions $x_j\ge-1$, no adjacent $-1$,
+$c_L,c_R\ge1$ and $\sum c_j=N$, with the prescribed
+exterior values, suffice to reconstruct the word.
+\end{lemma}
+\begin{proof}
+Immediately before the possible single $j$, parity is
+$j$ if $z_{j-1}=0$, and $j+1$ otherwise. Pairs do not
+change it. In the latter case there is no single and
+$z_j=0$. In the former there is a single exactly when
+$z_j=0$. This proves the assertion by induction in either
+direction. Add the incident pair counts to obtain $c_j$.
+In particular $x_L,x_{R-1}\ge0$.
+\end{proof}
+
+Put $\lambda=D-2C$, $H=s+\lambda$ and $A=4c^2s$.
+Here $|\lambda|\le 5t^2$, $0.99s\le H\le1.01s$,
+$3.99s\le A\le4s$, directly by the formulas above.
+Use the following polynomial with the chosen $\alpha$,
+omitting constant terms $2A_0+NC+\sigma\delta$:
+\begin{equation}\label{poly}
+ Q=\sum_{i<j}c_i c_j\sin((j-i)t)
+ + B\sum_i c_i\sin(\alpha-it)
+             +\sum_{j=L}^{R-1}(-s x_j^2+\lambda x_j).
+\end{equation}
+In the first two sums indices range from $L$ to $R$.
+The actual objective, up to those constants, is
+\begin{equation}\label{reward}
+                     Q+H\sum_{j=L}^{R-1}(-x_j)_+ ,
+\end{equation}
+where $y_+=\max(y,0)$. Indeed relative to sorting all
+letters there are $p_j(p_j+1)/2$ inversions in the run
+of pairs at $j$. There are no other inversions. Each
+costs $2s$, and omitting the within-pair determinants
+restores $sp_j$. The net contribution is $-sp_j^2$.
+Adding $\lambda p_j$ gives the stated correction at
+$x_j=-1$.
+
+For fixed total $\sum x_j$, the linear term in $\lambda$
+is constant. Let $W_j$ denote the derivative of $Q$ with
+that linear term removed. Thus
+\begin{align}
+ W_j={}&\sum_{l=L}^R c_l
+   \left(\sin(|l-j|t)+\sin(|l-j-1|t)\right)\notag\\
+ &+2cB\sin(\alpha-(j+1/2)t)-2s x_j .\label{field}
+\end{align}
+The diagonal second derivatives vanish. For $i<j$ the
+mixed derivative is $4c^2\sin((j-i)t)$, by summing the
+four shifted sines. For consecutive indices the second
+difference satisfies
+\begin{equation}\label{diff}
+ W_{j+1}+W_{j-1}-2\cos(t)W_j=4s+2A x_j.
+\end{equation}
+Indeed the sine kernels give $2s(c_j+c_{j+1})$ and the
+remaining quadratic derivative gives
+$-2s(x_{j-1}+x_{j+1}-2\cos(t)x_j)$.
+
+\section{The sparse range}
+Suppose $\rho<0.31$. No maximizing word has a pair.
+To see this, let $x_j\ge1$ and move one unit to $j+1$
+or $j-1$. We may extend the indexing at either end
+with alternating $0,-1$ so all extra letter counts are
+zero. For these local comparisons the extremes need not
+stay fixed. If the receiving index was $-1$, it becomes
+zero, replacing the removed pair by two increasing
+singles. Otherwise the intervening single is present
+and one pair moves across it. On the right the two moves
+are respectively
+\[
+       (j+1,j)\longrightarrow(j+1,j+2),\qquad
+       (j+1,j,j+1)\longrightarrow(j+1,j+2,j+1).
+\]
+Use the last pair of the run. On the left use its first
+pair, replacing the first letter $j+1$ by $j-1$.
+These are legal ordered words with error at most $26t$.
+The exterior bookkeeping permits the same identities
+\eqref{poly}--\eqref{diff} with extended indices.
+
+At a maximizing closing label the score cannot increase
+in either move. The mixed derivative costs $A$ in each
+and the bonus can fall by at most $H$. Hence
+$W_{j\pm1}-W_j\le A+H$. From \eqref{diff},
+\[
+      2(1-\cos t)W_j\ge4s-2H\ge1.98s .
+\]
+But \eqref{field} gives $W_j\le2N+2.01$, so the left
+side is below $1.96s$ since $n<0.31k$. This is a
+contradiction.
+
+The word is therefore strictly increasing. Enumerate
+its ends and $\alpha$ and a phase on the $t$ mesh within
+$25t$ of zero. Impose the first bound of \eqref{angles}
+with this phase and $25t$, which covers every maximizer.
+The interior labels lie in $[L+1,R-1]$ of width at most
+$k-1$. Use the pair reward $\sin((y-x)t)$ for $y\ge x$,
+extended by $(y-x)t$ for $y<x$. This is concave in the
+difference throughout the rectangle, hence has nonnegative
+mixed differences. The extension never enters a feasible
+score. Threshold implications impose strict increase, and
+the cut construction of \cite[Section 5]{Many} applies
+to the pair rewards, unary terms and individual grids.
+Take all minimum cuts of the best choices after restoring
+constants.
+
+\section{A box of prefixes for the dense range}
+Now $0.31\le\rho<4$. Enumerate $L,R$ satisfying
+\eqref{span}, the closing label and the integers
+$x_L,x_{R-1}$ between zero and $N$, requiring positive
+end counts. The total of the interior $x_j$ is fixed
+by $\sum c_j=N$ and must be integral. Use prefixes
+\[
+       P_j=\sum_{i=L}^j x_i\quad (L\le j\le R-1),
+                 \qquad P_{L-1}=0.
+\]
+Thus the first and last two entries of the prefix list
+are fixed. Discard inconsistent choices. The remaining
+geometric constraints of Lemma~\ref{encoding} are
+\begin{equation}\label{paths}
+ P_j\ge P_{j-1}-1,\qquad P_j\ge P_{j-2}-1
+\end{equation}
+whenever the indicated indices exist. These inequalities
+express precisely $x_j\ge-1$ and the prohibition of
+successive negative entries.
+
+Impose the individual bounds
+\begin{equation}\label{box}
+ \left|P_j-\tfrac12(\rho-1)(j-L+1)\right|\le200 .
+\end{equation}
+For every fixed position $i$ also impose on later
+positions $P_j\ge P_i-\lceil(j-i)/2\rceil$ and on
+earlier positions $P_j\le P_i+\lceil(i-j)/2\rceil$.
+Include the fixed values themselves and discard empty
+intervals. These last bounds follow by iterating
+\eqref{paths}. We will maximize \eqref{reward} over
+the resulting box alone, without \eqref{paths}.
+
+\begin{lemma}\label{window}
+These boxes include every maximizing word. Every string
+in a box satisfying \eqref{paths} gives a feasible word
+to which the area rule applies.
+\end{lemma}
+\begin{proof}
+Let $C_j=\sum_{i=L}^j c_i$, so
+\[
+ C_j=(j-L+1)+2P_j+x_{L-1}-x_j .
+\]
+At a true maximum the sorted letter list still satisfies
+the first inequality in \eqref{angles}, since sorting
+preserves the ordered lower and upper bounds.
+With $L\in\{-1,0\}$ and $|\phi|\le24t$, counting positions
+in these bounds gives
+$|C_j-\rho(j-L+1)|\le51\rho+2$.
+For example the last letter at most $j$ has position at
+most $\rho(j+48)$, and the first above $j$ has position
+at least $\rho(j+1-48)$. At the ends use the same bounds
+on the first and last letters.
+For $L\le j<R$, $C_j+x_j$ lies between $C_j-1$ and
+$C_{j+1}$, since $c_{j+1}\ge x_j$. This proves
+\eqref{box}.
+
+Conversely, \eqref{box} gives $|x_j|\le402$ and
+$|C_j-\rho(j-L+1)|\le803$ for $j<R$, even before
+imposing \eqref{paths}. At $R$ the bound follows from
+$C_R=N$ and \eqref{span}. For a feasible count string,
+a letter $j$ in sorted order thus has position within
+$810$ of $\rho j$. In the original order every letter
+differs by at most one from the sorted letter at the
+same position. Indeed no earlier letter exceeds a later
+one by more than one in the ordered tile representation.
+Thus its angle differs from the ideal angle by at most
+$(810/\rho+1)t<6000t$. The area rule proves the claim.
+\end{proof}
+
+\section{Why the box suffices}
+We need a lower bound on \eqref{field} even for signed
+letter counts. For each $j$ in the prefix range,
+\begin{equation}\label{Wbound}
+                         W_j\ge 4n/\pi-15000 .
+\end{equation}
+Indeed replace $c_l$ by $\rho$ on $L,\ldots,R$.
+The error for each sine kernel is at most
+$803(1+(R-L)t)$ by summation by parts and the bound
+on $C_j$ just proved. For either centre $j,j+1$ the
+sum of one kernel with unit weights differs from
+$2k/\pi$ by at most $400$. To see this, the sum of the
+integrals on either side of its centre divided by $t$
+equals
+\[
+ \big(2-\cos((j-L)t)-\cos((R-j)t)\big)/t
+\]
+for centre $j$, and likewise for $j+1$. The cosine sum
+has magnitude at most $181t$ by \eqref{span}; the error
+of the mesh sum is at most $(R-L)t+1$ by the Lipschitz
+bound. Together with $|x_j|\le402$ and $B\le1.01$
+these estimates imply \eqref{Wbound}.
+
+Consider the smooth polynomial $Q$ in the prefixes.
+Increasing $P_j$ alone increases $x_j$ and decreases
+$x_{j+1}$ at the same rate, so the derivative is
+$W_j-W_{j+1}$ and the pure quadratic coefficient is
+$-A$. At a free position put
+\[
+                  M_j=P_j+(W_j-W_{j+1})/(2A).
+\]
+This is the continuous best coordinate for $Q$ alone.
+For adjacent free positions \eqref{diff} implies
+\begin{equation}\label{slope}
+ M_j-M_{j-1}
+   =\frac{2(1-\cos t)W_j-4s}{2A}\ge-0.35 .
+\end{equation}
+Indeed $2(1-\cos t)/s=2\tan(t/2)\ge t$,
+so \eqref{Wbound} gives $2(1-\cos t)W_j\ge1.21s$
+since $4\rho-15000t>1.21$.
+
+\begin{lemma}\label{automatic}
+Every maximum of \eqref{reward} on a nonempty box
+satisfies \eqref{paths}.
+\end{lemma}
+\begin{proof}
+At a maximizing string, a unit move at a free position
+can lose at most $H$ in the jump reward since one term
+can only increase and the other only decrease. Thus
+$P_j$ is the clipping to its interval of an integer within
+\[
+               1/2+H/(2A)<0.63
+\]
+of $M_j$. Indeed a larger distance would allow an improving
+move towards $M_j$ unless blocked by an endpoint. In the
+blocked case either the endpoint itself is close enough
+or a nearest integer to $M_j$ clips to that endpoint.
+
+Before clipping, such integers satisfy \eqref{paths} in
+the free interval. Across one or two positions the decrease
+is at most $0.70+2(0.63)<2$ by \eqref{slope}, so is at
+most one by integrality. Pointwise maximum and minimum
+preserve both constraints. The rounded lower and upper
+bounds in \eqref{box} satisfy them, since their affine
+slope is at least $-0.345$. The fixed endpoint bounds
+also satisfy them by the ceiling formula. Hence clipping
+preserves them inside the free interval. Across fixed
+positions they hold by the imposed endpoint bounds.
+\end{proof}
+
+\section{Finishing the algorithm}\label{all}
+Divide \eqref{reward} by $A$. For free prefixes $i<j$
+the mixed coefficient is, with $d=(j-i)t$,
+\[
+ \frac{4c^2}{A}\big(2\sin d-\sin(d+t)-\sin(d-t)\big)
+               =\frac{2(1-\cos t)}s\sin d .
+\]
+This identity includes neighbouring prefixes. The pure
+quadratic coefficient is $-1$ and the reward coefficient
+is $H/A\in[0,0.30]$. The factor $2\tan(t/2)$ lies between
+$1/k$ and $4/k$. Keep fixed prefixes as singleton intervals
+so that endpoint jump terms are included. The last prefix
+and the first $x_L$ are fixed, and $P_{L-1}$ may also
+be kept. All intervals have width at most $400$ and
+absolute values below $k^2$. The number of positions is
+below $2k$. Thus \cite[Theorem 1]{Arc} computes all
+box maxima in polynomially many operations.
+Lemmas~\ref{window} and \ref{automatic} show that these
+give exactly the desired maximum after comparison over
+the enumerated choices. Restore the constants and divide
+the doubled area by $2A_0$ for $M_k(n)$. Retain every
+attaining word, identifying isometric copies if desired.
+
+Here are the remaining cases, to specify precisely the
+uniformity in Theorem~\ref{main}.
+\begin{enumerate}
+\item One or two cells are immediate. For even $k\ge8$
+use the count formula and exceptional octagon animal
+in \cite{Even}. That formula has quadratic part
+$\sum_{i<j}a_i a_j\sin(2(j-i)t)$ for nonnegative counts
+of fixed sum $N$ on $k/2$ directions. In their prefixes
+the mixed coefficients are
+$2(1-\cos(2t))\sin(2(j-i)t)\ge0$. Thus threshold cuts
+with nondecreasing prefixes give the claimed bound,
+including all attaining count vectors.
+\item For odd $k\ge1025$ use \cite{Linear} if $k\ge64n$
+and \cite{Tiles} if $n\ge4k$. In the intervening range
+use the argument above if $k\ge10^7$. Otherwise the
+record enumeration of \cite{Step} applies, as $n\ge17$.
+Here $k<10^7$ is absolutely bounded, so the binomial
+bound in that enumeration is polynomial in $n+k$ with
+an absolute exponent.
+\item For odd $5\le k<1025$ and $N\ge(100k)^{120}$,
+use the effective algorithm and end splits of \cite{Large}.
+For the remaining finite rectangle enumerate rooted
+labelled trees on the cells and choices of departure
+side on each oriented parent edge. Fix the first cell
+and attach each child by reflection across the chosen
+side. Reject any interior overlap by the separating
+axis test, and compare exact areas by plane convex hulls.
+Every animal occurs by taking a spanning tree and
+normalizing the first cell. The cost of this last case
+is bounded by an absolute constant since
+$n\le (100\cdot1025)^{120}+1$ there.
+\end{enumerate}
+All networks may be solved with a polynomial operation
+bound independent of capacities, for instance by augmenting
+on shortest residual paths. The resulting description
+is effective at every size. The finite fallback is
+enormous and the short arc algorithm has a large
+polynomial exponent. Neither provides a practical
+algorithm throughout the intermediate range. Proof of
+the theorem is complete.
+
+The Lean file \texttt{Item21Joint.lean} checks the
+inversion and bonus identities, the field recurrence,
+slope bounds, clipping and scalar feasibility implications.
+The geometric inputs, algorithmic reductions and global
+theorem remain written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Even} P. Gaur, Maximum convex hulls of animals of even
+regular polygons, manuscript (2026), Paper 035.
+\bibitem{Many} P. Gaur, Maximum convex hulls of regular odd
+polygons with many sides, manuscript (2026), Paper 036.
+\bibitem{Large} P. Gaur, An effective bound and a counting theorem
+for maximum hulls of odd polygon animals, manuscript (2026), Paper 051.
+\bibitem{Linear} P. Gaur, Maximum hulls of odd polygon animals
+with at least $64n$ sides per cell, manuscript (2026), Paper 073.
+\bibitem{Side} P. Gaur, One long side and the path property for
+maximum hulls of polygon animals, manuscript (2026), Paper 074.
+\bibitem{Step} P. Gaur, Step directions in optimal chains of odd
+regular polygons, manuscript (2026), Paper 075.
+\bibitem{Tiles} P. Gaur, Consecutive pair directions and maximum
+hulls of odd polygon animals with $n\ge4k$, manuscript (2026), Paper 076.
+\bibitem{Arc} P. Gaur, A short arc separation lemma for integer
+optimization with sine interactions, manuscript (2026), Paper 077.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,646 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{44pt}
+\raggedbottom
+\begin{document}
+\title[Six spatial segments with independent lengths]{Six connected segments in space\\ with independently varying lengths}
+\begin{abstract}
+For six positive lengths in three-space we prove that an
+injective convex polygonal arc maximizes the convex hull
+volume of a connected system whenever the square of the
+longest length is at most $11.75$ times the square of the
+shortest. In particular the lengths may vary independently
+by a factor greater than $3.42$. We also allow one length
+to be arbitrary when the other five squared lengths differ
+by a factor of at most $1.31$. The proof is computer-assisted.
+After projecting a tree one obtains a finite collection
+of alternating forms. We interpolate upper bounds for
+their squared comasses by writing the distance to the cone
+of simple forms as a weighted least-squares problem. This
+reduces the six-parameter comparison to integer checks on
+boxes.
+\end{abstract}
+\maketitle
+
+\section{The length condition}
+Write $l=(l_0,\ldots,l_5)$ for a list of positive lengths.
+Let $M(l)$ be the largest convex hull volume of six segments
+in $\R^3$ of these lengths with connected union. Write $C(l)$
+for the corresponding maximum over injective polygonal
+arcs with all increasing affine four-point determinants
+nonnegative and some positive. We allow any order of the
+lengths. Gori \cite[Conjecture 1.9]{G} asks whether a convex
+arc suffices in general. See also \cite[II.4]{K}.
+
+\begin{theorem}\label{main}
+For six segments in three-space,
+\[
+           4\max_i l_i^2\le47\min_i l_i^2
+                \quad\Longrightarrow\quad M(l)=C(l).
+\]
+\end{theorem}
+
+For example the lengths $1,6/5,7/5,8/5,9/5,17/5$ satisfy
+the condition. Unlike the two-length theorem \cite{T},
+the result does not require any equalities among the lengths.
+It extends the range around the equal list obtained from
+the product condition in \cite{S}.
+
+The geometric reduction follows \cite{S,T}. The difference
+is in the analytic estimate. The spectral upper bound used
+at a corner of a box need not be multiaffine in the weights.
+We shall see that the quantity it bounds is convex in each
+weight separately, which is sufficient for interpolation.
+
+\section{The comparison value}
+Let $w_i>0$, $r_i=\sqrt{w_i}$ and $w_I=\prod_{i\in I}w_i$.
+Write $e_j=e_j(w)$ for the elementary symmetric functions.
+A three-form has comass equal to the largest absolute
+evaluation on an orthonormal triple. By the convex arc
+theorem \cite{A}, the form with increasing coefficients
+$\sqrt{w_I}$ has squared comass
+\[
+        Y=e_1\mu^2,\qquad
+        \sum_i\arctan(w_i/\mu)=\pi,\quad \mu>0,
+\]
+and
+\begin{equation}\label{opt}
+            6C(l)=\min_{\sum l_i^2/w_i=3}\sqrt{Y(w)}.
+\end{equation}
+The imaginary part of $\prod_i(\mu+\mathrm i w_i)$ shows
+that $Y$ is the larger root of
+\begin{equation}\label{root}
+                 y^2-e_3 y+e_1e_5=0 .
+\end{equation}
+Indeed the other positive phase is $2\pi$ and the phase
+decreases strictly from $3\pi$ to zero.
+
+\begin{lemma}\label{ratio}
+Under the hypothesis of Theorem~\ref{main} every minimizing
+weight vector in \eqref{opt} satisfies $\max_i w_i/\min_i w_i
+<6$.
+\end{lemma}
+\begin{proof}
+Write $m=\mu^2$ and $B=\sum_i w_i/(m+w_i^2)$.
+Differentiating the phase equation gives
+\[
+     \frac{\partial\log Y}{\partial w_i}
+              =\frac1{e_1}+\frac{2}{B(m+w_i^2)}.
+\]
+At the constrained minimum it follows that
+\[
+        l_i^2\ \propto\ w_i^2\left(q+\frac1{m+w_i^2}\right),
+               \qquad q=\frac{B}{2e_1}.
+\]
+The right side increases with $w_i$ for fixed common $q,m$.
+This proportionality persists under common scaling of the
+weights. Take the minimum weight to be one, let $R$ be
+the maximum, $r=R^2$ and $Q=q(m+1)$. Then
+\[
+ \frac{\max_i l_i^2}{\min_i l_i^2}
+ =P(R,m,Q):=r\left(1-\frac{r-1}{(m+r)(1+Q)}\right).
+\]
+Suppose $R\ge6$. The phase increases in each weight.
+The reference list $(6,1,1,1,1,1)$ gives the larger
+root $m_0$ of $11m^2-70m+31=0$, so $m\ge m_0>23/4$.
+The estimate $Q\ge(m+1)/(2(m+r))$ gives the lower bound
+\[
+                       \frac{3r(m+1)}{3m+1+2r}
+\]
+for the ratio. This increases in $m,r$ for $r>1$.
+It exceeds $47/4$ if $m\ge11$ or if $R\ge15$. For the
+latter case use $m\ge37/5$, by substituting $37/5$
+in the polynomial $20m^2-160m+76$ of the list
+$(15,1,1,1,1,1)$. Thus we may take $m\le11$ and $R\le15$.
+
+Each intermediate weight is at most $m$. Otherwise
+two weights would be at least $23/4$. The list with
+two entries $23/4$ and the rest one has polynomial
+$62m^2-821m+575$ after multiplication by four.
+Its value at eleven is negative, a contradiction.
+
+Let $s$ be the sum of the excesses above one of the
+four intermediate weights. For $1\le x\le11$ we have
+\[
+ \arctan(x/\sqrt m)-\arctan(1/\sqrt m)\ge9(x-1)/100 .
+\]
+By concavity it suffices to check $x=11$. The difference
+there is the arctangent of $10\sqrt m/(m+11)$, at least
+$\arctan(7/5)$ by squaring and checking the endpoints
+of the resulting concave quadratic. Integrating the
+derivative from one gives
+\[
+         \arctan(7/5)\ge\pi/4+
+                \frac{7/5-1}{1+(7/5)^2}>9/10.
+\]
+At fixed $m$ the actual phase thus exceeds or equals
+the reference phase plus $9s/100$. The reference phase
+falls from $\pi$ at $m_0$ with derivative of magnitude
+at most
+\[
+             \frac{5/(27/4)+6/(167/4)}{2\sqrt{23/4}}<19/100 .
+\]
+Hence $s\le(19/9)(m-23/4)\le(9/4)(m-23/4)$.
+
+Since $1\le w_i\le m$ except possibly at the chosen
+maximum, five terms $w_i(m+1)/(m+w_i^2)$ are at least
+one. The contribution of the maximum increases with $m$.
+Consequently
+\[
+ Q\ge Q_*=\frac{F(R)}{2H},\qquad
+ F(R)=5+\frac{27R}{23+4R^2},\quad
+ H=5+R+\tfrac94(m-23/4).
+\]
+Here $4R/3\le H\le32$, $Q_*>1/13$ and
+$-1/6\le F'(R)\le0$. For the derivative write
+$F'(R)=(27/23)(1-x)/(1+x)^2$ at $x=4R^2/23$
+and use $(1-x)/(1+x)^2\ge-1/8$.
+
+Since $P$ increases in $Q$, substitute $Q_*$.
+At fixed $m$ the partial derivatives obey
+\[
+ P_R=\frac{2R}{1+Q_*}\left(Q_*+
+ \frac{m(m+1)}{(m+r)^2}\right),\qquad
+ 0\le P_Q\le\frac{R^2}{1+Q_*}.
+\]
+As $\partial_R Q_*=(F'/2-Q_*)/H<0$, the total derivative
+with respect to $R$ is at least
+\[
+ \frac{R}{1+Q_*}
+ \left(2Q_*-\frac{R}{H}(1/12+Q_*)\right)>0.
+\]
+Set $R=6$. We have $F(6)=5+162/167$, just below six.
+In particular $Q_*H>149/50$. It follows that
+$(m+36)(1+Q_*)>52$. Indeed after multiplication by
+$H$ it suffices to check
+\[
+ (m-16)\left(11+\tfrac94(m-23/4)\right)
+                    +\tfrac{149}{50}(m+36)>0,
+\]
+a quadratic with positive leading coefficient and
+negative discriminant. The squared length ratio is thus
+greater than $36-1260/52>47/4$, a contradiction.
+\end{proof}
+
+\section{Interpolating squared comass}
+For fixed real coefficients $c_I$ on increasing triples,
+write $F_w$ for the form with coefficients $c_I\sqrt{w_I}$
+and $A(w)=\|F_w\|_*^2$ for its squared comass.
+Let $\mathcal P$ be the cone of simple trivectors, including
+zero, identified with the arrays of ordered minors of
+real three by six matrices.
+
+\begin{lemma}\label{mix}
+The function $A$ is convex in each weight separately.
+If $U_\epsilon$ bounds $A$ from above at every vertex
+of a box $\prod_i[L_i,R_i]$ of positive weights, then
+throughout the box
+\begin{equation}\label{interpolate}
+ A(w)\le U(w)=\sum_{\epsilon\in\{0,1\}^6}p_\epsilon U_\epsilon,
+ \qquad p_\epsilon=\prod_i
+         (1-x_i)^{1-\epsilon_i}x_i^{\epsilon_i},
+ \quad x_i=\frac{w_i-L_i}{R_i-L_i}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The identity behind the assertion is
+\[
+  A(w)=\sum_I w_I c_I^2-
+           \min_{z\in\mathcal P}\sum_I w_I(c_I-z_I)^2.
+\]
+Indeed the diagonal transformation multiplying coordinate
+$I$ by $\sqrt{w_I}$ preserves the cone bijectively, being
+induced by column scaling. On the line through a unit
+simple trivector the squared distance from $F_w$ is
+$\|F_w\|^2$ minus the squared scalar product. The unit
+simple trivectors are exactly the exterior products of
+orthonormal triples. This proves the identity, including
+attainment by compactness of the set of frames.
+For each fixed $z$ the expression after subtraction is
+multiaffine. Taking the maximum gives separate convexity,
+and interpolation in each coordinate gives \eqref{interpolate}.
+\end{proof}
+
+We now give a finite test for $A\le Y$ on a box. Let
+$E_\epsilon,G_\epsilon,H_\epsilon$ be the vertex values
+of $e_3,e_1,e_5$ respectively. For each
+$\nu\in\{0,1,2\}^6$ test
+\begin{equation}\label{test}
+ \sum_{\epsilon+\eta=\nu}
+  \big[ U_\epsilon(E_\eta-U_\eta)
+                       -G_\epsilon H_\eta\big]\ge0 .
+\end{equation}
+All three elementary symmetric functions interpolate
+exactly. The left sides are the coefficients of
+$U(e_3-U)-e_1e_5$ in the nonnegative products
+$\prod_i x_i^{\nu_i}(1-x_i)^{2-\nu_i}$, since the
+products $p_\epsilon p_\eta$ depend only on $\epsilon+\eta$.
+Thus $U$ lies between the roots of \eqref{root} and
+$A\le Y$. This avoids interpolation of the larger root
+itself.
+
+\subsection*{The vertex bounds}
+Use $c_{ijk}$ in alternating order, zero at repeated
+indices. The Gram matrix of the six two-forms obtained
+by contracting $F_w$ with the coordinate vectors is
+diagonally similar to
+\[
+           N_{ij}=w_i\sum_{p<q}w_pw_q c_{ipq}c_{jpq}.
+\]
+Its third largest eigenvalue bounds $A$: in any three-plane
+take a unit vector perpendicular to the top two eigenvectors
+of the Gram matrix and complete it to an orthonormal triple
+in that plane. The contraction by this vector has squared
+norm at most the third eigenvalue. Pair it with the unit
+bivector of the other two vectors.
+
+At integer weights we use $U_\epsilon=u/10000$ with
+an integer $u$ for which
+\[
+                \det(XI+uI-10000N)
+\]
+has at most two coefficient sign changes after zeros
+are omitted. Descartes' rule ensures the eigenvalue
+bound. The search starts at $10000e_3$ when $|c_I|\le1$,
+and uses bisection with polynomial translation. The final polynomial is recomputed directly. Only the sign test at the returned
+integer is required. Newton identities use integer
+arithmetic, with divisibility checked at each division.
+
+\section{The geometric losses}
+We recall the projection construction of \cite{S,T}.
+Choose a spanning tree in the intersection graph, marking
+one meeting on each of the two segments for each tree
+adjacency. Moving one mark translates one component of
+the cut rigidly. Hull volume is convex along this motion:
+over each point of the perpendicular projection the
+admissible convex combinations of endpoints are unchanged,
+and the top and bottom heights are respectively a maximum
+and a minimum of affine functions. Integrate the difference.
+Moving each mark to a maximizing endpoint therefore reduces
+the problem to an abstract tree with the six given edges.
+Perturb the directions to make all triple determinants
+nonzero, using continuity at the end.
+
+Orient the edges and denote their vectors by $D_i$.
+Write $D_I$ for their increasing determinants. Adding
+back a removed leaf edge $k$ increases hull volume by at
+most $l_k/3$ times the area of the old hull projected
+perpendicular to it. Indeed sum the pyramids to the
+visible facets. Their heights are bounded by the outward
+normal components of the step, and their projected bases
+have disjoint interiors. The planar version uses a factor
+$1/2$ and projected width. Degenerate cases follow by the
+pyramid formula or continuity.
+
+Choose any spatial leaf removal order. For each removed
+edge $k$, choose a separate planar leaf removal order on
+the remaining tree. At the removal of $j$ in the latter
+order let $R$ be the edges still left. The triples
+$\{i,j,k\}$ with $i\in R$ form one group. The groups
+partition all twenty triples. The width is realized by
+the difference of two vertices, hence by a path in $R$.
+After multiplying by the projection factors, six times
+the volume is bounded by a sum over groups of terms
+\[
+              \left|\sum_{i\in J}\sigma_i
+                         \det(D_i,D_j,D_k)\right|,
+\]
+where $J$ is the path and $\sigma_i$ orients its edges
+along the path. Relative to $\sum_I|D_I|$, all terms
+outside $J$ and all terms of the losing sign inside it
+can be deleted. In a branching tree keep three incident
+edges intact, removing the other three first both in
+space and in each plane. Each pair of outside edges
+gives a group containing the three incident edges as
+choices for $i$. A path omits at least one, giving at
+least three distinct losses.
+
+In a path tree use the forward orientation. The remaining
+edges in each group are consecutive and the parity of
+sorting $(i,j,k)$ into path order is constant within that
+group. If two increasing signs in a group are opposite,
+at least one of those two terms is lost.
+
+\section{The finite comparison}
+Number the triples in lexicographic order from zero to
+nineteen. Up to signed permutations the possible increasing
+sign lists are covered by the following representatives,
+specified by their negative positions:
+\[
+       S_0:\varnothing,\qquad S_1:\{19\},\qquad
+       S_2:\{18,19\},\qquad S_3:\{13,16,17\}.
+\]
+As in \cite{T}, project along the first vector, reorient
+the others into a half-plane and sort them. This makes
+the first ten signs positive. For each fixed $i$ and
+$a<b<c<d$ distinct from it, the planar minor identity
+excludes simultaneous agreement of the signs of
+\[
+       D_{iab}D_{icd},\quad -D_{iac}D_{ibd},\quad
+       D_{iad}D_{ibc}
+\]
+in alternating notation. Of the $1024$ remaining lists,
+$62$ pass, and the program checks their inclusion in
+the four orbits.
+
+For $S_0$ use the full absolute sum. For the other lists
+seek a set $J$ of lost triples such that $c=S_i$ with
+zeros at $J$ gives $A(w)\le Y(w)$ for every weight
+vector of ratio at most six. Under scaling of all the
+weights both sides have degree three. We use the cube
+$[32,192]^6$, allowing independent scaling of the six axes
+within that range. A symmetry of a list is a permutation
+which restores it after sign switches of columns. Such
+symmetries carry the weight vectors along and preserve
+the assertion on the cube. The program uses the
+lexicographically least deletion set in each symmetry orbit.
+
+\begin{itemize}
+\item For $S_1$ certify all singletons outside the orbit
+of $\{3\}$ and every pair of omitted singletons.
+\item For $S_2$ certify every pair except the orbits
+of $\{1,7\}$ and $\{5,7\}$.
+\item For $S_3$ certify every pair except the orbits
+of $\{0,3\}$, $\{0,1\}$ and $\{1,2\}$. Certify the
+remaining triples of deletions, with representatives
+$\{0,1,2\}$, $\{0,1,3\}$, $\{0,1,4\}$ and $\{0,1,10\}$.
+\end{itemize}
+In every class the program verifies explicitly that each
+three-element set contains a certified subset. Thus the
+branching case is settled.
+
+\begin{table}
+\caption{Integer checks for the independent weights. A node
+is a tested box, including a box later subdivided.}
+\centering
+\begin{tabular}{crrrr}
+\toprule
+List & Symmetries & Tested orbits & Nodes & Vertex tests\\
+\midrule
+$S_1$&4&7&30369&102050\\
+$S_2$&6&37&4071&32062\\
+$S_3$&60&8&1564&10746\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each tested orbit the program starts at the full
+cube, caching vertex values within that orbit. If
+\eqref{test} fails, it bisects a coordinate of largest
+endpoint ratio at the integer part of its midpoint,
+checking that the split is interior. Both children must
+pass. The recursion fails if a further split is required
+at depth thirty. The coefficient index is read in base
+three, so adding two binary vertex codes gives exactly
+the index of the product, without carries. Multiplication
+by $10^8$ clears all denominators in \eqref{test}.
+
+\subsection*{Paths}
+Form a covering family of uncertified sets, meaning sets
+containing no certified subset. For $S_1$ this is four
+singletons. For $S_2,S_3$ take the omitted pairs
+together with the singletons in none of those pairs.
+This gives $19$ and $90$ sets respectively. Call them $K$. It suffices
+to choose common projection orders for which every $K$
+has a group containing two opposite signs outside $K$.
+Then the actual losses cannot lie in any $K$.
+
+The check uses all $6!$ path orders and $2^5$ choices
+of edge orientations, with simultaneous reversal immaterial.
+A quick test looks for opposite triples sharing two
+indices and avoiding every $K$, with neither shared
+index between the two differing positions. One can peel
+from an end to a shared index, remove it in space and
+peel to the other from an end in the projected path,
+retaining both differing positions. This gives the desired
+group. The quick test suffices for $S_1$.
+
+Otherwise for each spatial end removal order, list the
+subsets of the family witnessed by the possible planar
+orders at each step. Starting with the empty subset, take
+unions with one option at each successive step. Accept
+if the entire family occurs. The counts of distinct inputs for
+$S_2$ and $S_3$ are $7680$ and $768$ respectively after identical sign masks and lists of
+exception masks are identified. All pass. The calculation
+is implemented in the accompanying \texttt{verify.py},
+using Python integer arithmetic and no external packages.
+
+\section{Proof of Theorem~\ref{main}}
+Restore to the absolute sum all losses except those in a
+certified subset. For a minimizing scaling in \eqref{opt}
+divide column $D_i$ by $r_i$ and call the resulting matrix
+$X$. Then $\operatorname{tr}(XX^t)=3$ and
+$\sqrt{\det(XX^t)}\le1$ by arithmetic-geometric mean.
+The exterior product of the rows therefore has norm at
+most one. With the signs and order used in the certificate
+we obtain
+\[
+          6V\le\sum_I c_I D_I
+              \le\sqrt{A(w)}\le\sqrt{Y(w)}=6C(l).
+\]
+Here Lemma~\ref{ratio} puts the weights within the certified
+range. The reverse comparison follows from the inclusion
+of convex arcs among connected systems.
+
+\section{An unrestricted sixth length}
+
+The bound on all six weights can be dropped if five of them
+occupy a smaller interval. The proof compares an interpolant
+to a tangent at zero weight. Interpolating over all six
+coordinates at once can lose the equality at zero that is
+needed for this argument.
+
+\begin{theorem}\label{free}
+If five of the six lengths satisfy
+\[
+             100\max_{i\in I} l_i^2\le131\min_{i\in I}l_i^2,
+             \qquad |I|=5,
+\]
+then $M(l)=C(l)$ for every positive sixth length.
+\end{theorem}
+For example, one can take $1,1.03,1.06,1.09,1.14$ and
+an arbitrary $L>0$. We first prove a statement in the weights.
+
+\begin{lemma}\label{fiveweights}
+For every signed deletion form used in the finite comparison
+above, $A(w)\le Y(w)$ if five weights have ratio at most $6/5$.
+\end{lemma}
+\begin{proof}
+Having fixed the form and the unrestricted coordinate, put
+that coordinate first. Scale the remaining weights to lie in
+$[1,6/5]$ and call the first weight $x$. Include also the Hodge
+duals of the signed coefficient arrays before weighting. Indeed
+the Hodge star preserves comass by orthogonal complementation,
+and the squared comass of a form with coefficients $c_I\sqrt{w_I}$
+equals $\prod_i w_i$ times that for the dual array with reciprocal
+weights. The same reciprocal identity for $Y$ follows from
+\eqref{root} since $e_j(1/w)=e_{6-j}(w)/\prod_i w_i$.
+If $x\ge6$ use the weights $(6/5)/w_i$ and the dual array.
+The five remain in the same interval, and the new first weight
+is at most $1/5$. For $1/5\le x\le6$ the original factor-six
+certificate applies to the original form. Thus we need only
+check $0<x\le1/5$ for both arrays.
+
+Write $a,b,d,e,f$ for the five elementary symmetric functions
+of the remaining weights in ascending order of degree. With
+these fixed, put
+\[
+ D=d^2-4af,\qquad C=db-2(f+ae),\qquad X=1/20 .
+\]
+Equation~\eqref{root} gives
+\[
+ Y(x)=\frac{d+xb+\sqrt{(d+xb)^2-4(a+x)(f+xe)}}2,\qquad
+ Y'(0)=\frac{b+C/\sqrt D}{2}.
+\]
+Here $D>40$ and $C>-30$ since $a\le6$, $b,d\ge10$,
+$e\le5(6/5)^4$ and $f\le(6/5)^5$.
+Both squared comasses are convex in $x$ by Lemma~\ref{mix}.
+They extend continuously to zero since the entries of the
+forms are continuous and the set of orthonormal frames is compact.
+
+We have $A(0)\le Y(0)$. In fact evaluation is bounded by
+the absolute determinant sum on the remaining five columns.
+By the corank-two signing lemma of \cite{Gale}, these five
+columns can be reordered and reoriented to make all increasing
+minors nonnegative. The operations preserve the orthonormal
+row condition on the six columns and carry the five weights
+with them. The resulting sum is bounded by the cyclic comass,
+which is symmetric in those weights.
+
+\textit{The tangent comparison.}
+If $A(X)\le Y(0)+XY'(0)$, then throughout $[0,X]$,
+\[
+ A(x)\le (1-x/X)A(0)+(x/X)A(X)
+      \le Y(0)+xY'(0)\le Y(x).
+\]
+To check the hypothesis on a five-dimensional box, let $U$
+interpolate the vertex bounds on $A(X)$ as in
+\eqref{interpolate}. Let $L$ interpolate upper bounds on
+$\sqrt D$ at the vertices, using
+$(1+\lfloor\sqrt{10^8D}\rfloor)/10^4$ at integer weights.
+Since $\sqrt D=2Y(0)-d$ is separately convex in these five
+variables, $L\ge\sqrt D$. It suffices to check
+\begin{equation}\label{tangenttest}
+        D+XC-L(2U-d-Xb)\ge0.
+\end{equation}
+Indeed if the parenthesis is negative we may replace $L$ by
+$\sqrt D$ since $D+XC>0$. Otherwise the replacement can only
+increase the left side. The resulting inequality is exactly
+$U\le Y(0)+XY'(0)$.
+
+The test is quadratic in multiaffine interpolants. As in
+\eqref{test}, sum over pairs of vertices with each specified
+coordinate sum. With subscripts $i,j$ denoting the two vertices
+the contribution is
+\[
+ d_i(d_j+Xb_j)-4a_i f_j-2X(f_i+a_i e_j)
+       -L_i(2U_j-d_j-Xb_j).
+\]
+Nonnegative sums imply \eqref{tangenttest} by the same product
+expansion. Use the common scale $960$ on all weights, so
+$X$ becomes $48$ and each other interval becomes $[960,1152]$.
+The two sides have degree six under common scaling before
+rounding. All rounding is upward at the scaled vertices.
+The vertex tests for $U$ use the integer spectral calculation
+above. Multiplication by $10^8$ clears all denominators.
+
+\textit{The remaining interval.}
+For $1/20\le x\le1/5$ use the original six-dimensional
+test~\eqref{test} on $[48,192]\times[960,1152]^5$.
+The code \texttt{tail.py} uses the same 52 deletion representatives
+as \texttt{verify.py}. For each array and its dual, each of the
+six indices is moved to the front, keeping the others in order
+and accounting for the alternating signs. This gives 622 distinct
+arrays after removing duplicates. The exact counts are
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Test & Boxes & Vertex evaluations\\
+\midrule
+Tangent at zero & 1672 & 23870\\
+Remaining interval & 700 & 41056\\
+\bottomrule
+\end{tabular}
+\end{center}
+Failed coefficient tests trigger bisection at the integer
+part of the midpoint. The tangent test splits a longest side
+and the other test splits a side of largest endpoint ratio.
+All leaves pass, completing the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{free}]
+At a minimizing scaling normalize the least of the five
+specified weights to one. Let $R$ be their largest and put
+$r=R^2$, retaining $m,q$ from Lemma~\ref{ratio}. Suppose
+$R\ge6/5$. The phase equation gives $m>2$ by comparison
+with $(0,1,1,1,1,6/5)$, whose polynomial in $m$ is
+$26m^2-56m+6$ after clearing denominators. It is negative
+at two.
+
+If the sixth weight is at most $R$, then $2q(m+r)\ge1$.
+The ratio of largest to smallest squared lengths in the
+specified five is at least
+\[
+     \frac{3r(m+1)}{3m+1+2r}\ge
+     \frac{3(36/25)\cdot3}{7+72/25}>\frac{131}{100},
+\]
+a contradiction. Here the fraction increases with both
+variables for $r>1$. If the sixth weight exceeds $R$ but is
+at most six, all six weights are already in the original
+certificate. If it exceeds six, comparison with
+$(6,1,1,1,1,1)$ gives $m>4$. Dropping $q$ from the ratio
+then gives the lower bound
+\[
+        \frac{r(m+1)}{m+r}\ge\frac{5(36/25)}{4+36/25}>
+          \frac{131}{100},
+\]
+again impossible. This leaves either the original certificate
+or Lemma~\ref{fiveweights}. Applying the same geometric
+comparison and row normalization as for Theorem~\ref{main}
+proves the assertion.
+\end{proof}
+
+\section{Formal verification}
+The Lean file \texttt{Item20Box.lean} checks the scalar
+residual identity, the interpolation inequality for finite
+mixtures, the product expansion and collection of coefficients,
+the upper-root comparison and an earlier coarse length bound.
+\par The files \texttt{Item20Phase.lean} and
+\texttt{Item20PhaseSix.lean} check scalar estimates
+for the phase comparison, including the secant argument,
+the envelope derivative and the final threshold.
+The file \texttt{Item20Tail.lean} proves the derivative
+of the comparison root and the tangent argument from convexity
+and the endpoint inequalities. It checks the length ratio
+estimates for the two extreme cases. The
+analytic reduction to these estimates, projection geometry,
+comass reduction and finite enumeration are outside Lean.
+
+\begin{thebibliography}{9}
+\bibitem{S} P. Gaur, The convex hull of six connected segments
+in space, manuscript (2026), Paper 027.
+\bibitem{A} P. Gaur, Convex polygonal arcs with prescribed step
+lengths in arbitrary dimension, manuscript (2026), Paper 029.
+\bibitem{T} P. Gaur, Six connected segments in space with at
+most two distinct lengths, manuscript (2026), Paper 039.
+\bibitem{Gale} P. Gaur, The largest convex hull of a connected
+system of $d+2$ segments, manuscript (2026), Paper 026.
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, J. Convex Anal. \textbf{14}
+(2007), 49--68.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

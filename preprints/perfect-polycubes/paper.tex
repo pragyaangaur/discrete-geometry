@@ -1,0 +1,209 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\title[Perfect polycubes]{A tree criterion and a counting formula for polycubes of maximum convex hull volume}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+The monograph characterizes the maximizers of convex hull volume among polycubes by equality in a family of projection inequalities. We replace these geometric tests by a condition on paths in an edge-coloured tree. Each colour must occur monotonically along a single path, and the relation recording which colours intervene between occurrences of another must be acyclic. The obstruction associated with a shortest directed cycle of length $m$ has normalized volume $2^m-1$ in place of $2^m$. A decomposition into simplices proves this formula in every dimension and gives a quantitative loss for weighted trees. The resulting classification yields a finite orbit formula for the number of maximizers in all dimensions.
+\end{abstract}
+\maketitle
+\section{The question}
+A polycube is a finite nonempty collection of translates of $[0,1]^d$ by integer vectors, connected by shared facets. We identify the collection with its set $C$ of lower corners. Its adjacency graph joins corners at unit distance. We count up to translation, coordinate permutations and independent sign changes. Reflections are thus allowed.
+
+\cite[II.5, pp.~55--57]{source} asks for a combinatorial description of the perfect polycubes and a counting formula beyond $d+1$ cells. The difficulty arises when an axis occurs more than once in a spanning tree. Two occurrences can be separated by edges along several other axes. We show that the order in which such separations depend on one another determines equality.
+
+Fix a spanning tree $T$ of the adjacency graph. Colour each edge by its axis and write $a_i$ for the number of edges of colour $i$. Call the counts balanced if they differ by at most one, including the zeros. For each used colour $i$, let $P_i$ be the minimal subtree containing its edges. We say that colour $i$ is monotone if $P_i$ is a path and the steps of colour $i$ all have the same sign when the path is traversed from one end to the other. A single edge satisfies this condition.
+
+On the used colours draw the arrow $i\to j$ for $i\ne j$ whenever $P_i$ contains an edge of colour $j$. We call the resulting directed graph $D$. A sink is a colour whose edges form a single uninterrupted path.
+
+\begin{theorem}\label{main}
+For $d\ge1$ and $n\ge1$, a polycube with $n$ cells has maximum convex hull volume if and only if a spanning tree has balanced counts, every colour is monotone, and $D$ is acyclic. In this case the spanning tree is the whole adjacency graph.
+\end{theorem}
+
+For example, when $n=d+3$ and $d\ge2$, two colours occur twice and all others once. Besides monotonicity, the only test is that the two pairs do not alternate along a path. With more repeated colours, cycles of arbitrary length must be excluded.
+
+\section{Projection bounds and contractions}
+For $J\subseteq[d]$ let $C_J$ be the projection to the coordinates of $J$. Write $V_J=|J|!\vol_{|J|}(\conv C_J)$, with $V_\varnothing=1$. The projection formula and tree bound of \cite[Part I and II.5]{source} give
+\[
+ \vol_d(\conv C+[0,1]^d)=\sum_{J\subseteq[d]}\frac{V_J}{|J|!},
+ \qquad V_J\le\prod_{i\in J}a_i.
+\]
+The upper sum is attained by orthogonal arms and is largest precisely for balanced counts. Indeed transferring one unit from a larger count to one smaller by at least two preserves the sum of the terms using exactly one of those coordinates and strictly increases the terms using both and no zero factor. Thus equality requires all the displayed projection bounds. We use the tree bound also for weighted steps. For clarity, here is a proof in that form.
+
+\begin{lemma}\label{weight}
+Embed the vertices of an abstract tree in $\R^m$ by signed coordinate steps of arbitrary nonnegative lengths. Coincidences are allowed. If $L_i$ is the sum of lengths along axis $i$, the normalized hull volume is at most $\prod_i L_i$. The deficit from this bound is nondecreasing in each length. In particular, equality persists after contracting any selection of edges.
+\end{lemma}
+\begin{proof}
+Apply the connected-segment bound of Bezdek, Bra\ss{} and Harborth in the form proved in \cite[II.4, Lemma 1]{source}. The union of the segments is connected and its convex hull is the vertex hull. Overlaps can only lower the total lengths of the union compared with the sums taken with multiplicity. A single point has zero positive-dimensional volume.
+
+Fix all lengths except one, denoted by $s$. Deleting that edge splits the tree into two parts. Keeping one part fixed translates the other by a vector affine in $s$ parallel to the edge. Project away that axis. The projection of the convex hull is fixed. Above each projected point, the possible convex combination coefficients representing it form a fixed compact set. The upper endpoint of the fibre is the maximum of affine functions of $s$ indexed by those coefficients. Its lower endpoint is the minimum. The length is therefore convex in $s$, as is its integral.
+
+The product bound is affine in $s$. Its excess over the volume is nonnegative and concave on $[0,\infty)$. A nonnegative concave function on this half-line cannot decrease. Indeed a negative secant slope would bound every subsequent secant slope from above by the same negative number, eventually forcing a negative value. Thus shortening an edge cannot increase the deficit. In particular any zero deficit survives contraction.
+\end{proof}
+
+\begin{lemma}\label{lift}
+Let $K\subset\R^m$ be a compact convex polytope whose projection $B$ along an axis contains the projection of an axis-parallel segment of length $a$ in $K$. Then
+\[
+ m!\vol_m(K)\ge a(m-1)!\vol_{m-1}(B).
+\]
+\end{lemma}
+\begin{proof}
+For $m=1$ this is the length bound. For $m>1$ we may suppose $B$ is full dimensional. Let $z$ be the projected segment. Triangulate $B$ into simplices with common vertex $z$, by coning a compatible boundary triangulation on facets not containing $z$. This works also for $z$ on the boundary, ignoring simplices of zero volume. For each simplex choose lifts in $K$ of its other vertices and use both segment endpoints above $z$. The resulting simplex lies in $K$ and has normalized volume $a$ times the normalized base volume, by expansion of the determinant along the segment. Their projections have disjoint interiors, so the volumes add.
+\end{proof}
+
+\section{A cycle loses one unit}
+The obstruction lives in the same dimension as the cycle. Indices in the next lemma are cyclic modulo $m$.
+\begin{lemma}\label{cycle}
+For $m\ge2$ the polytope
+\[
+ Q_m=\conv\{0,e_i,e_i-e_{i+1}:1\le i\le m\}
+\]
+has normalized volume $2^m-1$.
+\end{lemma}
+\begin{proof}
+Write $\sigma(i)=i-1$ cyclically and $v_i=e_{\sigma(i)}-e_i$. For a proper subset $S$ of the indices let
+\[
+ K_S=\conv\bigl(\{0\}\cup\{v_i:i\in S\}\cup\{e_i:i\notin S\}\bigr).
+\]
+We prove that these $2^m-1$ simplices cover $Q_m$, have disjoint interiors and each have normalized volume one. The construction needs no facet enumeration.
+
+\emph{Covering.} For $x\in Q_m$ take nonnegative coefficients of $e_i$ and $v_i$ with total at most one. If $b_i$ is the coefficient of $v_i$, the coefficient of $e_i$ is $x_i+b_i-b_{\sigma^{-1}(i)}$. In particular
+\[
+ b_i\ge0,\qquad b_i\ge b_{\sigma^{-1}(i)}-x_i,\qquad
+ \sum_i (x_i+b_i)\le1.
+\]
+Among vectors satisfying the first two inequalities take the coordinatewise infimum $c$. It is feasible. In fact every candidate $b$ satisfies $b_i\ge c_{\sigma^{-1}(i)}-x_i$, which remains true on taking the infimum. The last inequality holds by comparison with the initial coefficients.
+
+We have
+\[
+ c_i=\max\{0,c_{\sigma^{-1}(i)}-x_i\}.
+\]
+Indeed the vector of right sides is at most $c$ and itself satisfies the first two inequalities. Also $\min_i c_i=0$, since otherwise we could subtract the same positive minimum from every entry. Thus $S=\{i:c_i>0\}$ is proper. Whenever $i\in S$ the coefficient of $e_i$ is now zero, and otherwise the coefficient of $v_i$ is zero. This puts $x$ in $K_S$.
+
+\emph{Separation.} Given different $S,T$, interchange them if necessary to take $j\in S\setminus T$. Let $A$ be the smallest set containing $j$ and closed under adjoining $i$ whenever $i\in S$ and $\sigma(i)\in A$. Then $A\subseteq S$, and each $i\in A$ other than $j$ has $\sigma(i)\in A$. The functional
+\[
+ x\longmapsto\sum_{i\in A} x_i
+\]
+is nonpositive on $K_S$ and nonnegative on $K_T$. For the first sign use closure and $A\subseteq S$. For the second use $j\notin T$, so that any $i\in A\cap T$ has $\sigma(i)\in A$. Thus intersections have zero volume.
+
+\emph{Determinant.} In the matrix of nonzero vertices of $K_S$ a contributing permutation must use either row $i$ or row $\sigma(i)$ in column $i$. Using the latter once forces it again in column $\sigma(i)$ and hence around the entire cycle. This is impossible because $S$ is proper. Only the diagonal contributes, with absolute product one. Summation gives the result.
+\end{proof}
+
+\begin{lemma}\label{minor}
+Suppose every colour is monotone and $D$ contains a shortest directed cycle of length $m$. Project onto those $m$ axes. Some contraction of the resulting tree has corner hull congruent to $Q_m$, with exactly two unit edges per colour.
+\end{lemma}
+\begin{proof}
+First suppose $m=2$, with colours $x,y$. The intersection of the two paths contains an edge of each colour, since every edge of a colour belongs to its path. Read the intersection in a direction in which a chosen $x$ precedes a chosen $y$. The path $P_y$ extends past the chosen $x$ on its earlier side to a $y$ edge, and $P_x$ extends past the chosen $y$ on its later side to an $x$ edge. These extensions form a path with the middle portion since the ambient graph is a tree. Retain those four edges only. The order is $y,x,y,x$. Taking the middle vertex as origin and orienting the two middle edges outwards gives $0,e_1,e_2,e_1-e_2,e_2-e_1$ by monotonicity.
+
+Now let $m\ge3$, labelling the cycle so that $i\to i+1$. No other arrows between cycle colours are possible, since such an arrow closes a shorter directed cycle. Choose an edge $a_i$ of colour $i$ on $P_{i-1}$ for every $i$. On $P_i$ the edge $a_{i+1}$ lies strictly between the two end edges of colour $i$. Choose an end edge $b_i$ of colour $i$ on the opposite side of $a_{i+1}$ from $a_i$. Then $b_i$ cannot lie on $P_{i-1}$, since that path would contain $a_{i+1}$ and give the forbidden arrow $i-1\to i+1$.
+
+Contract all edges except the $a_i,b_i$. The path between $a_i$ and $b_i$, inclusive, now consists of exactly $a_i,a_{i+1},b_i$. Indeed the original path lay in $P_i$, which has no other cycle colours, and $b_{i+1}$ is absent from $P_i$ by the preceding argument. Consequently the $a_i$ are successively incident in cyclic order.
+
+They share a vertex. To see this, let $v_i$ be the common vertex of $a_i$ and $a_{i+1}$. Moving from $v_{i-1}$ to $v_i$ either stays put or traverses $a_i$. This closed walk in a tree cannot traverse any edge exactly once. Hence every move stays put. Each $b_i$ is attached at the far end of $a_{i+1}$. Place the common vertex at zero and direct $a_i$ outwards along $e_i$. Monotonicity on $P_i$ gives displacement $-e_i$ from the far end of $a_{i+1}$ along $b_i$. The resulting vertices are precisely those in Lemma~\ref{cycle}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15,every node/.style={font=\small}]
+\foreach \a/\b/\c in {0/1/4,90/2/1,180/3/2,270/4/3}{
+\draw[thick] (0,0)--node[above,sloped] {$\b$} (\a:1.1)--node[above,sloped] {$\c$} (\a:2.2);
+\fill (\a:1.1) circle(1.6pt) (\a:2.2) circle(1.6pt);}
+\fill (0,0) circle(1.6pt);
+\begin{scope}[xshift=5cm]
+\foreach \a/\b in {0/1,90/2,180/3,270/4}{\node[circle,draw,inner sep=3pt] (n\b) at (\a:1.3) {$\b$};}
+\draw[->] (n1)--(n2);\draw[->] (n2)--(n3);\draw[->] (n3)--(n4);\draw[->] (n4)--(n1);
+\end{scope}
+\end{tikzpicture}
+\caption{A four-dimensional tree drawn schematically and its graph of dependencies. Its normalized top volume is $15$ instead of $16$, although no two or three colours give a directed cycle.}
+\end{figure}
+
+\section{Proof of the classification}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For a maximizer the counts are balanced and each one-dimensional projection has length $a_i$. A path joining a minimum to a maximum in that coordinate therefore traverses every edge of colour $i$, always in the same direction. This proves monotonicity. In fact the lattice $\ell^1$ distance between any two vertices equals their tree distance. The intersection of their path with each $P_i$ is connected, so no coordinate contributions cancel. This proves the adjacency assertion.
+
+If a shortest directed cycle exists, the projected tree on its axes attains its product bound. By Lemma~\ref{weight} the same must hold after the contractions in Lemma~\ref{minor}. The resulting product is $2^m$, contradicting Lemma~\ref{cycle}.
+
+Conversely assume the three conditions. Prove equality for each projection by induction on the number of retained axes. The empty case is immediate and a zero count gives zero volume. Otherwise take a sink $i$ in the induced directed graph on the retained axes. All other colours on $P_i$ have been projected away. Hence the projected corner hull contains a parallel segment of length $a_i$ along axis $i$. By Lemma~\ref{lift} the normalized volume is at least $a_i$ times that of the projection omitting $i$. Induction gives the product bound from below and Lemma~\ref{weight} gives it from above. Summing the projection terms proves maximality.
+\end{proof}
+
+\section{Perfectness and the size of the loss}
+
+The classification separates balance from the geometric equalities. In the terminology of \cite[p.~55]{source}, a polycube is perfect if the sum of its coordinate ranges is $n-1$ and all normalized projection volumes are the products of the corresponding ranges.
+
+\begin{corollary}
+A polycube is perfect if and only if every used colour of a spanning tree is monotone and the dependency graph is acyclic.
+\end{corollary}
+\begin{proof}
+Each range is bounded by its edge count, and equality of the sums forces equality in every coordinate. The one-dimensional argument and the cycle obstruction in the proof of Theorem~\ref{main} therefore apply to a perfect polycube. Conversely the sink induction gives every projection equality, including the singletons. Neither direction uses balance.
+\end{proof}
+
+There is also a quantitative form. Suppose all colours are monotone and assign positive lengths $\ell_e$ to the edges, keeping the given coordinate directions. Write $C(\ell)$ for the embedded vertices, $L_i$ for the total length of colour $i$, and $V_J(\ell)$ for the normalized volume of the projected vertex hull. Let $\mathcal M$ consist of the inclusion-minimal sets $J$ of colours on which the induced dependency graph contains a directed cycle. We count sets, even when discussing several projections at once.
+
+\begin{theorem}\label{loss}
+For $J\in\mathcal M$, select the two edges of each colour $i\in J$ given by Lemma~\ref{minor} on the projected tree. Put $\lambda_i$ equal to the smaller of their lengths. Then
+\[
+ \prod_{i\in J}L_i-V_J(\ell)\ \ge\ \prod_{i\in J}\lambda_i .
+\]
+For unit lengths this implies
+\[
+ \sum_{I\subseteq[d]}\frac{\prod_{i\in I}a_i}{|I|!}
+ -\vol_d(\conv C+[0,1]^d)
+ \ \ge\ \sum_{J\in\mathcal M}\frac1{|J|!}.
+\]
+\end{theorem}
+\begin{proof}
+Projection contracts all omitted colours. A retained path between two retained edges loses only its omitted edges, so the dependency graph restricts to the induced graph. By minimality its shortest cycle uses all of $J$. In the proof of Lemma~\ref{minor} the edge selection depends only on the tree and its colours. Contract every unselected edge and shorten the selected pair of colour $i$ to the common length $\lambda_i$. Lemma~\ref{weight} bounds the new deficit by the old one. The reduced hull is obtained from $Q_{|J|}$ by an axis scaling, up to translation and signed permutation. Both the normalized volume and the length product acquire the same factor $\prod_{i\in J}\lambda_i$. Their difference before scaling is one by Lemma~\ref{cycle}. For the second assertion sum over the indicated projections, discarding only nonnegative deficits in the others.
+\end{proof}
+
+The unit bound is sharp for every cycle length $m\ge2$. Use the tree with centre $0$, neighbours $e_i$, and one further step from $e_{i+1}$ to $e_{i+1}-e_i$ for each $i$. Each colour is monotone, so tree distance equals lattice distance as in Theorem~\ref{main}. The dependency graph is precisely the directed cycle. Every proper induced subgraph is acyclic, so each proper projection attains its bound. The full hull loses exactly $1/m!$ in ordinary volume. Thus no fixed upper limit on projection dimension suffices for recognizing perfectness in all dimensions.
+
+\section{Counting without hull computations}
+Let $\mathcal T_n$ contain one copy of each unlabelled tree on $n$ vertices. Write $n-1=qd+r$ with $0\le r<d$. For $T\in\mathcal T_n$, form the set $\mathcal B_d(T)$ of unordered partitions of its edges with $r$ blocks of size $q+1$ and $d-r$ blocks of size $q$, omitting empty blocks. Retain only partitions for which the span of each block is a path and the directed graph on blocks is acyclic. For $n=1$ use the empty partition.
+
+\begin{corollary}
+The number of maximizers up to all lattice symmetries is
+\[
+ \sum_{T\in\mathcal T_n}\frac{1}{|\Aut T|}
+ \sum_{\sigma\in\Aut T}
+ \bigl|\{B\in\mathcal B_d(T):\sigma B=B\}\bigr|.
+\]
+Here an automorphism may permute whole blocks.
+\end{corollary}
+\begin{proof}
+Assign a different coordinate to each block and choose an orientation of its path. Give each edge of the block positive unit displacement in that orientation. Integrate along the tree from any root. The distance argument in Theorem~\ref{main} proves injectivity and excludes extra adjacencies. The theorem gives maximality. Changing orientations reflects coordinates, changing the root translates the configuration, and assigning other axes permutes coordinates. Conversely, a lattice symmetry preserves adjacency and the partition into parallel edge classes. Thus the required objects are exactly the orbits of these partitions. Apply the orbit-counting lemma.
+\end{proof}
+
+This is a finite formula in trees and partitions. Its cost can grow rapidly. For $n\le d+1$ every edge forms its own block, leaving one orbit per tree. For $n=d+2$ one marks an unordered pair of edges. For $n=d+3$ one marks two disjoint pairs, excluding alternating pairs. The two pairs themselves are unordered.
+
+\section{Checks and scope}
+The accompanying program generates unlabelled trees by adding one leaf and identifying isomorphic trees. It represents paths by edge masks. A block spans a path precisely when some path contains it. Repeatedly removing a block whose span contains no other remaining block tests acyclicity. Rooted tree encodings minimized over roots and block labellings identify the orbits. The resulting counts agree with all entries for full lattice symmetries in \cite[II.13, p.~125]{source}.
+
+\begin{center}\small
+\begin{tabular}{c*{12}{r}}
+\toprule
+$n$&1&2&3&4&5&6&7&8&9&10&11&12\\
+\midrule
+$d=3$&1&1&1&2&9&31&48&260&532&381&2035&3652\\
+$d=4$&1&1&1&2&3&27&165&561&&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The program separately enumerates supporting facets away from zero by exact determinants for $2\le m\le7$. The normalized volumes obtained are $3,7,15,31,63,127$. Neither check is used in the proofs. The general classification and orbit formula are written proofs. The Lean module \texttt{Item19Cycle} proves the covering, separation, determinants and Lebesgue volume of $Q_m$ for an arbitrary cyclic permutation without fixed points. It also proves monotonicity for a nonnegative concave deficit. The existing formalization covers the product bound, the geometric midpoint and contraction arguments and the earlier cases through $d+2$ cells. The extraction of the cycle from the coloured tree, the lifting argument and the general orbit count remain outside Lean.
+
+\begin{thebibliography}{9}
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\end{thebibliography}
+\end{document}

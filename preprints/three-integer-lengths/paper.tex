@@ -1,0 +1,137 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Three integer lengths]{Three integer lengths beyond the convex arc bound in every dimension at least four}
+\begin{abstract}
+For every $d\ge4$ we give counterexamples to the convex arc comparison for $d+3$ prescribed segments, using three lengths. The list consists of three copies of $1$, three of $N$ and $d-3$ of $3(d-3)N^2$. The result holds for all sufficiently large integers $N$ with a common threshold in all dimensions. The four-dimensional construction gains one unit in a cubic coefficient. A quadratic energy loss in projection controls the determinants omitting a long step.
+\end{abstract}
+\maketitle
+\section{The family}
+Write $W_d=d!\vol_d$ of the convex hull. As in Gori \cite[Conjecture 1.9]{G}, a convex arc here is an injective polygonal arc whose increasing affine determinants are nonnegative with some positive, up to choice of orientation.
+\begin{theorem}
+There is $N_0$ such that for every integer $N\ge N_0$ and every $d\ge4$, putting $m=d-3$, a polygonal path of step lengths
+\[
+              1,\ N,\ 1,\ N,\ 3mN^2,\ 1,\ N,\
+                       \underbrace{3mN^2,\ldots,3mN^2}_{m-1}
+\]
+has strictly larger $W_d$ than any convex arc supported by segments of those lengths in any order.
+\end{theorem}
+Paper 061 \cite{First} gives examples with unrestricted length multiplicities, and Paper 113 \cite{Integer} gives a three-length example in dimension four. The present result uses the same nine facets but a different, asymptotic certificate. The threshold below is existential. We do not infer failure with two distinct lengths.
+
+Choose small $t>0$ and set
+\[
+   \alpha=\sqrt3 t(1-3t),\qquad \beta=\sqrt{1+t^2/2}.
+\]
+For $N$ large choose $t$ by $\alpha/\beta=1/N$, possible near zero by the positive derivative there. Take $R=3mN\beta$. We work before multiplying lengths by $N/\beta$, so the three lengths are $\alpha,\beta,R$. Throughout, all error constants are independent of $m$.
+
+\section{A four-dimensional path}
+Use the rows of three matrices
+\[
+ C=\begin{pmatrix}1&-1&-1\\1&1&-1\\1&-1&1\end{pmatrix},\
+ V=\begin{pmatrix}-2&4&3\\-3&-3&3\\-4&2&-3\end{pmatrix},\
+ U=\tfrac12\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}.
+\]
+Let $B_i$ be row $i$ of $I+tU$ and $S_i$ row $i$ of $t(C+tV)$ rescaled to norm $\alpha$. Each $B_i$ has norm $\beta$. The squared row norms of $C+tV$ are $3(1-3t)^2+2t^2$ on the outside rows and $3(1-3t)^2$ on the middle one. Consequently to degree three inclusive
+\[
+ S_i=t C_i+t^2 V_i-\epsilon_i t^3 C_i/3+O(t^4),
+       \qquad (\epsilon_1,\epsilon_2,\epsilon_3)=(1,0,1).
+\]
+In the first three coordinates use the six rows with a fourth-axis step interposed, giving in order
+\[
+             S_1,\ B_1,\ S_2,\ B_2,\ e_4,\ S_3,\ B_3 .
+\]
+Start at $p_0=0$ and number the successive vertices through $p_7$.
+
+For $I=(i,j,k,l)$ write $[I;a]$ for the determinant of the four differences from $p_i$ to the other listed points $p_j,p_k,p_l,p_a$, in that order. The table gives the first nonzero terms at the omitted indices $a$ in increasing order, with $a=0$ first.
+\[
+\begin{array}{c|rrrr}
+ I&&&&\\ \hline
+ 1236&-2t^2&-t&-3t^3&-t\\
+ 1267&-t&-t&-1&-t\\
+ 1345&-t&-t&-t&-1\\
+ 1356&-2t^2&-3t^3&-t&-t\\
+ 2347&t&t&t&t\\
+ 2367&-t&-t&-t&-2t^2\\
+ 3456&-t&-t&-2t^2&-t\\
+ 3467&-1&-1&-t&-t\\
+ 4567&-2t&-2t&-t&-t
+\end{array}
+\]
+Each row has a strict common sign for small $t$. Thus the tetrahedra are supporting facets. Taking cones from zero gives disjoint interiors by uniqueness of the last point on a ray. Keeping terms through degree three gives
+\begin{equation}\label{lower}
+  W_4\ge\sum_I |[I;0]|
+     =1+9t-\tfrac{51}4 t^2-\tfrac{141}2t^3+O(t^4).
+\end{equation}
+For a direct check multiply the truncated vertices by six and perform determinant expansion modulo $t^4$. The four integer coefficients of the sum are $1296,11664,-16524,-91368$ before dividing by $6^4$. Both the supporting tests and the sum are checked by \texttt{verify.py} and separately using integer coefficient tuples in Lean.
+
+Now stretch the fourth coordinate by $R$ and append $m-1$ steps of length $R$ along successive new coordinate axes. Each addition forms a pyramid with its base in the preceding coordinate space, so the normalized volume is multiplied by $R$. Thus \eqref{lower} bounds $W_d/R^m$ below.
+
+\section{The six remaining steps}
+For a competing convex support write $W_d$ as the signed sum of increasing step determinants by the formula recalled in \cite[Theorem 1.3]{G}. If there are overlaps one can use one vector per given segment of length at most its assigned bound. Indeed the preimages of segments are closed intervals by injectivity and compactness. From the current parameter choose an interval covering it that reaches farthest ahead. Each chosen straight piece has length at most the assigned bound and the same interval cannot be used again. Refining a step and recombining successive collinear pieces preserve the sum by multilinearity. Add zero steps for unused lengths as in \cite{First}.
+
+Choose an $m$-plane $L$ containing the $m$ long vectors. On the remaining six steps $v_i$ give the three of bound $\alpha$ weight $t$ and the three of bound $\beta$ weight one. Set
+\[
+ E=\beta^2+\alpha^2/t=1+3t-\tfrac{35}2 t^2+27t^3,\qquad
+ \rho^2=\sum_i |\operatorname{proj}_L v_i|^2/w_i .
+\]
+The projections onto $L^\perp$ have weighted energy at most $3E-\rho^2$. Collect the terms using all the long steps. Moving them to the front assigns a fixed sign to each remaining step according to the number of long steps after it. The long determinant in $L$ has magnitude at most $R^m$. Thus after division by $R^m$ these terms are bounded by the sharp weighted signed three-dimensional comparison of \cite{Arc}:
+\[
+                   \sqrt Y (E-\rho^2/3)^{3/2},
+\]
+where $Y$ is the larger root of
+\[
+               Y^2-e_3Y+e_1 e_5=0
+\]
+for elementary symmetric functions of the six weights. Indeed the signed comass is $\sqrt{e_1}\mu$ where $\sum_i\arctan(w_i/\mu)=\pi$. Taking the imaginary part of $\prod_i(1+\mathrm i w_i/\mu)$ gives the quadratic for $Y=e_1\mu^2$, with the larger root corresponding to the first positive phase level. The row volume bound supplies the energy factor.
+
+Here $e_3=1+9t+9t^2+t^3$, $e_1e_5=9t^2(1+t)^2$. Substitution of $1+9t+64t^3$ leaves residual $t^4(576-576t+4032t^2)$. The root near one is simple, hence
+\[
+ Y=1+9t+64t^3+O(t^4),\quad
+ \sqrt Y E^{3/2}
+      =1+9t-\tfrac{51}4t^2-\tfrac{143}2t^3+O(t^4).
+\]
+This leaves precisely $t^3$ at leading order against \eqref{lower}. Moreover, since $0\le\rho^2/3\le E$ and $(1-x)^{3/2}\le 1-x$ on $[0,1]$, the energy loss deducts at least $\sqrt{YE}\,\rho^2/3$.
+
+\section{Projection errors uniform in dimension}
+In a determinant omitting $j$ long steps there are $3+j$ of the six other vectors, so $1\le j\le3$. Resolve each of these into its components in $L$ and $L^\perp$. A term can survive only with exactly three components in $L^\perp$ and $j$ in $L$. Each of the latter is bounded by $\rho$, and by $\sqrt t\,\rho$ on a small step. The normalized bound from the long factors is $R^{-j}$.
+
+For $j=1$ the largest possible contributions use all three steps of bound $\beta$ in $L^\perp$. For each omitted long step the sum of norms of the three possible small components in $L$ is at most $\sqrt{3t}\,\rho$ by Cauchy--Schwarz. All other terms for this omission include at least one small component in $L^\perp$ and contribute $O(t\rho)$ before the long factors. The number of choices among six steps is bounded absolutely. Thus the total is bounded by
+\[
+     \frac mR\big(\beta^3\sqrt{3t}+O(t)\big)\rho
+           =(1+O(\sqrt t))\,t^{3/2}\rho ,
+\]
+because $m/R=\alpha/(3\beta^2)$. For $j=2,3$ use $\binom mj\le m^j$ and $\rho^2\le3E$ to obtain a total $O(t^2\rho^2)$. This proves uniformity in $m$.
+
+Combining all terms yields
+\[
+ \tfrac{W_d}{R^m}
+ \le\sqrt Y E^{3/2}
+       +(1+O(\sqrt t))t^{3/2}\rho-(1/3+O(t))\rho^2
+ \le\sqrt Y E^{3/2}+(\tfrac34+O(\sqrt t))t^3
+\]
+by completing the square. The cubic gain in \eqref{lower} exceeds this allowance for all sufficiently small $t$. Scaling all lengths by $N/\beta$ proves the theorem.
+
+The file \texttt{Item20ThreeLevels.lean} checks leading signs and the sum on the specified truncated vertices, the spectral residual and supporting scalar estimates. The derivation of the vertices, analytic error bounds, geometry and spectral interpretation are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{First} P. Gaur, A counterexample to Gori's conjecture on the convex hull of connected segments, Paper 061 (2026).
+\bibitem{Integer} P. Gaur, Seven integer lengths in dimension four beyond the convex arc bound, Paper 113 (2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull of connected systems of segments, \emph{J. Convex Anal.} \textbf{14} (2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\end{thebibliography}
+\end{document}

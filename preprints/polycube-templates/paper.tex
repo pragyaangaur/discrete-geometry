@@ -1,0 +1,171 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{24pt}
+\begin{document}
+\title[Polycube templates]{Finite templates for polycube hull volumes and the spectra at excess sixteen and seventeen}
+\newcommand{\Z}{\mathbb Z}
+\begin{abstract}
+We prove that the possible cell counts at any fixed convex hull excess of a polycube form a finite union of shifted products with some factors fixed and others independently free above a threshold. The proof duplicates and deletes full coordinate layers while retaining face connectivity. For excesses sixteen and seventeen an integer search gives 194 templates. We give a factorization criterion for both spectra and a connected witness for every admissible row. In particular seventeen fails at 298 and 442 cells in addition to the two exceptions below 144.
+\end{abstract}
+\maketitle
+
+\section{Two spectra}
+
+A polycube consists of the unit cubes at a finite nonempty set $C\subset\Z^3$ of lower corners connected by unit coordinate steps. Put $Q=\conv C$, $n=|C|$ and
+\[
+ V=6\vol(Q+[0,1]^3),\qquad m=V-6n.
+\]
+The question is which $n$ occur for a prescribed $m$. Conjecture~3 of \cite[II.6]{source} requires both sixteen and seventeen at every $n\ge12$. The finite search of \cite{runs} found exceptions at $119$ for sixteen and $82,118$ for seventeen. We give a criterion for every $n$.
+
+Take integers $2\le a\le b\le c$ with $c\ge3$. The entries below specify extra conditions on the dimensions. A dash denotes no extra condition, and a blank entry excludes that row.
+\begin{equation}\label{table}
+\begin{array}{ccl}
+\toprule
+r&m=16&m=17\\
+\midrule
+3&\text{---}&\text{---}\\
+4&\text{---}&a=2\\
+5&E&a\le4\\
+6&F&G\\
+7&&E\\
+8&(a,b,c)=(2,3,3)&(a,b)=(2,4)\ \text{or }(a,b,c)=(2,3,4)\\
+\bottomrule
+\end{array}
+\end{equation}
+Here the three conditions are
+\[
+\begin{aligned}
+ E:\ &a=2\text{ and }(b\ge3\text{ or }c=3),\\
+ F:\ &a=2\text{ and }\big(b\in\{2,4\}\text{ or }(b=3,\ c\le4)\big),\\
+ G:\ &(a,b)\in\{(2,3),(2,5),(3,4)\}\\
+ &\quad\text{or } (a,b,c)\in\{(2,2,5),(2,4,5),(3,3,4)\}.
+\end{aligned}
+\]
+\begin{theorem}\label{main}
+For $m=16,17$ there is a polycube of excess $m$ on $n$ cells if and only if $n+r=abc$ for some row of~\eqref{table} in the corresponding column. Moreover the dimensions in that row may be prescribed as the bounding box dimensions in cells.
+\end{theorem}
+
+Thus one can test a given $n$ by factoring at most six consecutive integers. For example, at $n=119$ the products $122$ and $123$ have only two prime factors each. The product $124$ has only the sorted triple $(2,2,31)$, which fails $E$. The product $125$ is odd and cannot satisfy $F$, and the last row for sixteen gives only ten cells. For comparison, at $n=118$ and $m=16$ one can take $r=6$ and $(a,b,c)=(2,2,31)$.
+
+\section{A finite description at arbitrary excess}
+
+Call a layer full if every site of the bounding box at the given coordinate belongs to $C$. We first show that one can use the layer bound of \cite{compression} directly on connected sets, even if they omit lattice sites of their hulls.
+
+\begin{lemma}\label{holes}
+If $k$ sites of $Q\cap\Z^3$ are missing from $C$, the number of incomplete layers in any one direction is at most $\lfloor m/3\rfloor-k$.
+\end{lemma}
+\begin{proof}
+Filling the sites leaves the hull unchanged and lowers the excess to $M=m-6k$. Each direction has all intermediate levels occupied by connectivity. By the layer bound of \cite{compression}, at most $\lfloor M/3\rfloor$ layers of the filled set are incomplete. Removing the $k$ sites affects at most $k$ more layers in this direction.
+\end{proof}
+
+Two full layers need not be consecutive in $C$. The following point matters when the set has holes.
+
+\begin{lemma}\label{pair}
+If a dimension $H$ exceeds $L=\lfloor m/3\rfloor+1$, then $C$ has two adjacent full layers in that direction.
+\end{lemma}
+\begin{proof}
+The filled set has at least $H-\lfloor m/3\rfloor+2k\ge 2k+2$ full layers, consecutive by convexity. Group the first $2k+2$ into disjoint consecutive pairs. At most $k$ pairs lose a site on passing to $C$.
+\end{proof}
+
+\begin{theorem}\label{templates}
+For a fixed nonnegative integer $m$, enumerate all connected sets of excess $m$ in their minimal boxes of dimensions $a,b,c\le L$, up to translation. Record each triple and $r=abc-n$. Each dimension equal to $L$ may independently be increased by any nonnegative integer. The resulting products minus $r$ give exactly the possible cell counts.
+\end{theorem}
+\begin{proof}
+Given a pair as in Lemma~\ref{pair}, identify its two layers by translating the upper part down one unit. An edge of the connected site graph maps to an edge or a point, so the image is connected. Conversely we can duplicate a full layer. The two new copies are joined by vertical edges and every path lifts by inserting these edges when needed.
+
+For either operation the complete rectangle at the cut contains the projections of both pieces. Consequently the hull is obtained by joining the two pieces there, with a unit prism between them in the longer set. Indeed every segment between the pieces stays inside the rectangle in projection, and the entire prism is generated by its corners. Adding the two transverse unit segments expands the prism base to area $ab$ for a vertical operation. Adding the vertical segment then contributes the same projection area on both sides of the comparison. Thus $V$ changes by $6ab$ and $n$ by $ab$ in the same direction. Both $m$ and $r$ are invariant.
+
+Repeated shortening gives the stated finite boxes. Each dimension of length $L$ has a full layer by Lemma~\ref{holes}. After any expansion the same bound applies in every direction, so an expansion cannot prevent a subsequent one. This gives both inclusions.
+\end{proof}
+
+The theorem allows dimensions one and includes zero excess. For the remainder, $m=16,17$ gives $L=6$. A set in a single coordinate plane has excess divisible by three by the half-integrality of lattice polygon areas, so all dimensions are at least two.
+
+\section{Generating the necessary rows}
+
+By Theorem~\ref{templates} we need only the boxes with $2\le a\le b\le c\le6$. We seek all possible differences $r$ between the size of the box and the number of cells. It is easier to obtain an upper list from filled hulls and then realize its entries separately than to maintain connectivity through a search with deleted sites.
+
+Fill the sites as above and let $N=n+k$. For each height $i$ form the convex hull $T_i$ of its planar sites and put
+\[
+ K_i=T_i+[0,1]^2,\quad A_i=2|K_i|,\quad
+ d_i=A_i-2|T_i\cap\Z^2|.
+\]
+Vertical bars applied to planar bodies denote area. The $d_i$ are nonnegative integers by containment of the disjoint cell interiors. For adjacent layers put $U_i=\conv(K_i\cup K_{i+1})$, taking the end polygons themselves at the exterior interfaces. Set $l_i=2|U_{i-1}|-A_i$ and $t_i=2|U_i|-A_i$. As in \cite{compression}, we use
+\begin{equation}\label{charge}
+ M\ge \sum_i (3d_i+l_i+t_i+\mathbf1_{\max(l_i,t_i)>0}).
+\end{equation}
+For completeness the interpolated interface polygons contribute one third of the sum of the two areas and their mixed area to the volume of the slab. The true slab contains this interpolation. Twice the mixed area is at least $A_i$ by monotonicity. Under strict enlargement at one end it is at least $A_i+1$, since a supporting edge of $K_i$ gains at least one integral support unit in its primitive normal direction, with positive integral lattice length.
+
+In particular the sum of successive absolute differences of the $A_i$ is at most $17-3\sum d_i$. When $b=6$ the height is six as well, so there is a full layer with doubled area $2ab$. Comparison with this layer gives
+\[
+ 2ab-A_i+3d_i\le17.
+\]
+Writing $q_i$ for the number of sites in the layer, the left side is $2(ab-q_i)+2d_i$. At most eight sites are missing. This cut makes it possible to generate even the largest masks row by row.
+
+\subsection{The search}
+Each horizontal row of a filled layer is empty or an interval by convexity. Generate all such masks, discarding the empty layer and defects above five. When $b=6$ apply both bounds just obtained. Each pair of successive masks has a common projected site, since a path in the original set crosses the interface. For such a pair precompute the two area gains from its common interface. A depth first search appends masks, adding the defect cost immediately and counting each indicator in~\eqref{charge} once either adjacent gain is positive. Discard partial sums exceeding seventeen. At the last mask require that the stack reaches all four transverse sides and, for height six, includes a full layer. Reversal permits the index of the first mask to be no larger than that of the last.
+
+The exact volume test uses the site hull $Q$ of the stack. Writing $\pi_{ij}$ for coordinate projection and $w_i$ for span, successive segment addition gives
+\[
+ V=6\vol Q+6\sum_{i<j}|\pi_{ij}Q|+6\sum_i w_i(Q)+6.
+\]
+The integer routine of \cite{compression} sums face pyramids by primitive supporting planes through triples of layer vertices. Planar hull areas use signed determinants. For each residual $M=V-6N$ in $\{4,10,16\}$ or $\{5,11,17\}$ retain
+\[
+ (m,a,b,c,r),\qquad r=abc-N+(m-M)/6,
+\]
+using $m=16$ or $17$ respectively. This calculation needs no assumption that every terminal stack is realizable.
+
+\section{Matching the upper list by connected sets}
+
+The search tests 533,867 terminal stacks. It produces 319 distinct rows before combining residuals and 198 after combination. Four combined rows have $a=b=c=2$. Directly examining all 255 nonempty subsets of this cube and retaining the connected ones excludes both target excesses. The other 194 rows agree exactly with~\eqref{table} restricted to $c\le6$.
+
+For the reverse inclusion the file \texttt{witnesses.txt} contains one connected set per row. Each line starts with $m,a,b,c,r$, followed by $c$ integers. Bit $x+ay$ of integer $z$, numbering the integers and bits from zero, indicates the site $(x,y,z)$. For example the line
+\[
+ \texttt{16 2 2 6 6 4 4 15 15 15 15}
+\]
+represents a $2\times2\times4$ block with two extra sites in one column. The two new layers interpolate from a unit square to a square of side two over height two. Their combined volume is
+\[
+ 2\int_0^1(1+t)^2\,dt=14/3.
+\]
+After subtracting the two cells, six times the difference is sixteen. Extending the full part to total height 31 gives the earlier example at 118 cells.
+
+The witness checker counts the sites, verifies the coordinate spans, traverses all sites by face adjacency and checks for a full layer in each direction of length six. It takes the planar extreme points of each layer and uses the separate Python integer volume routine on their union. If there are $s$ such vertices, the routine reports $V-6s$, to which we add $6(s-n)$. The two volume implementations share the same geometric formula.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The upper list and the connected sets agree for dimensions at most six after the unit cube of sites is handled separately. Each condition in~\eqref{table} compares dimensions only with constants strictly below six. Replacing each dimension $d$ by $\min(d,6)$ therefore preserves every condition in both directions. Apply Theorem~\ref{templates} to shorten a putative example, or to extend the corresponding witness to the prescribed dimensions.
+\end{proof}
+
+\section{Examples and verification}
+
+For $6\le n\le500$ the missing sizes are
+\[
+\begin{array}{cl}
+\toprule
+m& n\\
+\midrule
+16&11,\ 119\\
+17&6,\ 10,\ 82,\ 118,\ 298,\ 442\\
+\bottomrule
+\end{array}
+\]
+For example, at $n=298$ the first product is $301=7\cdot43$ and the second is $302=2\cdot151$. Neither has three nontrivial factors. The next is $303=3\cdot101$ and the fourth is $304$, divisible by none of $6,10,12$ and larger than each exceptional product in $G$. The odd product $305$ fails $E$ and $306$ is neither divisible by eight nor equal to twenty-four. Thus the obstruction at this size can be checked without enumerating any polycubes of that size.
+
+Run \texttt{python3 check.py} with a C++17 compiler to generate the 319 rows, compare them with \texttt{expected.txt}, check all witnesses, compare the resulting sets to the arithmetic rule and reproduce the two lists. The search uses integer operations throughout. The Lean module \texttt{Item04Templates} verifies arithmetic consequences of the layer bound, the mask budget, extension of a product identity and invariance of both columns under truncation. The geometry and computer enumeration remain outside Lean.
+
+\begin{thebibliography}{9}
+\bibitem{runs} P. Gaur, \emph{Missing convex hull volumes for polycubes of small excess}, accompanying manuscript, 2026.
+\bibitem{compression} P. Gaur, \emph{Compression of lattice layers and the polycubes of convex hull excess fourteen}, accompanying manuscript, 2026.
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\end{thebibliography}
+\end{document}

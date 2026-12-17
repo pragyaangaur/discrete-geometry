@@ -1,0 +1,841 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dir}{\mathbf u}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\operatorname{det}}
+\title[An effective bound for odd polygon animals]{An effective bound and a counting theorem\\ for maximum hulls of odd polygon animals}
+\begin{abstract}
+For odd $k\ge5$ we give an explicit range of sizes in
+which the maximum hull area of an animal of regular $k$-gons
+can be found by at most four minimum cuts on graphs of
+size polynomial in $k$. The range starts at $(100k)^{120}+1$
+cells. The exponent is large but independent of $k$.
+We also prove that the number of maximizing animals up to
+isometry is eventually affine on residue classes modulo
+$4k$. The proof quantifies the concentration of pairs of
+steps and shows that at most one pair direction can be
+split between the ends of a maximizing path.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+An animal consists of $n=N+1$ regular $k$-gons of apothem
+$1/2$ with disjoint interiors, connected through whole sides.
+Write $H_N$ for the largest Euclidean area of their convex
+hull. In units of a cell the maximum asked for by the monograph
+\cite[II.9 and II.11(3)]{K} is $4H_N/(k\tan t)$, where
+\[
+ k\ge5\text{ is odd},\qquad
+ t=\pi/k,\quad s=\sin(t/2),\quad c=\cos(t/2),\quad
+ r=1/(2\cos t).
+\]
+Write $\dir_j=(\cos jt,\sin jt)$ also for nonintegral $j$.
+A word gives successive steps of the centres, with letter
+$j$ meaning $\dir_j$. The first cell has a side normal
+$\dir_0$. Each new cell is obtained by reflection in the
+shared side.
+
+We use the words of \cite{F}
+\begin{equation}\label{word}
+ (0,-1)^a\left(\prod_{j=0}^{k-1} j\,(j+1,j)^{p_j}\right)
+ \begin{cases}
+ k\,(k+1,k)^b & N\ {\rm even},\\
+ (k,k+1)^b & N\ {\rm odd},
+ \end{cases}
+\end{equation}
+of length $N$, with nonnegative integer exponents. Put
+$\epsilon=1$ for odd $N$ with $b>0$ and zero otherwise.
+The totals of the movable pairs on the $k$ unoriented
+lines, in cyclic order, are
+\[
+ q=(p_0+b-\epsilon,p_1,\ldots,p_{k-2},p_{k-1}+a).
+\]
+The reduced word with these totals takes $a=0,b=\epsilon$.
+Set $H=100k$, $m=N/(2k)$ and $T=\lfloor m\rfloor$.
+
+\begin{theorem}\label{main}
+If $N\ge H^{120}$ then $H_N$ is the maximum over reduced
+words with $|q_i-m|\le H^{40}$. Every maximizer up to
+isometry has form \eqref{word} with the same bound on
+the totals and with
+\[
+                         a(b-\epsilon)=0 .
+\]
+Conversely every such word of area $H_N$ is a maximizing
+animal. Its graph of whole-side adjacencies is a path.
+The value can be found by at most four minimum cuts on
+graphs of size polynomial in $k$, with real algebraic
+capacities.
+\end{theorem}
+
+\begin{theorem}\label{count}
+For $N\ge H^{1000k}$ the value is quadratic on each
+residue class of $N$ modulo $2k$. The number of maximizers
+up to isometry is affine on residue classes modulo $4k$.
+Both descriptions are effective.
+\end{theorem}
+
+The previous result \cite{F} established the eventual
+word description and quadratic area for fixed $k$ by a
+subsequence argument. We use its local geometric lemmas.
+The quantitative issue is to keep errors uniform in $k$
+until the long pieces of a path have been identified.
+The counting argument also has to deal with pairs that
+are free to move between two ends. The bounds here are
+intended to give an explicit polynomial threshold for
+the structure theorem. They leave a substantial range
+between that theorem and the many-sided result \cite{P}
+where a direct structural answer is still missing.
+
+\section{How many steps must be kept?}
+We maximize first over abstract trees of cells, allowing
+overlaps. Directions of departure at a cell have one
+parity modulo $2k$, called its colour, which changes at
+each step. Write $V$ for the area in this relaxed problem
+and use doubled areas throughout the estimates. Put
+\[
+ S_{ij}=\sin(|i-j|t),\qquad
+ Q=\alpha N^2,\qquad \alpha=c^2\cot(t/2)/(2k).
+\]
+We have $1/10<\alpha<1$, $s\ge1/k$ and $c>0.95$.
+The two-step tree estimate of \cite{F} uses the following
+facts. A tree of vectors has doubled hull area at most the
+sum of the absolute determinants of pairs, by removing a
+leaf and projecting on its perpendicular. For vectors on
+the lines $\dir_{j+1/2}$ with total lengths $2cx_j$ on
+each line, this gives
+\begin{equation}\label{spec}
+ 2c^2 x^t Sx\le 4\alpha\Big(\sum x_i\Big)^2
+                     -k^{-1}\sum(x_i-\bar x)^2 .
+\end{equation}
+Indeed the row sum is $\cot(t/2)$ and the other eigenvalues
+are $\sin t/(\cos(2jt)-\cos t)\le -1/k$ by cyclic second
+differences. The perimeter of a tree hull is at most twice
+its total edge length by a doubled traversal. Enlarging
+such a hull of perimeter $P$ by distance $d$ adds at most
+$2Pd+2\pi d^2$ to doubled area, also for a segment.
+
+Assume henceforth $N\ge H^{120}$. Taking the reduced word
+with $b=0$ and counts as equal as possible gives
+$2V\ge Q-H^2N$. Indeed the block endpoints are within
+$10k$ of the corresponding vertices of the chain of steps
+$2cm\dir_{j+1/2}$, whose doubled area is $Q$. Its perimeter
+and the perimeter of the centre hull are at most $2N$.
+This word is admissible by the separation lemma of \cite{F}.
+
+\begin{lemma}\label{skeleton}
+Prescribe at most $20k$ marked edges in a maximizing
+relaxed tree. It can be changed to a maximizing tree
+retaining the branches and the marks in order, with at
+most $H^{10}$ single letters and at most one repeated
+pair on each unoriented line. Here a repeated pair means
+one block of an arbitrary number of copies of the pair.
+\end{lemma}
+\begin{proof}
+On the vertices of either colour form a tree by joining
+the neighbours of each opposite vertex by any tree.
+Each displacement is zero or on a line $\dir_{j+1/2}$,
+of length at most $2c$. Every cell is within distance
+two of a centre of this colour. For $u=\sum x_i$ in
+\eqref{spec} the benchmark therefore gives
+$\alpha N^2\le4\alpha u^2+2H^2 N$. Thus
+$N-2u\le20H^2$, by factoring the difference of squares.
+Since the two edge counts sum to $N-1$, each is within
+$11H^2$ of $N/2$. Each short displacement loses at
+least $1-\cos(3t/2)/c=4s^2$ in units of $2c$. There are
+at most $H^5$ short displacements in any such tree.
+
+At a branch of degree $d$, the graph of short pairs
+among its neighbours has independence number at most
+two, since three rays cannot pairwise make angle $\pi-t$.
+A spanning forest gives at least $d-2$ short pairs
+simultaneously. Summing for both colours gives branch
+degree sum at most $6H^5$. Degree-two turns other than
+changes by one also give short pairs. Mark both incident
+edges at each such turn. Cutting at branches and marked
+edges leaves fewer than $H^7$ chains, with unit changes
+on unmarked chains.
+
+We recall the transfer in \cite{F}. In $(i,j)^l i$ with
+$j=i\pm1$ both colour classes form progressions whose
+endpoints vary affinely with $l$, even at zero. Transferring
+copies between two disjoint such words on parallel lines
+moves all generating points parallel to one line, including
+translated subtrees. Hull area is convex in this motion,
+by integrating the lengths of parallel sections. At an
+interior maximum both extreme allocations are maxima.
+In the free letters reserve the first triple $i,j,i$ of
+each ordered type encountered and transfer later occurrences
+to the reservation, leaving $i$ free. The boundary turns
+are unchanged. There are at most $4k$ reservations, and
+the remaining free intervals turn in one sense.
+
+Remove complete circuits of $2k$ from each free interval
+temporarily. Every original cell is within $2k+2$ of
+a retained centre of the smaller colour, provided a step
+remains. If none remains the same radius about one point
+already contradicts the benchmark. For $w$ removed steps,
+\eqref{spec} now gives
+$Q-H^2N\le\alpha(N-w)^2+H^3N$.
+Hence $w\le20H^3$. Restore those steps. Each of fewer
+than $2H^7$ free intervals has fewer than $2k$ other
+letters. Transfer between reservations on the same line,
+keeping the terminal single letters. This gives the
+claimed bound, preserving even adjacency of consecutive
+marked steps.
+\end{proof}
+
+\section{Quantitative rigidity}
+Call a tree short in description if it has the form of
+the conclusion of Lemma~\ref{skeleton}, irrespective of
+how it was obtained. We first treat maximizing trees
+of this kind.
+
+Contract all single letters and replace each block by
+its displacement, of length $2cx_i$. Each point in the
+original tree of cells is within $H^{11}$ of the resulting
+geometric tree, since partial pairs cost at most one and
+the accumulated translations cost at most $H^{10}$.
+Its hull therefore has doubled area at least
+$Q-H^{13}N$. By \eqref{spec} and $|\bar x-m|\le H^{10}$
+we have
+\[
+                    |x_i-m|\le H^8\sqrt N .
+\]
+In particular every line is present and every displacement
+has length at least $N/H$.
+
+Any strict loss in the leaf projection proof costs at
+least $N^2/H^3$ if the width path omits an edge or uses
+two opposite projection signs. Indeed every pair determinant
+has magnitude at least this much. The loss is impossible.
+Consequently deleting any leaf leaves a path, forcing the
+tree itself to be a path since $k\ge5$. A vertex of degree
+at least four would survive as a branch, and at a trivalent
+vertex some arm contains a leaf at distance at least two.
+On the path delete first and last edges in turn as alternative
+first choices. All determinants with the first edge have
+one sign and those with the last have that same sign in
+traversal order, by their common pair. Apply this to each
+remaining subpath. Thus the directions increase in an open
+semicircle after a possible reflection. Normalize them to
+$\dir_{j+1/2}$ in order, $0\le j<k$.
+
+Leave a pair at each end of every block, so that the
+remaining core counts $l_j=x_j-2$ are positive. The
+two progressions in a block show that the cells in the
+core interior add nothing to the hull. Put
+\[
+ a_0=N-2\sum l_j\le 2H^{10},\quad
+ D=\sum|l_j-m|,\quad Z^2=\sum(l_j-\bar l)^2,\quad Z\ge0.
+\]
+Let $P_0=0$ and $P_{j+1}-P_j=2cl_j\dir_{j+1/2}$.
+Each of the $k+1$ corner trees consists of a cluster
+translated by $P_j$, including all accumulated translations
+of the intervening single steps in the cluster offsets.
+These offsets have norm at most $H^{11}$. The equal-count
+references are $P_j^0=R(\sin jt,1-\cos jt)$ with $R=cm/s$.
+We have $N/H<R<N$, $|P_j-P_j^0|\le2D$ and
+$D\le H^{10}\sqrt N$.
+
+\begin{lemma}\label{quant}
+Let $\nu_i=(\sin((i+1/2)t),-\cos((i+1/2)t))$ be the arc
+side normals and $\nu_*=(-1,0)$ the closing normal.
+For the two ends $j$ of each side $i$ let $h_{ji}$
+be the maximum projection of a cluster offset on $\nu_i$.
+Set $\lambda_i=s$ on the arc and $\lambda_*=1$. Then
+\[
+ \left|2V-2c^2l^tSl-2R\sum_{j,i}\lambda_i h_{ji}\right|
+                     \le H^{26}(1+D).
+\]
+\end{lemma}
+\begin{proof}
+Every cyclically ordered triple of distinct reference
+corners has determinant at least $4R^2s^3$, by the
+inscribed triangle formula. Replacing each by any point
+of its cluster changes this by at most
+$20N(2D+H^{11})$. Hence every such triple remains
+positive. Each cluster is exposed, since the radial
+normal at its reference corner gives a gap at least
+$2Rs^2$ before perturbation. The hull therefore visits
+the clusters in cyclic order with one bridge per side.
+Indeed a bridge skipping a cluster would have points
+on both sides, and a return to a cluster after visiting
+another would violate cyclic order with a third cluster.
+
+Write $g$ for a reference side with counts $l$, and $x,y$
+for the departing and arriving offsets. Expanding the
+shoelace formula and telescoping within clusters gives
+$2c^2l^tSl$ plus the sum of $\dd(x+y,g)$ and terms
+quadratic in offsets. There are at most $H^{13}$ generating
+points, but a sharper bound for the latter terms comes
+from perimeter. Within each cluster the exposed chain
+has length at most $2\pi H^{11}$ by convexity. Thus its
+offset determinants sum in absolute value to at most
+$2\pi H^{22}$, and each bridge adds at most $H^{22}$
+in quadratic terms.
+
+Let $g^0$ be the equal-count side. Replacing $g$ by $g^0$
+costs at most $8H^{11}D$ per bridge. Both endpoints
+maximize projection in the normal to $g+y-x$. Replacing
+this unnormalized normal by the one for $g^0$ costs
+at most $2H^{11}(4D+2H^{11})$ per endpoint in the
+support comparison. Summation proves the estimate.
+\end{proof}
+
+\subsection*{A uniform gap}
+Put $\Delta=r-1/2$, let $h=r$ for $k\equiv1\pmod4$ and
+$h=1/2$ otherwise, and write $e=N\bmod2$. Define
+\[
+ B=\sum\lambda_i h_{ji}-a_0c^2,\qquad
+ B_e=(k+1)s^2+2ksh+2r-e(s^2+\Delta).
+\]
+We use the corner inequality of \cite{F}. We detail the
+size of its gap since strictness alone would not suffice.
+Mark one supporting cell at each end of each side.
+The path between the closing marks passes through all
+cores. Project marks to this path along the corner trees.
+An off-path step can improve the two weighted arc supports
+by at most $2sc+2s\Delta$, including the colour changes.
+It costs $c^2$ and the possible change of closing parity
+costs at most $s^2+\Delta$ in total. The net loss per
+such step is at least $1/200$, since $s\le0.31$,
+$2sc<0.60$, $\Delta\le0.12$.
+
+On the path, at corner $j$ let the incoming and outgoing
+marks be $L,U$. Their good departure colours are $j,j+1$
+modulo two respectively. The weighted projection vector
+for a step is
+\[
+  \dir_j+s{\bf1}_{\rm before\ L}\nu_{j-1}
+             -s{\bf1}_{\rm after\ U}\nu_j
+\]
+with unavailable terms absent, by telescoping the side
+normals as in \cite{F}. Before both or after both it
+is $c\dir_{j\mp1/2}$, giving at most $c^2$. Between
+ordered marks it is $\dir_j$, giving excess over $c^2$
+at most $s^2$ or $-s^2$ according to departure parity.
+Between reversed marks it is $\cos t\,\dir_j$, giving
+at most $-s^2$ excess. Thus the total excess is at most
+$s^2$ times the number of good marks minus $s^2$ at
+that corner. A bad arc mark costs at least
+$s^2-s\Delta>s^2/2$, as $\Delta=s^2/(1-2s^2)$.
+A bad closing mark costs $s^2+\Delta$ and at least $e$
+such marks are required when there are no branches.
+Summing yields $B\le B_e$.
+
+With the optimal colours, reverse order is impossible
+at a closing corner and loses at least $s^2$ elsewhere.
+A nonoptimal step in normal order loses at least $s^2$:
+the first gaps are $4s^2c^2$, $1-\cos(2t)$ and
+$\cos t-\cos(3t)$ for the three types of projection.
+Consequently either $B=B_e$ with all the indicated
+equalities, or $B\le B_e-H^{-3}$.
+
+For the balanced reduced benchmark used above, leave the
+first and last pair of each block at the corners. Mark
+the cells just before and after each single letter,
+using the final cell twice at the odd terminal corner.
+These choices attain $B_e$ in the calculation, so give
+a lower bound using Lemma~\ref{quant}. For the upper
+bound expand $4\alpha(\sum l_i)^2$ in \eqref{spec},
+whose linear correction is $-2R a_0c^2$. We obtain
+\[
+ Q+2RB_e-H^{28}\le2V\le
+ Q+2RB-k^{-1}Z^2+H^{27}(1+D).
+\]
+In the benchmark the deviations are at most four, so
+the quadratic error there is covered by $H^{28}$.
+Since $D\le H^{10}\sqrt N$, a gap of $H^{-3}$ is
+impossible. Also $D\le kZ+H^{10}$ gives
+$Z^2\le H^{39}(1+Z)$ but we will need a little more
+room. Keeping the two terms separate gives
+$Z^2\le H^{39}+H^{30} Z$, whence $Z\le H^{31}$.
+In particular every original block count satisfies
+\begin{equation}\label{tight}
+                       |x_i-m|\le H^{32}.
+\end{equation}
+
+\section{From a concentrated path to every maximizer}
+Equality in the corner calculation rules out all branches.
+Choose the traversal with a good first closing mark, reversing
+and reflecting if necessary. Between the two marks of
+corner $j$ the letters are
+\[
+       j,\ a_1,\ j,\ a_2,\ldots,a_d,\ j,\qquad
+                     a_i\in\{j-1,j+1\}.
+\]
+At a bad final closing mark omit the last $j$, allowing
+an empty interval. The steps before and after the two
+marks continue the incoming and outgoing alternating
+blocks, by the equality conditions.
+
+\subsection*{Sorting}
+We give the quantitative details for the sorting argument
+in \cite{F}. Interchanging an inverted pair of consecutive
+choices moves intermediate cells by $2\sin t$ in direction
+$\mu_j=(\sin jt,-\cos jt)$ and fixes the others. Sorting
+increases the maximum centre projection on $\mu_j$ within
+the interval by at least $\sin t$ if there was an inversion,
+since only the sorted choices reach the sum of all positive
+increments. The adjoining alternations are monotone in
+projection towards this interval. The radial gap
+$2Rs^2-4D-2H^{11}$ excludes all other clusters and
+$\Delta<\sin t$ preserves strict gain in cell support.
+
+No support decreases. To see this, any unit supporting
+normal $v$ of a moved cell before sorting satisfies
+\[
+                  v\cdot(P_i^0-P_j^0)\le H^{12}\sqrt N
+                  \quad(0\le i\le k).
+\]
+At an interior corner apply this to its two neighbours.
+The two reference vectors, divided by $2Rs$, have
+components $-s,\pm c$ in radial and tangential coordinates.
+If $v\cdot\mu_j\le0$, one scalar product is at least
+$s$, an impossibility. At the initial corner, if
+$v\cdot\mu_0\le0$, comparison with the last corner gives
+$0\le v_y\le H^{14}/\sqrt N$ and comparison with the
+next gives $v_x<-0.99$. The moved cell is separated
+horizontally from the fixed initial cell by at least
+$\cos t$ since the bounded steps there use $0,\pm1$.
+The vertical difference is at most $2H^{11}$. Even
+allowing $\Delta$ in centred supports, this contradicts
+support. At the terminal corner reflect the vertical
+coordinate and reverse traversal for the same argument.
+This proves containment and hence strict area gain for
+any inversion.
+
+The sorted path reads exactly as \eqref{word}. At each
+interior corner the choices $j-1$ finish the incoming
+block and the choices $j+1$ begin the outgoing block,
+leaving a single $j$ between them. At the ends one gets
+the initial and final alternations displayed there.
+
+\subsection*{Retaining witnesses}
+By Lemma~\ref{skeleton} even an uncompressed maximizing
+tree is a path, since a branch would persist. In a fixed
+normalization the word test of \cite{F} asks that the
+letters lift to $[-1,k+1]$, start at zero, change by
+one in absolute value, and never drop by more than one
+between an earlier and a later letter. The last letter
+is $k$ for even $N$, and $k-1$ or $k+1$ for odd $N$,
+with $k+1$ forbidden earlier when ending at $k-1$.
+These conditions suffice by reading successive new maxima.
+Test both traversals, both senses and the $2k$ shifts.
+If none works, mark the first and last letters and at most
+two witnesses per test. There are at most $16k+2$ marks.
+The compression preserves each failure, contrary to the
+sorted description.
+
+\subsection*{Pair totals}
+Fix $q$ and $\epsilon$. Write $d=b-\epsilon$. The two
+split variables run over the integer rectangle
+\[
+                  0\le a\le q_{k-1},\qquad 0\le d\le q_0.
+\]
+For odd $N$ and $\epsilon=0$ restrict this rectangle to
+$d=0$. For odd $N$ with $b>0$
+the ending can be written $k(k+1,k)^d(k+1)$.
+The transfer proof gives separate convexity in $a,d$
+using the continuous progressions of endpoints. In
+particular the relaxed maximum bounds this entire rectangle,
+by interpolation from its corners. Every maximizing word
+can be moved to a maximizing corner by preserving all
+zero coordinates and pushing each positive split to
+its upper endpoint. This follows from the equality case
+of convexity at an interior maximum.
+
+The corner has at most $k+2$ single letters and at most
+one block on each line. By \eqref{tight} its totals,
+and hence the original totals, satisfy the claimed bound.
+If both splits were positive, its first and last long
+directions would be $-1/2$ and $k+1/2$ in index units,
+with the interior directions $3/2,\ldots,k-3/2$.
+The first and last determinant is negative while
+consecutive ones are positive. This contradicts the
+rigidity argument. For existence of a reduced maximizer,
+start instead with the concentrated sorted tree. Its
+incoming and outgoing extreme core blocks on lines
+$k-1$ and zero occur in $p_{k-1}$ and $p_0$ respectively
+and are positive. Thus any positive end splits are
+interior and can both be set to zero by convexity.
+
+\subsection*{Separation}
+In any subword of length at least two whose index range
+has width at most $k$, projection on the angular midpoint
+gives at least $2\cos t>\sec t$, since all projections
+are nonnegative and two steps are within one index of
+the midpoint. For width at least $k+1$ the subword
+traverses every interior block $1,\ldots,k-2$ from the
+low to the high end, apart possibly from boundary steps.
+More precisely it starts at $-1$ or $0$ or before the
+last such visit and reaches $k$ or $k+1$ later, since
+the word never drops by more than one. Between these
+visits all pairs in the interior blocks occur. Project
+vertically. Only $-1,k+1$ can contribute negatively,
+each by $\sin t$ in magnitude. Their total count is at
+most $q_{k-1}+q_0+1$. The projection is therefore at least
+\[
+             \big(6(0.9m)-2(1.1m)-1\big)\sin t>\sec t.
+\]
+All nonconsecutive circumdisks are disjoint. This proves
+the geometric assertions of Theorem~\ref{main}.
+
+\section{Computing the area by cuts}
+Fix the end choice $\epsilon$ of a reduced word and allow
+real pair counts within $H^{40}$ of $m$, with their prescribed
+sum. Use the endpoint representation of the two progressions
+in every block. All are long. As before, keep a pair at each
+end and let $l_i=q_i-2$. The translated clusters have fixed
+offsets independent of the counts. The estimates proving
+cyclic order in Lemma~\ref{quant} hold throughout this box.
+
+\begin{lemma}\label{two}
+The doubled area in this box is the maximum of at most
+two polynomials of the form
+\[
+                     2c^2 q^t S q+L(q)
+\]
+where $L$ is affine. Their coefficients can be computed
+with polynomially many algebraic operations in $k$.
+\end{lemma}
+\begin{proof}
+For a fixed choice of bridges the shoelace expansion
+of Lemma~\ref{quant} gives the asserted polynomial.
+To identify the bridges consider a side normal of the
+equal-count polygon. No other clusters compete nearby.
+The actual normal differs by at most $H^{45}/N$, by
+normalizing the side vector with endpoint perturbations
+of size at most $4k(H^{40}+2)+2H^{11}$.
+
+For arc sides the direction of the reference side is
+fixed as the counts change. In fact the two supports at the
+nominal normal are equal: the departure and arrival cells
+of the long progression of the good colour lie on that
+same support line. In detail the step projections on
+$\nu_i$ for letters $i,i+1$ are $s,-s$. The higher
+centres occur immediately after the single $i$ and
+after each following pair. The other colour loses $s$
+in height and can gain at most $\Delta<s$ in support.
+The preceding letters at the first end and succeeding
+letters at the second end go down away from the block
+in this projection, including the optional final $k+1$.
+Thus the entire exposed bridge at this normal is fixed
+up to translation of its ends.
+
+At the closing side the only competing cells are the
+first and last. In their own clusters the other centres
+are set back horizontally by at least $\cos t$ because
+the end steps have indices $0,1$ and $k-1,k,k+1$,
+respectively. The support difference of the centred cells
+is at most $\Delta$. Tthe stated gap persists in the stated
+angular neighbourhood. The normals of a single cell
+are separated by $2t$ and the closing normal has integer
+index, so only a tie at that very normal is possible.
+For either sign of the tilt take the extreme vertices
+of the two left support faces selected by that sign.
+When there is a tie between the clusters at the nominal
+normal either expansion gives the same area.
+
+For clarity, let $d$ be the horizontal coordinate of
+the left face at the lower cluster minus that at the upper
+one. If $d>0$ the downward bridge selects the lower
+endpoints of both faces. For $d<0$ it selects the upper
+ones. Subtracting the upper-choice shoelace sum from
+the lower-choice sum, including the incident face pieces,
+gives $d$ times the sum of the two vertical face lengths.
+This follows also by adding the signed areas of the two
+triangles swept at the ends. Hence the valid polynomial
+is always the larger. A point face has length zero.
+The fixed cluster boundary chains can be found by ordinary
+planar hull computations on the offsets, giving the
+claimed operation bound.
+\end{proof}
+
+For one polynomial fix integer reference counts $q_i^0$
+of the prescribed sum differing by at most two from $m$.
+Write $q_i=q_i^0+z_i-z_{i-1}$ with $z_{-1}=z_{k-1}=0$.
+Then $|z_i|\le k(H^{40}+2)$. For $i<j$ among the free
+indices the coefficient of $z_i z_j$ is
+\[
+ 4c^2\big(2\sin u-\sin(u+t)-\sin(u-t)\big)\ge0,
+                         \qquad u=(j-i)t.
+\]
+Use a binary variable for each threshold $z_i\ge h$ in
+the indicated integer range. Implications enforce nesting
+and the upper and lower bounds on $z_i-z_{i-1}$, by
+shifting thresholds and using fixed truth values outside
+the range. Unary terms telescope in thresholds. In the
+negative objective a product $-Cxy$ of binary variables
+with $C\ge0$ is $Cx(1-y)-Cx$, one directed cut term
+and one unary term. Unary costs of either sign can be
+represented by arcs to the terminals after adding constants.
+Give implications a capacity greater than the sum of all
+finite costs. A minimum cut now maximizes the polynomial.
+There are at most two end choices, proving the last
+assertion of Theorem~\ref{main}.
+
+\section{Stabilization and counting}
+On a residue of $N$ modulo $2k$ list all $q_i=T+u_i$
+with $|q_i-m|\le H^{40}$ and the correct sum. The offset
+lists are independent of $T$. For each admissible ending
+use the available axes of the split rectangle separately. A
+convex function bounded above on an interval which reaches
+the bound at an interior point is constant. Hence it
+suffices to test zero, one and the upper endpoint for
+each split. The test at one represents all interior
+integers. We count descriptions only after testing the
+area against the reduced maximum.
+
+\subsection*{A common onset}
+Each of these samples has coordinates affine in $T$
+after keeping only the endpoints of each progression.
+Scale by $2\cos t$ and put $\zeta=\exp(\mathrm i t)$.
+Steps become $\zeta^{j-1}+\zeta^{j+1}$ and cell radii
+become powers of $\zeta$. Thus each complex coordinate
+coefficient is an algebraic integer in $\Z[\zeta]$
+with every conjugate bounded by $H^{44}$: there are at
+most $k+2$ blocks with constant parts at most $H^{40}+3$
+in absolute value. Use twice the real part or $2\mathrm i$
+times the imaginary part to test coordinate differences,
+orientation and shoelace differences. Each resulting
+coefficient is an algebraic integer with conjugates
+bounded by $U=H^{100}$, since there are fewer than
+$H^4$ generating points and each product uses two
+coordinate coefficients. Any nonzero coefficient thus
+has magnitude at least $U^{-2k}$ by the field norm.
+The harmless factor $\mathrm i$ is removed for real
+sign comparisons.
+
+All polynomials tested have degree at most two, so
+$T>2U^{2k+1}+1$ suffices for the leading nonzero term
+to determine each sign. This holds for $N\ge H^{1000k}$.
+The hull vertices, relative areas and successful split
+tests have therefore stabilized. This proves the area
+assertion, with positive quadratic coefficient by the
+benchmark.
+
+\subsection*{Removing duplicate words}
+Record a path by the successive differences of its letters,
+each $+1$ or $-1$. The first shared side determines the
+first cell up to a rigid motion. Since the adjacency
+graph is a path, congruence is exactly the equivalence
+generated by negation and reversal of the difference
+sequence. Include all four images of every successful
+family and count orbits on their union.
+
+Encode a nonempty sequence by its first sign and the
+lengths of its maximal alternating strings, cutting at
+each equal consecutive pair. The following details
+make the dependence on the residue explicit. A block
+$(i,j)^p i$ contributes $2p$ alternating differences.
+Between successive single letters the connecting
+difference is $+1$. The initial split contributes
+$2a$ differences beginning with $-1$ and the terminal
+split contributes $2d$ beginning with $+1$ after the
+single $k$. In the odd case with $\epsilon=1$ there
+is one additional $+1$. Equivalently one may concatenate
+the indicated alternating strings with the individual
+connecting signs and merge at unlike signs. All zero
+blocks are known on each family, and the parities of the
+string lengths are fixed. The same holds after reversal.
+
+Consequently each vector of lengths is either fixed for
+given $T$ or has entries
+\[
+                 2A_i T+B_i+2C_i j,\qquad
+                   1\le j\le T+u-1,
+\]
+where $j$ is the single free split, $C_i\in\{0,1,-1\}$
+and $u$ is the corresponding offset. Only the two
+oppositely varying blocks contribute to $C_i$.
+If all $C_i$ vanish keep just one copy. Otherwise one
+coordinate recovers $j$ uniquely. The integers $A_i$
+are bounded by $k+2$ in magnitude and $|B_i|\le H^{44}$.
+
+Apply the orbit counting lemma. For each of the four
+symmetries count the fixed sequences in the union by
+inclusion and exclusion. Matching first signs, lengths
+of the vectors and parities takes care of the discrete
+choices. For a nonconstant family in an intersection,
+retain its parameter $j$. Any other nonconstant family
+has a coordinate of slope $\pm2$ in its parameter, so
+that parameter is an integer affine function of $T$
+plus $0,j$ or $-j$, or the parity test fails. Substitution
+in the remaining coordinates, including the fixed-point
+condition, leaves interval bounds on $j$ with integer
+affine endpoints and equations
+\[
+                 Cj=A T+B,\qquad |C|\le2
+\]
+after division by two and checking parity. With only
+constant families one just compares affine vectors.
+Thus each cardinality is eventually affine for each
+parity of $T$. Indeed either an equation determines the
+parameter, with at most a parity restriction, or one
+counts the integers in an interval. All comparisons
+stabilize within the stated bound: substituting directly
+from the retained vector, never successively from one
+family to another, keeps the absolute constant terms
+below $H^{48}$ even after clearing a factor two.
+The orbit average proves Theorem~\ref{count}.
+
+\section{The eventual pentagon formula}
+For pentagons the area and the number of maximizing
+animals can be given quite briefly. Write $N=10T+j$,
+$0\le j<10$. The table gives
+\[
+ 8\cos^2(t)H_N=(35T^2+uT+v)\sin t+
+                        (55T^2+wT+y)\sin(2t)
+\]
+and the number $C$ up to isometry for $N\ge500^{120}$.
+The last column gives all reduced maximizing counts
+minus $T$ in each coordinate, modulo the reversals
+specified below. A bar denotes a negative digit.
+Every winning reduced word has $b=0$.
+\[
+\begin{array}{c|rrrr|c|l}
+\toprule
+ j & u&v&w&y&C&\text{offsets}\\
+\midrule
+0&34&3&42&-1&1&\bar1 0\bar1 0\bar1\\
+1&40&7&50&6&T&0\bar1 00\bar1\\
+2&48&13&64&9&1&\bar1 000\bar1\\
+3&54&18&72&19&\lfloor(T-1)/2\rfloor+1&0000\bar1\\
+4&62&23&86&24&1&\bar1 0000\\
+5&68&30&94&35&\lfloor T/2\rfloor+1&00000\\
+6&76&36&108&43&2&\bar1 1000,\ 00000\\
+7&82&45&116&55&T+1&00100\\
+8&90&54&130&67&1&00100\\
+9&96&62&138&81&T+1&01010\\
+\bottomrule
+\end{array}
+\]
+For example $N=10T+5$ gives a family with total $T$
+pairs on the last line. One may put $a$ at the beginning
+and $T-a$ at the end, with $a$ and $T-a$ equivalent.
+In particular, dependence on the parity of $T$ in
+Theorem~\ref{count} is necessary.
+
+\subsection*{A small certificate for the optimization}
+The code \texttt{pentagons.py} verifies the table.
+We explain why a search in four prefix variables can
+stop after checking the neighbours of the reported optima.
+For the negative of either polynomial of Lemma~\ref{two}
+the quadratic matrix in the prefixes has nonpositive
+off-diagonal entries and strictly positive row sums.
+Indeed apart from the positive factor $2c^2$, row $i$
+sums to
+\[
+ 2\sin((i+1)t)-\sin(it)-\sin((i+2)t)>0
+\]
+by telescoping the difference basis. Thus the negative
+objective is a sum of positive multiples of $z_i^2$,
+nonnegative multiples of $(z_i-z_j)^2$ and affine terms.
+
+At a proposed minimum test increments $\pm{\bf1}_A$
+for every nonempty subset $A$ of coordinates. Any
+integer displacement decomposes into positive and negative
+unit layers, using upper level sets of the positive part
+and lower level sets of the negative part. On each
+coordinate, and also on each coordinate difference, the
+layer increments all have the same weak sign. The total
+change in the objective is therefore at least the sum
+of the individual changes at the starting point, by
+expanding the squares. Thus the test suffices. Further,
+every other minimizer can be reached through tied
+neighbours, by taking one layer and repeating. The test
+uses the polynomial extension to the entire lattice.
+Every point at which it is evaluated by a hull calculation
+is checked to have offsets of magnitude below 100.
+
+As in \cite{F}, scale by $2\cos t$ and represent points
+as integer combinations of $1,\zeta,\ldots,\zeta^4$,
+using $\zeta^5=-1$. Compare real parts and imaginary
+parts by the sign of $a+b(1+\sqrt5)/2$ after positive
+scaling. The monotone chain algorithm gives the hull.
+To evaluate both branches for odd $N$, let $X$ be the
+scaled final horizontal coordinate. The scaled left face
+at the first cell is a point and the last has length
+$2\sin t$. The lower-choice polynomial minus the
+upper-choice polynomial is therefore
+\[
+               2\sin t\,(-X-1+\cos t).
+\]
+Subtract the appropriate nonnegative difference from
+the actual doubled scaled area for the inactive branch.
+For even $N$ both faces are points.
+
+The code checks three consecutive values starting at
+$T=500^{120}$ to interpolate the quadratic. To justify
+the full stated range use the norm argument above on
+the actual tests, including the sampled splits at one.
+Here there are fewer than 200 points, each coordinate
+coefficient has conjugates of magnitude below $500^2$
+by the offset bound 100, and the comparison coefficient
+bound $500^{10}$ suffices, including the face correction.
+The field degree is four. Thus all tested signs are
+constant already for $T>2\cdot500^{50}+1$, which covers
+the stated range. This applies inductively to successive
+choices in the search. Coefficients of $\sin t,\sin(2t)$
+are unique over the rationals since their ratio is irrational.
+
+\subsection*{Recovering all the pentagons}
+The split tests at one are strict losses for both axes
+in the even case, and ties for the initial split in
+the odd case. It suffices here to start from winning
+reduced words. Indeed an interior winning split forces
+its entire axis to win. Any remaining word at an extreme
+has a short description and may itself be normalized
+by the sorting proof, with both $p_0,p_4$ positive.
+In that normalization it reduces without changing area.
+
+For even $N$ the five alternating strings of differences
+have lengths $2q_i+1$ and start with $+1$. Thus one
+identifies just reversal of the five entries. For odd $N$
+the four middle strings have lengths $2q_i+1$ for
+$0\le i<4$, starting and ending with $+1$. There are
+also strings of lengths $2a,2(q_4-a)$ at the ends,
+omitted when zero. The initial one starts with $-1$,
+the final one with $+1$. Hence one identifies reversal
+of the first four entries together with $a\mapsto q_4-a$.
+Negation cannot identify two further descriptions since
+the odd strings have positive initial sign. For rows
+$1,7,9$ the four entries are asymmetric, yielding $q_4+1$
+classes, and for rows $3,5$ they are symmetric, yielding
+$\lfloor q_4/2\rfloor+1$. This gives the counts in the table.
+
+\section{Verification scope}
+The Lean file \texttt{Item21Effective.lean} checks
+scalar estimates, the convexity implication for an
+interior maximum, the bridge comparison, the sign of
+the prefix interaction and the binary cut identity.
+The geometry and the counting theorem are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{F} P. Gaur, Maximum convex hulls of large animals
+of a fixed odd regular polygon, manuscript (2026), Paper 042.
+\bibitem{P} P. Gaur, Maximum convex hulls of regular odd
+polygons with many sides, manuscript (2026), Paper 036.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

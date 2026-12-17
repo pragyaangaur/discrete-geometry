@@ -1,0 +1,400 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{44pt}
+\raggedbottom
+\emergencystretch=2em
+\begin{document}
+\title[Adding a short sixth segment]{Adding a short sixth segment to a spatial tree}
+\begin{abstract}
+Fix five arbitrary positive lengths in three-space. For every
+sufficiently short positive sixth length we prove that a convex
+polygonal arc maximizes convex hull volume among connected
+systems of six segments. The threshold is uniform when the first
+five lengths range over a compact subset of the positive orthant.
+A collapsing edge either splits a path vertex or adds a leaf.
+We compute the exact volume coefficient of the new edge for
+each possible choice of faces. A polynomial calculation gives
+a strict gap at the limiting optimum except for six choices,
+each of which already gives a signed path functional.
+\end{abstract}
+\maketitle
+
+\section{The result}
+
+Let $M(l)$ be the maximum convex hull volume of a connected
+union of line segments with prescribed positive lengths $l$ in
+$\R^3$. Let $C(l)$ denote the maximum over injective polygonal
+arcs for which all increasing affine four-point determinants
+are nonnegative with at least one positive, allowing any order
+of the lengths. Gori \cite[Conjecture 1.9]{G} asks whether
+$M(l)=C(l)$. See \cite[II.4]{K} for the problem in the
+context of convex hulls of polyforms.
+
+\begin{theorem}\label{result}
+For every compact $K\subset(0,\infty)^5$ there is a number
+$\eta_K>0$ such that
+\[
+ M(l_1,\ldots,l_5,t)=C(l_1,\ldots,l_5,t)
+ \quad(l\in K,\ 0<t<\eta_K).
+\]
+\end{theorem}
+
+For example one can first specify a bound $B$ on the ratio of
+the five lengths and scale their minimum to one. The theorem
+then applies with $K=[1,B]^5$ for every finite $B$.
+The argument does not compute $\eta_K$. Paper 049 \cite{Box}
+allows any sixth length when the other five squared lengths
+have ratio at most $131/100$. Here the five can be arbitrarily
+far apart.
+
+For vectors $v=(v_0,\ldots,v_{m-1})$ write
+\[
+ S(v)=\sum_{i<j<k}\det(v_i,v_j,v_k),\qquad
+ H_c(v)=\sum_{i<j}c_{ij}\,v_i\times v_j .
+\]
+The array $\mathrm{1}$ has all entries one. We use the convex
+arc theorem of \cite{Arc}, which gives $S(v)\le6C(l)$ for
+any vectors of lengths $l$ and equality for a strictly convex
+maximizing arc. The inequality for arbitrary vectors follows
+from the signed form bound in its proof. In particular
+$6C(l)=\max S(v)$, a continuous function of the lengths by
+parametrizing the vectors by unit directions. This identity
+extends to a zero last length by continuity. Appending one
+step of length $t$ in the direction of $H_{\mathrm{1}}(v)$ gives
+\begin{equation}\label{append}
+ S(v)+t\|H_{\mathrm{1}}(v)\|\le6C(l,t).
+\end{equation}
+If that vector vanishes, any direction gives the same value.
+
+\section{The five-edge limit}
+
+We recall the projection estimate of \cite{Six}. The mark of
+a contact on a segment can be moved to an endpoint without
+decreasing volume. Indeed, retain a spanning tree of contacts.
+Moving one mark translates a whole component along the segment.
+Convex hull volume is convex in the translation parameter by
+integrating the lengths of parallel sections. At fixed projection
+the top endpoint is a maximum of affine functions and the bottom
+endpoint a minimum. Repeating gives an abstract tree with the
+prescribed edges. The maximum exists since there are finitely
+many such trees and their direction spaces are compact.
+
+\begin{lemma}\label{limit}
+Every maximizing five-edge tree is a path whose forward step
+determinants have one strict sign.
+\end{lemma}
+\begin{proof}
+Six times the hull volume is at most the sum of the absolute
+step determinants. For five vectors the corank-two signing
+lemma of \cite{Gale} makes this sum a signed path sum by a
+permutation and sign changes. Thus it is at most $6C(l)$,
+with equality at a maximizing tree. By the equality case of
+the convex arc theorem all the reoriented increasing minors
+are strictly positive. In particular no original minor vanishes.
+
+To see the restrictions imposed by equality in the projection
+estimate, remove any leaf $k$ and project the remaining tree
+perpendicular to its vector. Adding the leaf back increases
+the volume by at most one third of its length times the
+projected area, by summing the visible pyramids. In the plane
+the analogous estimate removes a leaf $j$ and uses half its
+projected length times the remaining transverse width.
+That width is a difference of vertex projections, hence a path
+sum. In the estimate for six times volume this gives a term
+\[
+       \left|\sum_{i\in J}\epsilon_i\det(v_i,v_j,v_k)\right|,
+\]
+where $J$ is a path in the tree left after the two removals
+and $\epsilon_i$ orients its edges along that path.
+Continuing the planar removals and then the spatial removals
+bounds the volume by the absolute determinant sum. Each triple
+appears in exactly one available group, determined by the first
+spatial removal among it and the first planar removal among the
+remaining two. Every order must therefore lose nothing.
+
+For a branch, leave three incident edges while removing the
+other two, first in space and then in the projected tree.
+No path contains all three. In a path use forward orientations.
+Consider two triples differing by moving one index by one
+place without meeting another index. Among their four indices
+at least one extreme is shared. Peel the path in space up to
+and including this extreme. In the projected path the other
+shared index is now an extreme of the remaining three. Peel
+to that index. Both varying choices occur in the same group,
+with constant sorting parity, so their signs agree.
+Such moves connect all triples by moving indices successively
+to the leftmost available positions. This proves the lemma.
+\end{proof}
+
+\section{Splitting a vertex}
+
+Orient a limiting path to have positive increasing minors,
+reflecting space if necessary. Put $p_0=0$ and
+$p_j=\sum_{i<j}v_i$ for $1\le j\le5$. Every increasing affine
+four-point determinant is positive by expansion on successive
+blocks. Thus the hull is simplicial, with oriented triangles
+\begin{equation}\label{faces}
+       (0,i+1,i),\quad(i-1,i,5)\qquad(1\le i\le4).
+\end{equation}
+Indeed each triangle has all remaining vertices on its inner
+side by the determinant signs, and there are eight triangles.
+These statements persist for all sufficiently close old steps.
+
+A tree contracting to this path at one edge has two possibilities
+at the resulting vertex $s$. If the old incident edges meet
+the same end of the new edge, the other end is a leaf. Otherwise
+the new edge splits the path at $1\le s\le4$. Call the displacement
+$u$ with $\|u\|=t$. In the leaf case only the new copy of $p_s$
+moves. In the split case this copy and the vertices after $s$
+move by $u$. Denote by $N_F=(p_j-p_i)\times(p_k-p_i)$
+the outward area vector of $F=(i,j,k)$.
+
+\begin{lemma}\label{split}
+For trees tending to this path with generic vertices and $t\to0$,
+six times volume is eventually of the form
+\[
+         S(v)+u\cdot\sum_F m_F N_F .
+\]
+For a split, $m_F$ starts at the number of indices of $F$
+greater than $s$. For a leaf it starts at zero. In either case
+add one or zero independently for each face containing $s$.
+\end{lemma}
+\begin{proof}
+Take the oriented boundary triangles of the perturbed hull.
+On identifying the two copies of $p_s$, any triangle with three
+distinct limiting vertices gives a supporting triangle of the
+limit. Each old face is represented once. For a face missing $s$
+all other vertices remain strictly on one side. For an incident
+face the two planes through the other two vertices and one copy
+of $p_s$ are close to the old plane. Precisely one has the other
+copy on the inner side, by the alternating determinant and
+genericity. All other vertices remain on the inner side.
+Additional triangles contain both copies and collapse to a line.
+
+Now keep this oriented face list fixed and compute its signed
+volume sum, the sum of the oriented three-column determinants
+of the face positions divided by six. The sum is affine in $u$
+since every moved position has the same displacement. At zero
+the old faces give $S(v)$ in units of six times volume by the
+polygonal volume formula \cite[Theorem 1.3]{G}, and the
+collapsed faces vanish. In the sum of determinants the derivative
+at one vertex is the sum of its incident outward area vectors.
+Indeed the extra terms containing the vertex itself cancel
+around its oriented link. This algebraic identity still applies
+at coincidence. The collapsed triangles have zero area there,
+and counting moved vertices on the remaining faces gives the
+assertion. The formula is exact even if the face list changes
+on the straight motion to coincidence.
+\end{proof}
+
+\section{The maximizing plane}
+
+Expanding $\sum_F m_F N_F$ gives $H_c(v)$ with integer
+coefficients $c$. We compare its norm to that of
+$H_{\mathrm{1}}(v)$ at an arbitrary limiting maximizing path.
+The calculation below keeps all five lengths free.
+
+Use the weights $w_i>0$ of the convex arc theorem, normalized
+by $\sum_i l_i^2/w_i=3$.
+The maximizing steps have the form $v_i=\sqrt{w_i}q_i$,
+where the $q_i$ are the columns of an orthonormal row frame
+maximizing the form
+\[
+                 F=\sum_{i<j<k}\sqrt{w_iw_jw_k}\,e^{ijk}.
+\]
+Indeed the two bounds in \cite{Arc} are the comass bound and
+the arithmetic-geometric mean bound on the row volume, and
+both must be equalities. Write $a,d,f$ for the elementary
+symmetric functions in $w$ of degrees one, three and five.
+Let $Y>Z$ be the roots of
+\[
+                  y^2-dy+af=0 .
+\]
+By Newton's inequalities $(d/10)^2\ge(a/5)f$, so
+$9d/10<Y<d$ and $Z>0$.
+
+\begin{lemma}\label{plane}
+Let $p$ be the unit exterior product of the three rows,
+using the Euclidean identification of forms and vectors.
+With $D=*F$ and $b=*(D\wedge D)/2$, one has
+\[
+             \sqrt{Y}(Y-Z)p=Y F-b\wedge D.
+\]
+\end{lemma}
+\begin{proof}
+Numbering the original coordinates from zero gives
+\[
+D_{ij}=(-1)^{i+j-1}\sqrt{f/(w_iw_j)}\qquad(i<j).
+\]
+The three terms in each complementary Pfaffian have equal
+magnitude and alternating signs, giving $b_i=\sqrt{w_i f}$.
+Thus $\|D\|^2=d$ and $\|b\|^2=af$.
+In a positively oriented orthonormal basis indexed from one
+for this calculation, the skew normal form is
+$D=\alpha e^{45}+\beta e^{23}$ with $\alpha\ge\beta\ge0$.
+Then $\alpha^2+\beta^2=d$ and $\alpha^2\beta^2=af$,
+so $\alpha^2=Y$ and $\beta^2=Z$. The maximizing unit
+simple bivector for $D$ is $e^{45}$ since its two frequencies
+are distinct. Hence $p=e^{123}$ by complementation.
+Now $F=\alpha e^{123}+\beta e^{145}$ and
+$b=\alpha\beta e^1$, giving the formula.
+\end{proof}
+
+For $u<v<z$ put
+\[
+ \tau_{uvz}=(-1)^{v+z-1}w_u-(-1)^{u+z-1}w_v
+                              +(-1)^{u+v-1}w_z .
+\]
+Use the sorted indices for $\tau$ in any order.
+Let $s_{ijk}$ be the sign of sorting $(i,j,k)$. Define
+\[
+ A_i=\sum_{j<k}s_{ijk}c_{jk}w_jw_k,\qquad
+ B_i=\sum_{j<k}s_{ijk}c_{jk}\tau_{ijk},
+\]
+omitting $i$ from the pairs. By Lemma~\ref{plane},
+\[
+ \sqrt Y(Y-Z)\,q_i\cdot H_c(v)
+         =\sqrt{w_i}\left(YA_i-\frac f{w_i}B_i\right).
+\]
+Indeed $(b\wedge D)_{uvz}=f\tau_{uvz}/\sqrt{w_uw_vw_z}$,
+and $q_i\cdot(q_j\times q_k)=p_{ijk}$.
+Since $\sum_i q_iq_i^t=I$, squaring and summing yields
+\begin{align*}
+ Y(Y-Z)^2\|H_c(v)\|^2
+ &=Y^2 P_c-2Yf Q_c+f R_c,\\
+ P_c&=\sum_i w_i A_i^2,\quad Q_c=\sum_i A_i B_i,\qquad
+ R_c=\sum_i (f/w_i) B_i^2 .
+\end{align*}
+All three expressions on the second line are polynomials.
+
+\section{A strict comparison}
+
+\begin{lemma}\label{gap}
+For each coefficient array from Lemma~\ref{split}, either
+$\|H_c(v)\|<\|H_{\mathrm{1}}(v)\|$ at every maximizing five-step
+path with positive minors, or the entire expression
+$S(v)+u\cdot H_c(v)$ is a signed path sum for six steps
+for every $v,u$.
+\end{lemma}
+\begin{proof}
+We give the finite calculation. Put $P=P_{\mathrm{1}}-P_c$
+and similarly for $Q,R$. With
+\[
+                 U=dP-2fQ,\qquad V=R-aP
+\]
+the scaled difference of squared norms is $YU+fV$ by
+$Y^2=dY-af$. It suffices to prove strict positivity of both
+polynomials
+\begin{equation}\label{endpoints}
+                   k d U+10 f V,\qquad k=9,10,
+\end{equation}
+on the positive orthant, by linearity in $Y$.
+
+The program \texttt{verify.py} uses $E(i,j,a)=\mathrm{1}_{i\le a<j}-\mathrm{1}_{j\le a<i}$.
+The contribution of a triangle $(i,j,k)$ to $c_{ab}$, for $a<b$,
+is its multiplicity times
+\[
+              E(i,j,a)E(i,k,b)-E(i,j,b)E(i,k,a).
+\]
+For each vertex use every binary assignment to its incident
+triangles in \eqref{faces}. The endpoint degrees are five,
+the next degrees three and the middle degrees four.
+This gives $2\cdot32+2(2\cdot8+2\cdot16)=160$ choices
+including both types at internal vertices.
+
+Six assignments give insertion in path order. For a split
+at $s$ the coefficients are $-1$ on $i<s\le j$ and $+1$
+elsewhere, exactly the signs in the path sum obtained by
+inserting $u$ between the two blocks. At $s=0$ all signs are
+negative since the path begins with $-u$ from the new leaf.
+At $s=5$ all signs are positive.
+
+For 152 other assignments the two polynomials in
+\eqref{endpoints} have nonnegative integer coefficients,
+including at least one positive coefficient in each.
+For the remaining two, subtract from each polynomial
+\[
+        k w_i^3 w_j^2(w_b+w_c)^2(w_bw_c-w_jw_m)^2
+\]
+for a permutation $(i,j,b,c,m)$ of the five indices.
+The program tries all permutations with $b<c$, requiring
+the same choice for both values of $k$. In each case the
+remainders pass the same strict coefficient test. The
+subtracted term is nonnegative. These tests use products
+and sums of integer coefficient arrays indexed by the five
+exponents, without evaluation at sample lengths.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{result}]
+Suppose the assertion fails. Choose lengths in $K$ and
+$t\to0$ with a strict violation. The endpoint reduction gives
+trees still strictly exceeding $C(l,t)$. By continuity we may
+perturb their directions to make all affine quadruples
+independent. Indeed each such determinant is a nonzero
+polynomial on the product of direction spheres. The three
+tree differences have independent coefficient rows, and
+multilinearity in the individual steps rules out identical
+vanishing at the fixed positive lengths.
+
+Pass to a subsequence with fixed labelled tree, convergent
+lengths in $K$ and convergent directions. Contract the vanishing
+edge. By continuity of hull volume and of $C$, the limiting
+tree has volume at least $C(l,0)$ at the limiting lengths.
+It therefore maximizes by Lemma~\ref{limit} and its proof.
+Orient this path with positive minors, using the same order
+on the five surviving edges throughout the subsequence.
+
+By Lemma~\ref{split} and finiteness we may pass again to a
+subsequence on which six times volume equals
+$S(v)+u\cdot H_c(v)$ for one fixed array. A signed path sum
+is bounded by $6C(l,t)$ at the current lengths, contradicting
+strict violation. Otherwise Lemma~\ref{gap} gives a strict
+norm inequality at the limit. It persists along the sequence
+by continuity. Thus eventually
+\[
+    S(v)+u\cdot H_c(v)\le S(v)+t\|H_{\mathrm{1}}(v)\|
+                       \le6C(l,t)
+\]
+by \eqref{append}, also a contradiction. The reverse inequality
+$C\le M$ follows from inclusion.
+\end{proof}
+
+\section{Verification and scope}
+The file \texttt{Item20Insertion.lean} checks the scalar
+normal form calculation, the bound on the larger root,
+the component expansion and polynomial reduction.
+It proves strict comparison given the two endpoint tests
+and proves the eventual inequality from convergence and a
+strict limiting gap. The geometric arguments are written
+proofs. The coefficient calculation runs outside Lean.
+The result does not cover simultaneous degeneration of
+several of the five fixed lengths.
+
+\begin{thebibliography}{9}
+\bibitem{Gale} P. Gaur, The largest convex hull of a connected
+system of $d+2$ segments, manuscript (2026), Paper 026.
+\bibitem{Six} P. Gaur, The convex hull of six connected segments
+in space, manuscript (2026), Paper 027.
+\bibitem{Arc} P. Gaur, Convex polygonal arcs with prescribed
+step lengths in arbitrary dimension, manuscript (2026), Paper 029.
+\bibitem{Box} P. Gaur, Six connected segments in space with
+independently varying lengths, manuscript (2026), Paper 049.
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, J. Convex Anal. \textbf{14}
+(2007), 49--68.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

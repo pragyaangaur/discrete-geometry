@@ -1,0 +1,442 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Sharp remainders for odd polygon paths]{Sharp remainder orders for minimum convex hulls of paths of regular odd polygons}
+\begin{abstract}
+For each sufficiently large fixed odd $k$, let $A_k$
+be the limiting minimum hull area per cell for regular
+$k$-gons joined along whole sides. We prove that requiring
+a path with disjoint nonconsecutive cells makes the
+remainder above $nA_k$ of exact order $n^{d/(2d-1)}$,
+where $d=\varphi(k)/2$. More generally an improvement
+in order requires linearly many additional contacts.
+In one residue class a flat facet permits lateral motion
+without any increase in the local area. We use only one
+scalar projection of each displacement error. A convex
+combination of such projections excludes cancellation of
+progress on short parts of a dual tree.
+\end{abstract}
+\maketitle
+
+\section{The result}
+Following \cite[II.10 and II.11(6)]{K}, take $n$ congruent
+regular $k$-gons of apothem $1/2$ with disjoint interiors
+and connected graph of whole-side contacts. Write $H_k(n)$
+for the least convex hull area and $H_k^p(n)$ for the
+least area if the cells must form a path of such contacts
+with nonconsecutive cells disjoint even on their boundaries.
+Set
+\[
+ t=\pi/k,\, D=\sqrt3/2,\, d=\varphi(k)/2,\,
+ g=(1+\sec t)/2,\, H=\frac{1-\cos t}{\cos(\pi/3-t)}.
+\]
+Here $\varphi$ denotes Euler's function. For $k=6l+1$
+write $c_1=\cos(t/2)$, $s_1=\sin(t/2)$ and let $(X,Y)$
+be the solution of
+\[
+  u_{2\pi/3-t/6}\cdot(X-c_1,Y)=g,\,
+  u_{\pi/3-5t/6}\cdot(X,Y-s_1)=1,\,
+  u_a=(\cos a,\sin a).
+\]
+For odd $k$ put
+\[
+ A_k=\begin{cases}
+   c_1Y & k\equiv1\pmod6,\\
+   D(1+H)& k\equiv3\pmod6,\\
+   g\cos(\pi/6-t/3)& k\equiv5\pmod6 .
+ \end{cases}
+\]
+\begin{theorem}\label{main}
+For every sufficiently large fixed odd $k$ as $n\to\infty$,
+\[
+ H_k^p(n)-nA_k=\Theta_k(n^{d/(2d-1)}),\qquad
+ H_k(n)-nA_k=\Theta_k(\sqrt n).
+\]
+In any configuration of hull area $V$ let $s$ be the
+number of touching pairs outside a fixed whole-side
+spanning tree. Then with $T=1+\max(0,V-nA_k)$,
+\[
+                         n=O_k(T^{2-1/d}+s).
+\]
+\end{theorem}
+The ordinary result is from \cite{T,A,F} and the strict
+upper bound from \cite{F}. Thus only the last assertion
+needs proof. It implies the strict lower bound by taking
+$s=0$. As in those papers the threshold in $k$ is not
+numerical.
+We first prove a scalar form of the dual estimate
+in \cite{Dual,Even}. Constants can depend on $k$.
+
+\section{A scalar estimate for a plane graph}
+Fix coordinates with one normal horizontal. Use the
+field $L=\mathbb Q(\cos(2t))$ of degree $d$, and call
+a vector algebraic here if its coordinates $(x,y/\sin(2t))$
+belong to $L^2$. Define
+\[
+                [a,b]=\det(a,b)/\sin(2t).
+\]
+This alternating form takes algebraic vectors to $L$.
+All possible tree steps are algebraic, since the two
+normal grids together consist of multiples of $t$,
+and $k$ is odd, so $e^{\mathrm i t}$ is a signed power
+of $e^{2\mathrm i t}$.
+
+\begin{lemma}\label{plane}
+Consider a connected plane straight line graph on the
+centres containing the spanning tree. Suppose it has
+at least $c n-O(T)$ selected triangles or quadrilaterals
+for a fixed $c>0$, with two non-tree
+edges each. Every non-tree edge belongs to at least one
+selected face. The other faces, including the outside,
+have $O(T)$ boundary occurrences altogether. Edge lengths
+are bounded and the diameter of the sites is $O(T)$.
+
+Assign each oriented edge vector $w$ an ideal vector
+$w^0$ from a fixed finite algebraic set, reversing with
+the orientation. Require exactness on tree edges and
+closure of the ideal boundary on each selected face.
+For a passage through a selected face from one non-tree
+edge to the other, orient each crossed edge so the passage
+goes from its left face to its right face. The error
+$e=w-w^0$ is the same on both by closure. Let $a$ be the
+displacement of their midpoints in order of passage.
+Assume the vectors $a$ belong to a fixed finite set of
+nonzero algebraic vectors, and
+\[
+            \rho=[a,e]\ge0,\qquad \sum\rho=O(T),
+\]
+summing over selected faces. At most $O(s)$ of these
+faces have $\rho=0$. Then $n=O(T^{2-1/d}+s)$.
+\end{lemma}
+\begin{proof}
+Reversing the passage negates both $a$ and $e$, leaving
+$\rho$ unchanged. Choose $0<h\le1$ and set
+$R=h^{-1/(d-1)}$. Delete the two non-tree edges of
+each selected face with $\rho=0$ or $\rho>h$.
+There are $O(s+T/h)$ deletions. The non-tree edges
+in the plane dual form a tree, since deleting them
+leaves one face and Euler's formula gives their count.
+Our deletions contract edges of this dual tree.
+
+With the face on the left, sum the errors around each
+current face $F$, counting both traversals of bridges.
+The result $q(F)$ is the sum of the original face sums
+merged into $F$ by cancellation. Selected faces contribute
+zero. Thus $q(F)$ is a sum of $m(F)$ signed ideal vectors,
+where $m(F)$ counts the original unselected boundary
+occurrences merged into $F$ and
+$\sum_F m(F)=O(T)$. Indeed the actual boundary vectors
+sum to zero on each original face.
+
+We repeatedly use the following observation. A positive
+number at most $h$ which is a sum of $m$ elements of
+a fixed finite subset of $L$ requires $m\gg R$.
+Clear a common denominator to algebraic integers and
+take the absolute field norm. The distinguished factor
+is $O(h)$ and each other factor is $O(m)$. The product
+is at least one.
+
+For a dual leaf the sole surviving non-tree edge has
+error $\pm q(F)$. It originally belonged to a selected
+face with $0<\rho\le h$, even if that face later merged.
+Thus $m(F)\gg R$ by the observation applied to the
+functional $\pm[a,\cdot]$. There are $O(T/R)$ leaves,
+so also $O(T/R)$ vertices of degree at least three.
+There are $O(1+T/R)$ chains between such ends after
+suppressing degree-two vertices, allowing a trivial tree.
+
+Orient one chain. At an internal face the difference
+of outgoing and incoming errors equals $q(F)$ with our
+orientation convention. For each surviving selected face
+along the chain record the accumulated sum of $m$ on
+earlier internal faces. Group these selected faces by
+the integer part of this sum divided by $\epsilon R$,
+where $\epsilon>0$ is fixed below. The number of groups
+over all chains is $O(1+T/R)$. Within one group every
+error differs from the first by a sum of fewer than
+$\epsilon R$ signed ideal vectors, since surviving
+selected faces have $m=0$.
+
+We claim that the midpoint displacements of a group
+lie in an open half-plane through the origin. Otherwise
+their convex hull contains zero. Choose a minimal subset
+with positive coefficients $\lambda_i$ summing to one
+and $\sum_i\lambda_i a_i=0$. The vectors are affinely
+independent by minimality, so there are at most three
+and the coefficients belong to $L$ by solving in scaled
+coordinates. There are only finitely many choices.
+Writing $e_*$ for the first error gives
+\[
+       0<\sum_i\lambda_i\rho_i
+          =\sum_i\lambda_i[a_i,e_i-e_*]\le h .
+\]
+This is a sum of at most $3\epsilon R$ terms from a
+fixed finite subset of $L$. The norm observation excludes
+it for a sufficiently small uniform $\epsilon$.
+
+Finiteness now supplies a positive lower bound for the
+projection of every displacement in a group on a common
+unit direction chosen for that group. From the first
+incoming midpoint to the last outgoing midpoint the
+total projection is $O(T)$. Intermediate unselected or
+merged faces cost at most their boundary lengths, and
+no such internal face is used by two groups. Their total
+length is $O(T+s+T/h)$ by the original exceptional
+bound and the bounded perimeters of selected faces
+touched by deletions. Each surviving selected face is a
+degree-two vertex. Counting also the lost faces gives
+\[
+               n=O(T+T^2/R+s+T/h).
+\]
+Take $h=T^{-(d-1)/d}$ to finish.
+\end{proof}
+
+\section{Geometric inputs}
+We explain how to read the necessary stability information
+from the proofs of \cite{T,A,F}, using the same spanning tree.
+All three give $\operatorname{per}(P)=O(T)$ for the hull
+$P$ of the centres, including the doubled segment convention.
+We take $k$ large enough for all their local estimates.
+The two cell orientations are called types. They differ by
+a half-turn, and tree edges always join opposite types.
+
+In each application start with $2n-O(T)$ distinct
+near-equilateral triangles on the sites with sides shorter
+than $\sqrt2$. These edges and the tree are plane. Indeed
+the closed disk on any such edge as diameter contains
+no other site by the squared distance identity and unit
+separation. A proper crossing would give a quadrilateral
+with each angle less than a right angle. No edge can
+pass through a third site, and no triangle contains another
+site since the diameter disks cover the triangle. Thus
+these triangles are faces. By the planar edge bound all
+other face walks together have $O(T)$ occurrences.
+When the triangles come in pairs we erase the shared
+diagonal of each pair. This merges just the two triangles
+and leaves the exceptional walks unchanged. In all cases
+we keep only the tree and sides of the indicated faces.
+
+First consider a pair with local coordinates
+\[
+ Z=(0,0),\quad B=(-c,-b),\quad C=(c,-b),\quad
+ Q=(x,-y)
+\]
+where $ZB,ZC$ are tree edges and the diagonal $ZQ$
+joins like types. The two non-tree sides are $BQ,CQ$.
+Replace $Q$ by $Q^0=(0,-Y_0)$ to define ideal vectors.
+For passage from $BQ$ to $CQ$ the crossed vectors
+point from $Q$ to $B,C$, so
+\[
+      a=(c,0),\qquad e=(-x,y-Y_0),\qquad
+      \rho=c(y-Y_0)/\sin(2t).
+\]
+These formulas use positively oriented coordinates.
+In global coordinates $a=(C-B)/2$ is algebraic, and
+$Q^0-Z$ is algebraic whenever the vertical is a normal
+up to sign and $Y_0\in L$. We verify agreement across
+shared edges separately.
+
+\section{Odd multiples of three}
+Use the good centres, like pairs $W$ and surpluses $E_e$
+of \cite[Sections 2--4]{T}. In that notation the number
+of bad centres and the sum $E$ of like surpluses are
+both $O_k(T)$. Indeed in the projection lemma the
+coefficient of $E$ is $1-O(t)$, and in the area lemma
+the loss $O(t^4)J$ is $O(t)E$ by the displayed slack
+bound there. Retaining half the positive contribution
+for small $t$ leaves the same positive bad-centre term.
+In particular $|W|\ge n-O(T)$.
+
+Each member of $W$ is the intervening pair $ZQ$ of
+a wedge with the above coordinates, with
+\[
+         c=D,\qquad b=1/2,\qquad Y_0=1+H.
+\]
+Both triangles have a unique like side, so distinct
+wedges give disjoint pairs of triangles. All sites
+are in the stated near-equilateral positions since
+the wedge centre is good. The vertical is a normal
+up to sign and $H\in L$ since $\pi/3$ is a multiple
+of $t$. The wedge proof in \cite{T} yields
+\[
+      y-Y_0=E_{ZQ}\ge0,\qquad |x|\le 2 E_{ZQ}.
+\]
+Indeed putting $u=y-1$, the smaller horizontal distance
+to $B,C$ requires
+$\cos t+u\cos(\pi/3\pm t)-|x|\sin(\pi/3\pm t)\ge1$
+for one choice of sign. Use the larger cosine and
+$\sin(\pi/3\pm t)>1/2$ for small $t$.
+At equality $Q=Q^0$, and $BQ,CQ$ both give extra
+contacts by the facet test in \cite[Section 5]{T}.
+Each such side is used at most twice.
+
+Discard wedges with $E_{ZQ}$ above a sufficiently small
+positive constant depending on $k$ before forming the
+graph. Only $O_k(T)$ are lost. The finite set of distinct
+ideal oriented vectors has positive minimum separation.
+Taking the cutoff so that each deviation is below one
+third of this separation gives consistent ideal vectors
+even between differently oriented wedges. The required
+sum of $\rho$ is bounded by the sum of surpluses. This
+proves the theorem in this class by Lemma~\ref{plane}.
+
+\section{The class $6l+5$}
+Take the removed pairs in \cite[Sections 4--5]{F}.
+Their number is $n-O_k(T)$ and the sum of their excess
+areas over $A_k$ is $O_k(T)$. To see both estimates
+explicitly, retain the excess of each removed pair in
+the area sum. In the notation there the residual positive
+terms are constant multiples of $tb$ and $\eta tq$,
+absorbing the loss $O(t^2)(1+b+q)$ for sufficiently
+small $t$. Hence $b+q=O_k(T)$ and the pair count follows.
+Short sectors have a strict margin at least $Dt^2/24$
+by the short-sector lemma there. This uniform version
+follows by the same local limit argument, as the limiting
+lower coefficient of the margin is $D/12$. Thus dropping
+all short pairs costs only $O_k(T)$.
+
+The remaining pairs are precisely the two-triangle
+sectors of that paper. They have
+\[
+ \alpha=\pi/6-t/3,\quad c=\cos\alpha,\quad
+ b=\sin\alpha,\qquad Y_0=g .
+\]
+The downward bisector is a normal at $Z$ and $g\in L$.
+The ray $ZQ$ makes angle at most $t/3+o(t)$ with it in
+the tight local limit. We may require the angle to be
+at most $0.35t$ by choosing the fixed neighbourhood and
+slack tolerance in \cite[Section 5]{F} accordingly.
+Indeed failure for growing radii and decreasing tolerances
+as $k$ tends to infinity contradicts the two-triangle
+lemma there. The same choice gives $y=1+o(t)$ in the
+limit because the internal weight is zero. Thus we may
+require $|x|\le0.36t$ and $|y-g|\le0.01t$.
+Since the direction is within $t/2$ of the bisector,
+the like-type facet requires $y\ge g$, with an extra
+contact on $ZQ$ when equality holds. The excess area
+is exactly $c(y-g)$, so $\sum\rho=O_k(T)$.
+Unlike the previous class, the lateral error need not
+be controlled by this excess.
+
+It remains to verify consistency. Viewed from $B$ or $C$
+towards the ideal $Q^0$, the angle from the tree step
+towards $Z$ is, up to sign,
+\[
+ \psi=\alpha+\arctan((g-b)/c)=\pi/3-t/6+O(t^2).
+\]
+Indeed at zero the derivative of the arctangent is
+$D^2/3-1/12=1/6$. Thus relative to the normal grid of
+the starting type the two alternatives are
+$\pm(2l+3/2)t+O(t^2)$ modulo $2t$.
+Reversal gives the same alternatives relative to the
+other type since its grid is opposite. All ideal vectors
+have the same length tending to one, so distinct ones
+for a fixed starting type are separated by at least
+$0.9t$ for small $t$. Actual deviations are below $0.38t$.
+This proves consistency even when the shared edge is
+read in reverse. Lemma~\ref{plane} applies.
+
+\section{The class $6l+1$}
+Use the regular neighbourhoods of \cite[Sections 4--6]{A}.
+The area sum in that proof retains positive multiples
+of $tb$ and $\eta tq$ after absorbing quadratic errors,
+so all but $O_k(T)$ centres have the parallel-row
+description, including a fixed number of neighbours.
+The local conclusion with any fixed extra radius follows
+by enlarging the inspection radius. In a gap take one
+row with sites $(2ic_1,0),((2i+1)c_1,s_1)$, the next
+translated by $(x-c_1,y)$, reflecting as needed.
+Write $v=y-Y$ and $u=x-X$. The facet inequalities give
+$v\ge0$ and $|u|\le5v/2$. Moreover the sum of $v$
+over these local gap incidences is $O_k(T)$. In fact
+each of the two fan functions in \cite[Section 5]{A}
+gains at least
+\[
+                 v/5-|u|/40\ge 11v/80
+\]
+over its reference value, by the derivative bounds there.
+The reference values sum to $A_k$ and these gains may
+be retained in the area sum since the transfer is zero
+and degree is two at the regular centres.
+
+Use the six consecutive-neighbour triangles around each
+such centre. They are the usual triangles between adjacent
+zigzag rows, each with exactly one tree base. Indeed the
+six neighbours in the displayed array are the two row
+neighbours and two from each adjacent row, and their
+cyclic order persists from the limiting triangular grid.
+By counting incidences there are at least $2n-O_k(T)$
+distinct triangles. For a triangle in tthe stated gap replace
+$(x,y)$ by $(X,Y)$ to define the two ideal cross vectors.
+Dropping local incidences with $v$ above any fixed positive
+cutoff costs $O_k(T)$ triangles. The finite separation
+argument as for odd multiples of three therefore gives
+consistent assignments once algebraicity is checked.
+
+For that check the global ideal translation is the
+unknown vector $r$ with local components $(X-c_1,Y)$.
+The equations of the first section prescribe scalar
+products of $r$ and $r+(c_1,-s_1)$ with two independent
+facet normals, with right sides $g$ and one respectively.
+The added vector is a row step and the normals belong to
+the two grids by \cite[Section 2]{A}. In scaled global
+coordinates these are linear equations over $L$ since
+$\sin^2(2t)\in L$. Thus $r$ and every ideal cross vector
+are algebraic, also for reflected patches.
+
+For passage between the two cross sides the midpoint
+step is half a tree step. Taking the passage to the right,
+the error in row coordinates is $(u,v)$ for crossings
+oriented upwards, whether the tree base is below or above.
+Thus
+\[
+     \rho=(c_1v\pm s_1u)/(2\sin(2t)).
+\]
+The same bounds hold under reflection by orienting
+crossings again from left face to right face.
+This is comparable to $v$ with positive constants
+depending on $k$. If it vanishes the ideal gap occurs,
+so the like-type displacement $(X-c_1,Y)$ gives an
+extra contact in the local patch. Each such contact
+accounts for boundedly many triangles by unit separation
+and the fixed patch size. This verifies the remaining
+hypotheses of Lemma~\ref{plane} and completes the proof.
+
+The file \texttt{Item21OddDual.lean} checks the weighted
+cancellation and small-charge contradiction conditional
+on the norm bound, grouping estimates and local algebra.
+The graph construction, number field and geometric
+arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Dual} P. Gaur, A sharp remainder for the minimum convex hull
+area of connected regular octagons, manuscript (2026), Paper 080.
+\bibitem{Even} P. Gaur, Sharp remainder orders for minimum convex hulls
+of connected regular even polygons, manuscript (2026), Paper 081.
+\bibitem{F} P. Gaur, The minimum hull coefficient for animals of
+regular $(6h+5)$-gons, manuscript (2026), Paper 054.
+\bibitem{T} P. Gaur, The exact leading term for minimum
+hulls of odd polygon animals with $3\mid k$, manuscript
+(2026), Paper 052.
+\bibitem{A} P. Gaur, The optimal stagger and minimum
+hulls of animals of regular $(6h+1)$-gons, manuscript
+(2026), Paper 053.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

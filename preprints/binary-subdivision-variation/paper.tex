@@ -1,0 +1,124 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Variation on binary subdivisions]{Sharp variation over arbitrary binary subdivisions of spatial paths}
+\begin{abstract}
+Subdivide a spatial polygonal path recursively into consecutive pairs of subpaths. Each split introduces two mixed determinant sums, one for each choice of the child contributing two steps. At each node take the maximum of their absolute values and the absolute value of their sum. The sum of these maxima over the entire tree is bounded by the optimal ordered determinant sum with the original step lengths. We prove sharpness, deduce the corresponding inequality for rectifiable paths and give a formal proof of the recursive implication conditional on a two-block estimate.
+\end{abstract}
+\maketitle
+\section{The inequality}
+For a list of spatial steps $v_i$ write
+\[
+ D=\sum v_i,\qquad Y=\sum_{i<j}v_i\times v_j,\qquad H=D\cdot Y.
+\]
+Use the same notation on any sublist, with its own initial point as origin. At a split into consecutive sublists $L,R$ put
+\[
+ p=Y_L\cdot D_R,\qquad q=D_L\cdot Y_R,\qquad
+ \Phi(p,q)=\tfrac12(|p|+|q|+|p+q|).
+\]
+Then $H=H_L+H_R+p+q$ and $\Phi=\max\{|p|,|q|,|p+q|\}$, by separating equal and opposite signs. For a binary subdivision $T$ down to single steps put
+\[
+                      W_T=\sum_{\text{splits}}\Phi(p,q).
+\]
+\begin{theorem}\label{discrete}
+For any binary subdivision and prescribed positive lengths $l_i$,
+\[
+                         |H|\le W_T\le 6C(l),
+\]
+where $C(l)$ is the largest hull volume of a convex polygonal arc with these lengths, set to zero for fewer than three steps. Both inequalities can be equalities simultaneously, for every subdivision of the same maximizing arc.
+\end{theorem}
+In particular one can choose at each split the terms with two steps on the left, the terms with two on the right, both groups or neither, with a common sign on the chosen groups independent from split to split. The resulting sum of increasing determinants is bounded in magnitude by $6C(l)$. Opposite signs within one split are a different question. Paper 101 \cite{Limit} gives a counterexample to that generalization.
+
+A subdivision peeling a single step from the right gives the total variation of $H$ along the prefixes as in \cite{Var}. The theorem gives simultaneous control on a branching subdivision, including the increments inside both children. It does not identify arbitrary hull volumes with these expressions.
+
+\section{The two-block bound}
+As in \cite{Support}, write $V(X,Z)$ for the largest value of
+\[
+                          |H|+X\cdot Y+Z\cdot D
+\]
+over all orders of a fixed multiset of positive weights and vectors of energy $\sum |v_i|^2/w_i\le E$. For arbitrary steps within that budget and any split we claim
+\begin{equation}\label{two}
+ |H_L|+|H_R|+\Phi(p,q)+X\cdot Y+Z\cdot D\le V(X,Z).
+\end{equation}
+The zero energy case is immediate. When the selected term is $|p|$, choose signs on $H_L,H_R$ so that the absolute sum with $p$ gives the three absolute values. Apply the two-block lemma of \cite{Fan}. Reversing the full list gives the $|q|$ case, since $D$ is unchanged and $Y$ negated. Change $X$ accordingly, using the resulting symmetry of $V$.
+
+For $|p+q|$ it suffices to prove the comparison with cubic part
+\[
+                  |\sigma H_L+\tau H_R+p+q|
+\]
+for arbitrary signs $\sigma,\tau$. The coefficients are all of magnitude one. By \cite{Support} it suffices to take $X\perp Z$. For nonzero data and blocks of at least two steps use exactly the columns of \cite[Section 3]{Fan}. The remaining cases follow by the continuity argument there, including a zero step of vanishing weight for a singleton block.
+
+Here is the change in the comass argument. Use the notation $A=L,B=R$ and the auxiliary pair $C$ of \cite{Fan}, with weight vectors $a_A,a_B,a_C$ and skew forms $K_A,K_B,K_C$. In the form there the coefficient of $K_B$ becomes $a_A+\tau a_B+a_C$, since the extra term is $D_A\cdot Y_B$. All other terms are unchanged. This coefficient still has norm $\sqrt S$, where $S$ is the total normalized mass including $C$. Thus the same two applications of the compression lemma of \cite{Block} are possible. Its non-strict version follows by scaling both the base form and the coefficient vector by $1-\epsilon$ and passing to the limit. The internal signs again disappear. As in \cite{Fan}, it suffices to bound the positive cubic plus the external terms, since negating all steps and changing $Z$ handles the negative cubic.
+
+After compression there are three orthogonal pairs $d_I,e_I$, $I=A,B,C$. Each has $a_I=\sqrt{M_I}d_I$, $K_I=\sqrt{g_I}\,d_I\wedge e_I$, where $g_I=1-M_I\cot p_I>0$, $p_I\in(0,\pi)$ and $\sum p_I=\pi$. In particular $S=\sum M_I$. The normalized form is
+\[
+ \widehat r\wedge K,\qquad
+ \widehat r=\frac{a_A+a_B+a_C}{\sqrt S},\quad
+ K=\sum_I K_I+\sum_{I<J}a_I\wedge a_J .
+\]
+Indeed the ordered cross terms contribute $a_A\wedge a_B\wedge a_C$ before division by $\sqrt S$. Its comass is the norm of the compression $J$ of $K$ to $\widehat r^\perp$, by choosing two orthonormal test vectors there. For $\lambda>0$,
+\[
+ \det(1+\mathrm i J/\lambda)
+ =\frac{\lambda}{S}\Im\prod_I
+ \left(1-\frac{g_I}{\lambda^2}+\frac{\mathrm i M_I}{\lambda}\right).
+\]
+To check this use squared norms of divided exterior powers wedged with $\widehat r$, as in \cite{Pair}. A selected pair of axes in a block contributes $g_I$ and a single selected axis contributes $M_I$, since only $d_I$ occurs externally. The singleton blocks are odd in number, one or three, and the ordered wedge coefficient in either case is one before normalization. This gives the imaginary part with alternating signs.
+
+Each factor has argument $p_I$ at one and strictly decreasing argument for $\lambda>0$: multiply by $\lambda^2$ and the argument derivative has numerator $-M_I(\lambda^2+g_I)$. Thus the determinant has no zero above one. This proves $\|J\|\le1$, completing the two-block proof by the energy identity of \cite{Fan}.
+
+\section{The recursion}
+For the actual lists in the two children give each its own multiset of weights and actual energy budget. We prove
+\[
+                   W_T+X\cdot Y+Z\cdot D\le V(X,Z)
+\]
+by induction, starting with a single step. Fix a supporting linear function $\alpha u+\beta v$ of $\Phi(u,v)$ at $p,q$; for example use the sum of three signed linear terms in the definition, taking their signs at $p,q$. Then
+\begin{align*}
+ &X\cdot Y+Z\cdot D+\alpha p+\beta q\\
+ &=(X+\alpha D_R)\cdot Y_L+
+    (Z+\beta Y_R+D_R\times X)\cdot D_L+
+    X\cdot Y_R+Z\cdot D_R .
+\end{align*}
+Keeping the right list fixed, use induction on the left to replace $W_L$ by the absolute signed volume $|H_L|$ of a new list, without decreasing the full expression with this linear function. With that new left list fixed do the same on the right, whose coefficient vectors are $X+\beta D_L$ and $Z+\alpha Y_L+X\times D_L$. Finally raise the linear function back to $\Phi$ at the new mixed terms and apply \eqref{two}. All replacements stay within their separate budgets. This proves the induction.
+
+At zero data use the minimizing weights of \cite{Arc} to get the upper bound in Theorem~\ref{discrete}. The lower bound follows inductively from $\Phi\ge|p+q|$. At the signed maximizing arc all increasing determinants are positive, so the two bounds agree for every subdivision.
+
+\section{Rectifiable paths}
+For a rectifiable spatial path of length $L$ use arclength and on each subinterval $[a,b]$ take
+\[
+ D=\gamma(b)-\gamma(a),\quad
+ Y=\int_a^b(\gamma(t)-\gamma(a))\times\gamma'(t)\,dt .
+\]
+For any finite binary subdivision, stopping at arbitrary subintervals,
+\[
+ \sum_{\text{splits}}\Phi(p,q)+\sum_{\text{leaves}} |H|
+                   \le\frac{L^3}{3\sqrt3\pi}.
+\]
+Indeed approximate by inscribed polygons containing all cuts, completing the binary tree arbitrarily inside its leaves. The lower bound inside each leaf and the signed length bound of \cite{Swept} applied to the maximizing polygon give the assertion in the limit. The area sums converge by uniform continuity and bounded length; zero steps can be deleted or handled by continuity. For countable recursive subdivisions the sum over splits alone satisfies the same bound by nonnegativity and finite truncation. The one-turn helix attains equality in the finite version by positivity of the ordered tangent determinants and its terminal value. It also attains equality for subdivisions with mesh tending to zero since the sum of cubed leaf lengths tends to zero.
+
+The file \texttt{Item20TreeVar.lean} formalizes the data, supporting linear function, lower bound and recursive upper bound for an abstract admissibility relation satisfying the leaf and two-block hypotheses. Its application uses the relation of being attained within the original weights and budget, allowing permutations. The two-block hypothesis itself and the passage to curves are written proofs.
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Pair} P. Gaur, Deleting a block of determinants through two consecutive steps, Paper 103 (2026).
+\bibitem{Block} P. Gaur, Compressing a consecutive block in a spatial determinant sum, Paper 104 (2026).
+\bibitem{Support} P. Gaur, Reducing weighted determinant comparisons to orthogonal initial data, Paper 105 (2026).
+\bibitem{Swept} P. Gaur, Sharp total variation of the signed volume of initial spatial subarcs, Paper 098 (2026).
+\bibitem{Limit} P. Gaur, A supporting triangulation exceeding the helix bound, Paper 101 (2026).
+\bibitem{Var} P. Gaur, Sharp variation of signed spatial volume with prescribed step lengths, Paper 102 (2026).
+\bibitem{Fan} P. Gaur, One endpoint fan and an arbitrary opposite triangulation, Paper 106 (2026).
+\end{thebibliography}
+\end{document}

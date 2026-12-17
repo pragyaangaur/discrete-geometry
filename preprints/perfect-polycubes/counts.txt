@@ -1,0 +1,26 @@
+cycle 2 3
+cycle 3 7
+cycle 4 15
+cycle 5 31
+cycle 6 63
+cycle 7 127
+dimension 3 size 1 count 1
+dimension 3 size 2 count 1
+dimension 3 size 3 count 1
+dimension 3 size 4 count 2
+dimension 3 size 5 count 9
+dimension 3 size 6 count 31
+dimension 3 size 7 count 48
+dimension 3 size 8 count 260
+dimension 3 size 9 count 532
+dimension 3 size 10 count 381
+dimension 3 size 11 count 2035
+dimension 3 size 12 count 3652
+dimension 4 size 1 count 1
+dimension 4 size 2 count 1
+dimension 4 size 3 count 1
+dimension 4 size 4 count 2
+dimension 4 size 5 count 3
+dimension 4 size 6 count 27
+dimension 4 size 7 count 165
+dimension 4 size 8 count 561

@@ -1,0 +1,376 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{14pt}
+\raggedbottom
+\begin{document}
+\title[Convex polygonal arcs with prescribed steps]{Convex polygonal arcs with prescribed step lengths\\ in arbitrary dimension}
+\begin{abstract}
+We determine the largest hull volume of a convex polygonal arc
+with any given ordered list of positive step lengths in Euclidean
+space. The optimizing arc is unique up to isometry for that order.
+The value is symmetric in the lengths and is given by a strictly
+convex minimization modulo a common scale. The key point is that
+the square of the signed sum of maximal minors is a quadratic form
+in the minors, with a nonnegative matrix. Its Perron vector is
+decomposable and has strictly positive coordinates. We also give
+a spectral formula using one scalar equation per frequency pair.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Fix $n\ge d\ge2$ and lengths $l_i>0$. A polygonal arc in $\R^d$
+starts at the origin and takes successive steps $a_1,\ldots,a_n$
+with $\|a_i\|=l_i$. We call the arc nonnegative convex if the
+affine determinants on increasing lists of $d+1$ vertices are
+nonnegative, with some positive. Let $C_d(l)$ be the maximum volume
+of its convex hull among injective arcs in this class. Reflection
+allows the opposite orientation as well.
+
+The classical equal-step problem goes back to Nudel'man \cite{N}.
+Gori \cite[Conjecture 1.9]{G} asks whether a maximizing connected
+system of segments can always be chosen to be a convex arc.
+See also \cite[Section II.4]{K}. We solve the optimization
+on the convex side of this comparison. In particular there is
+no need to search among orders of the lengths. The result extends
+the spatial calculation in \cite{S} by replacing the planar
+midpoint construction with a positivity argument in exterior
+algebra.
+
+For a positive vector $r$ define $K(r)$ to have entries $r_i r_j$
+above its diagonal, zero on the diagonal and $-r_i r_j$ below.
+For $d$ even put $L=K(r)$. For $d$ odd put $L=K(1,r)$, adjoining
+one new first coordinate denoted by $0$. In either case define
+\begin{equation}\label{compound}
+ B(r)_{IJ}=\det L_{I^+,J^+},\qquad |I|=|J|=d,
+\end{equation}
+where $I^+=I$ for even $d$ and $I^+=\{0\}\cup I$ for odd $d$.
+Use increasing order throughout. Put $H(r)=\sqrt{\lambda_{\max}(B(r))}$.
+
+\begin{theorem}\label{main}
+For every positive list,
+\begin{equation}\label{minimum}
+ d!\,C_d(l)=\min_{r_i>0,\ \sum l_i^2/r_i^2=d} H(r).
+\end{equation}
+There is a unique minimizing vector, and the maximizing convex arc
+is unique up to isometry for its prescribed order. Every increasing
+$d$-tuple of steps has positive determinant in the positive
+orientation. The value is symmetric in the lengths.
+\end{theorem}
+
+The following formula avoids matrices indexed by subsets.
+Let $m=\lfloor d/2\rfloor$. For $j=1,\ldots,m$ define $\mu_j>0$ by
+\begin{equation}\label{phase}
+ \sum_{i=1}^n\arctan(r_i^2/\mu_j)=
+ \begin{cases}
+ (j-\tfrac12)\pi & d\text{ even},\\
+ j\pi & d\text{ odd}.
+ \end{cases}
+\end{equation}
+
+\begin{theorem}\label{spectral}
+One has
+\[
+ H(r)=
+ \begin{cases}
+ \prod_{j=1}^m\mu_j & d\text{ even},\\
+ \|r\|\prod_{j=1}^m\mu_j & d\text{ odd}.
+ \end{cases}
+\]
+\end{theorem}
+
+For example, for $d=4$ one needs only the two phase levels
+$\pi/2$ and $3\pi/2$, regardless of the number of steps.
+For all $d$, the arc is recovered by taking the row space
+determined by the top eigenvector of $B(r)$ and scaling the
+columns of an orthonormal row basis by $r_i$.
+
+\section{An even-minor property}
+
+\begin{lemma}\label{steps}
+Every even-order minor of $K(r)$ is nonnegative. Principal minors
+of even order are positive. The minor is also positive when one
+index of the column set is moved to a vacant adjacent position
+to give the row set.
+\end{lemma}
+\begin{proof}
+Positive row and column factors can be removed. Fix $s$ selected
+columns and $s$ selected rows, with $s$ even and positive.
+Write $u_k$ for the row of $k$ minus ones followed by $s-k$
+plus ones, $0\le k\le s$. Each row of the submatrix is either
+$u_k$ or, at an equality of indices, $(u_k+u_{k+1})/2$.
+Expanding by rows gives a convex combination of determinants
+with nondecreasing row labels. Indeed even the larger possible
+label in one row is at most the smaller possible label in the
+next row.
+
+Repeated labels give zero. Using both endpoints also gives zero
+since $u_0=-u_s$. Thus only the consecutive lists starting at
+$0$ and $1$ can contribute. The first has determinant $2^{s-1}$
+by subtracting the preceding column from each column, working
+from right to left. The second matrix is the negative transpose
+of the first and has the same determinant. In a principal minor
+both choices occur. When a single row has moved one position
+past a vacant index, its label is forced to one of its former
+two choices and all other choices are unchanged. One positive
+term therefore remains.
+\end{proof}
+
+Consequently $B$ is symmetric, nonnegative and irreducible with
+positive diagonal. Indeed the graph on $d$-subsets linked by
+vacant adjacent moves is connected, as one can move the entries
+successively to the leftmost available positions. The extra
+index for odd $d$ is held fixed. Perron--Frobenius gives a simple
+largest eigenvalue strictly greater in absolute value than every
+other eigenvalue, and a unit eigenvector $p$ with strictly positive
+coordinates.
+
+\section{The quadratic identity}
+
+Let $X$ be any $d$ by $n$ real matrix. Write $z_I=\det X_I$
+and $r_I=\prod_{i\in I}r_i$. Thus $z$ is a decomposable exterior
+vector. Its squared norm is $\det(XX^t)$ by Cauchy--Binet.
+
+\begin{lemma}\label{square}
+For every such $X$ one has
+\[
+ \left(\sum_I r_I z_I\right)^2=z^tB(r)z.
+\]
+The positive Perron vector of $B(r)$ is decomposable.
+\end{lemma}
+\begin{proof}
+For even $d$ put $Y=X$. For odd $d$ put $Y=\operatorname{diag}(1,X)$
+with the distinguished coordinate first. The Pfaffian of every
+increasing even principal submatrix of the unweighted skew sign
+matrix is one. Expansion in the first row proves this by induction,
+as the alternating sum of an odd number of ones is one. Scaling
+therefore gives $\operatorname{Pf}(L_{I^+,I^+})=r_I$.
+Expanding the Pfaffian of $YLY^t$ now yields
+\[
+ \operatorname{Pf}(YLY^t)=\sum_I r_I z_I .
+\]
+Indeed the Pfaffian of the pairings of the rows is alternating
+multilinear in those rows, so its coordinate expansion uses precisely
+the maximal minors of $Y$. In the odd case only sets containing
+the first column contribute. Squaring and applying Cauchy--Binet
+twice to $\det(YLY^t)$ proves the formula.
+
+In even dimension $B$ acts by the exterior power of $K$ and hence
+takes decomposable vectors to decomposable vectors or zero.
+In odd dimension first wedge with the extra coordinate vector,
+apply the $(d+1)$st exterior power of $L$, then contract with
+the extra coordinate covector. These maps give exactly $B$.
+Contraction preserves decomposability, as is seen by taking all
+but one basis vector of a nonannihilated plane in the kernel of
+the covector.
+
+Start with a coordinate exterior vector and iterate $B$, normalizing
+at each step. Its inner product with $p$ is positive, so the spectral
+gap gives convergence to $p$. The set of decomposable unit vectors
+is closed since it is the continuous image of the compact space of
+orthonormal frames. This proves the second assertion.
+\end{proof}
+
+Thus the maximum of $|\sum_I r_I\det Q_I|$ over
+orthonormal row frames $Q$ is $H(r)$. The maximizing oriented
+frame with positive sum has minors precisely $p_I$, so its row
+space is unique. In particular this optimization is unchanged
+if one requires every increasing minor to be strictly positive.
+
+\section{The frequency equations}
+
+\begin{proof}[Proof of Theorem~\ref{spectral}]
+For a skew matrix with positive frequency pairs
+$\pm\mathrm i\mu_j$ in decreasing order of $\mu_j$, the largest
+absolute Pfaffian on an orthonormal $2m$-frame is the product
+of the first $m$ frequencies. Indeed the determinant of the
+compression is bounded in absolute value by the norm of the
+$2m$th exterior power, the product of the first $2m$ singular
+values. Equality holds on the direct sum of the corresponding
+real two-planes.
+
+This applies directly to $K$ for even $d$. For odd $d$ the
+first row of $L$ outside its diagonal is $r^t$. Choose all but
+one vector in the $d$-frame perpendicular to $r$. Expansion along
+the extra row gives the scalar product of the remaining vector
+with $r$, times a Pfaffian of the compression of $K$ to the
+other $2m$ vectors, up to sign. We may take the remaining vector
+to be $r/\|r\|$. The maximum is therefore $\|r\|$ times the
+product for $K$ compressed to $r^\perp$.
+
+We compute both spectra. Take $\mu>0$ and write the eigenvector
+equation as
+\[
+ Kz=\mathrm i\mu z+c r .
+\]
+In the even case $c=0$, and in the odd case $r^tz=0$.
+Define $h_j=\sum_{k\ge j} r_kz_k-\sum_{k<j}r_kz_k-c$,
+including $j=n+1$. Then
+\[
+ (\mathrm i\mu+r_j^2)z_j=r_j h_j,\qquad
+ h_{j+1}=\frac{\mathrm i\mu-r_j^2}{\mathrm i\mu+r_j^2}h_j .
+\]
+The boundary condition is $h_{n+1}=-h_1$ in the even case and
+$h_{n+1}=h_1$ in the odd case. Conversely start with $h_1=1$.
+Using $h_j-h_{j+1}=2r_jz_j$ and the boundary condition recovers
+the displayed definition of $h_j$ with $c=0$ or $-1$, respectively,
+and gives a nonzero eigenvector. Every eigenspace in question is
+one-dimensional over $\mathbb C$ because $h_1$ determines all
+coordinates.
+
+Each ratio has argument $2\arctan(r_j^2/\mu)$ in $(0,\pi)$.
+The sum increases strictly from zero to $n\pi$ as $\mu$ decreases
+from infinity to zero. The first $m$ admissible levels are exactly
+twice the right sides of \eqref{phase}, all strictly below $n\pi$.
+This proves the result.
+\end{proof}
+
+\section{Fitting the lengths}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For step matrix $A$ the sum $\sum_I\det A_I$ equals
+$d!$ times the hull volume of a nonnegative convex arc by
+Nudel'man's formula \cite[Theorem 1.3]{G}. For any feasible $r$
+let $D=\operatorname{diag}(r_i)$ and $X=AD^{-1}$. Then
+$\operatorname{tr}(XX^t)=d$ and Lemma~\ref{square} gives
+\[
+ \left|\sum_I \det A_I\right|
+ =\left|\sum_I r_I\det X_I\right|
+ \le H(r)\sqrt{\det(XX^t)}\le H(r).
+\]
+The last inequality uses the arithmetic--geometric mean.
+
+Since $r_i\ge l_i/\sqrt d$ and $H(r)\ge r_I$ for every $I$
+by a coordinate frame, the objective grows without bound when
+any coordinate tends to infinity. Thus a minimum exists. The
+frequency equations give smoothness by implicit differentiation.
+
+At a minimizer let $Q$ have orthonormal rows and minors $p_I$.
+Write $q_i$ for its $i$th column. We claim
+\begin{equation}\label{gradient}
+ \frac{\partial\log H}{\partial\log r_i}=\|q_i\|^2 .
+\end{equation}
+Replace $r_i$ by $e^t r_i$, giving $r(t)$. The function
+$\sum_I r(t)_I\det Q_I$ touches $H(r(t))$ from below at zero.
+It also equals $\sum_I r_I\det Q(t)_I$ for $Q(t)$ obtained by
+scaling column $i$ by $e^t$. Hence it touches from below
+\[
+ H(r)\sqrt{\det(Q(t)Q(t)^t)}
+   =H(r)\sqrt{1+(e^{2t}-1)\|q_i\|^2}.
+\]
+Equating derivatives proves \eqref{gradient}. Lagrange multipliers
+in logarithmic variables give $\|q_i\|^2=2\alpha l_i^2/r_i^2$.
+Summing shows $2\alpha=1$. Thus $A=QD$ has the prescribed lengths
+and attains equality in both bounds.
+
+All increasing step minors are positive. Each increasing affine
+vertex determinant expands as a sum of step minors by taking the
+successive blocks between chosen vertices. The path is injective
+as well. A repeated point would give a strictly positive dependence
+on an interval of steps. All steps are independent in
+every such interval of size at most $d$, by extending to a basis.
+For a longer interval the determinant functional using its first
+$d-1$ steps in the first slots vanishes on those steps and is
+positive on every later step of the interval. This excludes the
+dependence.
+
+For uniqueness put $x_i=\log r_i$. By homogeneity the problem
+is equivalent to minimizing
+\[
+ \log H(e^x)+\frac d2\log\left(\frac1d
+             \sum_i l_i^2 e^{-2x_i}\right)
+\]
+modulo translations by a constant vector. The first term is a
+supremum over frames with positive minors of logarithms of
+positive sums of exponentials of linear functions. It is convex
+by H\"older's inequality. The second term is strictly convex
+modulo common translations by the equality condition in the same
+inequality. Normalization therefore selects a unique $r$.
+Any maximizing arc must have $XX^t=I$ and the same oriented
+row space by equality in the two bounds. Two orthonormal row
+bases differ by an ambient orthogonal transformation, proving
+uniqueness. Finally Theorem~\ref{spectral} makes the symmetry
+in the lengths explicit.
+\end{proof}
+
+\section{Consequences and scope}
+
+For equal lengths $l_i=L$ the minimizing vector is constant by
+uniqueness and symmetry, with $r_i=L\sqrt{n/d}$. In particular
+\[
+ d!\,C_d(L,\ldots,L)=
+ L^d(n/d)^{d/2}
+ \begin{cases}
+ \displaystyle\prod_{j=1}^m\cot\frac{(2j-1)\pi}{2n},
+       &d=2m,\\[6pt]
+ \displaystyle\sqrt n\prod_{j=1}^m\cot\frac{j\pi}{n},
+       &d=2m+1 .
+ \end{cases}
+\]
+In the plane \eqref{phase} gives the familiar semicircle
+construction. In four dimensions, for example, $n=7$ gives
+$24C_4(1,\ldots,1)=(7/4)^2\sqrt7\cot(\pi/7)$ by the complementary
+identity below.
+
+\begin{corollary}
+Denote $H$ in dimension $d$ by $H_d$. For $2\le d\le n-2$,
+\[
+ H_d(r)=\left(\prod_i r_i\right) H_{n-d}(r^{-1}),
+ \qquad r^{-1}=(1/r_1,\ldots,1/r_n).
+\]
+\end{corollary}
+\begin{proof}
+Complete a maximizing orthonormal frame to an orthogonal matrix.
+Its complementary minors agree up to the checkerboard signs
+$(-1)^{\sum_{i\in I}i}$ and one common sign. Multiply alternate
+columns of the complementary frame by $-1$ and orient its rows
+to make the minors positive. The two weighted sums then agree
+up to the stated factor since $r_I=(\prod_i r_i)/r_{I^c}$.
+Applying the same argument in reverse gives equality.
+\end{proof}
+
+For Gori's question the remaining inequality is now explicit.
+If $r$ is the minimizing tuple, it suffices to bound $d!$ times
+the hull volume of every connected placement by $H_d(r)$.
+The quadratic identity in Lemma~\ref{square} uses signed minors
+of one step matrix. Taking absolute values term by term breaks
+the identity, and connected placements need not have this
+signed volume formula. Thus the transition from a convex arc to
+arbitrary connected systems remains a separate problem.
+
+\medskip
+\noindent\textit{Formal verification.}
+The Lean file \texttt{Item20Arc.lean} proves nonnegativity of
+every even minor of the unweighted skew sign kernel on two
+strictly increasing lists of natural indices. It includes the
+two extreme determinants, the row averaging estimate and the
+conversion from index comparisons to row labels. Positive scaling,
+strictness for adjacent moves, the exterior algebra, spectral
+and geometric arguments remain written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{S} P. Gaur, Seven connected segments in space and the
+optimal convex arc with prescribed steps, companion manuscript
+(2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, \emph{J. Convex Anal.} \textbf{14}
+(2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\bibitem{N} A. A. Nudel'man, Isoperimetric problems for the convex hulls
+of polygonal lines and curves in multidimensional spaces,
+\emph{Math. USSR-Sb.} \textbf{25} (1975), no. 2, 276--294.
+\end{thebibliography}
+\end{document}

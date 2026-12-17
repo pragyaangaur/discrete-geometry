@@ -1,0 +1,164 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Equal segments at fixed excess]{The asymptotic hull volume of equal connected segments at fixed excess}
+\begin{abstract}
+Let $n=d+k$ and fix $k\ge3$. For connected systems of $n$ unit segments in $\R^d$ we give an asymptotic equivalent for the maximum of $d!$ times hull volume as $d$ tends to infinity. Polygonal paths attain the same leading term. Its ratio to the convex arc optimum tends to an explicit number greater than one. We also give finite counterexamples to the convex arc comparison whenever $n\ge1640k$, improved to $n\ge99k$ for $k\ge30$ and $n\ge50k$ for $k\ge2048$. The proof uses projections of cubes and alternating repetitions in the kernel of the step matrix.
+\end{abstract}
+\maketitle
+
+\section{Results}
+Let $d=n-k\ge2$. Normalize volume by $W_d=d!\vol_d$ of the convex hull. Let $M,P,C$ be the respective maxima for connected systems of $n$ unit segments, polygonal paths with $n$ unit steps, and the systems supported by injective nonnegative convex polygonal arcs of Gori \cite[Conjecture 1.9]{G}. For the last class all increasing affine determinants have the same weak sign and some are nonzero. Set
+\[
+ \kappa_k=\frac{\pi^{k/2}}{\Gamma(1+k/2)},\quad
+ \mu_k=\frac{\Gamma(k/2)}{\sqrt\pi\,\Gamma((k+1)/2)},\quad
+ L=(n/d)^{d/2}n^{k/2},
+\]
+\[
+       Z_k=\kappa_k(\sqrt k\,\mu_k/2)^k,\qquad
+       A_k=\pi^{(1-k)/2}/\Gamma((k+1)/2).
+\]
+\begin{theorem}\label{limit}
+For fixed $k\ge3$, as $n\to\infty$,
+\[
+           P\sim M\sim L Z_k,\qquad C\sim L A_k .
+\]
+In particular the limiting ratio of either unrestricted optimum to $C$ is
+\begin{equation}\label{ratio}
+ R_k=\frac{Z_k}{A_k}
+     =\frac1{\sqrt k}\left(\frac{\sqrt{\pi k}\,\Gamma(k/2)}
+             {2\Gamma((k+1)/2)}\right)^{k-1}>1.
+\end{equation}
+\end{theorem}
+\begin{theorem}\label{finite}
+We have $P>C$ in each of the following ranges:
+\[
+ \begin{array}{c|c}
+ k\ge3 & n\ge1640k\\
+ k\ge30 & n\ge99k\\
+ k\ge2048 & n\ge50k .
+ \end{array}
+\]
+\end{theorem}
+For $k=3$, \cite{Equal} already gives the better threshold $n\ge1655$. We use its kernel identity for general $k$. The proof below quantifies the loss when rows are repeated in alternating signs, and relates the resulting paths to the volume of a projected cube.
+
+\section{Two upper bounds}
+Let $V$ be the $d$ by $n$ matrix of unit directions for a connected system, assumed full rank since otherwise its hull has zero volume. By \cite[Theorem 1.4]{G}, $W_d$ is at most the sum of absolute maximal minors of $V$. Let $F$ have $k$ orthonormal columns spanning the kernel of $V$, and write $f_i$ for its rows. By complementary minors and the zonotope volume formula \cite[(6)]{G},
+\[
+ W_d\le\sqrt{\det(VV^t)}\sum_{|I|=k}|\det F_I|
+       =\sqrt{\det(VV^t)}\,\vol_k\left(\sum_i[-f_i/2,f_i/2]\right).
+\]
+Here the complement is taken after orthonormalizing the rows of $V$. The first factor is at most $(n/d)^{d/2}$ by the trace bound.
+
+The average support function of the zonotope over the unit sphere is $\mu_k\sum_i|f_i|/2$, since the mean absolute first coordinate of a uniform unit vector is $\mu_k$ by beta integration. This is at most $\mu_k\sqrt{nk}/2$ by Cauchy--Schwarz. Urysohn's inequality bounds volume by that of the ball with this mean support radius. Indeed, finite Minkowski averages of rotations cannot decrease volume by Brunn--Minkowski, and can be chosen to converge to that ball by approximating Haar integration uniformly on the sphere. Thus $M\le LZ_k$.
+
+For the signed comparison, let $H_{n,k}$ be the maximum of the absolute sum of increasing minors of an orthonormal $k$-row frame in $\R^n$. Complementary minors and changing alternate column signs give $H_{n,k}=H_{n,d}$. By the spectral formula of \cite{Spectral}, with $p=\lfloor k/2\rfloor$,
+\[
+ H_{n,k}=\begin{cases}
+ \prod_{j=1}^p\cot((j-\tfrac12)\pi/n)& k=2p,\\
+ \sqrt n\prod_{j=1}^p\cot(j\pi/n)&k=2p+1 .
+ \end{cases}
+\]
+The equal-length optimum is $C=(n/d)^{d/2}H_{n,k}$ by \cite{Spectral}, since the unique minimizing weights are constant by symmetry. Allowing overlapping supports does not improve the maximum by the straight-piece reduction of \cite{Equal} and the same trace bound. Hence $C\le LA_k$ by $\cot x\le1/x$, and $C\sim LA_k$ for fixed $k$ by the small-angle limit.
+
+\section{A finite lower bound}
+Take integers $b\ge2$, $q\ge k$ with $q(b+1)\le n$. We prove
+\begin{equation}\label{lower}
+ \frac{P}{LZ_k}\ \ge\
+ \left[\left(1-\frac1b\right)\frac{bq}{n}
+                   \left(1-\frac{k-1}{q}\right)\right]^{k/2}.
+\end{equation}
+
+Choose $q$ unit rows $u_i$ in $\R^k$ and let $U$ be their matrix. We may arrange
+\[
+ \sum_{|I|=k}|\det U_I|\ge
+      \binom qk\,k!\,\kappa_k(\mu_k/2)^k .
+\]
+Indeed choose the rows independently uniformly on the unit sphere. In successive orthogonalization the mean length of projection to a fixed $j$-space is
+\[
+ \frac{\Gamma((j+1)/2)\Gamma(k/2)}
+      {\Gamma(j/2)\Gamma((k+1)/2)} .
+\]
+For $j<k$ the squared length is the ratio of the sum of $j$ independent standard normal squares to the sum of all $k$, with beta parameters $j/2,(k-j)/2$ by polar coordinates. For $j=k$ the expression is one. Multiplying the conditional means over $j=1,\ldots,k$ telescopes to $k!\kappa_k(\mu_k/2)^k$ by gamma duplication, proving the choice by expectation. In particular $U$ has full rank.
+
+Construct an $n$ by $k$ matrix $B$ by replacing each row of $U$ by a run $u_i,-u_i,\ldots$ of length $b$, followed by a zero row, and padding with zeros. Put $F=B(B^tB)^{-1/2}$. Since $\operatorname{tr}(B^tB)=bq$,
+\[
+ \sum_{|I|=k}|\det F_I|
+ =\frac{b^k}{\sqrt{\det(B^tB)}}\sum_{|J|=k}|\det U_J|
+ \ge (bq)^{k/2}Z_k\prod_{j=0}^{k-1}(1-j/q).
+\]
+Each selection with a repeated run gives determinant zero. The product is at least $(1-(k-1)/q)^{k/2}$ by pairing $j$ with $k-1-j$.
+
+Let $V$ have orthonormal rows spanning the orthogonal complement of the columns of $F$. Its column lengths $a_i=\sqrt{1-|f_i|^2}$ are at least $\sqrt{1-1/b}$. Indeed, the squared norms of $b$ identical rows up to sign sum to at most one by evaluating $F^tF=I$ in the direction of one of them. They are constant within each run. For the unit step matrix
+\[
+                   V'=V\operatorname{diag}(a_i^{-1})
+\]
+the kernel has basis $\operatorname{diag}(a_i)F$, still made of alternating runs. Right multiplication to orthonormalize preserves this property.
+
+By the alternating-run lemma of \cite{Equal}, the path with these steps attains the sum of the absolute maximal minors of $V'$. In fact the lemma counts every selection of distinct runs with multiplicity $b^k$, exactly the sum of absolute complementary minors of its orthonormal kernel frame, times the row volume. Restoring the column factors in minors of $V$ gives
+\[
+ W_d=\left(\prod_{i=1}^n a_i^{-1}\right)
+       \sum_{|I|=k}|\det F_I|\prod_{i\in I}a_i .
+\]
+The first factor is at least $(n/d)^{n/2}$ since $\sum a_i^2=d$. The inner product of lengths is at least $(1-1/b)^{k/2}$. This proves \eqref{lower}, even discarding $(n/d)^{k/2}$.
+
+With $b=\lfloor\sqrt n\rfloor$, $q=\lfloor n/(b+1)\rfloor$ the bound tends to one for fixed $k$. This proves the asymptotic equivalents. The ratio formula follows from $\Gamma(1+k/2)=(k/2)\Gamma(k/2)$.
+
+\section{Strictness and explicit ranges}
+First $R_3=\sqrt3\,\pi^2/16>1$. We give lower bounds $R_k^2>x^k$ with the following choices; $Q$ and $b$ will be used in \eqref{lower}.
+\[
+\begin{array}{c|c|r|r|r}
+ k\ge k_0 & x & b & Q &(b+1)Q\\\hline
+4&1.086&40&40&1640\\
+30&1.3805&10&9&99\\
+2048&1.563&9&5&50
+\end{array}
+\]
+For $k=4,5,6$ direct substitution gives respectively
+\[
+ (32/27)^2,\qquad
+ \frac15\left(\frac{45\pi^2}{256}\right)^4,\qquad
+ \frac16\left(\frac{384}{225}\right)^5
+\]
+for $R_k^2$, each greater than $1.086^k$. For larger $k$, Cauchy--Schwarz in the gamma integral yields
+$\Gamma((k+1)/2)\le\sqrt{k/2}\,\Gamma(k/2)$,
+so $R_k^2\ge(\pi/2)^{k-1}/k$. In the three rows use, respectively, $r=7,30,2048$. The exact decimal comparisons
+\[
+              r x^r<1.57^{r-1},\qquad (r+1)x\le1.57r
+\]
+follow by integer powers after clearing denominators. The second inequality persists as $r$ increases and propagates the first by induction.
+
+Take $n\ge (b+1)Qk$ and $q=\lfloor n/(b+1)\rfloor$. Then $q\ge Qk$ and
+\[
+ \frac{bq}{n}\ge\frac{b}{b+1}\frac{Qk_0}{Qk_0+1}.
+\]
+In each row multiplication gives
+\[
+        x\left(1-\frac1b\right)\frac{b}{b+1}
+             \frac{Qk_0}{Qk_0+1}\left(1-\frac1Q\right)>1.
+\]
+Together with \eqref{lower} and $C\le LA_k$ this gives $P>C$. The remaining case $k=3$ follows from \cite{Equal}. This finishes both proofs.
+
+The companion \texttt{Item20Codim.lean} checks the product pairing, threshold arithmetic and scalar induction estimates. The geometric, probabilistic and spectral arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Spectral} P. Gaur, Convex polygonal arcs with prescribed step lengths in arbitrary dimension, Paper 029 (2026).
+\bibitem{Equal} P. Gaur, Equal steps beyond the convex arc bound in codimension three, Paper 118 (2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull of connected systems of segments, \emph{J. Convex Anal.} \textbf{14} (2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\end{thebibliography}
+\end{document}

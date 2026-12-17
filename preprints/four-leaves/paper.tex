@@ -1,0 +1,279 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[At most four leaves]{At most four leaves for a spatial\\ hull volume maximizer}
+\begin{abstract}
+We show that the supremum of convex hull volume among
+compact connected sets of length one in three dimensions
+is attained by a tree with at most four leaves. Its edges
+are rectifiable arcs with unit tangent of bounded variation.
+All junctions are trivalent with angles of $120^\circ$,
+and the segment between each two leaves lies on the hull
+boundary. The argument chooses finite optimal trees by
+a secondary maximization. Two leaves must occur together
+on a triangle of every chosen hull triangulation, since
+otherwise a transfer of length has an affine lower bound
+and improves the secondary objective. Planarity then bounds
+the number of leaves independently of the subdivision.
+\end{abstract}
+\maketitle
+
+\section{The global problem}
+For a compact connected $E\subset\R^3$ put
+$W(E)=6\vol_3(\conv E)$. Consider
+\[
+          M=\sup\{W(E):\mathcal H^1(E)\le1\}.
+\]
+This is the spatial connected-set problem of \cite[II.4]{K}.
+The path problem differs in requiring a single rectifiable
+traversal of length at most one. A one-turn helix gives
+$M\ge1/(3\sqrt3\pi)$, using the curve
+$(\cos t,\sin t,t/\sqrt2)$ for $0\le t\le2\pi$ scaled
+to unit length \cite{V}. The actual value of $M$ remains
+undetermined.
+
+\begin{theorem}\label{main}
+There is a maximizer for $M$ which is an embedded tree of
+total length one of one of the following types.
+\begin{enumerate}
+\item A single arc.
+\item Three arcs meeting at one junction.
+\item Two junctions joined by an arc, with two further
+arcs at each junction.
+\end{enumerate}
+Each arc has unit tangent of bounded variation in arclength.
+All junction angles are $120^\circ$. Each pair of leaves
+belongs to a common supporting plane of the hull.
+\end{theorem}
+Here an arc may curve and the segment between leaves need
+not be in the tree. The theorem is an existence statement
+with a choice of maximizer. It gives no bound on the number
+of straight pieces required for finite approximation.
+
+\section{Selecting a finite optimizer}
+For $n\ge4$ take abstract trees with at most $n$ vertices
+realized by straight edges. Allow arbitrary intersections.
+Constrain the sum of edge lengths to be at most one and
+maximize $W$, obtaining $M_n$. A maximum exists by compactness
+after anchoring one vertex. The numbers $M_n$ are nondecreasing
+and positive by a nondegenerate tetrahedron, and the length
+constraint is tight by scaling. Among maximizers, maximize
+the sum of squared edge lengths. Contract any zero edges,
+which leaves this secondary value unchanged.
+
+Every leaf is the sole label at an extreme point of the hull.
+Otherwise removing its edge and scaling up strictly improves
+volume. Fix a triangulation of the boundary using only
+extreme points. At each extreme point use one vertex label.
+The signed sum of cone determinants with a fixed interior
+apex gives $M_n$. Under arbitrary sufficiently small vertex
+motions it gives a lower bound on the new $W$. Indeed the
+original cones over the triangles are nondegenerate and
+fill the polytope. The piecewise affine displacement on
+this fixed triangulation of the solid has Lipschitz constant
+less than one for sufficiently small displacements, since
+there are finitely many simplices and the domain is convex.
+Adding it to the identity is injective and preserves
+orientation. The new simplices lie in the new hull, as the
+fixed apex remains inside. This proof allows nonsimplicial
+original faces and unused labels.
+
+\begin{lemma}\label{clique}
+Any two leaves are joined by an edge of the triangulation.
+\end{lemma}
+\begin{proof}
+Increase one terminal edge length $x$ by $t$ and decrease
+the other length $y$ by $t$, holding directions fixed and
+moving just the two leaves. For small signed $t$ this is
+admissible. The determinant lower bound has the form
+\[
+                         M_n+a t-b t^2 .
+\]
+Thus $a=0$ and $b\ge0$. If $b=0$ then both signs still
+give global maximizers. But the sum of the secondary
+changes for $t$ and $-t$ is $4t^2>0$. Therefore $b>0$.
+A mixed term can arise only from a triangle containing
+both moved vertices.
+\end{proof}
+
+Consequently the leaves span a complete subgraph in a
+planar graph, so there are at most four. In fact if the
+two leaves lie on one polygonal facet they must be adjacent
+in that polygon, since a diagonal can be avoided by another
+triangulation. Suppressing degree-two vertices now gives
+at most two junctions and five arcs by the tree degree sum.
+
+\section{Uniform control of the tangents}
+Write $S_n$ for hull surface area. For a vertex $i$ let
+$G_i$ be the gradient of the selected determinant sum.
+Differentiating the incident triangles gives
+\[
+       G_i=\sum_{F\ni i}2|F|\,n_F,\qquad
+       \sum_i |G_i|\le6S_n
+\]
+with $n_F$ the outer unit normal, $|F|$ triangle area
+and unused labels assigned gradient zero. To see the
+formula, in the cross product of two side vectors at $i$
+the terms involving $i$ telescope around its link.
+
+Write $L$ for the sum of edge lengths. The determinant
+sum divided by $L^3$ has a local maximum at the chosen
+realization by the lower bound and scaling. Since all
+edges have positive length it follows that
+\begin{equation}\label{pressure}
+               G_i=3M_n\sum_{j\sim i}\frac{x_i-x_j}{|x_i-x_j|}.
+\end{equation}
+In particular at degree two, $|G_i|/(3M_n)$ equals the
+Euclidean size of the jump of the oriented unit tangent.
+At a leaf it is one. If $l_n$ denotes leaf count, then
+\[
+       l_n+\sum_{\rm arcs}\operatorname{Var}(\tau)
+                           \le 2S_n/M_n .
+\]
+For a simple uniform bound the hull lies in a unit ball
+and $S_n\le4\pi$. Indeed projection in a unit direction
+has area half the sum of the areas weighted by absolute
+normal components, by the two visible graphs. Averaging
+gives $S_n/4$, at most $\pi$. This proves a uniform
+variation bound since $M_n\ge M_4>0$.
+
+\section{No loss in passage to a tree of arcs}
+One has $M_n\uparrow M$. In one direction the geometric
+image has length no greater than the sum of the lengths.
+In the other, connect successive points of a finite net
+in a given continuum to the preceding tree within the
+continuum, using injective rectifiable arcs up to first
+contact \cite[Proposition 3.4]{AO}. The new arcs contribute
+disjoint lengths after subdivision. Replace them by inscribed
+polygonal lines with small mesh preserving junctions.
+The tree images converge in Hausdorff distance as net spacing
+and mesh tend to zero, so their hull volumes converge.
+
+Pass to a subsequence with fixed suppressed tree and limiting
+arc lengths summing to one. Parametrize the arcs at constant
+speed on $[0,1]$. After translation and extraction they
+converge uniformly, and each limiting length is at most
+its assigned limit. Contract zero-length arcs. The limiting
+image has $W=M$ and length at most one, hence exactly one
+by scaling. Thus each remaining arc has its full limiting
+length and constant speed almost everywhere. Its unit
+tangent has bounded variation, by compactness in $L^1$ of
+the unit tangents with the preceding uniform variation bound,
+and passage to the limit in their primitives. This compactness
+also follows directly by applying the monotone subsequence
+selection theorem for bounded monotone functions to the
+two terms in a Jordan decomposition of each coordinate.
+Contracting edges and suppressing degree-two vertices
+cannot increase the number of leaves.
+
+We check that the abstract tree maps injectively. If two
+distinct points have the same image, choose a differentiability
+point of unit speed inside an edge on the path joining them,
+using arclength. Remove an open interval of length $s$
+centered at that point. The remaining image is connected
+by the identified points. Its length is at most $1-s$ and
+its convex hull is within $o(s)$ of the old hull since the
+removed arc lies within $o(s)$ of the chord between its
+ends. The volume loss is $o(s)$ by comparison with dilations
+using a fixed inscribed ball. Scaling to length one would
+increase volume for small $s$, impossible.
+
+Every final leaf is the limit of an original leaf. Indeed
+the connected group of contracted vertices above it has
+only one outgoing edge, so contains an original leaf.
+For each pair choose supporting planes through those two
+leaves by Lemma~\ref{clique}. A subsequence of unit normals
+converges and the limiting plane supports the hull at both
+limiting points.
+
+\section{The junction condition}
+On each incident arc the outgoing unit tangent has a
+one-sided limit by bounded variation. For two such limits
+$u,v$ at a junction translated to the origin, suppose
+$|u+v|>1$. Write $w=(u+v)/|u+v|$. Replace the first length
+$s$ of both arcs by three segments from $\delta s w$ to
+the origin and to the two cut points. For fixed $\delta>0$
+the new cost divided by $s$ tends to
+\[
+           \delta+|u-\delta w|+|v-\delta w|.
+\]
+At zero this expression equals two with right derivative
+$1-|u+v|<0$. Thus a fixed small $\delta$ saves a positive
+multiple of $s$. The new hull contains both chords from
+the origin. The discarded pieces stay within $o(s)$ of
+these chords by the one-sided tangent limits. As in the
+injectivity argument the volume cost is $o(s)$, contradicting
+maximality after scaling.
+
+Consequently every pair of outgoing tangents has scalar
+product at most $-1/2$. For $d\ge3$ such vectors the squared
+norm of their sum is at most $d(3-d)/2$. This forces $d=3$
+and equality for all pairs, proving Theorem~\ref{main}.
+
+\section{A numerical bound for variation}
+The surface estimate can be sharpened. If $a_i$ are the
+edge vectors, then
+\[
+ S_n\le\sum_{i<j}|a_i\times a_j|\le 1/\sqrt6 .
+\]
+Indeed grow the tree one edge at a time. In a projection
+normal to $z$ the area gained is at most half the projected
+length of the new edge times the old width perpendicular
+to it. This follows by summing the triangles over visible
+boundary edges, bounding their heights using the fact that
+the new segment starts inside the old hull. More explicitly,
+for a counterclockwise old boundary edge $b$ the outward
+area contribution is at most half the positive part of
+the planar determinant of the new edge with $b$. Summing
+positive parts gives the stated width bound. For an old
+segment this follows from triangle area directly.
+Old width is at most the sum of the absolute transverse
+components of earlier edges by connectivity. The projected
+area is therefore bounded by
+$\frac12\sum_{i<j}|z\cdot(a_i\times a_j)|$. Average as
+before. For the second inequality take two independent
+unit edge directions $U,V$ sampled with length weights.
+Twice the sum is $\mathbb E|U\times V|$, whose square
+is at most $1-\operatorname{tr}((\mathbb E UU^t)^2)\le2/3$
+by the trace-one condition.
+
+Thus along the selected subsequence the original leaf
+count plus the sum of variations has upper limit at most
+$3\sqrt2\pi$. This estimate refers to arcs before merging
+at suppressed vertices. The same argument restricted to
+polygonal paths, followed by inscribed approximation and
+compactness, gives a maximizing unit-speed traversal for
+the path problem with tangent variation at most
+$3\sqrt2\pi-2$. In that argument length is traversal
+length and no injectivity assertion is needed.
+
+The file \texttt{Item20LeafClique.lean} checks the scalar
+length transfer, graph counts and inequalities for shortening
+and angles. The triangulation, compactness and geometric
+arguments remain written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{AO} G. Alberti and M. Ottolini, On the structure of
+continua with finite length and Go\l\k{a}b's semicontinuity
+theorem, \href{https://arxiv.org/abs/1705.09941}{arXiv:1705.09941}.
+\bibitem{V} P. Gaur, First variations of convex hull volume
+at the helix with cuts and branches, manuscript (2026), Paper 064.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

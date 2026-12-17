@@ -1,0 +1,235 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{46pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Subdivision with three lengths]{Three integer lengths for every dimension and segment count beyond corank two}
+\begin{abstract}
+For every $d\ge4$ and $n\ge d+3$ there is an integer list of $n$ step lengths using only three distinct values for which the convex polygonal arc comparison fails. One may take $n-d$ unit steps, three of length $N$, and $d-3$ of length $100(d-3)N^2$, whenever $N$ is above an absolute constant times $n-d$. The main point is to subdivide three short edges while recovering the change of a cubic coefficient. The extra volume is certified by families of simplices lying outside the hull of the unsubdivided path.
+\end{abstract}
+\maketitle
+
+\section{A three-length family}
+Write $W_d=d!\vol_d$ of the hull. The convex comparison class in Gori's question \cite[Conjecture 1.9]{G} consists of injective polygonal arcs with nonnegative increasing affine determinants, at least one positive, allowing choice of orientation and order.
+\begin{theorem}\label{main}
+There is an absolute $C$ such that for integers $m\ge1$, $k\ge3$ and $N\ge Ck$, the list
+\[
+      \underbrace{1,\ldots,1}_{k},\qquad N,N,N,\qquad
+                  \underbrace{100mN^2,\ldots,100mN^2}_{m}
+\]
+admits a polygonal path in dimension $d=m+3$ with larger $W_d$ than every convex arc supported by segments of the list.
+\end{theorem}
+This gives counterexamples with $n=d+k$ segments, using just three distinct lengths even as $k$ grows. Paper 061 \cite{Old} allowed more lengths. We build on the cubic comparison in \cite{Three}.
+
+Take the smaller positive solution $t$ near zero of
+\[
+               \sqrt3 t(1-t)=k/N .
+\]
+It suffices to prove the comparison for all sufficiently small $t>0$ uniformly in $m,k$. Divide the lengths by $N$ and put
+\[
+          \alpha=\sqrt3 t(1-t)/k,\qquad R=100mN .
+\]
+We first construct the path with one long step of length one in the fourth direction, before stretching and adding the other long steps.
+
+\section{Splitting the short steps}
+Choose three positive counts $(r_1,r_2,r_3)$ of sum $k$. If $k=3j,3j+1,3j+2$, respectively, take
+\[
+               (j,j,j),\qquad(j,j,j+1),\qquad(j+1,j,j+1).
+\]
+Let $(a,b,c)=(r_1,r_2,r_3)/k$ and write $a_i=r_i/k$. Each is at least $1/5$. The quantity
+\begin{equation}\label{gain}
+        G=b(5ac-a^2-ab-bc-c^2)\ge 1/64
+\end{equation}
+is the gain we will keep. Indeed after multiplication by $k^3$ the three values are $j^3$, $j(j^2+j-1)$ and $j(j+1)(j+3)$, each at least $k^3/64$ by expansion in $j-1$.
+
+Use rows of the following matrices in the first three coordinates:
+\[
+ C_0=\begin{pmatrix}1&-1&-1\\1&1&-1\\1&-1&1\end{pmatrix},
+ \qquad Z=\begin{pmatrix}-2&0&-2\\2&-2&0\\2&0&-2\end{pmatrix},
+\]
+\[
+ V=\begin{pmatrix}-a-b&a+b+2c&1\\-1&-1&1\\-2a-b-c&b+c&-1\end{pmatrix},\]\[
+ U=\tfrac12\begin{pmatrix}
+ 0&a-b+c&a+b-c\\a-b+c&0&-a+b+c\\a+b-c&-a+b+c&0
+ \end{pmatrix}.
+\]
+Denote the rows by $C_i,Z_i,V_i,U_i$ respectively. The three medium steps $B_i$ are the rows of $I+tU$ normalized to length one. Let $u_i$ be the unit vector along $C_i+t V_i$, and $z_i$ the orthogonal projection of $Z_i$ perpendicular to $u_i$. We have
+\[
+   C_i\cdot Z_i=0,\quad |Z_i|^2=8,\quad C_i\cdot V_i=-3,\quad
+                  z_i=Z_i+O(t).
+\]
+In block $i$ take $r=r_i$ consecutive steps of the form
+\begin{equation}\label{bend}
+       \sqrt{\alpha^2-t^4 f_j^2|z_i|^2/k^4}\ u_i
+                 +(t^2/k^2)f_j z_i,\qquad
+       f_j=r-1-2j,\quad 0\le j<r .
+\end{equation}
+The square root is positive uniformly for small $t$, since $|f_j|\le k$. All these lengths are exactly $\alpha$. Their sum as vectors is $S_i$, parallel to $u_i$. Use the order
+\[
+          S_1,\ B_1,\ S_2,\ B_2,\ e_4,\ S_3,\ B_3
+\]
+for the coarse path with vertices $p_0=0,\ldots,p_7$. The refined path replaces each $S_i$ by its block.
+
+To compute the coarse volume, put
+\[
+        D_i=a_i^3-a_i/k^2,\qquad x_i=-4D_i/9 .
+\]
+The sums of $f_j$ and $f_j^2$ are zero and $(r^3-r)/3$. Thus the longitudinal shortening of block $i$ from $r\alpha$ is
+\[
+          \frac{4t^3}{3\sqrt3}D_i+O(t^4).
+\]
+This follows by expanding the square root with relative squared perturbation $O(t^2)$ and summing over the block. Multiplying the shortening by $u_i=C_i/\sqrt3+O(t)$ gives the correction $x_i C_i t^3$ to the displacement. In full,
+\begin{align*}
+ S_i&=a_i(tC_i+t^2 V_i)+
+          t^3\left(a_i(3-|V_i|^2)/6+x_i\right) C_i+O(t^4),\\
+ B_i&=e_i+t U_i-\tfrac12 t^2|U_i|^2(e_i+t U_i)+O(t^4).
+\end{align*}
+All remainders are uniform, by the bounded coefficients and the factor $1/k$ in each short length.
+
+\section{Facets of the coarse hull}
+For $I=(i,j,h,l)$ let $[I;p]$ be the determinant of the differences from $p_i$ to $p_j,p_h,p_l,p$, in that order. The first terms for the four omitted points in increasing order are
+\[
+\begin{array}{c|rrrr}
+1236&-2abt^2&-bt&-3abct^3&-bt\\
+1267&-at&-bt&-1&-ct\\
+1345&-at&-bt&-ct&-1\\
+1356&-2act^2&-3abct^3&-ct&-ct\\
+2347&bt&bt&bt&bt\\
+2367&-bt&-bt&-bt&-2bct^2\\
+3456&-ct&-ct&-2bct^2&-ct\\
+3467&-1&-1&-bt&-ct\\
+4567&-2ct&-2ct&-ct&-ct\\ \hline
+0145&-at&-at&-4act^2&-2at\\
+0167&-at&-at&-2at&-2act^3
+\end{array}
+\]
+Each row gives a facet for small $t$, since its leading coefficients are uniformly separated from zero. The cones from $p_0$ to the first nine facets have disjoint interiors by convexity. Their total normalized volume through order three is
+\begin{equation}\label{coarse}
+ 1+3t-\tfrac32t^2+
+ t^3\big(-8/3-4(a^3+b^3+c^3)/3+G+3\sum_i x_i\big)+O(t^4).
+\end{equation}
+These calculations use ordinary determinant expansion. For reproduction the accompanying \texttt{verify.py} uses exact polynomials in $a,b,c,x_1,x_2,x_3$ as the coefficients of truncated series. It homogenizes the constants $1$ in $V$ and $3$ in the normalization of $S_i$ to $a+b+c$ and $3(a+b+c)^2$ respectively.
+
+\section{Additional volume}
+For each block use the facets shown below. Write $o_i$ for its starting vertex and $\sigma_I$ for the common sign in the preceding table. Define $h_I$ by
+\[
+       -\sigma_I[I;o_i+Z_i]= t a_i h_I+O(t^2),
+\]
+where the fourth component of $Z_i$ is zero. The outward coefficients, also verified by expansion, are
+\[
+\begin{array}{c|c|c}
+ i& I& h_I\\\hline
+ 1&0145,\ 0167&6,\ 2\\
+ 2&1236,\ 2347,\ 2367&2,\ 2,\ 4\\
+ 3&1356,\ 3456,\ 4567&2,\ 4,\ 2
+\end{array}
+\]
+In every row the coefficients sum to eight. The same expansion holds with $z_i$ because the facet contains $S_i$ of size $O(t)$.
+
+In the plane of the block, triangulate its polygon with closing chord by a fan from the start. This is a convex polygon for $r\ge2$, since in coordinates $u_i,z_i$ the longitudinal increments are positive and the slopes decrease strictly by \eqref{bend}. For each facet join each fan triangle to the segment spanned by the two other vertices of the facet. These four-simplices are in the refined hull. Their interiors are strictly outside the coarse hull since the transverse displacements of intermediate vertices are positive multiples of $z_i$. For a single facet their interiors are disjoint by uniqueness of affine coordinates in the join of a plane and a line spanning four-space.
+
+For the triangle to vertices $j,j+1$, $1\le j<r$, the two coordinates of the $j$th vertex relative to the start are
+\[
+     X_j=(jt/k)\big(\sqrt3+O(t)\big),\qquad
+     Y_j=(t^2/k^2)j(r-j).
+\]
+Using the single next increment, its absolute coordinate determinant is
+\[
+ Y_j(X_{j+1}-X_j)-X_j(Y_{j+1}-Y_j)
+   =\sqrt3\,t^3 j(j+1)/k^3+O(t^4 j r/k^3).
+\]
+Its multiplier for normalized four-volume is $|[I;o_i+z_i]|/|S_i|=h_I/\sqrt3+O(t)$, by replacing the two block directions by $S_i,z_i$. Summing $j(j+1)$ gives $(r^3-r)/3$. Thus each facet contributes
+\[
+                         t^3 h_I D_i/3 +O(t^4).
+\]
+
+\subsection*{Separation of different facets}
+Fix $\eta>0$ small. In each simplex count only the part where all five barycentric coordinates are at least $\eta$, retaining fraction $(1-5\eta)^4$. At $t=0$ the coarse path reduces to five affinely independent points labelled
+\[
+       A=\{0,1\},\ B=\{2,3\},\ C=\{4\},\ D=\{5,6\},\ E=\{7\}.
+\]
+Every counted point is within $O(t)$ of a point in a triangular face of this fixed simplex with each of its three coordinates at least $\eta$. Indeed all block vertices stay within $O(t)$ of their common limit. Distinct limiting faces therefore give disjoint counted sets for sufficiently small $t$, uniformly in the counts. In table order the faces are
+\[
+                 ACD,\ ADE,\ ABD,\ BCE,\ BDE,\ ABD,\ BCD,\ CDE .
+\]
+
+The two occurrences of $ABD$ require care. They come from $1236$ and $1356$, sharing $p_1,p_3,p_6$. Choose a unit vector $w_t$ perpendicular to the affine span of this common triangle by projecting the third coordinate vector to its normal space and normalizing. This gives $w_t=e_3+O(t)$, since at zero the triangle is spanned by the first coordinate vector and the sum of the second and fourth. In the first family the fan begins at $p_2=p_3-S_2$ and every fan vertex is on $[p_2,p_3]$ up to $O(t^2)$. The coordinate of $p_2$ along $w_t$ from the common plane is $bt+O(t^2)$. In the second family it begins at $p_5=p_6-S_3$ with corresponding coordinate $-ct+O(t^2)$. Each fan triangle retains at least weight $\eta$ on its own start. The counted sets are therefore on strictly opposite sides. This proves the required separation.
+
+Choose $\eta$ so that $\tfrac83(1-(1-5\eta)^4)<1/1000$. Since $\sum D_i\le1$, adding the retained volumes to \eqref{coarse} gives a lower bound
+\[
+ F_k(t)+(G-1/1000)t^3+O(t^4),\qquad
+ F_k(t)=1+3t-\tfrac32t^2-(8/3+4/(3k^2))t^3.
+\]
+Indeed $3\sum x_i=-4\sum D_i/3$ and the untrimmed joins contribute $8\sum D_i/3$ to the cubic coefficient. Stretch the fourth coordinate by $R$, then append $m-1$ steps of length $R$ in successive new orthogonal directions. Each appendage forms a pyramid of height $R$, so the same lower bound holds for $W_d/R^m$.
+
+\section{A uniform signed bound}
+For a competing convex support write $W_d$ as the signed sum of increasing step determinants by the formula recalled in \cite[Theorem 1.3]{G}. If there are overlaps one can use one vector per given segment of length at most its assigned bound. Indeed the preimages of segments are closed intervals by injectivity and compactness. From the current parameter choose an interval covering it that reaches farthest ahead. Each chosen straight piece has length at most the assigned bound and the same interval cannot be used again. Refining a step and recombining successive collinear pieces preserve the sum by multilinearity. Add zero steps for unused lengths as in \cite{Old}.
+
+Take an $m$-plane $L$ containing all long vectors and assign weights $w_i$ to the other vectors $v_i$, one for medium steps and $t/k$ for short ones. Put
+\[
+ E=1+t(1-t)^2,\qquad \rho^2=\sum_i|\operatorname{proj}_L v_i|^2/w_i .
+\]
+The projected vectors in $L^\perp$ have sum of squared lengths divided by their respective weights at most $3E-\rho^2$. In the terms using every long step, move these steps to the front. The sign changes amount to negating each remaining vector with an odd number of long successors. The long determinant costs at most $R^m$. Thus by the weighted signed bound of \cite{Arc}, the absolute contribution after division by $R^m$ is at most
+\[
+    \sqrt Y(E-\rho^2/3)^{3/2},\qquad
+ Y=(3+t)\mu^2,\]\[ 3\arctan(1/\mu)+k\arctan(t/(k\mu))=\pi .
+\]
+Here $\sqrt Y$ is the comass of the weighted three-form and the other factor bounds the row volume by the arithmetic-geometric mean inequality.
+
+For elementary symmetric functions $e_j$ of these weights put $B_j=\binom kj/k^j$. Then
+\[
+ e_3=1+3t+3B_2t^2+B_3t^3,\qquad
+ e_5=B_2t^2+3B_3t^3+O(t^4).
+\]
+The unique positive $\mu$ is $1/\sqrt3+O(t)$ uniformly by monotonicity and $k\arctan(t/(k\mu))\le t/\mu$. The imaginary part of $\prod_i(1+\mathrm i w_i/\mu)$ vanishes. Multiplication by $e_1\mu^5$ gives
+\[
+                Y^2-e_3Y+e_1e_5=O(t^4).
+\]
+All terms from $e_7$ onwards involve at least four short weights and are bounded in total by $O(t^4)$ since $B_j\le1/j!$. The derivative in $Y$ near one stays bounded away from zero. Substitution yields
+\begin{align*}
+ Y&=1+3t+8(B_2-B_3)t^3+O(t^4),\\
+ \sqrt Y E^{3/2}&=F_k(t)+O(t^4),
+\end{align*}
+using $B_2-B_3=(1-1/k^2)/3$. The energy loss subtracts at least $\sqrt{YE}\rho^2/3$ from the last line by $(1-x)^{3/2}\le1-x$ for $0\le x\le1$.
+
+\section{Controlling all omissions}
+Omit $j\ge1$ long vectors. Resolve the $3+j$ other selected vectors along $L$ and $L^\perp$. Exactly $j$ parallel and three perpendicular components are needed. The sum of all parallel norms is at most $\sqrt{3+t}\rho\le2\rho$ by Cauchy--Schwarz, and at most $\sqrt t\rho$ on the short steps alone. The perpendicular norms sum to at most $3+k\alpha\le4$. Dropping the disjointness restriction between the two selections, Hadamard's inequality bounds all terms with $j\ge2$ after normalization by
+\[
+ \frac{4^3}{6}\sum_{j=2}^m\binom mj R^{-j}\frac{(2\rho)^j}{j!}
+       =O(t^2\rho^2),
+\]
+since $\rho$ is bounded and $m/R=\sqrt3 t(1-t)/(100k)$.
+
+For $j=1$ the perpendicular triple of all medium steps leaves only short steps for the parallel component. All other perpendicular triples have total product of norms $O(t)$ since the short lengths sum to $O(t)$. The bound is therefore
+\[
+         (m/R)(\sqrt t+O(t))\rho\le t^{3/2}\rho/20.
+\]
+Absorbing the higher omissions into the energy loss leaves
+\[
+ W_d/R^m\le F_k(t)+O(t^4)+t^{3/2}\rho/20-\rho^2/4
+           \le F_k(t)+t^3/400+O(t^4).
+\]
+By \eqref{gain} the lower bound exceeds this by at least $t^3/100$ for sufficiently small $t$, uniformly in $m,k$. Scaling back proves Theorem~\ref{main}.
+
+The companion Lean file checks the bend sums, balanced gain and scalar estimates. The geometry, spectral argument and uniform remainder bounds are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Old} P. Gaur, A counterexample to Gori's conjecture on the convex hull of connected segments, Paper 061 (2026).
+\bibitem{Three} P. Gaur, Three integer lengths beyond the convex arc bound in every dimension at least four, Paper 114 (2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull of connected systems of segments, \emph{J. Convex Anal.} \textbf{14} (2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\end{thebibliography}
+\end{document}

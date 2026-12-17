@@ -1,0 +1,121 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Open and closed hull comparisons]{Open and closed hull volume comparisons in dimensions eight through eleven}
+\begin{abstract}
+We give four integer polygonal paths. Three exceed the open convex curve maximum at equal length in dimensions eight, nine and ten. The fourth is a simple closed polygon in ten dimensions exceeding the closed convex curve maximum, and lifts to an open example in eleven dimensions. Together with the six- and seven-dimensional constructions this excludes the convex candidates in six consecutive dimensions for both the rectifiable path and connected-set problems. The proofs use supporting facets and integer determinant sums.
+\end{abstract}
+\maketitle
+
+\section{Quantitative bounds}
+Use normalized volume $W_d=d!\vol_d$ of the convex hull. Let $P_d$ denote its supremum over paths of traversal length at most one, and $M_d$ the corresponding supremum over compact connected sets of one-dimensional Hausdorff measure at most one. These are the problems discussed in \cite[Section 7]{G}. Let $J_{2p}$ denote the supremum for simple closed curves of length one. Use the open and closed convex curve benchmarks of Nudel'man and Schoenberg \cite{N,S}:
+\[
+ B_d=\frac{\pi^{(1-d)/2}}{d^{d/2}\Gamma((d+1)/2)},\qquad
+ C_{2p}=\frac{1}{p!\,(2p\pi)^p}.
+\]
+Thus $B_d$ bounds the nonnegative convex arcs, and $C_{2p}$ is the closed convex maximum. See \cite{Path,Loop} for checks of normalization via the signed determinant sum.
+\begin{theorem}
+We have $M_d\ge P_d$ and
+\[
+\begin{array}{c|rrrr}
+ d&8&9&10&11\\\hline
+ P_d/B_d>&1.009&1.010&1.018&1.0003
+\end{array}
+\]
+and $J_{10}>1.0003 C_{10}$.
+\end{theorem}
+The ratios in dimensions six and seven were bounded below by $1.001$ and $1.011$ in \cite{Path}. The closed example in dimension eight from \cite{Loop} also lifts to an open example in dimension nine. The direct path used here gives a stronger lower bound there. None of these bounds identifies an unrestricted maximizer.
+
+\section{Integer inputs and hull calculation}
+For an open path in dimension $d=8,9,10$ read the integer rows of the file named \texttt{steps8.txt}, \texttt{steps9.txt} or \texttt{steps10.txt}. For the closed path read \texttt{loop-steps10.txt}. In each case start at zero and take prefix sums to obtain vertices $p_0,\ldots,p_N$. The open examples were obtained by numerical optimization of equal-step directions and truncation at scale $10^6$. For the closed example we centered the trial displacements to sum to zero, optimized volume divided by length to the tenth power, then rounded the vertices and took differences. Floating point hull routines suggested tuples to check. All numerical searches can be omitted when verifying the examples.
+
+Replace \texttt{steps} by \texttt{faces} in the filename for the corresponding certificate. Each row $I$ consists of $d$ strictly increasing positive vertex indices. These tuples are distinct. Use the rows $p_i$, $i\in I$, to form $A$. Compute $h=|\det A|$, and solve $Aw=h{\bf 1}$. The tests are
+\[
+                 h>0,\qquad p_j\cdot w<h\quad (j\notin I).
+\]
+The equations on $I$ are also checked. Thus we count genuine simplex facets and no other point is on their supporting planes. Coning these facets from zero gives disjoint interiors by radial projection from zero. Their normalized volumes are $h$, so $T=\sum_I h$ is a lower bound regardless of whether all facets have been found.
+
+For the open examples each squared step length lies between one and $10^{12}$. Thus $L_+=10^6 N$ bounds the length. For the closed example take instead the sum of the integer ceilings of the individual lengths. The following table includes the floor of $10^6$ times the squared ratio of $T/L_+^d$ to $B_d$ for open paths. In the closed row we use the unsquared ratio to $C_{10}$. All denominators in these computations use $3.14159$ in place of $\pi$, so the ratios are lower bounds.
+\[
+\begin{array}{c|r|r|r|r}
+  &N&L_+&\text{tuples}&\text{scaled floor}\\\hline
+ 8&48&48000000&44740&1018879\\
+ 9&45&45000000&75737&1021133\\
+ 10&44&44000000&197890&1036896\\
+ 10\text{ closed}&44&1000000025&238442&1000371
+\end{array}
+\]
+
+For independent checking we give the exact sums $T$ as three base $10^{28}$ blocks each, with leading zeros except in the first block. Rows are in table order.
+\noindent\textit{Eight}\quad\begin{minipage}[t]{18em}\ttfamily\raggedright
+0\\
+1086335769217943364847868117\\
+0221285364724939273248205524
+\end{minipage}\par\smallskip
+\noindent\textit{Nine}\quad\begin{minipage}[t]{18em}\ttfamily\raggedright
+166170\\
+2566502110862686124882479661\\
+3622921118645437326249215432
+\end{minipage}\par\smallskip
+\noindent\textit{Ten}\quad\begin{minipage}[t]{18em}\ttfamily\raggedright
+306453937911\\
+2692140386298589007948045886\\
+7676359402746181025897216571
+\end{minipage}\par\smallskip
+\noindent\textit{Ten, closed}\quad\begin{minipage}[t]{18em}\ttfamily\raggedright
+2724161307083806805627473\\
+2650930380769643347685484764\\
+2128445236360839199923525801
+\end{minipage}\par\smallskip
+
+\section{Interpretation of the tests}
+For the three open rows respectively, $(a,b)$ is $(16,105)$, $(1,24)$ or $(32,945)$ in the expression
+\[
+                B_d=\frac{a}{b\pi^{\lfloor d/2\rfloor}d^{d/2}}.
+\]
+Squaring removes the half powers, so every displayed floor follows by integer arithmetic. Scaling each path by $1/L_+$ proves the first three bounds on $P_d$. The image of a rectifiable path is a compact connected set of measure at most the traversal length, proving $M_d\ge P_d$.
+
+For the last row we check the displacements sum to zero and verify simplicity. Any pair of edges has directions with positive two by two Gram determinant, so consecutive edges meet only at their common vertex. For each nonconsecutive pair the two directions together with the displacement between the starting points have positive three by three Gram determinant. Hence their supporting lines do not intersect. With $C_{10}=1/(120(10\pi)^5)$, the last floor yields the claimed bound on $J_{10}$ after rescaling by the actual length.
+
+To pass to dimension eleven, let $\gamma$ be this simple closed path rescaled to length one and parametrized by arclength. Use
+\[
+              \Gamma(t)=(\sqrt{10/11}\,\gamma(t),t/\sqrt{11})
+              \qquad (0\le t\le1).
+\]
+It has unit speed. Its hull has a vertical fiber of length at least $1/\sqrt{11}$ over the projected start. Let $K$ be the projected hull and $x$ that projected start. For $0\le s\le1$ the fibers above $sx+(1-s)K$ have lengths at least $s/\sqrt{11}$ by convexity. Integration of the superlevel volumes gives
+\[
+ W_{11}(\Gamma)\ge\frac{(10/11)^5}{\sqrt{11}}W_{10}(\gamma).
+\]
+The same multiplier carries $C_{10}$ to $B_{11}$. This proves the theorem.
+
+\section{Prescribed lengths}
+For $d=8,9,10$ the open examples imply failure of the convex comparison for every positive list with largest length at most $1/60000$ of the total. To see this normalize the total to one. Use $N$ groups in order, stopping each as soon as its total reaches $1/N-1/60000$. Each takes at most $1/N$, so this succeeds. Assign leftovers to the last group. Each group can realize the corresponding displacement divided by $L_+$ and multiplied by $1-N/60000$, by using parallel steps with lengths reduced proportionally. For each row the factor in the theorem times $(1-N/60000)^d$ still exceeds one. Recover exact lengths as in \cite{Path}: varying the signed length of one step translates the suffix. The upper and lower endpoints of each parallel fiber of the hull are respectively a supremum and infimum of affine functions by convex combination, so volume is convex and one of the two full-length signs suffices. An injective arc supported on the segments has length at most the total, completing the comparison.
+
+\section{Reproduction}
+Run \texttt{python3 verify.py} for the open cases and \texttt{python3 check\_loop.py} for the closed case. These compute the determinants and normals by fraction-free elimination and back substitution. The independent \texttt{python3 exterior.py} takes exterior products of differences from one listed vertex and uses the signed complementary coordinates as a normal. Its absolute pairing with that first vertex gives the determinant. It checks the support inequalities independently without division. The files need only Python 3.10 or later with assertions enabled.
+
+The accompanying \texttt{Item20Higher.lean} checks step budgets, closure, the numerical comparisons assuming the four reported sums, and supporting scalar arithmetic. The geometry is a written proof and the facet calculations use Python.
+
+\begin{thebibliography}{9}
+\bibitem{Path} P. Gaur, Rectifiable paths beyond the convex curve bound in dimensions six and seven, Paper 122 (2026).
+\bibitem{Loop} P. Gaur, A simple closed polygon beyond the convex curve maximum in eight dimensions, Paper 123 (2026).
+\bibitem{S}\raggedright  I. J. Schoenberg, An isoperimetric inequality for closed curves convex in even-dimensional Euclidean spaces, \emph{Acta Math.} \textbf{91} (1954), 143--164. \href{https://doi.org/10.1007/BF02393429}{doi:10.1007/BF02393429}.
+\bibitem{N} A. A. Nudel'man, Isoperimetric problems for the convex hulls of polygonal lines and curves in multidimensional spaces, \emph{Math. USSR-Sb.} \textbf{25} (1975), 276--294.
+\bibitem{G} M. Gori, On a maximization problem for the convex hull of connected systems of segments, \emph{J. Convex Anal.} \textbf{14} (2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\end{thebibliography}
+\end{document}

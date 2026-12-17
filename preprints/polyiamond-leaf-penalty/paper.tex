@@ -1,0 +1,170 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{24pt}
+\begin{document}
+\title[Leaf penalty for polyiamonds]{A sharp leaf penalty in the convex hull bound for polyiamonds}
+\newcommand{\area}{\operatorname{area}}
+\begin{abstract}
+Let $T$ be a spanning tree of the cell graph of a polyiamond $S$, and let $\nu$ be its number of leaves. We prove the bound $\Psi(S,T)-\area(\conv S)\ge\nu-6$ proposed by the monograph. A smallest counterexample would satisfy the same restrictions on its leaf types as an equality pair, even though it could have positive slack. Combining these restrictions with the one-colour bound of the monograph rules out such a counterexample. Examples on ten and thirteen cells attain equality with six and seven leaves, respectively.
+\end{abstract}
+\maketitle
+
+\section{The inequality}
+
+A polyiamond is a finite union of unit equilateral triangles of the triangular tiling connected by shared sides. We measure area in units of one triangle. Fix a nonempty polyiamond $S$ and a spanning tree $T$ of its cell graph. Each tree edge is assigned one of three classes according to the direction of the common side. Write $a_i$ for the number in class $i$. Denote the two cell colours by $U,D$, their counts by $n_U,n_D$, and put $n=n_U+n_D$, $\iota=n_U-n_D$. The tree potential of \cite[II.8]{source} is
+\[
+ \Psi(S,T)=n+a_1a_2+a_1a_3+a_2a_3-\frac{(n-1)^2-1+\iota^2}{4}.
+\]
+Its slack $R(S,T)=\Psi(S,T)-\area(\conv S)$ is nonnegative. Write $\nu$ for the number of vertices of degree one in $T$.
+
+\begin{theorem}\label{main}
+For every such pair,
+\[
+ \area(\conv S)\le \Psi(S,T)-\max(0,\nu-6).
+\]
+\end{theorem}
+
+The monograph asks for this strengthening on p.~109 of \cite{source}. Corollary L6 bounds the number of leaves of an equality pair by six. Theorem~\ref{main} controls how much slack must accumulate when that threshold is exceeded. The statement permits additional cell adjacencies outside the chosen tree.
+
+\section{Two estimates from the tree potential}
+
+A leaf of type $(c,i)$ has colour $c$ and incident edge of class $i$. Write $m_{c,i}$ for its type multiplicity, and $\bar c$ for the colour different from $c$. We recall two estimates that hold for arbitrary pairs.
+
+\subsection{Counting leaves of one colour}
+Define
+\[
+ f(m)=\frac{(m-1)_+(m-2)_+}{2},\qquad z_+=\max(0,z).
+\]
+Proposition L5 of \cite[pp.~84--85]{source} gives, separately for each colour,
+\begin{equation}\label{count}
+ R(S,T)\ge\sum_{i=1}^3 f(m_{c,i}).
+\end{equation}
+The additional terms
+$(m_{c,i}-2)_+(n_{\bar c}-a_i)$ are nonnegative since a cell is incident to at most one edge of a given class. We use only~\eqref{count}. The two colour estimates both bound the same slack and we will not add them.
+
+The elementary inequalities we need are
+\begin{equation}\label{cost}
+ f(m)\ge m-2,\qquad f(m)\ge 2m-6\quad(m\ge4).
+\end{equation}
+The first holds for all nonnegative integers. For the second, the difference is $(m^2-7m+14)/2$, positive for $m\ge4$.
+
+\subsection{Deleting one leaf}
+Let $w_i$ count the strips of class $i$ occupied by the cells, and $A_c$ be the side length of the smallest enclosing lattice triangle of orientation $c$. Put
+\[
+ b_i=a_i+1-w_i,\qquad d_c=n_{\bar c}+1-A_c.
+\]
+By Lemma II of \cite{source} these are nonnegative integers and
+\begin{equation}\label{sum}
+ d_U+d_D=b_1+b_2+b_3.
+\end{equation}
+A leaf $p$ of type $(c,i)$ is attached along a side parallel to the lines of class $i$. Denote the drop in $w_i$ upon deleting $p$ by $\delta_p\in\{0,1\}$. This drop measures whether the apex opposite the attached side extends the figure strictly in its outward normal direction. Corollary III of \cite{source} gives
+\begin{equation}\label{drop}
+ R(S,T)-R(S-p,T-p)=s_p+d_c-b_i+1-\delta_p,
+\end{equation}
+where $s_p\ge0$ is the slack in the sharp corner estimate. We do not require apex sharpness for the pair under consideration.
+
+If $m_{c,i}\ge2$, some leaf of this type has $\delta_p=0$. Choose one whose apex does not extend farther in the outward normal direction than the apex of another leaf of that type. The latter remains after deletion, and the two endpoints of the attached side also remain.
+
+\section{A smallest counterexample}
+
+\begin{lemma}\label{local}
+In a counterexample of smallest cell count, the following inequalities hold for every colour and class:
+\[
+ \begin{aligned}
+ m_{c,i}>0&\quad\Longrightarrow\quad b_i\ge d_c,\\
+ m_{c,i}\ge2&\quad\Longrightarrow\quad b_i\ge d_c+1.
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+Nonnegativity of $R$ implies $\nu\ge7$. Removing a leaf gives a spanning tree of the remaining connected figure and reduces $\nu$ by at most one. Minimality therefore gives
+\[
+ R(S-p,T-p)\ge\nu(T-p)-6\ge\nu-7.
+\]
+On the other hand $R(S,T)\le\nu-7$ by integrality. Indeed the area in triangle units is integral by the lattice determinant formula, and the potential is integral since $n$ and $\iota$ have the same parity. Consequently the left side of~\eqref{drop} is nonpositive for every leaf. Using $s_p\ge0$ gives $b_i\ge d_c+1-\delta_p$. If the type repeats, use a leaf with $\delta_p=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Assume a smallest counterexample exists. If all leaves have colour $c$, equations~\eqref{count} and~\eqref{cost} give
+\[
+ R\ge\sum_i(m_{c,i}-2)=\nu-6,
+\]
+a contradiction. Thus both colours occur.
+
+Since $\nu\ge7$, some type $(c,k)$ repeats. Every opposite-colour leaf has class $k$. In fact a leaf of type $(\bar c,j)$ with $j\ne k$ would give by Lemma~\ref{local}
+\[
+ b_k+b_j\ge d_c+1+d_{\bar c}=1+\sum_i b_i,
+\]
+contradicting nonnegativity of the third defect.
+
+If there is only one opposite-colour leaf, each of the other two classes has at most one leaf of colour $c$. Otherwise a repeated type there would force that opposite-colour leaf to have its class as well. Hence $m_{c,k}\ge\nu-3$, and
+\[
+ R\ge f(m_{c,k})\ge \nu-5.
+\]
+If there are at least two opposite-colour leaves, their type $(\bar c,k)$ repeats. Applying the same restriction with the colours reversed shows that all leaves have class $k$. Put $m=\max(m_{U,k},m_{D,k})$. Then $2m\ge\nu$ and $m\ge4$. Applying~\eqref{count} to the larger colour class gives
+\[
+ R\ge f(m)\ge2m-6\ge\nu-6 .
+\]
+All possibilities contradict the choice of the pair.
+\end{proof}
+
+\section{Sharpness}
+
+In axial coordinates let $U(x,y)$ be the triangle with corners $(x,y),(x+1,y),(x,y+1)$, and $D(x,y)$ the other triangle of the same unit parallelogram. Start with up cells at
+\[
+ (-1,1),(-1,2),(0,0),(0,1),(0,2),(1,0),(1,1)
+\]
+and down cells at $(-1,1),(0,0),(0,1)$. Each down cell is adjacent to the central up cell $(0,1)$ and to two leaves. The six leaves, edge counts $(3,3,3)$ and imbalance four give $\Psi=13$. The hull vertices in order are
+\[
+ (-1,1),(0,0),(2,0),(2,1),(0,3),(-1,3).
+\]
+Their determinant sum is thirteen, so $R=0$.
+
+Add $D(1,-1),U(1,-1),U(2,-1)$. The new down cell is joined to the former leaf $U(1,0)$ and to the two new up cells. There are no other new edges. Thus $\nu=7$, the three counts are four each and $\iota=5$. Now $\Psi=19$ and the hull vertices are
+\[
+ (-1,1),(1,-1),(3,-1),(2,1),(0,3),(-1,3).
+\]
+The determinant sum is eighteen, giving $R=1=\nu-6$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.5cm,.866cm)}]
+\foreach \t in {0,1}{
+ \begin{scope}[shift={({6*\t},0)}]
+ \foreach \x/\y in {-1/1,-1/2,0/0,0/1,0/2,1/0,1/1}
+   \draw[fill=blue!12] (\x,\y)--++(1,0)--++(-1,1)--cycle;
+ \foreach \x/\y in {-1/1,0/0,0/1}
+   \draw[fill=blue!35] (\x,{\y+1})--++(1,0)--++(0,-1)--cycle;
+ \ifnum\t=1
+ \foreach \x/\y in {1/-1,2/-1}
+   \draw[fill=orange!25] (\x,\y)--++(1,0)--++(-1,1)--cycle;
+ \draw[fill=orange!55] (1,0)--(2,0)--(2,-1)--cycle;
+ \draw[dashed,thick] (-1,1)--(1,-1)--(3,-1)--(2,1)--(0,3)--(-1,3)--cycle;
+ \else
+ \draw[dashed,thick] (-1,1)--(0,0)--(2,0)--(2,1)--(0,3)--(-1,3)--cycle;
+ \fi
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{Equality at six and seven leaves. The three added cells increase the slack by one.}
+\end{figure}
+
+\section{Formal scope}
+The Lean module \texttt{Item05Leaves} checks the local inequality under the deletion identity and the smaller-pair bound. It also proves the multiplicity argument with a repeated type placed first by symmetry. The geometric inequalities from the monograph, the interpretation of the counts and the reduction to these arithmetic statements are used in the written proof.
+
+\begin{thebibliography}{9}
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\end{thebibliography}
+\end{document}

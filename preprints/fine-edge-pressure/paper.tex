@@ -1,0 +1,285 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{55pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Pressure on short prescribed edges]{Uniform edge pressure for fine lists of prescribed spatial lengths}
+\begin{abstract}
+For a spatial tree maximizing convex hull volume at
+prescribed edge lengths of sum one, we bound the pressure
+on each edge of length $l$ below by $3W/(1+2l)$, where
+$W$ is six times the volume. As the longest length tends
+to zero, the pressures converge uniformly to three times
+the continuum optimum in the same normalization. The
+smallest lengths need no relative lower bound. Eventually
+every optimizing endpoint tree has at most thirteen leaves.
+Near a limiting helix it has only two and its directions
+converge uniformly. For the separate problem restricted
+to paths we obtain a common positive chordwise speed for
+all sufficiently fine optimal lists.
+\end{abstract}
+\maketitle
+\section{The two models}
+Consider positive lengths $l_1,\ldots,l_n$ of sum one,
+$n\ge3$, and put $h=\max l_i$. Use one of these classes
+throughout each optimization:
+\begin{enumerate}
+\item arbitrary abstract trees with the prescribed
+straight edges in space, allowing intersections,
+\item polygonal paths in space, allowing any permutation
+of the prescribed steps.
+\end{enumerate}
+Let $W$ be the largest sixfold hull volume in the chosen
+class. The maximum exists by compactness after anchoring
+and is positive by using three independent steps.
+The first value equals that for connected systems of
+segments by sliding contacts to ends \cite{Short}.
+The second class does not impose convexity. Thus the
+distinction matters for Gori's problem \cite{K}.
+
+Use $M$ for the corresponding continuum maximum of
+sixfold hull volume, over compact connected sets of
+Hausdorff length at most one in the first model, and
+over paths of traversal length at most one in the second.
+In both cases $M\ge1/(3\sqrt3\pi)$ by the helix.
+
+Orient every edge and write its vector as $l_i u_i$
+with $|u_i|=1$. Triangulate the boundary of an optimal
+hull with extreme vertices and choose a tree label at
+each such vertex. The outward sum of determinants of
+triangle vertices has value $W$. Its gradient $g_i$
+in the edge vector variable is called the edge force.
+
+\begin{theorem}\label{edge}
+For every choice above $g_i=p_i u_i$ and
+\[
+   \frac{3W}{1+2l_i}\le p_i\le
+            3M+4Mt+\frac{M-W}{t}\qquad(0<t\le1).
+\]
+As $h\to0$, $W\to M$ and $\max_i|p_i-3M|\to0$.
+\end{theorem}
+
+\section{Contraction and reinsertion}
+For a single edge change by $v$, one component translates
+by $v$ and the other stays fixed, up to an overall
+translation. The resulting volume in our normalization
+is at least $W+g_i\cdot v$. Indeed volume is convex
+on this line by the fibre argument, and the triangulation
+gives a local lower support by coning to a fixed interior
+point as in \cite{Leaves}. The signed volume of the
+deformed cones is affine for this change. Thus optimality
+on the edge sphere forces $g_i=p_i u_i$, $p_i\ge0$.
+
+Contract edge $i$ of length $l$ and denote the resulting
+sixfold volume by $V$. We have $V\ge W-lp_i$. If
+$V>0$, triangulate the contracted hull. Among the
+remaining edges some radial derivative $g$ of the new
+determinant sum is at least $3V/(1-l)$ by homogeneity,
+since the weighted sum with weights the lengths is $3V$.
+Lengthen this edge by $l$, splitting the result back into
+the original edge and the recovered segment. This is
+admissible in both classes, and the same single-edge
+support gives $W\ge V+lg$. Hence
+\[
+        (1+2l)V\le(1-l)W,\qquad (1+2l)p_i\ge3W .
+\]
+The first inequality is automatic for $V=0$, and the
+second still follows. In particular contraction strictly
+decreases volume. For the upper bound extend the original
+edge by $t$. Then $W+tp_i\le M(1+t)^3$ by scaling,
+which gives the claim.
+
+To see $W\to M$, approximate an optimal path by walking
+in steps of the given arclengths, aiming each segment
+along the corresponding chord and choosing an arbitrary
+direction for a zero chord. The sum of the differences
+between prescribed lengths and chord lengths tends to
+zero by rectifiability. This holds on any sequence of
+partitions of vanishing mesh, by inserting the finitely
+many points of a fixed near-optimal partition at cost
+at most twice the mesh per point. Consequently all
+position errors tend to zero. For connected sets use
+the optimal tree of at most five rectifiable arcs from
+\cite{Leaves}. Allocate consecutive blocks of the list
+to the arcs, rounding cumulative lengths within $h$.
+For small mesh every positive arc gets a nonempty block.
+Partition each arc in the proportions of its block,
+using the original prescribed lengths for the actual
+steps. The additional sum of absolute errors per arc
+is at most $2h$. Construct outwards from a root, so
+errors accumulate over only finitely many arcs.
+Hausdorff convergence gives the volume convergence.
+Letting first the mesh and then $t$ tend to zero proves
+Theorem~\ref{edge}.
+
+\section{Leaves and turns}
+Let $N$ be the number of leaves and $J$ the sum of
+$|u_{\rm in}-u_{\rm out}|$ over vertices of degree two,
+orienting the incident edges successively there.
+\begin{theorem}
+In both models
+\[
+                   N+J\le\frac{\sqrt6(1+2h)}{3W}.
+\]
+In particular $N\le13$ for all sufficiently fine lists.
+Every optimal endpoint tree in the first model is
+embedded.
+\end{theorem}
+\begin{proof}
+The gradient with respect to an individual vertex
+position is the sum of twice incident triangle areas
+times outward normals, as in \cite{Leaves}. The sum
+of the norms is at most $6S$ for surface area $S$.
+In edge coordinates the same gradient at a leaf has
+norm $p_i$, and at degree two it has norm
+$|p_i u_i-p_j u_j|$ for consecutive orientations.
+This is at least $\min(p_i,p_j)|u_i-u_j|$ by squaring.
+Theorem~\ref{edge} and the surface bound $S\le1/\sqrt6$
+of \cite{Leaves} prove the estimate. For clarity, that
+bound follows by growing the tree edge by edge in each
+planar projection and averaging, giving
+$S\le\sum_{i<j}l_i l_j|u_i\times u_j|$. Cauchy--Schwarz
+on independent length-weighted directions gives at most
+$\tfrac12\sqrt{1-\operatorname{tr}(C^2)}$ for
+$C=\sum l_i u_i u_i^t$ of trace one.
+Eventually $3W/(1+2h)>9/50$ by the helical lower bound
+and Theorem~\ref{edge}, so $N<14$.
+
+In the tree class the reattachments of \cite{Cuts}
+now apply without an assumption of strict violation.
+For an edge $[a,b]$ oriented along $u_i$, reattach the
+translated component of $b$ at a vertex $x$ on the
+$a$ side, keeping the edge vector. The translation
+$x-a$ has nonpositive scalar product with $u_i$ by
+the supporting inequality and $p_i>0$. Similarly
+$(y-b)\cdot u_i\ge0$ for every vertex on the $b$
+side. Thus the two components lie in disjoint closed
+half-spaces separated by the open slab of the edge.
+Its interior misses every other edge. Distinct vertex
+labels are separated by any edge between them on the
+abstract tree. This proves embeddedness.
+\end{proof}
+
+\section{Paths and limiting directions}
+\begin{theorem}
+For some $h_0,\rho>0$, every maximizing path in the
+second model with $h<h_0$ satisfies
+\[
+                      u_i\cdot D\ge\rho
+\]
+for every forward edge, where $D$ is the endpoint
+displacement. In particular it is an injective graph.
+\end{theorem}
+\begin{proof}
+Anchor at zero and take any sequence with mesh tending
+to zero and any marked edges. Uniform subsequential
+limits of unit speed paths maximize by
+Theorem~\ref{edge} and still have unit speed by scaling.
+Take limits of the marked starting parameters and
+directions, say $s,u$. Translating the part after the
+marked edge by $v$ gives a lower bound $W+p_i u_i\cdot v$,
+using just the hull of the two components. The connector
+between them adds no hull volume. In the limit this is
+the cut translation inequality $G(v)\ge M+3M u\cdot v$
+of \cite{Four}, even if $s$ is an endpoint. The uniform
+positive bound there proves the result by contradiction,
+taking half that bound as $\rho$.
+\end{proof}
+
+\begin{theorem}\label{helix}
+Suppose optimal endpoint trees in the first model with
+$h\to0$ converge in Hausdorff distance to a unit length
+one-turn helix of pitch angle $\arcsin(1/\sqrt3)$.
+Eventually they are paths. After orienting consistently,
+their unit speed parametrizations converge uniformly
+to the helix and their forward edge directions converge
+uniformly to its tangent at the corresponding starting
+parameters. The direction conclusion holds also in the
+second model under the same convergence hypothesis.
+\end{theorem}
+\begin{proof}
+Write $H$ for the limiting helix with parametrization
+$r$ and tangent $\tau$. The hypothesis forces
+$M=W(H)$, where here $W(H)$ denotes sixfold volume.
+As in \cite{Haus}, put mass twice the area of each
+triangle at each of its vertices paired with the
+outward normal. The limiting measure is unique, with
+spatial atoms only at the two ends of $H$. At each
+end a submeasure of the corresponding restriction with
+vector integral of norm $3M$ must be the entire
+restriction, by the endpoint estimate in \cite{V,Haus}.
+These statements use the same normalization after
+scaling the reference length to one.
+
+Each leaf carries a measure with vector of norm $p_i$.
+If three leaves persist, take simultaneous subsequential
+limits of their positions and measures. Each limit
+measure is dominated by the total limit, is concentrated
+at one spatial point and has vector of norm $3M$ by
+Theorem~\ref{edge}. Two would exhaust the same endpoint
+restriction, whereas their sum is dominated by it.
+This is impossible. Hence there are just two leaves.
+
+For either path model any subsequential uniform limit
+of the arclength parametrizations covers $H$ with speed
+at most one. The arclength coordinate along $H$ must
+then have total variation at most one (use lengths of
+subarcs between successive visited points), and its
+range is $[0,1]$. It is therefore the identity or its
+reversal. Orient to obtain convergence to $r$.
+
+Mark an arbitrary forward edge and take a limit $s$ of
+its starting times and $u$ of its directions. The total
+vector on the suffix after the edge is $p_i u_i$.
+For interior $s$ this converges to $3M\tau(s)$ by the
+tail formula of \cite{Haus}, since there is no spatial
+atom at $r(s)$ and the parameters converge uniformly
+under the inverse of the limiting embedding, in the
+sense that a convergent sequence of vertex positions
+determines its limiting label time. At $s=1$ the suffix
+limit measure is dominated by the terminal restriction
+and has full vector norm, hence is that restriction.
+At $s=0$ use the prefix with opposite sign. Thus
+$u=\tau(s)$ in every case, proving uniform convergence.
+\end{proof}
+
+The hypothesis of Theorem~\ref{helix} is substantial.
+We have not identified the unrestricted continuum
+maximizers, and uniform convergence of directions alone
+does not determine the signs of all small consecutive
+triple determinants.
+
+\texttt{Item20FinePressure.lean} checks the contraction,
+extension, variation and leaf inequalities. The limiting
+and geometric arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Short} P. Gaur, Equality for six spatial segments
+and insertion of a seventh, Paper 060 (2026).
+\bibitem{Cuts} P. Gaur, Cut inequalities and a finite list
+of three-forms for six connected segments, Paper 058 (2026).
+\bibitem{Four} P. Gaur, Uniform chordwise speed for spatial
+hull volume maximizers by comparing four joins, Paper 092 (2026).
+\bibitem{Leaves} P. Gaur, At most four leaves for a spatial hull
+volume maximizer, manuscript (2026), Paper 071.
+\bibitem{Haus} P. Gaur, Hausdorff stability of the helix among
+connected sets of fixed length, manuscript (2026), Paper 070.
+\bibitem{V} P. Gaur, First variations of convex hull volume at the
+helix with cuts and branches, manuscript (2026), Paper 064.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

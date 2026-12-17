@@ -1,0 +1,673 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\title[Minimum hulls for even polygons]{The leading term for minimum convex hulls\\ of animals of even regular polygons}
+\begin{abstract}
+For each even $k\ge8$ we determine the leading term of the
+minimum convex hull area of $n$ regular $k$-gons connected
+along whole sides. The coefficient is the critical determinant
+of the regular $k$-gon of apothem one when the cells have
+apothem one half. The same coefficient holds for a path with
+no other contacts. We obtain an error of order at most
+$n^{d/(2d-1)}$, where $d=\varphi(k)/2$, by approximating
+both a stagger and a height in the real cyclotomic field.
+This exponent is sharp for a specified class of sheared rows.
+If incidental boundary contacts are allowed, we obtain a
+remainder of order $\sqrt n$ unless $k/2$ is a power of
+a prime other than three. In the exceptional cases no
+whole-side walk can realize the prescribed critical stagger.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+For a fixed even integer $k\ge8$ let $K$ be a regular
+$k$-gon of apothem $1/2$, with a side normal pointing east.
+We consider $n$ congruent copies with disjoint interiors and
+a connected graph of whole-side adjacencies, as in
+\cite{KK,K}. Their orientations agree because opposite sides
+are parallel. Write $H_k(n)$ for the minimum Euclidean area
+of their convex hull. Write $H_k^{\rm path}(n)$ for the
+minimum if the cells can be listed so consecutive cells share
+a side and nonconsecutive cells are disjoint, including their
+boundaries. To normalize either answer in cells divide by
+$A_k=(k/4)\tan(\pi/k)$.
+
+Let $\phi=2\pi/k$, choose $j$ nearest to $k/6$ and set
+\[
+ \theta=j\phi,\qquad D=\frac{1-\tfrac12\cos\theta}{\sin\theta},
+ \qquad d=\varphi(k)/2,\qquad \gamma=\frac d{2d-1},
+\]
+where $\varphi$ is Euler's totient function.
+\begin{theorem}\label{main}
+There are positive constants $c,C$ depending only on $k$
+such that for every $n\ge1$,
+\[
+ Dn+c\sqrt n-C\le H_k(n)\le H_k^{\rm path}(n)
+                         \le Dn+C n^\gamma .
+\]
+\end{theorem}
+For instance $k=8,10,14,16$ give exponents $2/3,2/3,3/5,4/7$.
+At $k=8$ the determinant is $\sqrt2-1/2$, and at $k=10$
+it is $(1-\cos(2\pi/5)/2)/\sin(2\pi/5)$.
+
+For the ordinary minimum we will also characterize
+exactly when the critical row translation is attainable
+by a whole-side walk (Theorem~\ref{exact}). This gives
+the sharp order $\sqrt n$ of the error whenever $k/2$
+has two distinct prime divisors.
+For multiples of six, $D=\sqrt3/2$ and the ordinary minimum
+has the stronger error $O_k(\sqrt n)$ by triangular packings
+\cite{W}. Such packings have many additional contacts.
+For octagons the path result was obtained in \cite{E} using
+Pell equations. Here we give a uniform determinant calculation
+and replace those equations by approximation in a field of
+degree $d$. The strict construction uses no partial contacts. It
+therefore also gives the leading term under a convention
+forbidding such contacts in the ordinary problem.
+The exact minimum and the classification of all minimizers
+asked for in \cite[II.11(6)]{K} are stronger questions.
+
+\section{The determinant}
+Let $B=2K$, with side normals at multiples of $\phi$. Two
+translates of $K$ have disjoint interiors
+exactly when their centre differences avoid the interior of $B$.
+A lattice with that property is admissible. We compute the
+least determinant of an admissible lattice directly.
+For $0\le x\le1$ put
+\[
+ f_a(x)=\frac{1-x\cos a}{\sin a},\qquad
+ f(x)=\min_{a\in\{\phi,2\phi,\ldots,\pi-\phi\}} f_a(x).
+\]
+This is the upper boundary of $B$ and $f(1)=\tan(\pi/k)$.
+The unit disk is contained in $B$.
+
+\begin{lemma}\label{chord}
+On $[0,1]$ we have
+\[
+              (1-x)f(x)+xf(1-x)\ge D,\qquad f(1/2)=D .
+\]
+\end{lemma}
+\begin{proof}
+Take any two angles $a,b$ in the minimum. Write
+$u=(a+b)/2$, $v=(a-b)/2$. The quadratic
+\[
+ Q(x)=(1-x)f_a(x)+xf_b(1-x)
+      =(1-x)\csc a+x\csc b-x(1-x)(\cot a+\cot b)
+\]
+has endpoint values at least one. If $u\ge\pi/2$, the
+quadratic is concave or affine, so these suffice.
+Here and below $\sqrt3/2\le D<0.92$, since
+$\pi/4\le\theta\le2\pi/5$ and
+\[
+ f_a(1/2)=\frac{1+3z^2}{4z},\qquad z=\tan(a/2)
+\]
+decreases up to $a=\pi/3$ and then increases.
+
+For $u<\pi/2$ completing the square gives
+\begin{align*}
+ Q(x)&=S(u,v)+
+ \frac{\cos u\,(\sin u(2x-1)+\sin v)^2}
+      {2\sin u\sin a\sin b},\\
+ S(u,v)&=\frac{\cos u}{2\sin u}+\frac{\sin u}{\cos v+\cos u}.
+\end{align*}
+Indeed $\sin a\sin b=(\cos v-\cos u)(\cos v+\cos u)$.
+For fixed $u$, $S$ increases with $|v|$, and
+$S(u,0)=f_u(1/2)$.
+We compare these values on the half-angle grid.
+
+If $6\mid k$ then $f_u(1/2)\ge D$ for every $u$.
+Otherwise let $a_0,b_0$ be the consecutive multiples of
+$\phi$ bracketing $\pi/3$, and $u_0=(a_0+b_0)/2$.
+At this midpoint $|v|\ge\phi/2$. Moreover
+$\theta=\pi-2u_0$ and $\cos(\phi/2)=-\cos(3u_0)$.
+Consequently
+\[
+ S(u_0,\phi/2)=\frac{\cos u_0}{2\sin u_0}
+       +\frac{1}{4\sin u_0\cos u_0}=D .
+\]
+For the two bracketing grid angles, the nearer one
+$\theta$ gives the smaller value of $f_a(1/2)$.
+Indeed $f_a(1/2)-\sqrt3/2=(1-\cos(a-\pi/3))/\sin a$.
+The more distant angle has twice the deviation, and the
+ratio of numerators is $4\cos^2(\phi/6)>3$, whereas
+the ratio of sines is at most two since both angles lie
+in $[\pi/6,\pi/2]$. All remaining $u$ are outside the
+open interval between the bracketing angles, because $u$
+is a multiple of $\phi/2$. Monotonicity gives the assertion.
+Taking the minimum over $a,b$ proves the inequality.
+At the centre use $a=b=\theta$ for equality.
+\end{proof}
+
+\begin{theorem}\label{crit}
+The critical determinant of $B$ is $D$.
+\end{theorem}
+\begin{proof}
+Take a shortest nonzero lattice vector in the norm with
+unit ball $B$, and divide the lattice by its norm, which
+is at least one. This preserves admissibility and cannot
+increase the determinant. By symmetry the vector now has
+coordinates $(1,t)$, $0\le t\le\tan(\pi/k)$. It is primitive,
+so extend it to a positive basis with second vector $(x,y)$,
+adding multiples of the first to arrange $0\le x<1$.
+Then $y>tx$. If $x=0$ we get $y\ge1$. Otherwise
+$y\ge f(x)$. Also $y-t>-\tan(\pi/k)\ge-f(1-x)$, since
+the upper boundary is even and concave on $[-1,1]$.
+Admissibility of the difference gives $y-t\ge f(1-x)$.
+Thus
+\[
+        y-tx=(1-x)y+x(y-t)\ge D .
+\]
+Conversely the lattice generated by $(1,0)$ and $(1/2,D)$
+is admissible. On the next row the nearest possible
+horizontal displacements are $\pm1/2$, and two rows away
+the vertical distance exceeds the circumradius $\sec(\pi/k)$.
+\end{proof}
+
+Let $P$ be the hull of the centres and $p$ its perimeter,
+counted twice along a segment. Oler's inequality
+\cite[Theorem 1]{O} gives
+$n\le |P|/D+p/2+1$, since the perimeter in the norm with
+ball $B$ is at most $p$. The hull of the cells is $P+K$.
+The mixed area formula and the inscribed disk give
+\begin{equation}\label{area}
+ |P+K|\ge |P|+p/2+A_k\ge D(n-1)+A_k+(1-D)p/2 .
+\end{equation}
+These inequalities also follow immediately for collinear
+centres. Since $nA_k\le|P+K|\le(2+p/2)^2$ by the two
+coordinate widths, this proves the lower bound.
+
+\section{Approximating the critical rows}
+Set $\xi=2\cos\phi$ and $\mathcal R=\mathbb Z[\xi]$.
+The field $\mathbb Q(\xi)$ has degree $d$ and is totally
+real, by the cyclotomic degree formula and the quadratic
+equation of $e^{i\phi}$ over it. In particular $d\ge2$ and
+$d\le k/4$ since $k$ is even. All implied constants below
+may depend on $k$.
+
+\begin{lemma}\label{approx}
+In any fixed integral basis of the additive group of
+$\mathcal R$, every real number $y$ in a fixed bounded
+interval can be approximated for any integer $M\ge2$
+by an element with coefficients $O(M)$ and error
+$O(M^{1-d})$.
+\end{lemma}
+\begin{proof}
+Consider all polynomials in $\xi$ of degree less than $d$
+with coefficients from $0$ to $M$. Their $(M+1)^d$ distinct
+values lie in an interval of length $O(M)$. Two consecutive
+values give a nonzero difference $\eta$ of size
+$O(M^{1-d})$, whose other conjugates are $O(M)$.
+Embed the ring by its $d$ real embeddings, the first being
+the specified one. The vectors of
+$\eta,\eta\xi,\ldots,\eta\xi^{d-1}$ form a real basis by
+the Vandermonde determinant. Express $(y,0,\ldots,0)$
+in this basis and round its coordinates to integers.
+The error in the first embedding is $O(M^{1-d})$ and
+the others are $O(M)$. Inverting the fixed embedding
+matrix of the original basis gives the asserted coefficient
+bound.
+\end{proof}
+
+We will use two integral bases,
+\begin{align*}
+ &1,\ 2\cos\phi,\ldots,2\cos((d-1)\phi),\\
+ &\frac{\sin\phi}{\sin\phi},\
+ \frac{\sin(2\phi)}{\sin\phi},\ldots,\frac{\sin(d\phi)}{\sin\phi}.
+\end{align*}
+The addition laws give monic polynomials in $\xi$ of
+successive degrees zero through $d-1$ in each row.
+In particular the first basis allows any prescribed residue
+modulo one to be approximated to $O(M^{1-d})$ by a sum
+$\sum_{j=1}^{d-1}2m_j\cos(j\phi)$ with
+$0\le m_j=O(M)$. Indeed first assign each $m_j$ a common
+baseline $\lceil C M\rceil$, then approximate the remaining
+residue represented in $[0,1)$ and discard the integer term.
+Take $C$ larger than the uniform coefficient bound in
+Lemma~\ref{approx} divided by $M$.
+
+\begin{lemma}\label{steps}
+For every sufficiently large $M$ there is a list of $O(M)$
+allowed steps, all with nonnegative horizontal component,
+of total displacement $(X,-h)$, where
+\begin{equation}\label{height}
+ 0<h-D=O(M^{1-d}),\quad h<0.94,\quad
+  \operatorname{dist}(X,\mathbb Z)\cos\theta+h\sin\theta>1.
+\end{equation}
+The steps may be ordered so that the partial sums of their
+vertical components lie in $[-1,1]$.
+\end{lemma}
+\begin{proof}
+Write $\delta=M^{1-d}$ and let $C_1\delta$ bound the
+horizontal residue error just obtained. With the second
+basis approximate $D+B_0\delta$ by
+$h=\sum_{j=1}^d n_j\sin(j\phi)$ with error at most
+$C_2\delta$, applying the lemma after division by $\sin\phi$.
+The constants can be fixed on a common interval for targets
+between zero and two. Choose
+$B_0>C_2+C_1\cot\theta+1$ and then $M$ large.
+Use $|n_j|$ steps at angle $-j\phi$ for positive coefficients
+and $j\phi$ for negative coefficients. Their vertical sum is
+$-h$. Correct their horizontal displacement modulo one to
+within $C_1\delta$ of $1/2$ by adding pairs at $j\phi,-j\phi$
+with the nonnegative multiplicities above.
+
+Since
+$\tfrac12\cos\theta+D\sin\theta=1$, this gives
+\eqref{height}. Finally choose a step of opposite vertical
+sign to the current sum whenever possible. Each increment
+has magnitude at most one. Once only one sign remains, the
+sums are monotone up to the prescribed endpoint.
+\end{proof}
+
+\subsection*{A decagon example}
+At $k=10$ take eight steps at $-\phi$ and four at $2\phi$.
+Add eleven pairs of steps at $\phi,-\phi$. The resulting
+parameters are
+\[
+ h=8\sin\phi-4\sin(2\phi),\qquad
+ X=30\cos\phi+4\cos(2\phi).
+\]
+We have $0.8980<h<0.8981$ and $25.5065<X<25.5066$,
+so $(26-X)\cos(2\phi)+h\sin(2\phi)>1.006$.
+These inequalities follow by squaring with
+$\cos\phi=(1+\sqrt5)/4$, $\cos(2\phi)=(\sqrt5-1)/4$
+and the positive sines. Thus the rows are strictly separated.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.12]
+\foreach \shift/\dx/\dy/\lab in {0/0.5/0.8890024/Critical,5/0.4934222/0.898056/Separated}{
+\begin{scope}[xshift=\shift cm]
+\foreach \q in {0,1,2}{
+\foreach \i in {0,1,2,3}{
+\pgfmathsetmacro{\xx}{\i+mod(\q,2)*\dx-floor(\q/2)*(1-2*\dx)}
+\pgfmathsetmacro{\yy}{\q*\dy}
+\begin{scope}[shift={(\xx,\yy)}]
+\draw[fill=blue!6,thin] (18:0.5257311)
+ \foreach \j in {1,...,9}{--({18+36*\j}:0.5257311)} --cycle;
+\fill (0,0) circle(0.025);
+\end{scope}
+}}
+\draw[thick,blue!65!black] (1,0)--({1+\dx},\dy)--(2,0);
+\node at (1.7,-.88) {\small \lab};
+\end{scope}}
+\end{tikzpicture}
+\caption{Decagon rows before and after the change in stagger
+and height. The two inclined centre differences give partial
+contacts on the left and strict separation on the right.}
+\end{figure}
+
+\section{A path with separated rows}
+Any horizontal displacement $L$ differing from $X$ by an
+integer gives a family of rows
+\[
+                 (i-qL,qh),\qquad i,q\in\mathbb Z .
+\]
+Different rows have no contacts. Indeed for adjacent rows
+the scalar product of the absolute coordinate differences
+with $(\cos\theta,\sin\theta)$ exceeds one by
+\eqref{height}. The corresponding reflected side normals
+are available as well. More distant rows are separated
+vertically by at least $2h>\sec(\pi/k)$.
+
+We need a short path of steps joining the ends of two such
+rows without making further contacts. We describe the right
+end, so both rows extend to the left. Write $E=(1,0)$ and
+\[
+       V=(\cos\alpha,\sin\alpha),\qquad
+       \alpha=\lfloor k/4\rfloor\phi .
+\]
+Then $2\pi/5\le\alpha\le\pi/2$, so $0\le V_x<0.31$ and
+$V_y>0.95$. Denote the ordered list of Lemma~\ref{steps}
+by $W_1,\ldots,W_m$. Use the word
+\begin{equation}\label{word}
+ V^6\, E^{M+4}\, W_1 E^4\, W_2 E^4\cdots W_m E^4\, (-V)^6 .
+\end{equation}
+Starting from $(0,h)$ this ends at $(L,0)$ with
+$L=X+M+4+4m$, so $M\le L=O(M)$. Its intermediate
+points have $0\le x\le L+2$ and $0.95<y<9$.
+The middle portion stays above height five by the bound
+on the partial sums.
+
+\begin{lemma}\label{safe}
+The two rows ending at $(0,h)$ and $(L,0)$ together with
+\eqref{word} have no contacts except consecutive ones along
+the path.
+\end{lemma}
+\begin{proof}
+The circumradius of $B$ is at most $\sec(\pi/8)<1.09$.
+Within the middle word any subword with at least two east
+steps has horizontal displacement at least two. A subword
+of length at least two with fewer east steps can only
+consist of one $W_j$ and one east step, giving length at
+least $\sqrt2$. On either end run, two steps or more give
+vertical displacement at least $2V_y$. Across the first
+junction the east steps and $V$ have nonnegative scalar
+product. Across the last, a subword of $l$ east steps and
+$p$ descending steps has squared displacement
+\[
+           (l-p)^2+2lp(1-V_x)>1.38\quad(l,p\ge1).
+\]
+If a subword crosses an end junction and includes a $W_j$,
+it contains a full four-step spacer and its horizontal
+displacement is at least $4-6V_x>2$.
+
+The middle portion clears both rows by height. On the
+initial rise the first point is at distance at least
+$\sqrt2$ from every earlier point of the upper row except
+the starting endpoint, and its height clears the lower
+row. The final run, read backwards from the lower endpoint,
+also rises along $V$. Its other row is far away horizontally.
+These checks and separation of distinct rows prove the lemma.
+\end{proof}
+
+For integers $R\ge2$ and $w>40L$ retain $0\le q<R$,
+$0\le i\le w$. Join rows $q,q+1$ on the right for even
+$q$ by translating \eqref{word}, and on the left for odd
+$q$ by a half-turn of that connector. In the local right
+connector coordinates all higher rows end at $x\le-L$,
+and lower rows have height at most $-h$. Two right
+connectors have horizontal intervals separated by at least
+$L-2$. The half-turn gives the same checks on the left.
+
+For opposite sides use the area-preserving shear
+\[
+                    z=x+(L/h)y,\qquad y=y .
+\]
+All row points have $0\le z\le w$. All intermediate points
+on the right have $w\le z\le w+14L$, by the local
+coordinate bounds and $y>h$. Those on the left have
+$-14L\le z\le0$. A difference in $B$ changes $z$ by at
+most $2(1+L/h)$, so opposite connectors do not meet.
+The resulting path visits every cell once.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{main}]
+For large $n$ take
+\[
+ M=\lceil n^{1/(2d-1)}\rceil,\quad
+ R=\lceil n^{(d-1)/(2d-1)}\rceil,\quad
+ w=\lceil n/R\rceil .
+\]
+Then $w>40L$ eventually. Take the first $n$ cells of the
+path, possible since the rows alone have $R(w+1)$ cells.
+The shear puts the full hull, including the cells, in a
+rectangle of widths $w+O(L)$ and $Rh+O(1)$ in the new
+coordinates. Thus its area is at most
+\[
+ Dn+O\big(nM^{1-d}+w+RL\big)=Dn+O(n^\gamma).
+\]
+A straight chain suffices at the finitely many smaller sizes.
+\end{proof}
+
+\section{An obstruction for sheared rows}
+The approximation exponent in the construction also gives
+a lower bound when the rows have short connections. We
+state the hypotheses because the diameter argument alone
+does not give an exponent larger than $1/2$.
+
+\begin{theorem}\label{rows}
+Fix $J\ge1$. Suppose an animal contains the $R$ rows
+$(i-qL,qh)$, $0\le q<R$, $0\le i\le w$, with
+$R\ge2$, $L\ge1$, $w\ge L+1$ and $0<h\le1$. Suppose
+distinct rows have strictly disjoint cells, and there are
+at most $JRL$ additional cells. If the ends on the same
+side of some consecutive pair of rows are connected by at
+most $JL$ whole-side steps, then the area is at least
+$Dn+c_J n^\gamma-C_J$ for positive constants depending
+only on $k,J$.
+\end{theorem}
+\begin{proof}
+Consecutive rows have a pair with horizontal separation
+$x\le1/2$. Strict disjointness implies $h>f(x)\ge D$.
+The connecting word gives
+\[
+ h/\sin\phi=\sum_l \pm\sin(j_l\phi)/\sin\phi\in\mathcal R .
+\]
+The ratios are integral polynomials in $\xi$, and the
+finitely many possible summands have bounded conjugates.
+Also $D/\sin\phi$ is in $\mathbb Q(\xi)$ since
+$\sin\theta\sin\phi$ is half a difference of cosines.
+Clear this fixed denominator by a positive integer $b$.
+Then $b(h-D)/\sin\phi$ is a nonzero algebraic integer
+with each of its other $d-1$ conjugates of size $O_J(L)$.
+Its field norm has absolute value at least one, giving
+\begin{equation}\label{heightlower}
+                       h-D\gg_J L^{1-d}.
+\end{equation}
+
+Write $T=|P+K|-Dn+1$. The extreme rows give diameter at
+least $w+(R-1)L$, so \eqref{area} gives
+$w+RL=O(T)$. Moreover
+$wR\le n\le wR+R+JRL$ and the row endpoints span a
+parallelogram of area $w(R-1)h$. Subtraction yields
+\[
+       wR(h-D)\le T+w+D(R+JRL)=O_J(T).
+\]
+By \eqref{heightlower}, $wR/L^{d-1}=O_J(T)$. Hence
+\[
+ (wR)^d=w^{d-1}(RL)^{d-1}\frac{wR}{L^{d-1}}
+                    =O_J(T^{2d-1}).
+\]
+Since $n=O_J(wR)$, this proves the claim.
+\end{proof}
+
+Before truncation our paths satisfy these hypotheses with
+$J$ depending only on $k$. Thus a change of approximants
+alone cannot give a smaller exponent for these complete
+paths. We now allow boundary contacts between rows.
+
+\section{When the critical rows can be joined exactly}
+Identify the plane with $\mathbb C$. Put
+\[
+ m=k/2,\quad \omega=e^{\mathrm i\phi},\quad
+ z=\omega^j,\quad r=\tfrac12+\mathrm i D,\quad
+ R_0=\mathbb Z[\omega].
+\]
+The row displacement $r$ gives incidence on the two
+bounding facets of the exclusion polygon. Because the
+allowed steps are all powers of $\omega$, an animal
+containing two centres with difference $r$ must have
+$r\in R_0$. Conversely, membership gives a formal walk,
+since negatives of steps are allowed. To use it in a
+packing we must also control the positions along the walk.
+
+\begin{theorem}\label{exact}
+The following are equivalent for even $k\ge8$.
+\begin{enumerate}
+\item $3\mid m$ or $m$ has at least two distinct prime factors.
+\item $r\in R_0$.
+\item A whole-side connected animal contains centres with
+difference $r$ in the orientation specified above.
+\end{enumerate}
+In these cases the ordinary minimum satisfies
+$H_k(n)=Dn+\Theta_k(\sqrt n)$.
+\end{theorem}
+
+\begin{proof}
+If $3\mid m$, then $r=e^{\mathrm i\pi/3}$ is a step.
+One can take the $n$ cells of a nearly square portion
+of the triangular lattice, filling rows successively
+in a parallelogram with $\lceil\sqrt n\rceil$ sites to a
+row. Its area after adding the cells is $Dn+O(\sqrt n)$.
+Now let $3\nmid m$. Then $m=3j\pm1$, so $w=z^2$
+has order $m$. The facet equations are
+\begin{equation}\label{exacteq}
+              r+\bar r=1,\qquad r+z^2\bar r=2z .
+\end{equation}
+For any prime $p\mid m$ put $v=w^{m/p}$.
+Since $1+v+\cdots+v^{p-1}=0$,
+\[
+                p=\sum_{i=0}^{p-1}(1-v^i)
+                    \in (1-w)R_0 .
+\]
+Two distinct primes therefore make $1-w$ a unit by
+B\'ezout's identity. Subtracting in \eqref{exacteq}
+gives $(1-w)\bar r=1-2z$, so $r\in R_0$.
+
+If $m=p^a$, reduction modulo $p$ sending $\omega$ to
+$-1$ defines a ring map $R_0\to\mathbb F_p$. Indeed
+for odd $p$ the cyclotomic polynomial is
+$\Phi_{2p^a}(T)=\Phi_{p^a}(-T)$ and its value at $-1$
+is $p$ by the geometric series formula. For $p=2$ use
+$\Phi_{2^{a+1}}(T)=T^{2^a}+1$. If $r\in R_0$ then
+$\bar r\in R_0$ as well. In the residue field $z^2$
+becomes one, forcing $2z=1$, and squaring gives $4=1$,
+impossible since $p\ne3$. This excludes even a pair
+of points on consecutive critical rows with the
+horizontal offset altered by any integer.
+
+It remains to construct the packing when $3\nmid m$
+and $m$ has at least two prime divisors. Here $m\ge10$.
+As $1-w$ is a unit, $r$ is an integer combination
+of differences of powers of $\omega$. Each difference
+is a sum of at most two differences between steps in
+the closed downward semicircle. Indeed one can negate
+and interchange two steps in the upper semicircle,
+and when the steps are on different sides one splits
+the difference through the eastward step.
+
+Construct two legs of equal length whose displacement
+difference is $r$. Use ordinary steps nearest the
+downward vertical, taking the same steps in both legs.
+At isolated positions insert the two members of the
+successive differences, one on each leg. Separate
+insertions by eight ordinary steps and start and finish
+with eight ordinary steps. Let $F$ be their common
+length and choose an integer $M>10F+10$. These numbers
+depend on $k$ alone.
+
+Use rows of $W+1$ centres extending left from right
+endpoints $q(M+r)$ for $0\le q<J$. These rows lie in
+the admissible lattice of Theorem~\ref{crit}. For each
+even $q$ with $q+1<J$, extend both rows $q,q+1$ one
+step east, then take the first leg from the lower
+extension and the second from the upper. Their bottoms
+now differ by $M$ eastward steps. Join them by these
+steps. For odd $q$ use the half-turned construction
+at the left endpoints, reversing the order of heights.
+
+We verify disjoint interiors. The eastward extensions
+still belong to the lattice. Within a leg two steps
+have resultant of length at least
+$\sqrt{2-2\sin(\pi/k)}>\sec(\pi/k)$, and three or
+more descend at least $2\cos(\pi/k)$. The first point
+after an extension clears its own row by the same
+two-step estimate and all higher rows by height.
+Subsequent points are lower by at least one ordinary
+vertical increment. Earlier rows end far to the left.
+The legs and the different connections on one side are
+separated horizontally by the choice of $M$. Across a
+bottom turn the same two-step estimate applies, with
+larger separation at subsequent horizontal steps.
+Points at least two steps back up either leg clear the
+bottom by height. Opposite connections lie within
+bounded distance of two parallel lines whose separation
+tends to infinity with $W$.
+
+Choose $J=\lceil\sqrt n\rceil$ and $W=\lceil n/J\rceil$.
+The rows alone contain at least $n$ cells. For large $n$
+truncate the path at $n$. Its hull lies in a bounded
+neighbourhood of the parallelogram of base $W$, height
+$(J-1)D$ and perimeter $O_k(\sqrt n)$. This proves
+the upper bound and \eqref{area} gives the lower one.
+Taking two sufficiently long rows without truncation
+also realizes the difference $r$ between centres.
+\end{proof}
+
+For example $k=20,28,40$ permit exact connections,
+whereas $k=8,10,14,16,22,26$ do not. The obstruction
+concerns the specific critical rows.
+
+\subsection*{Variable displacements}
+For the exceptional prime powers the obstruction to
+exactness gives a lower bound even with incidental
+contacts. The shifts and heights need not be constant.
+
+\begin{corollary}
+Fix $J\ge1$. Suppose $R\ge2$ horizontal rows of
+$W+1$ consecutive centres each, $W\ge1$, are listed
+in order of strictly increasing height, and successive
+left endpoints differ horizontally by at most $W$.
+Suppose the animal has at most $Jp$ further cells,
+where $p$ is the perimeter of the centre hull, and
+for each successive pair one can connect their two left
+or their two right endpoints by a walk, choosing the side
+separately at each gap. Assume the lengths $\ell_i$ satisfy $\sum_i\ell_i\le Jp$.
+If $m$ is a power of a prime other than three, its
+area is at least $Dn+c_J n^\gamma-C_J$.
+The conclusion holds for all even $k\ge8$ if the
+different rows have strictly disjoint cells.
+\end{corollary}
+\begin{proof}
+In each consecutive pair the nearest horizontal
+separation $x$ is at most $1/2$. Its height gap
+$h_i$ is at least $f(x)\ge D$. Equality forces
+$x=1/2$, since $f$ is concave and $f(0)=1>D$.
+Thus equality gives the critical displacement up
+to an integer and is excluded by Theorem~\ref{exact}
+in the prime-power case. Strict separation excludes
+it directly in the other case.
+
+Apply the norm argument of Theorem~\ref{rows} to each
+walk. Convexity of $v^{1-d}$ gives
+\[
+ \sum_i(h_i-D)\gg_k\sum_i\ell_i^{1-d}
+ \ge (R-1)^d\Big(\sum_i\ell_i\Big)^{1-d}
+ \gg_{k,J}R^d p^{1-d}.
+\]
+For $T=|P+K|-Dn+1$ we have $p=O_k(T)$ by
+\eqref{area}, and $W,R=O_k(p)$ by the diameter.
+The extreme rows span area $W\sum_i h_i$.
+Since $n=WR+O_J(p)$, subtraction yields
+$WR^d=O_{k,J}(T^d)$. Multiplying by $W^{d-1}$
+gives $(WR)^d=O_{k,J}(T^{2d-1})$, which suffices.
+\end{proof}
+
+In particular these hypotheses include the complete
+sheared paths of Section~4: their total connection length
+is $O_k(RL)$ and the extreme rows give $RL=O(p)$.
+The cumulative length assumption is essential to this
+argument. We have no such bound for general minimizers.
+
+\medskip
+\noindent\textit{Formal verification.}
+The Lean file \texttt{Item21EvenMin.lean} checks the
+completion of the square in Lemma~\ref{chord}, the trigonometric
+comparisons at the centre and at adjacent angles, and
+supporting area, clearance and exponent identities.
+The file \texttt{Item21EvenRows.lean} proves ideal
+membership from the two root relations and a B\'ezout
+certificate, the algebra of the displacement and the
+contradiction after reduction to a field. The construction
+of the residue map, lattice geometry, approximation and
+path arguments are given by hand.
+
+\begin{thebibliography}{9}
+\bibitem{E} P. Gaur, The minimum convex hull of a connected
+arrangement of regular octagons, manuscript (2026), Paper 033.
+\bibitem{W} P. Gaur, Minimum convex hulls of regular polygon
+animals and finite disk packings, manuscript (2026), Paper 034.
+\bibitem{KK} Enumeration of generalized
+polyominoes, \href{https://arxiv.org/abs/math/0605144}{arXiv:math/0605144} (2006).
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\bibitem{O} N. Oler, An inequality in the geometry of numbers,
+\href{https://doi.org/10.1007/BF02559533}{Acta Math. \textbf{105}
+(1961), 19--48}.
+\end{thebibliography}
+\end{document}

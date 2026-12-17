@@ -1,0 +1,390 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Sharp orders for even polygons]{Sharp remainder orders for minimum convex hulls of connected regular even polygons}
+\begin{abstract}
+For every fixed even $k\ge8$ we obtain the order of the
+remainder after the leading area term for the minimum convex
+hull of $n$ regular $k$-gons connected along whole sides.
+For paths forbidding further contacts the exponent is
+$d/(2d-1)$, with $d=\varphi(k)/2$. Allowing arbitrary extra
+contacts changes the exponent to $1/2$ exactly when $k/2$
+is divisible by three or has at least two distinct prime
+divisors. In those cases a smaller order than the path
+remainder requires linearly many extra contacts. The proof
+combines triangulation, cancellation on a plane dual tree,
+and the norm in a real cyclotomic field.
+\end{abstract}
+\maketitle
+
+\section{Two minima and a contact estimate}
+Let the cells have apothem $1/2$ and disjoint interiors,
+with connected graph of common whole sides as in the
+minimum problem of \cite[II.11(6)]{K}.
+Since $k$ is even, all cells are translates.
+Let $H_k(n)$ be the minimum area of the convex hull of
+$n$ cells. For $H_k^p(n)$ require a path of whole-side
+contacts and disjointness, including boundaries, for
+nonconsecutive pairs. Put
+\[
+ \phi=2\pi/k,\, \theta=\phi\,\operatorname{round}(k/6),
+ \, D=\frac{1-\tfrac12\cos\theta}{\sin\theta},\,
+ d=\varphi(k)/2,\, \gamma=\frac{d}{2d-1}
+\]
+with $\varphi$ Euler's function. Here $d\ge2$.
+Constants may depend on $k$.
+\begin{theorem}\label{main}
+For fixed even $k\ge8$ as $n\to\infty$,
+\begin{align*}
+ H_k^p(n)-Dn&=\Theta(n^\gamma),\\
+ H_k(n)-Dn&=
+ \begin{cases}
+ \Theta(n^\gamma)& k/2=p^a,\quad p\text{ prime},\ p\ne3,\\
+ \Theta(\sqrt n)&\text{otherwise}.
+ \end{cases}
+\end{align*}
+\end{theorem}
+For example at $k=12$ the exponents are $2/3$ and $1/2$,
+at $k=14$ both are $3/5$, and at $k=20$ they are $4/7$
+and $1/2$. To express areas in cells divide by
+$(k/4)\tan(\pi/k)$. Exact finite minima and all equality
+cases are stronger questions.
+
+In an arbitrary configuration fix any spanning tree of
+whole-side steps. Let $s$ count touching pairs outside the
+tree, including partial contacts and point contacts.
+For hull area $V$ put $T=V-Dn+1$.
+\begin{theorem}\label{contacts}
+One has
+\[
+                 n=O(T^{2-1/d}+s).
+\]
+When $k/2$ is a prime power as in the first case of
+Theorem~\ref{main}, the term $s$ can be omitted.
+\end{theorem}
+In particular $s=o(n)$ never improves the exponent for
+paths. Theorem~\ref{main} follows from Theorem~\ref{contacts}
+and the upper estimates and ordinary square root cases of
+\cite{Even}. We prove the contact estimate by extending
+the octagon method of \cite{Tri,Dual}. We give the changes
+in detail, especially when three steps can form a triangle.
+
+\section{Triangulation}
+Orient the side normals at multiples of $\phi$. Write
+$B$ for twice the cell centred at the origin. Thus
+centre distances are at least one in its norm.
+Its upper boundary on $[-1,1]$ is
+\[
+ f(x)=\min_{a=\phi,2\phi,\ldots,\pi-\phi}
+                    \frac{1-x\cos a}{\sin a}.
+\]
+By \cite[Section 2]{Even}, $D=f(1/2)<0.92$ is the least
+determinant of an admissible lattice for $B$. At equality
+there are three contact pairs. Indeed the normalized
+basis $(1,t),(x,y)$ of that proof has $0<x<1$ at equality
+and both inequalities $y\ge f(x)$, $y-t\ge f(1-x)$
+are tight by their positive weights. The scaling to make
+the first vector a contact must also be trivial.
+By the perimeter estimate there, for the centre hull $P$
+of perimeter $p$,
+\[
+      V\ge D(n-1)+|B/2|+(1-D)p/2,\qquad 1+p=O(T).
+\]
+In particular $T$ is bounded below by a positive constant.
+
+\begin{lemma}\label{tri}
+There are $2n-O(T)$ acute triangles on original sites in
+a limiting triangulation containing the tree. Each tree edge
+has two incident triangles before exclusions. Only $O(T)$
+triangles are excluded, and the retained doubled areas $A$
+satisfy $A\ge D$ and $\sum(A-D)=O(T)$. We may require
+$A-D\le\delta$ for any fixed $\delta>0$.
+\end{lemma}
+\begin{proof}
+Use the buffer and limiting triangulation of \cite[Section 3]{Tri}.
+For clarity the closed four-neighbourhood of $P$ is saturated
+with unit-separated sites in the norm of $B$. Only $O(T)$
+new sites fit by Oler's inequality, since
+$|P|\le Dn+T$ and the neighbourhood adds $O(1+p)$ area.
+Approximate the norm by the $\ell^{2m}$ norms of the $k/2$
+unoriented normal projections, perturb to general position
+and pass to a fixed triangulation along a subsequence
+\cite[Section 3]{S}. As in \cite{Tri}, the midpoint test
+keeps every tree edge, and every triangle at an original
+vertex has an empty limiting witness $R B$ up to translation,
+$0<R\le1$. These arguments use only $\sec(\pi/k)<1.09$,
+strict covering of the buffer and facets of length less
+than one. The original vertices are interior and only $O(T)$
+triangles involve new sites by planarity and bounded lengths
+of mixed edges.
+
+Here are the local area checks for the new ball.
+Generate a lattice by the vectors from the largest angle
+of a witnessed triangle. For a nonobtuse triangle it is
+admissible by the projection proof of \cite{Tri}, since
+the angle is at least $\pi/3$ and the circumradius of $B$
+is below $1.09$. For an obtuse vertex $Z=(R,h)$ in
+coordinates about the witness centre with a supporting
+normal horizontal, write the vectors to $X,Y$ as
+$(-u,y),(-v,-w)$, where $u,v\ge0$ and $y,w>0$.
+If $u+v<1$, separation and the witness imply
+\[
+ f(u)+f(v)\le y+w\le R f(1-u/R)+R f(1-v/R)
+                       \le f(1-u)+f(1-v).
+\]
+The last inequality follows term by term from
+$R(1-\cos a)+u\cos a\le 1-\cos a+u\cos a$ and is strict
+for $R<1$. But $f$ is even and concave, hence nonincreasing
+on $[0,1]$, and strictly decreasing from $1/2$ onwards
+since the active line there has slope $-\cot\theta<0$.
+At least one of $1-u,1-v$ exceeds $1/2$, giving a contradiction.
+Thus $u+v\ge1$. Positive combinations using both vectors
+clear the interior by horizontal projection, and opposite
+signs give length at least $\sqrt2$. This proves admissibility
+and $A\ge D$.
+
+At obtuse equality three contact pairs force $u+v=1$.
+Neither parameter vanishes, since a vertical side would
+then give determinant at least one. Thus the only possible
+contacts up to sign are the two vectors and their sum.
+The displayed boundary bounds are equalities, so $R=1$
+and $h+y=f(1-u)=w$. Hence $X+Y=Z$.
+The opposite neighbour across $XY$ cannot also attain $D$.
+Indeed $l=|X-Y|>\sqrt2$, so its opposite vertex has foot
+on the segment as an obtuse angle at either endpoint
+would require $XY$ to be a contact. The two heights are
+$D/l<0.66$, and the opposite vertex lies on the parallel
+through the origin because the midpoint is $Z/2$. Each
+endpoint is more than $0.75$ from the foot by separation,
+so this vertex has Euclidean norm at most
+$|Z|/2+l/2-0.75<1$, violating emptiness.
+
+By compactness this excludes simultaneous sufficiently
+small surplus, as a right angle already gives $A\ge1$.
+Euler's formula gives $2n+O(T)$ all-original triangles.
+Their doubled areas sum to at most $2|P|$, hence their
+total surplus is $O(T)$. Delete those exceeding the chosen
+small cutoff and the nonacute ones, charging the latter
+to neighbours as in \cite{Tri}. This proves the lemma.
+\end{proof}
+
+\section{Closing ideal triangles}
+Choose the cutoff in Lemma~\ref{tri} sufficiently small
+depending on $k$. We select triangles and assign to each
+oriented side $w$ an ideal vector $w^0$ from a fixed finite
+set. Tree edges have $w^0=w$. The other edges of selected
+triangles will be called cross edges. Put $e(w)=w-w^0$.
+
+First consider a triangle with a tree base, oriented from
+$(0,0)$ to $(1,0)$ with the apex above. By acuteness the
+apex is $(1/2+u,D+v)$ with $|u|<1/2$ and $v=A-D$.
+Then
+\[
+             D+v\ge f(1/2-|u|),\qquad v\ge |u|\cot\theta .
+\]
+Indeed $f$ is strictly decreasing near $1/2$ and agrees
+there with the line of angle $\theta$ by the strict
+comparison in \cite[Section 2]{Even}. Thus small $v$
+first forces small $|u|$ and then gives the second
+inequality. The ideal apex is $(1/2,D)$.
+
+If $6\nmid k$, such a triangle cannot have two tree edges.
+Their angle $a$ would be strictly between $\pi/3$ and
+$\pi/2$ by separation and the mesh. But
+\[
+ \sin a-D\ge
+ \sin a-\frac{1-\tfrac12\cos a}{\sin a}
+       =\frac{\cos a(1/2-\cos a)}{\sin a}>0
+\]
+with a fixed gap on the finite mesh. Counting tree
+incidences gives $2n-O(T)$ triangles with one tree edge.
+Select just these.
+
+If $6\mid k$, select \emph{all} the triangles of
+Lemma~\ref{tri}. Now $D=\sqrt3/2$, and the ideal
+triangles are equilateral with sides in mesh directions.
+To see this even without a tree edge, let $l_1,l_2$ be
+the lengths adjacent to the largest angle $\alpha$.
+Since $l_i\ge1$ and $\pi/3\le\alpha<\pi/2$,
+\[
+       l_1l_2\sin\alpha=D+v
+ \quad\Longrightarrow\quad
+       l_i=1+O(v),\quad \alpha=\pi/3+O(v).
+\]
+The cosine law gives the same length estimate for the
+third side. Separation forces each side of length $l$
+to make angle at most $\arccos(1/l)$ with a nearest
+normal. Thus for sufficiently small cutoff rounding to
+the nearest normal produces a closed equilateral triangle,
+since the directions approach mutual separations of
+$2\pi/3$ in boundary order and the mesh contains those
+rotations. This agrees with the tree-base prescription.
+The estimate on direction is only of square root order
+on triangles without a tree edge. We will remove their
+edges before using a bound on the sum of errors.
+
+In either case the assignments are consistent on shared
+edges and reverse under reversal. Indeed the ideal vectors
+come from a fixed finite set, and deviations can be made
+smaller than one third of its minimum separation between
+distinct elements. Each selected triangle closes ideally,
+so its boundary sum of errors is zero.
+
+Take the plane graph consisting of the tree and all
+cross edges. As in \cite{Tri}, the selected triangles are
+faces since their edges have length below two and their
+witnesses are empty. Euler's formula leaves only $O(T)$
+other boundary occurrences. All edges have bounded length.
+
+\section{Removing exceptional edges}
+Write $s'=s$ except that we use $s'=0$ if $k/2$ is a
+prime power with prime different from three.
+There are at most $s'$ cross edges with $e=0$. Indeed
+each ideal cross edge is on $\partial B$ and so gives a
+touching pair when exact. In the prime power case the
+ideal stagger $1/2+\mathrm iD$ is outside
+$\mathbb Z[\exp(\mathrm i\phi)]$ by \cite[Section 6]{Even},
+as are its symmetries. All differences of actual sites
+lie in this ring by the tree.
+
+Only $O(T+s')$ selected triangles have other than one
+tree edge. This needs proof only for $6\mid k$.
+Two tree edges require angle $\pi/3$ by the same finite
+gap argument used above. The third side is then an exact
+cross edge. Hence at most $2s'$ triangles have two tree
+edges, and none have three. The sum of numbers of tree
+edges in selected triangles is $2n+O(T)$, so at most
+$O(T+s')$ triangles have none.
+
+For $0<h\le1$, delete every cross edge with zero error,
+every cross edge incident to a selected triangle without
+a tree edge, and every cross edge with $|e|>h$.
+The total number removed is
+\[
+                          O(T/h+s').
+\]
+Indeed the first two rules have cost $O(T+s')$, and
+every remaining candidate edge receives its estimate
+$|e|\le v/\cos\theta$ from a triangle with one tree edge.
+Their errors sum in magnitude to $O(T)$ by Lemma~\ref{tri}.
+This order of removal avoids using a linear directional
+estimate on triangles with no tree edges.
+
+\section{Algebraic cost and progress}
+For completeness we give the dual argument of \cite{Dual}
+in the form needed here. The cross edges form a tree in
+the plane dual on all faces including the outside face.
+Deleting them leaves the primal spanning tree and one
+face, so they connect the dual and have the required
+count by Euler's formula. Our deletions contract dual
+edges, leaving a tree again.
+
+For a face $F$ now present, let $m(F)$ count the boundary
+occurrences of original unselected faces merged into it.
+We have $\sum_F m(F)=O(T)$. Orient boundary walks with the
+face to the left. The sum
+\[
+                 q(F)=\sum_{\partial F}e(w)
+\]
+equals the sum of charges of all original faces merged
+into $F$, since opposite traversals cancel. The selected
+triangles contribute zero, including those with no tree
+edges. Thus $q(F)$ is a sum of only $m(F)$ negated ideal
+vectors, since each original boundary walk closes.
+
+Both coordinates of any ideal vector, with the vertical
+coordinate divided by $\sin\phi$, belong to the degree
+$d$ field $L=\mathbb Q(\cos\phi)$. Indeed
+$\cos(j\phi)$ and $\sin(j\phi)/\sin\phi$ are polynomials
+in $\cos\phi$ for integer $j$, and $D/\sin\phi\in L$
+by $\sin^2\phi\in L$. These coordinates are preserved
+in $L$ by rotations through $\phi$ and reflection
+about the horizontal axis. A fixed positive integer
+clears all denominators to algebraic integers.
+
+If $F$ has dual degree at most two and $q(F)\ne0$, then
+$|q(F)|\le2h$ by the surviving cross edges. Choose a
+nonzero scaled coordinate and clear denominators as
+above. Its other $d-1$ conjugates are $O(m(F))$ by
+finiteness of the ideal set. Its absolute field norm
+is a positive integer, so
+\[
+       1\le C h\, m(F)^{d-1}.
+\]
+Consequently there are $O(T h^{1/(d-1)})$ such faces.
+Every leaf is among them since no surviving cross edge
+has zero error. The number of branching vertices is
+at most the number of leaves. Suppressing all uncharged
+degree-two vertices therefore leaves
+$O(1+T h^{1/(d-1)})$ chains, allowing also the trivial
+one-vertex tree.
+
+On each chain orient crossed edges so the passage goes
+from left face to right face. At every internal node
+the incoming and outgoing errors agree by zero charge.
+Call their common value $e\ne0$. Project the sequence
+of crossed edge midpoints onto the clockwise quarter
+turn of $e/|e|$. Each surviving selected triangle is
+an internal node with one tree edge, since triangles
+with zero or two tree edges lost a cross edge. At such
+a node the projected increment is
+\[
+       \frac{v}{2\sqrt{u^2+v^2}}\ge\frac{\cos\theta}{2}.
+\]
+Indeed in the tree-base coordinates a left-to-right
+passage crosses two vectors pointing towards the apex,
+with error $(u,v)$ and midpoint displacement $(1/2,0)$.
+The reverse passage negates both vectors.
+
+The other faces have combined boundary length
+$O(T/h+s')$ by adding the original exceptional lengths
+and the perimeters of triangles touched by deletions.
+Each midpoint displacement there is bounded by its
+face walk length. Each chain has total projected
+displacement at most $\operatorname{diam} P=O(T)$.
+Summing and allowing for the $O(T/h+s')$ lost triangles,
+\[
+ n=O\left(T+T^2 h^{1/(d-1)}+T/h+s'\right).
+\]
+For $T\ge1$ set $h=T^{-(d-1)/d}$. For $T<1$ take
+$h=1$ and use the positive lower bound on $T$.
+This proves Theorem~\ref{contacts}.
+
+The file \texttt{Item21EvenRem.lean} checks supporting
+cap and projection inequalities, removal of zero summands,
+the power comparison for the norm estimate, summation
+and optimization. The geometry, tree construction, field
+argument and theorems as a whole are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Even} P. Gaur, The leading term for minimum convex hulls of
+animals of even regular polygons, manuscript (2026), Paper 041.
+\bibitem{Tri} P. Gaur, A triangulation estimate for nearly dense
+connected arrangements of regular octagons, manuscript (2026), Paper 079.
+\bibitem{Dual} P. Gaur, A sharp remainder for the minimum convex hull
+area of connected regular octagons, manuscript (2026), Paper 080.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\bibitem{O} N. Oler, An inequality in the geometry of numbers,
+\href{https://doi.org/10.1007/BF02559533}{Acta Math. \textbf{105}
+(1961), 19--48}.
+\bibitem{S} F. Santos, On Delaunay oriented matroids for convex
+distance functions, \href{https://doi.org/10.1007/BF02716807}{Discrete
+Comput. Geom.} \textbf{16} (1996), 197--210.
+\end{thebibliography}
+\end{document}

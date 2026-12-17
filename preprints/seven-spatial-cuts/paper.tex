@@ -1,0 +1,152 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Seven spatial cuts]{Seven connected segments in space\\ A reduction by cuts and weighted three-forms}
+\begin{abstract}
+For prescribed positive lengths we reduce a possible failure of the convex arc bound to two explicit lists. Of 108,759 signed permutation classes with coefficients of magnitude at most one, a degree-nine test removes 86,630. Another list records 10,272 tree and sphere pairs with a doubled coefficient, up to tree symmetry. We also bound each individual volume derivative by the sum of absolute determinants through its step.
+\end{abstract}
+\maketitle
+
+\section{The reduction}
+Let $M(l)$ be the maximum hull volume of a connected union of seven straight segments of lengths $l_i>0$ in three-space. Index steps from zero. For a matrix $V$ of step columns $v_i$ put $D_I=\det V_I$ with the three indices increasing. Write
+\[
+        6C(l)=\max_{|v_i|=l_i}\sum_I D_I.
+\]
+We use the arc comparison of \cite{Arc}, in particular symmetry in the lengths. The issue is whether $M(l)\le C(l)$, as for six steps \cite{Six}. A result for paths on the hull boundary \cite{Path} does not cover arbitrary connected systems.
+
+\begin{theorem}
+Suppose $M(l)>C(l)$. There is a maximizing tree with a limiting oriented hull triangulation for which $6M(l)=L=\sum c_I D_I$. At least one of the following holds.
+\begin{enumerate}
+\item After permuting and reversing steps, $c$ belongs to the list of $22,129$ ternary words defined by the test below.
+\item The tree and triangulation occur up to isomorphism and overall orientation among the $10,272$ pairs there. Then $\max|c_I|=2$.
+\end{enumerate}
+In the original tree coordinates put $g_i=\nabla_{v_i} L$ for this fixed polynomial and $G_{ij}=g_i\cdot v_j$. Then
+\[
+ G^2=LG,\quad G_{ij}G_{ji}\ge0,\quad
+ 0<G_{ii}\le \sum_{I\ni i}|D_I|\le6C(l)<L.
+\]
+\end{theorem}
+
+\section{Geometric restrictions}
+We give the details needed to apply the cut argument of \cite{Six}. When all marked points move at constant velocities parallel to one vector, hull volume is convex in time. On each fixed perpendicular projection fiber, the top height is a maximum of affine functions over fixed barycentric representations and the bottom height is a minimum. Integrate the difference. Select a spanning tree of segment contacts. Slide one contact along either incident segment by translating the pieces on the other side of that contact together. Convexity allows moving to an endpoint without decreasing volume. Repeating for the two marks at each contact produces an abstract tree on eight labels, allowing accidental coincidences. Finitely many trees and compact step spheres give a maximum.
+
+A leaf or a degree-two label must be outside the hull of the other labels. Otherwise delete the leaf, or suppress the degree-two vertex by joining its neighbors directly. This retains the volume. For the shortened tree apply the six-segment result, contracting any zero step (or use continuity). Its arc bound cannot exceed $C(l)$. Indeed the signed maximum increases weakly in each length by linearity in a step and choice of sign. One may append a zero, or increase the shortcut to the sum of the two lengths and split it into consecutive parallel steps. This would contradict strict excess.
+
+Root the tree and take the root position to be zero. Approximate the positions freely by generic ones with no coplanar quadruple, passing to a fixed outward face list $\mathcal F$. Low degree labels remain extreme. With $p_a$ the vertex positions,
+\[
+ L=\sum_{(a,b,c)\in\mathcal F}\det(p_a,p_b,p_c).
+\]
+Expand the three root paths in each term to obtain the coefficients. At the generic configurations the face formula is locally exact. Convexity along any parallel motion and passage to the limit give
+\[
+  6\vol\conv(\text{modified tree})\ \ge\
+    L+\sum_i h_i g_i\cdot u,\qquad v_i\mapsto v_i+h_i u.
+\]
+Varying one step on its sphere yields $g_i=\lambda_i v_i$ with $\lambda_i\ge0$. A zero gradient would allow contraction with no loss, contradicting the six-step bound. For $W$ with rows $g_i^t$, differentiating $L((1+tA)V)=\det(1+tA)L(V)$ at zero for arbitrary $A$ gives $VW=L\,\mathrm{Id}$. Thus $G=WV$ satisfies the stated identity and
+\[
+        \sum_{j\ne i}G_{ij}G_{ji}=G_{ii}(L-G_{ii}).
+\]
+
+For a step from $a$ to $b$, translate the child component by $p_x-p_a$ for any parent-side label $x$, reattaching at $x$. This is the same motion of the marked points as changing just the joining step by that displacement. The new segment has the original length and its endpoints are among those points. Hence $g_i\cdot p_x\le g_i\cdot p_a$. Reattaching on the child side gives $g_i\cdot p_y\ge g_i\cdot p_b$ for all child-side labels $y$. Since $G_{ii}>0$, the two sets are strictly separated, also in all late approximations. Their active labels (hull vertices) are nonempty on each side and induce connected subgraphs of the hull graph. After a small tilt one can ascend along edges to the unique highest vertex on the high side, and descend on the low side.
+
+\section{A directional estimate}
+In fact, for any unit vector $u$,
+\[
+      |g_i\cdot u|\le\sum_{j<k,\ j,k\ne i}|\det(u,v_j,v_k)|.
+\]
+To see this, translate the child component by $tu$ with $t>0$ and scale the coordinate along $u$ by $1/t$. The limiting hull consists of the convex join of the projected component hulls $A,B$ at heights zero and one. By continuity and the tangent bound, $g_i\cdot u$ is at most six times this limiting volume. Use $-u$ as well.
+
+Write $[A,B]$ for the coefficient of $s$ in the planar area of $A+sB$. This coefficient is monotone in each argument. Indeed area is quadratic with constant and leading coefficients the areas of $A$ and $B$ respectively, by merging the ordered edge vectors and using the polygon area formula (or by a limit for segments). Comparing at $s$ near zero gives monotonicity in $B$, and symmetry gives the other argument. Integrate the sections $(1-h)A+hB$ to obtain six times volume
+\[
+                      2|A|+[A,B]+2|B|.
+\]
+Each component lies in a translate of the sum of its projected step segments. The mixed term is therefore bounded by the sum of absolute planar determinants over cross pairs, since adding a segment adds its length times perpendicular width. For $2|A|$ use the sum over pairs within that component. Indeed on adding a leaf segment the area gain is at most half its length times the previous perpendicular width. In coordinates along the step the new fiber endpoint rises by at most the step length times the largest possible coefficient of the new tip. This coefficient is bounded by the tent function on the projection interval with peak one at the tip projection and zero at both ends (use the one-sided version at an endpoint). Its integral is half the width. Width is bounded by the sum of projected lengths of previous edges. Induction proves the claim, and likewise for $B$.
+
+Finally take $u=v_i/l_i$. Flip the other steps into a common projected half-plane and order them by projected angle, placing $i$ first. All determinants through $i$ now have one sign chosen positive. Simultaneously reversing the other steps can make the remaining sum nonnegative. This proves the strict diagonal bound in the theorem.
+
+
+\section{The finite calculation}
+\subsection{Trees and spheres}
+Enumerate parent lists with each parent smaller than its child. Every tree occurs by ordering away from the root. Keep one of each type by recursively sorting encodings of rooted subtrees and minimizing over roots. This gives 23 trees.
+
+Starting with a tetrahedron, insert a vertex into a face and close under diagonal flips at each size up to eight. The resulting counts of unlabelled triangulated spheres at sizes four through eight are $1,1,2,5,14$. Indeed Euler's formula gives a vertex of degree at most five. At degree four or five at least one chord joining the neighbors immediately before and after a neighbor is missing, since these chords cannot all be drawn disjointly in the exterior disk. Flip the corresponding incident edge to decrease degree. At degree three remove the vertex and fill the triangle. Reversing gives the enumeration. For canonical labels, start with any directed edge and either orientation and label new vertices in traversal order across triangles. Minimize the resulting sorted oriented faces over these choices.
+
+Inject the vertices into the eight labels in all ways, identifying the same adjacency matrix. This suffices because facial triples are exactly the three-cycles whose deletion leaves a connected graph. A nonfacial cycle has vertices on both sides. Opposite a face the triangulated disk has connected interior vertex graph, since triangles are linked across internal edges, each such edge meeting an interior vertex. Orientations then agree up to reversal. This gives $275,226$ labelled spheres. Testing both sides of every cut for nonempty connected active graph and requiring all leaves and degree-two labels active leaves $2,151,249$ tree and sphere pairs.
+
+The face expansion uses $3$ by $3$ minors of the three binary root paths. Exactly $25,584$ pairs have some coefficient outside $\{-1,0,1\}$, always of magnitude two. For these keep one pair per orbit under the automorphisms of its tree, computed by testing vertex permutations. This gives the second list.
+
+\subsection{Signed classes}
+For each ternary array scan nonzero triples in lexicographic order. Their binary incidence vectors give the linear equations over $\mathbb F_2$ for changing signs by step reversals. Make the first independent rows positive. Every dependent sign is now forced, so elimination gives a canonical word. There are $1,831,189$ different words. To quotient also by permutations, let $d_i$ count supported triples through $i$, and $d_{ij}$ those through both $i,j$, including $d_{ii}=d_i$. Sort coordinates by $d_i$ and then by their sorted lists of $(d_{ij},d_j)$. Try all permutations within ties, including the alternating signs when reordering triples. Minimize the sign-normalized word over these choices. There are $108,759$ classes.
+
+\subsection{The degree-nine test}
+For positive weights $w_i$ let $w_I=\prod_{i\in I} w_i$ and $e_j$ denote elementary symmetric polynomials. Write $E=e_3$, $B=e_1e_5$, $C=e_1^2e_7$ (without argument, $C$ denotes this polynomial). By \cite{Arc,Cycle} the full increasing three-form with coefficients $\sqrt{w_I}$ has squared comass $Y$ satisfying
+\[
+ Y^3-EY^2+BY-C=0,\quad 6E/7<Y\le E,\quad
+ 6C(l)=\min_{\sum l_i^2/w_i=3}\sqrt Y.
+\]
+The comass is the maximum absolute evaluation on an orthonormal triple. It suffices to show that the form with entries $c_I\sqrt{w_I}$ has squared comass $Z\le Y$ for every weight vector. Indeed divide step columns by $\sqrt{w_i}$ at minimizing weights. The three resulting rows have squared lengths adding to three, so the volume of their parallelepiped is at most one.
+
+Put $R=\sum_{c_I=0}w_I$. Choose a coordinate $x$ and write $a\ge b\ge d\ge0$ for the squared skew block parameters of contraction by the unit coordinate vector. With $K_{ij}=c_{xij}$ extended by alternation, principal minors of the skew matrix give
+\[
+ P=ab+ad+bd=w_x^2\sum_{|J|=4,\ x\notin J}w_J\operatorname{pf}(K_J)^2,
+ \qquad Q=abd=w_x^3 w_{\bar x}\operatorname{pf}(K_{\bar x})^2,
+\]
+where $\bar x$ excludes $x$. We may also take $a=b=d=0$ for the coefficient norm alone. In either case $a\le Z\le E-R-b-d$ by the orthogonal splitting in \cite{Rot}. Thus a sufficient condition by that paper is
+\[
+              BR+Q-C\le (RE+P-B)Y .
+\]
+This follows from nonnegativity of
+\[
+           H=R(6E^2-7B)-6EB+6C+6EP-7Q
+\]
+by multiplying by $Y$, using $7Y\ge6E$ on $BR+Q$ and $Y\le E$ on $C$, then dividing by $6E$.
+
+The checker expands all $\binom{15}{6}=5005$ degree-nine positions, packing exponents in base 32. First it tries the coefficient norm without transfers. It then tries each coordinate, allowing subtraction from $2H$ of terms
+\[
+          k(w^\alpha+w^\beta-2w^{(\alpha+\beta)/2}),\qquad k>0 .
+\]
+These are squares times positive constants. For a negative position the program tries endpoint pairs symmetric around it by at most two unit transfers. It spends at most the available positive coefficient at either endpoint. It suffices to visit positions negative before adding $6EP$ and positions of $Q$, since spending never creates a new negative coefficient. A failed attempt has no mathematical implication. The calculation uses integer arithmetic. For instance the sum of absolute coefficients before cancellation in $2H$ is bounded by
+\[
+ 2\big(35(6\cdot35^2+7\cdot147)+6\cdot35\cdot147+
+ 6\cdot49+6\cdot35\cdot15\cdot9+7\cdot225\big)<10^6
+\]
+using Pfaffian bounds $3,15$.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+First successful test & Classes\\
+\midrule
+Coefficient norm & $59,126$\\
+Coordinate, no squares & $25,244$\\
+Coordinate, with squares & $2,260$\\
+Total exclusions & $86,630$\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are $4,568$ square terms. Keeping the unsettled classes gives the first list and finishes the reduction.
+
+\section{Reproduction and scope}
+Run \texttt{python3 verify.py} with assertions and a C++17 compiler as described in the accompanying guide. The verifier regenerates both lists from the tetrahedron and the parent lists. The Lean file \texttt{Item20SevenCuts.lean} verifies scalar transfer and comparison steps, the square inequality, separation arithmetic and matrix identities. The geometric reduction and enumeration remain outside this formalization. In particular, a class on either list need not arise at a maximum.
+
+\begin{thebibliography}{9}
+
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Six} P. Gaur, The convex hull of six connected segments of arbitrary prescribed lengths in space, Paper 059 (2026).
+\bibitem{Rot} P. Gaur, Rotating a link in the seven-step volume comparison, Paper 131 (2026).
+\bibitem{Cycle} P. Gaur, The prescribed-length volume bound for seven steps closing on a spatial hull boundary, Paper 134 (2026).
+\bibitem{Path} P. Gaur, Seven spatial steps on a hull boundary without a closing edge, Paper 135 (2026).
+\end{thebibliography}
+\end{document}

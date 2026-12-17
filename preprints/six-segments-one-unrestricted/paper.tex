@@ -1,0 +1,364 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\title[Six segments with one prescribed length]{Six connected segments in space\\ with one unrestricted length}
+\begin{abstract}
+We prove Gori's conjecture for six segments in three dimensions
+when five lengths are equal and the sixth is arbitrary. More
+generally, replacing any five of the lengths by their quadratic
+mean gives a sharp upper bound in terms of the remaining length
+and that mean. The proof compares weighted alternating
+three-forms with the form of a convex arc. A rational
+parametrization of the spectral threshold reduces the whole
+positive range of length ratios to sign tests on univariate
+polynomials. The computer-assisted part uses integer arithmetic
+and signs in $\mathbb Q(\sqrt5)$.
+\end{abstract}
+\maketitle
+
+\section{One length and a quadratic mean}
+For a list $l$ of six positive lengths, write $M(l)$ for the
+maximum volume of the convex hull of six segments in $\mathbb R^3$
+of these lengths whose union is connected. Write $C(l)$ for
+the maximum among injective polygonal arcs with nonnegative
+affine determinants on increasing quadruples of vertices.
+Gori \cite[Conjecture 1.9]{G} asks whether an optimal connected
+system can always be chosen to be such an arc, allowing an
+ordering of the lengths. See also \cite[II.4]{K}.
+In three dimensions six segments give the first case beyond
+the complementary-pair argument \cite{P}. An earlier estimate
+\cite{S} settles a neighbourhood of the equal list. Here we
+allow one length to vary without a bound on its ratio to the
+others.
+
+\begin{theorem}\label{result}
+Distinguish any length $L=l_0$ and put
+$U^2=(l_1^2+\cdots+l_5^2)/5$. For $x>0$ define
+\[
+ Y(x)=5+5x+\sqrt{20+24x+20x^2}.
+\]
+Then
+\begin{equation}\label{bound}
+ 6M(l)\le \min_{x>0}\left(\frac{L^2/x+5U^2}{3}\right)^{3/2}
+          \sqrt{Y(x)}
+       =6C(L,U,U,U,U,U).
+\end{equation}
+Consequently $M(l)=C(l)$ if the five undistinguished lengths
+are equal.
+\end{theorem}
+
+The choice of distinguished index is free, so the least of the
+six bounds can be used. At $x=1$ we recover the upper bound
+$2((L^2+5U^2)/6)^{3/2}$ for volume. If $L\ne U$ the improvement
+is strict: $Y'(1)/Y(1)=1/2$ makes the logarithmic derivative
+of the minimized expression at one nonzero.
+
+\section{The spectral threshold}
+For a three-form $F$ on $\mathbb R^6$ denote by $\|F\|_*$
+its comass, the largest absolute evaluation on an orthonormal
+triple. The increasing coefficients of the convex arc form
+are $r_i r_j r_k$ for $0\le i<j<k\le5$. We use two results
+from \cite{A}: its comass is
+\[
+ H(r)=\|r\|\mu,\qquad
+ \sum_{i=0}^5\arctan(r_i^2/\mu)=\pi,
+\]
+and $6C(l)$ is the minimum of $H(r)$ under
+$\sum_i l_i^2/r_i^2=3$, with unique minimizing positive vector
+$r$. The function $H$ is symmetric in the entries.
+Thus for $(L,U,U,U,U,U)$ the minimizing vector has the form
+$\rho(\sqrt x,1,1,1,1,1)$ with $3\rho^2=L^2/x+5U^2$.
+
+At $\rho=1$, taking the imaginary part of
+$(\mu+\mathrm i x)(\mu+\mathrm i)^5$ yields
+\[
+ (5+x)\mu^4-(10+10x)\mu^2+1+5x=0.
+\]
+The larger root in $\mu^2$ corresponds to phase $\pi$,
+the smaller to $2\pi$, by strict monotonicity. The square of
+the comass is therefore $Y(x)$. Two useful identities are
+\begin{equation}\label{inverse}
+ xY(1/x)=Y(x),\qquad Y(x)\ge9+9x,
+\end{equation}
+the second following by squaring and using $4(x-1)^2\ge0$.
+
+Let $D_I$ be the increasing three-column determinants of the
+edge matrix $D$ of a tree of segments. Given signs $c_I$,
+possibly with zeros, write $F_x$ for the three-form with
+coefficients $c_I\sqrt x$ if $0\in I$ and $c_I$ otherwise.
+Dividing column zero of $D$ by $\sqrt x$ and orthogonalizing
+the rows gives
+\begin{equation}\label{trace}
+ \left|\sum_I c_I D_I\right|\le
+ \left(\frac{L^2/x+5U^2}{3}\right)^{3/2}\|F_x\|_*.
+\end{equation}
+Indeed the volume of the row parallelepiped is at most the
+cube of the quadratic mean of the row norms, by the singular
+value inequality. The dependent case is immediate.
+
+\section{Forms obtained by deleting terms}
+Call a full sign list admissible if it is the sign list of
+the increasing minors of a real three by six matrix with no
+vanishing minor. A deletion replaces a sign by zero.
+Write $G(F)$ for the Gram matrix of the six contractions:
+\[
+ G(F)_{ij}=\sum_{p<q}F(e_i,e_p,e_q)F(e_j,e_p,e_q).
+\]
+With eigenvalues ordered decreasingly,
+\begin{equation}\label{third}
+                    \|F\|_*^2\le\lambda_3(G(F)).
+\end{equation}
+In each three-space take a unit vector perpendicular to two
+leading eigenvectors of $G(F)$, and complete to an orthonormal
+triple. The squared norm of contraction by that vector is at
+most the right side and bounds the squared evaluation.
+
+\begin{lemma}\label{weight}
+For an admissible list with two deletions one has
+$\|F_x\|_*^2\le Y(x)$ for all $x>0$. The same conclusion
+holds with one deletion provided
+\[
+     \lambda_3(G(F_1))\le18,\qquad
+     \lambda_3(G(*F_1))\le18,
+\]
+where $*$ is the Hodge star.
+\end{lemma}
+\begin{proof}
+Complementary triples in six coordinates give
+$*F_x=\sqrt x\,(*F_1)_{1/x}$. The Hodge star preserves
+comass by orthogonal complementation. It also takes a full
+admissible pattern to another, since the star of a decomposable
+three-vector represents the orthogonal complementary space
+after normalization. Thus \eqref{inverse} reduces the problem
+to $x\ge1$.
+
+If two terms are deleted and at least one contains zero, the
+squared Euclidean norm of the form is at most
+$\max(9x+9,8x+10)\le Y(x)$. This suffices by Cauchy--Schwarz.
+It remains to test two deletions both avoiding zero, or a
+single deletion subject to the first unweighted eigenvalue
+test. In these cases we prove the stronger bound
+$\lambda_3(G(F_x))\le Y(x)$ on $[1,\infty)$ by the exact
+calculation below.
+
+\subsection*{Reducing the signs}
+Permute and switch the last five coordinate axes, retaining
+the distinguished axis. The first ten signs, on triples
+containing zero in lexicographic order, can be made positive
+before deletion: project along the first column onto a plane,
+orient the five images into an open half-plane and sort them
+by angle. These operations preserve the spectrum in question.
+Of the $2^{10}$ remaining sign assignments we retain every
+one passing the following necessary test. For each $i$ let
+$f(j,k)$ be the alternating extension of the sign on $ijk$.
+For every $a<b<c<d$ distinct from $i$ the signs
+\[
+ f(a,b)f(c,d),\quad -f(a,c)f(b,d),\quad f(a,d)f(b,c)
+\]
+cannot all agree, by the planar minor relation after projection
+along column $i$. This leaves $62$ patterns. We need no
+sufficiency assertion.
+
+\subsection*{A polynomial matrix}
+For $0\le z<\sqrt5-2$ put
+\[
+  a=1-4z-z^2,\qquad b=1+4z-z^2,\qquad h=18-2z^2 .
+\]
+Then $x=b/a$ increases from one to infinity and $aY(x)=h$.
+Indeed $h-5a-5b=8(1+z^2)$ has square
+$20a^2+24ab+20b^2$.
+
+Write $G(F_1)=P+Q$ where $Q$ uses only contraction coordinates
+$p<q$ with $p=0$. The first row and column of $Q$ vanish.
+After diagonal similarity by $\operatorname{diag}(\sqrt x,1,\ldots,1)$
+on the left and its inverse on the right, $aG(F_x)$ becomes
+the polynomial matrix
+\[
+ N_{ij}=bQ_{ij}+
+ \begin{cases}
+ bP_{ij}&i=0,\ j\ne0,\\
+ aP_{ij}&\text{otherwise}.
+ \end{cases}
+\]
+In fact the off-diagonal entries in row and column zero
+originally have the factor $\sqrt x$, and the $(0,0)$ entry
+has no such factor.
+
+Consider
+\[
+       \det(XI+hI-N)=\sum_{j=0}^6 p_j(z) X^{6-j}.
+\]
+Its roots in $X$ are real. There are at most two positive roots
+if the coefficient sequence has at most two sign changes,
+ignoring zeros. This is exactly the required upper bound on
+the third eigenvalue. At $z=0$ the same test is exact by
+real-rootedness: Descartes' rule applied to both signs of $X$
+accounts for all nonzero roots. The unweighted tests use this
+observation.
+
+\subsection*{Verifying the entire parameter interval}
+The file \texttt{weighted.py} takes all twenty single deletions
+subject to the unweighted test and all $\binom{10}{2}$ deletions
+avoiding zero for each of the $62$ lists. The coefficients
+have degree at most twelve. Newton identities at the thirteen
+integers from zero through twelve determine them exactly,
+including for sample points outside the geometric interval.
+Equal arrays of values need be checked only once. There are
+$164$ distinct arrays.
+
+For each polynomial $p$ multiply by $12!$ to clear interpolation
+denominators and form
+\[
+       (1+u)^{12}p\left((\sqrt5-2)\frac{u}{1+u}\right).
+\]
+For $u>0$ its possible nonzero signs are contained in the
+set of signs of its nonzero coefficients. These are determined
+in $\mathbb Z[\sqrt5]$ by integer squaring when necessary.
+Starting with positive leading sign, keep the largest possible
+number of changes ending at each sign while reading the six
+remaining rows. Identically zero rows are skipped. Allowing
+a row of mixed signs to vanish cannot increase the maximum,
+since omitting a sign cannot create more changes.
+
+If the maximum exceeds two, subdivide by substituting
+$u=v/(1+v)$ and $u=1+v$, clearing the positive denominator.
+These cover $(0,1)$ and $(1,\infty)$. The second operation
+can be implemented by reversing the degree-twelve coefficient
+array before and after the first operation. All tests succeed
+at depth at most thirteen. Continuity of the ordered eigenvalues
+of the original symmetric matrix includes subdivision points
+and the finite left endpoint. This proves the lemma.
+\end{proof}
+
+\section{Obtaining the required deletions}
+For completeness we give the geometric reduction and the finite
+test that selects the forms in Lemma~\ref{weight}. These use
+the removal argument of \cite{S}. Choose a spanning tree in the
+intersection graph of a connected system and mark a common
+point for each adjacency. Moving one mark along one segment
+translates the subsystem on the other side of the cut rigidly.
+Hull volume is convex in that parameter. Indeed, project
+perpendicular to the translation. Over each projected point
+the possible convex combinations of projected endpoints are
+fixed. The upper height is a supremum of affine functions and
+the lower height an infimum. Integrating their difference
+proves convexity. Moving all marks to maximizing endpoints
+reduces the problem to a tree of segments meeting at endpoints.
+Work first with generic directions, so every triple determinant
+is nonzero. Perturbation with the same abstract tree and fixed
+lengths extends the resulting bound by continuity.
+
+When a leaf step $v$ is added to a tree in dimension $m$,
+the gain in hull volume is at most $\|v\|/m$ times the
+$(m-1)$-volume of the previous hull projected perpendicular
+to $v$. Indeed the visible facet pyramids have heights bounded
+by the positive normal components of $v$, and their bases
+project with disjoint interiors. Degenerate hulls follow by
+approximation. Apply the inequality first in space removing
+a leaf $k$, then in the projected plane removing leaves $j$.
+At the final stage the width is the difference along a
+tree path $J$ between two vertices. Including the projection
+factors gives an upper bound on six times volume by a sum of
+terms
+\[
+                 \left|\sum_{i\in J}\epsilon_i
+                        \det(D_i,D_j,D_k)\right|,
+\]
+where $\epsilon_i$ orients the steps along $J$. Each spatial
+removal starts a fresh planar order. Before restriction to $J$
+the groups partition the twenty triples, according to the
+first spatial and then first planar removal in each triple.
+
+If three edges are incident, keep them to the end in each
+order by pruning from outside. Each pair among the other
+three edges determines a group with the three incident edges
+still present, of which a path can use at most two. This
+loses at least three distinct triples. Omit any two of the
+lost triples and bound by all remaining absolute determinants.
+Lemma~\ref{weight} applies.
+
+For a path orient and number the steps along it, temporarily
+allowing the distinguished step to have any index. Remove
+from the ends in both orders. The remaining interval is
+traversed in one sense, and sorting $(i,j,k)$ has constant
+parity throughout that interval. A group therefore contributes
+at most the larger of the positive and negative masses of its
+increasing determinants, taking absolute values for the latter.
+A mixed group loses at least one term. If two groups are mixed
+in the same scheme we again use the two-deletion bound.
+
+Here are the five schemes. Each entry gives the spatial
+removal followed in parentheses by the successive planar
+removals. Stop the planar order with two edges and the spatial
+order with three. The remaining contributions are singletons.
+\[
+\begin{array}{ccc}
+ 0(123)&1(23)&2(3)\\
+ 5(432)&4(32)&3(2)\\
+ 0(541)&1(52)&2(5)\\
+ 0(125)&1(25)&5(4)\\
+ 0(543)&1(23)&2(5)
+\end{array}
+\]
+Enumerate the $2^{19}$ sign lists up to simultaneous reversal,
+fixing the last sign positive. Only $23$ have at most one
+mixed group in each scheme. For the all-positive list the
+full form is the convex arc form. For each of the other lists,
+take the first opposite pair in the first mixed group found
+in the displayed order, using increasing indices within a
+group. The larger mass can be bounded by dropping one of
+this pair. The function \texttt{survivors} checks both possible
+deletions, on the form and its Hodge dual, at $z=0$. All
+pass the unweighted tests of Lemma~\ref{weight}. They are
+invariant under the permutation returning the distinguished
+step to index zero.
+
+This proves that for every $x>0$ the bound in \eqref{trace}
+with comass replaced by $\sqrt{Y(x)}$ applies to six times
+the hull volume. Minimizing proves Theorem~\ref{result}.
+
+\section{Scope}
+For example the list $(L,1,1,1,1,1)$ has an optimal convex
+arc even as $L$ tends to zero or infinity through positive
+values. For a general list the trace estimate still holds,
+but fitting independent weights on the five remaining axes
+requires a new spectral comparison. The theorem makes no
+claim of uniqueness among connected arrangements.
+
+\medskip
+\noindent\textit{Verification.}
+The accompanying Python program uses only integer arithmetic
+for the enumeration and polynomial tests. The companion formalization in Lean,
+\texttt{Item20WeightedSix.lean}, verifies the phase polynomial
+identity, reciprocity, parametrization, elementary deletion
+bounds and subdivision inequalities. The enumeration and
+geometric reduction are outside that formalization.
+
+\begin{thebibliography}{9}
+\bibitem{P} P. Gaur, The largest convex hull of a connected system of $d+2$ segments,
+manuscript (2026), Paper 026.
+\bibitem{S} P. Gaur, The convex hull of six connected segments
+in space, manuscript (2026), Paper 027.
+\bibitem{A} P. Gaur, Convex polygonal arcs with prescribed step
+lengths in arbitrary dimension, manuscript (2026), Paper 029.
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, J. Convex Anal. \textbf{14}
+(2007), 49--68.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,424 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\sphere}{\mathbb S}
+\newcommand{\D}{\mathcal D}
+\title[A strict bound for connected sets]{A strict determinant bound for convex hulls\\ of connected sets of finite length}
+\begin{abstract}
+We prove that, in each dimension at least three, the
+maximum of the spherical determinant functional in Tilli's
+inequality gives a strictly larger constant than is required
+for connected sets. In three dimensions we obtain
+$36\,\vol_3(\conv E)\le(\pi/8-10^{-11})\HH^1(E)^3$.
+The same bound holds for rectifiable curves with their
+parametrized length. We replace a short subtree by an
+average of signed pairs of its edges. This preserves an
+upper bound for all its projected widths while reducing
+the mass of the direction measure. A moment estimate
+controls the loss in terms involving several subtree edges.
+\end{abstract}
+\maketitle
+
+\section{The two extremal constants}
+Let $\sigma$ be uniform probability on $\sphere^{d-1}$ and
+$\kappa_d$ the volume of the Euclidean unit ball. Write
+\[
+ c_d=\int |u_1|\,d\sigma(u),\qquad
+ T_d=d!\,\kappa_d(c_d/2)^d.
+\]
+For a finite positive measure $\mu$ on the sphere let
+\[
+ \D(\mu)=\int |\det(u_1,\ldots,u_d)|\,
+                         d\mu(u_1)\cdots d\mu(u_d),
+\]
+where here the $u_i$ denote vectors. Use $\D(\mu_1,\ldots,\mu_d)$
+for the multilinear version and superscripts in brackets
+for repeated arguments. The maximum over probability
+measures is $T_d$. This also follows by iterating the
+$p=1$ inequalities of Brazitikos, Carbery and McIntyre
+\cite[Theorem 1.2]{BCM}. We include the short zonoid argument
+because we need stability information as well.
+
+Tilli \cite{T} bounds the volume of the convex hull of
+a continuum of length $L$ by $L^d\D(\mu)/(d!)^2$ for
+its probability distribution of tangent directions. One
+can therefore ask separately for the determinant maximum
+and for the optimal geometric constant. See
+ \cite[II.4]{K} and Gori \cite{G} for the connection
+with finite systems of segments and with Zalgaller's
+problem on space curves.
+
+\begin{theorem}\label{main}
+For every $d\ge3$ there is $\epsilon_d>0$ such that
+every compact connected $E\subset\R^d$ of finite length
+$L=\HH^1(E)$ satisfies
+\[
+             (d!)^2\vol_d(\conv E)\le(T_d-\epsilon_d)L^d .
+\]
+In dimension three one can take $\epsilon_3=10^{-11}$.
+\end{theorem}
+The bound with parametrized length for rectifiable curves
+follows by taking the image. The restriction $d\ge3$ is
+necessary, since a semicircle gives equality with $T_2$.
+For $d=3$, $c_3=1/2$ and $T_3=\pi/8$. The improvement
+in the constant is small. In particular the theorem does
+not establish the conjectured value $1/(18\sqrt3\pi)$
+for the ratio of volume to length cubed. Our aim is to
+separate the geometric supremum strictly from the
+determinant estimate even when arbitrarily fine branching
+is allowed.
+
+\section{Measures close to the determinant maximum}
+The centrally symmetric zonoid $Z_\mu$ has support
+function
+\[
+          h_\mu(x)=\tfrac12\int|\langle x,u\rangle|\,d\mu(u).
+\]
+For atomic measures this is a sum of centred segments,
+and $\D(\mu)=d!\vol_d(Z_\mu)$ by the zonotope formula.
+One can see the formula by adding a segment, whose
+volume increment is its length times the perpendicular
+projection volume, and inducting on dimension. The
+formula passes to weak limits by uniform convergence
+of support functions, using their uniform Lipschitz
+bounds for bounded masses. Averaging over rotations sends
+a probability measure to $\sigma$ and its zonoid to the
+ball of radius $c_d/2$. Brunn--Minkowski applied to finite
+averages and then to the limit gives
+\begin{equation}\label{zonoid}
+                \D(\mu)\le T_d\,\mu(\sphere^{d-1})^d .
+\end{equation}
+
+Write $J(\mu)=\iint\sqrt{1-\langle u,v\rangle^2}\,
+d\mu(u)d\mu(v)$. For a probability measure set
+$M_l(\mu)=\int u^{\otimes 2l}\,d\mu(u)$ with the Euclidean
+tensor norm. Put
+\[
+          b_l=4^{-l}\binom{2l}{l},\qquad a_l=b_l/(2l-1)
+                   \quad(l\ge1).
+\]
+The expansion of $1-\sqrt{1-z}$ and rotational invariance
+give
+\begin{equation}\label{energy}
+ J(\sigma)-J(\mu)=\sum_{l\ge1}a_l
+                 \|M_l(\mu)-M_l(\sigma)\|^2 .
+\end{equation}
+Indeed $\langle M_l(\sigma),M_l(\mu)\rangle$ is independent
+of the probability measure $\mu$ and equals
+$\|M_l(\sigma)\|^2$. The series has nonnegative terms
+before integration in the expansion of $1-J$, including
+at $z=1$ by monotone convergence.
+
+\begin{lemma}\label{near}
+If $\D(\mu_i)\to T_d$ for probability measures, then
+$J(\mu_i)\to J(\sigma)$. For $d=3$ we have the explicit
+estimate
+\[
+      0\le J(\sigma)-J(\mu)\le 2(T_3-\D(\mu)).
+\]
+\end{lemma}
+\begin{proof}
+For $0\le t\le1$, Brunn--Minkowski gives
+\[
+ \D((1-t)\mu+t\sigma)^{1/d}
+ \ge (1-t)\D(\mu)^{1/d}+tT_d^{1/d}.
+\]
+Along the sequence the polynomials inside the root
+therefore converge to the constant $T_d$. Interpolation at
+$d+1$ distinct points gives convergence of all coefficients,
+in particular $\D(\mu_i^{[2]},\sigma^{[d-2]})\to T_d$ in
+the Bernstein basis. This mixed integral is a positive
+constant times $J(\mu_i)$ by conditioning on the first
+two vectors and rotating their plane. For $d=3$ that
+constant is $1/2$. The polynomial at the left before
+taking the root is at least its value at zero, so its
+right derivative there is nonnegative. This gives
+$J(\mu)/2\ge\D(\mu)$, as required.
+\end{proof}
+
+\section{Pairing the edges of a subtree}
+We use an abstract finite tree with straight edges in
+$\R^d$, allowing intersections. Normalize its total edge
+length to one. Let $\mu$ put the length of each edge at
+its unit direction, with arbitrary orientations. Fix
+$0<p<1$. Choose a connected subtree of length exactly $p$
+by growing from a root and subdividing the last edge if
+necessary. Call this subtree $C$. Write
+\[
+                 \mu=\tau+p\nu ,
+\]
+where $\nu$ is its probability distribution of directions
+and $\tau$ has mass $1-p$. Retain edge labels even when two
+directions coincide. Independently choose edges of $C$
+twice, proportionally to their lengths, with unit vectors
+$U,V$. Choose a sign $\epsilon$ so that $U,\epsilon V$
+have consistent orientations along a path containing both
+edges. This relative sign is independent of the choice of
+path, since the tree has unique paths. For a repeated edge
+use $\epsilon=1$. Define
+\[
+                 W=(U+\epsilon V)/2 .
+\]
+Represent $W$ on the sphere by mass $|W|$ at $W/|W|$,
+using zero measure when $W=0$. Let $\rho$ be the expectation
+of this random measure. Set
+\[
+ \nu'=\tfrac12(\nu+\rho),\qquad
+ q^2=\E(1-\langle U,V\rangle^2),\qquad q\ge0 .
+\]
+
+\begin{lemma}\label{width}
+For every linear functional $f$ the width of $C$ in that
+functional satisfies
+\begin{equation}\label{contract}
+ \max_C f-\min_C f\le p\int |f|\,d\nu',
+ \qquad \nu'(\sphere^{d-1})\le1-q^2/16 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose the path $P$ between vertices realizing the two
+extremes. For an oriented edge direction $U$ let $a(U)$
+be its projected increment per unit length along $P$,
+taken from minimum to maximum, or zero off $P$. The
+expectation of $a(U)$ is the width divided by $p$.
+Put $x=f(U)$ and $y=\epsilon f(V)$. Then
+\[
+ a(U)+a(V)\le\frac{|x|+|y|+|x+y|}{2}.
+\]
+When both edges occur, the left side is at most $|x+y|$
+by the relative orientation rule. When just one occurs
+the right side is at least either absolute value by the
+triangle inequality. Taking expectations proves the
+width assertion, as $x+y=2f(W)$.
+
+For $z=\epsilon\langle U,V\rangle$ we have
+$2|W|^2=1+z$. Consequently
+\[
+ \frac{1-|W|}{2}\ge\frac{1-z}{8}\ge\frac{1-z^2}{16}.
+\]
+Averaging proves the mass estimate.
+\end{proof}
+
+The point of taking the relative sign before choosing the
+functional is that one measure bounds all the widths at
+once. The vectors represented by $\nu'$ need not be edges
+of a connected object.
+
+\section{Separating the terms with just one subtree edge}
+Write $V_d$ for the volume of the convex hull of the tree
+and $B=(d!)^2 V_d$.
+\begin{lemma}\label{peel}
+With $\mu'=\tau+p\nu'$,
+\begin{align}
+ B &\le \D(\mu),\label{standard}\\
+ B &\le \D(\mu')+
+    \sum_{j=2}^d \binom dj (1-2^{-j})p^j
+             \D(\nu^{[j]},\tau^{[d-j]}).\label{peeling}
+\end{align}
+\end{lemma}
+\begin{proof}
+In dimension $l$ attaching a leaf edge $v$ increases hull
+volume by at most $|v|/l$ times the $(l-1)$-volume of
+the old hull projected perpendicular to $v$. To see this,
+sum the pyramids over the visible facets. Their heights
+are at most the positive normal components of $v$ since
+its initial point is in the old hull. The projected bases
+have disjoint interiors. For a lower-dimensional hull the
+claim follows directly from the pyramid formula or by
+continuity.
+
+Order the edges starting with $C$ so that all prefixes
+are subtrees. Apply the leaf estimate successively and
+repeat it in each projection using the induced prefix
+order. At dimension one bound the width by the sum of
+absolute increments. This gives $d!V_d$ at most the sum
+of absolute determinants over unordered $d$-subsets of
+edges. Each subset occurs once, in decreasing order, with
+the product of successive projected lengths equal to its
+absolute determinant. Zero projections contribute zero
+when selected. Multiplying by $d!$ gives \eqref{standard}.
+
+For the refinement fix any $d-1$ selected edges outside
+$C$. At the final width estimate the remaining prefix
+contains $C$. Its width is at most the width of $C$ plus
+the sum of absolute projections of the remaining outside
+edges, by adding one attached segment at a time. Use
+Lemma~\ref{width} for the first term. After multiplication
+by the successive projected lengths this is the same as
+integrating the last absolute determinant against $p\nu'$.
+All selections already involving a subtree edge before
+the width estimate are left unchanged. Thus the terms with
+exactly one subtree edge in the multilinear expansion of
+$\D(\mu)$ can use $\nu'$ in place of $\nu$. Terms with
+no subtree edges are unchanged. For each $j\ge2$ the
+corresponding integral using $\nu'$ is at least $2^{-j}$
+times the original integral by positivity. This proves
+\eqref{peeling}.
+\end{proof}
+
+For $j\ge2$, two subtree directions provide a factor
+$\sqrt{1-\langle U,V\rangle^2}$ in the absolute determinant,
+with remaining factors bounded by one. Cauchy--Schwarz
+therefore bounds each integral in \eqref{peeling} by $q$.
+In particular
+\begin{equation}\label{basic}
+       B\le T_d(1-pq^2/16)^d+2^d p^2 q .
+\end{equation}
+
+\section{Why the gap is uniform}
+Suppose a sequence of unit trees has $B\to T_d$. By
+\eqref{standard} and Lemma~\ref{near}, \eqref{energy}
+implies convergence of each even moment tensor to its
+uniform value. In particular for every fixed $l$,
+uniformly in unit $u$,
+\[
+ \int\langle u,v\rangle^{2l}\,d\mu(v)
+          \le \frac{1}{2l+1}+o(1).
+\]
+Indeed the uniform moment is
+$\prod_{i=1}^l(2i-1)/(d+2i-2)$ by slicing the sphere
+and integrating by parts, and $d\ge3$.
+
+Choose a small fixed $p$ and $l=\lceil1/p\rceil$.
+Averaging this estimate over $u$ drawn from $\nu$, and
+retaining just $p\nu$ inside the integral, gives
+\[
+             p(1-lq^2)\le\frac{1}{2l+1}+o(1)
+\]
+by Bernoulli's inequality. In particular $q^2\ge p/5$
+eventually for $p<1/2$. By \eqref{basic},
+\[
+             T_d-B\ge p q^2(T_d/16-2^d p/q).
+\]
+For $p$ small enough in terms of $d$, the bracket is at
+least $T_d/32$. This contradicts convergence and proves
+the strict gap for finite trees.
+
+\subsection*{Passing to connected sets}
+For clarity we give the finite approximation argument.
+Take $m\ge2$ points of $E$. Cover $E$ by finitely many
+open sets of diameters at most $\delta$ with sum of
+diameters at most $L+\delta$. Such covers follow by
+slightly enlarging a countable Hausdorff cover at a
+smaller scale and using compactness. Discard sets missing
+$E$. Their intersection graph on $E$ is connected. Attach
+each of the $m$ points as a leaf to a covering set containing
+it. Take a spanning tree and prune all leaves except the
+specified points. On each remaining link between covering
+sets choose a common point in $E$. At a covering set of
+degree $a$ the incident links now specify $a$ points
+including any prescribed leaves. Join them by $a-1$
+segments inside their convex hull, with total length at
+most $(a-1)$ times the diameter. The excess degree sum
+$\sum(a-2)$ over covering vertices is $m-2$. This produces
+a connected segment system spanning the points of total
+length at most $L+(m-1)\delta$. It can be viewed as an
+abstract tree by keeping repeated labels separate or by
+taking a spanning tree. Let $\delta$ tend to zero, then
+take successively finer finite nets in $E$. Continuity of
+volume on compact convex sets proves the same bound for
+$E$.
+
+\section{An explicit saving in space}
+Take $d=3$, $p=1/1600$ and $\delta=10^{-11}$. Suppose
+$B>T_3-\delta$. Then Lemma~\ref{near} and
+\eqref{standard} give $J(\sigma)-J(\mu)<2\delta$.
+
+\begin{lemma}
+Every subtree of length $p$ has $q\ge1/80$.
+\end{lemma}
+\begin{proof}
+Otherwise $q^2<1/6400$. For $1600\le l\le2400$,
+averaging over $u$ drawn from $\nu$ as before gives
+\begin{align*}
+ \|M_l(\mu)-M_l(\sigma)\|
+ &\ge \int\langle u^{\otimes 2l},M_l(\mu)-M_l(\sigma)\rangle
+                                                   \,d\nu(u)\\
+ &\ge p(1-l/6400)-\frac1{2l+1}\ge\frac1{6400}.
+\end{align*}
+The last expression before the inequality is concave
+in $l$ and the endpoint checks suffice. Also
+$b_l\ge1/(2\sqrt l)$ by induction from $b_1=1/2$
+using $b_{l+1}/b_l=(2l+1)/(2l+2)$.
+Thus throughout this window $b_l\ge1/100$ and
+$a_l\ge1/524288$. Equation \eqref{energy} now gives
+\[
+        J(\sigma)-J(\mu)\ge
+         \frac{800}{524288\cdot6400^2}>2\delta ,
+\]
+a contradiction.
+\end{proof}
+
+The $l=1$ term of \eqref{energy} gives
+$\|M_1(\mu)-M_1(\sigma)\|^2<4\delta$. In particular,
+for every unit $x$,
+\[
+ \int |\langle x,u\rangle|\,d\tau(u)
+ \le\left(\int \langle x,u\rangle^2\,d\mu(u)\right)^{1/2}
+ \le \left(1/3+2\sqrt\delta\right)^{1/2}<0.59 .
+\]
+Use $x$ perpendicular to the two subtree directions
+to obtain $\D(\nu,\nu,\tau)\le0.59q$. Collinear pairs
+contribute zero. Hence \eqref{peeling} gives
+\[
+ B\le T_3(1-pq^2/16)^3+
+              \left(\tfrac94\cdot0.59p^2+p^3\right)q .
+\]
+For $0\le x\le1/1600$ we have $1-(1-x)^3\ge2.99x$.
+For $q\ge1/80$,
+\[
+ \delta+\left(\tfrac94\cdot0.59p^2+p^3\right)q
+       <0.39\cdot2.99\,pq^2/16 ,
+\]
+as is seen by dividing by $q$ and checking at $1/80$.
+Since $T_3>0.39$ this contradicts $B>T_3-\delta$.
+Together with the finite approximation this proves
+Theorem~\ref{main}.
+
+\section{Comparison of bounds}
+The paired measure controls widths. The estimate retains the higher-dimensional projection terms of the subtree. The cost of leaving these terms unchanged in
+Lemma~\ref{peel} is why the proof uses only a small
+subtree. For comparison, after multiplication by $36$
+the helical lower example has value $2/(\sqrt3\pi)$,
+still well below our bound.
+
+The Lean file \texttt{Item20Strict.lean} checks the
+pointwise pairing inequality, the mass saving, the
+moment estimates and the numerical implication from the
+last bound on $B$ to the strict inequality. The geometric
+reduction, integration and approximation arguments have
+not been formalized.
+
+\begin{thebibliography}{9}
+\bibitem{BCM} S. Brazitikos, A. Carbery and F. McIntyre,
+On some integral-geometric quantities related to transversality,
+curvature and visibility,
+\href{https://arxiv.org/abs/2310.12789}{arXiv:2310.12789} (2024).
+\bibitem{G} M. Gori, On a maximization problem for the
+convex hull of connected systems of segments,
+J. Convex Anal. \textbf{14} (2007), 49--68.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond,
+\href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\bibitem{T} P. Tilli, Isoperimetric inequalities for convex
+hulls and related questions, Trans. Amer. Math. Soc.
+\textbf{362} (2010), 4497--4509.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,316 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Flat ends in space]{Boundary segments and flat ends of spatial convex hull volume maximizers}
+\begin{abstract}
+At a maximum of spatial convex hull volume with fixed
+length, no straight part of a path or of an embedded
+tree can lie on the hull boundary. For a maximizing
+tree with bounded variation tangents, a straight initial
+interval at a leaf must continue all the way to a junction.
+Consequently if the connected-set maximum is attained
+by a finite polygonal tree, one with the fewest segments
+has four straight terminal arms and two junctions.
+Its connecting arc has at least five segments. We also
+obtain a quantitative restriction on the number of
+tangent lines by projecting to a planar zonotope.
+\end{abstract}
+\maketitle
+
+\section{Results}
+As in \cite{K,Leaves,Strain}, maximize
+$W=6\vol_3(\conv E)$ at length at most one, either over
+rectifiable paths with traversal length or over compact
+connected sets with Hausdorff length. Write $M$ for the
+maximum in the chosen problem. Both are at least
+$1/(3\sqrt3\pi)$ by the one-turn helix. A maximizer in
+either class uses the full length by scaling. A tree
+below means an embedded finite tree of rectifiable arcs.
+
+\begin{theorem}\label{main}
+In either problem no nonconstant straight subarc of a
+maximizing path or maximizing tree lies on the boundary
+of its convex hull. In the connected problem let a
+maximizing tree have unit tangents of bounded variation
+on its arcs. At each leaf either it has no positive
+straight initial interval, or the whole arc to the first
+junction is straight. In the latter case that junction
+is interior to the hull.
+\end{theorem}
+Such a tree can be chosen with at most four leaves by
+\cite{Leaves}. A path maximizing only among paths is
+covered by the first assertion. The assertion on straight
+ends uses the freedom to change attachments.
+
+\begin{theorem}\label{finite}
+If the connected problem admits a maximizing polygonal
+tree, take one with the fewest segments. It has no two
+parallel segments, even oppositely directed. It has two
+trivalent junctions with angles $120^\circ$, joined by
+a polygonal arc of at least five segments. The two
+remaining arms at each junction are single segments.
+The four leaves span a tetrahedron whose six edges are
+edges of the hull.
+\end{theorem}
+This is a necessary condition. It does not establish
+finite attainment or determine the sharp volume.
+
+\section{Bending a segment}
+Suppose the boundary of the three-dimensional hull $K$
+contains a straight subarc from $(-a,0,0)$ to $(a,0,0)$
+in suitable coordinates, with $a>0$. Project along it
+to the last two coordinates. The origin is a boundary
+point of the projection since any supporting plane at
+the midpoint contains the segment. Take a boundary ray
+of the closed tangent cone of this projection at zero,
+using the closure of all nonnegative multiples of points
+of the projection. Rotate about the segment so the ray
+points along positive $y$ and $K$ lies in $z\ge0$.
+
+There are points $(x_j,y_j,d_j)\in K$ with $y_j>0$,
+$y_j\to0$, $0\le d_j=o(y_j)$. Indeed choose projected
+directions tending to the ray and shrink toward zero
+by convexity. Put $h_j=\max(d_j,y_j^2)$. Replace the
+segment by the two legs through $(0,0,-h_j)$, keeping
+the rest of the set or traversal. The new hull contains
+the old hull and the tetrahedron formed by both ends,
+the new point and $(x_j,y_j,d_j)$. The latter has six
+times volume $2ay_jh_j$. Its homothetic copy centred
+at the new point with ratio $h_j/(h_j+d_j)\ge1/2$
+lies in $z\le0$. Thus the gain in $W$ is at least
+$ay_jh_j/4$.
+
+The length cost is at most
+$2(\sqrt{a^2+h_j^2}-a)\le h_j^2/a$. For trees use
+a subinterval free of junctions. Intersections of the
+new legs with the rest only decrease the length bound.
+Scaling would require
+\[
+            M+ay_jh_j/4\le M(1+h_j^2/a)^3 .
+\]
+This contradicts $h_j/y_j\to0$. The argument allows a
+flat face, an edge, or a unique supporting plane along
+the segment.
+
+\section{Cut planes}
+Let $E$ be a maximizing tree in the connected problem.
+At an interior differentiability point $p$ of an arc
+oriented with unit tangent $u$, write $E_-,E_+$ for
+the two closed pieces, with $E_+$ forward. Then
+\begin{equation}\label{cut}
+ u\cdot(x-p)\le0\quad(x\in E_-),\qquad
+ u\cdot(y-p)\ge0\quad(y\in E_+).
+\end{equation}
+Indeed \cite[Section 4]{Strain} proves
+\[
+ W(E_-\cup(E_++v))\ge M+3M\,u\cdot v
+\]
+by shortening across the cut and convexity along
+translations. For $v=x-p$ or $p-y$ the translated
+pieces meet, with total length at most one. This gives
+\eqref{cut}. In particular distances to a fixed point
+of the tree are nondecreasing along any arc moving
+away from that point in tree order, by differentiating
+squared distance almost everywhere. Along any simple
+subarc its diameter is therefore its endpoint distance.
+
+We need two local facts. First, at a two-sided point
+with outward one-sided tangents, their angle is at least
+$120^\circ$. Indeed for outgoing unit vectors $u,v$
+with $|u+v|>1$, the two cut points at arclength $s$
+from the point could be connected to it through the
+additional junction $s\delta(u+v)/|u+v|$ in centred
+coordinates. The derivative of the limiting cost
+divided by $s$ at $\delta=0+$ is $1-|u+v|<0$.
+The lost arcs are within $o(s)$ of their two chords
+in the new hull, hence volume loss is $o(s)$ by dilation
+about an interior ball. This contradicts scaling.
+The same argument at a junction gives precisely three
+rays summing to zero by squaring their sum, as in
+\cite{Leaves}.
+
+Second, any relatively open interval of an arc free
+of extreme points of the hull is straight. Replacing a
+closed subinterval inside it by its chord preserves all
+extreme points and hence the hull, so it cannot shorten
+length. A leaf with a straight initial interval is extreme as well. To see this last
+assertion, if a leaf $p$ is not extreme, it lies in
+the convex hull of finitely many extreme points different
+from it. This alone does not permit trimming a curved
+end. For our application the end is straight. Its open
+interior contains no extreme points, and if the leaf is
+not extreme, trimming a short piece then preserves the
+hull, a contradiction.
+
+\section{The first possible bend}
+Start at a leaf $p$ with a straight initial segment.
+Suppose its maximal such segment ends at $q$ before
+a junction. The case of a single straight segment ending
+at another leaf is impossible by positive volume.
+There are hull extreme points at $q$ or arbitrarily
+close on the forward arc. Otherwise a small interval
+about $q$ is straight by the preceding argument.
+Here extreme points of the convex hull of a compact
+set belong to the set itself.
+
+Choose a smooth cut at arclength $s_j\downarrow0$
+beyond $q$, meaning a differentiability point with
+unit tangent $u_j$. We can arrange an extreme point
+$z_j$ between $q$ inclusive and this cut exclusive.
+Indeed first pick such an extreme point tending to $q$
+and then take the cut a little farther along. The forward
+tangents tend essentially to their right limit $v$ by
+bounded variation. We choose cuts with $u_j\to v$.
+On the whole sufficiently short forward interval
+$u_j$ has positive scalar product with almost every
+tangent, uniformly bounded away from zero. Also
+$u_j\cdot(q-p)>0$ for large $j$ since the outgoing angle
+at $q$ is at least $120^\circ$. Thus $p,z_j$ both lie
+strictly below the cut level in the $u_j$ coordinate.
+All points strictly below it lie in the prefix by
+\eqref{cut}.
+
+Take the hull of a finite net of the tree of mesh
+tending to zero, including $p,q,z_j$. The points
+$p,z_j$ are vertices since they were extreme in the
+whole hull. The vertices strictly below the cut level
+induce a connected graph. Indeed a small generic tilt
+with a slightly lowered level preserves this finite set,
+and each vertex other than the lowest has a descending
+edge by the tangent cone description of a polytope.
+In the prefix the only possible vertices besides $p$
+are within arclength $s_j$ of $q$, since $p,q$ were
+included. Consequently $p$ has a hull edge to a point
+tending to $q$. Taking a subsequence of supporting unit
+normals gives a supporting plane of the full hull through
+$p,q$ by convergence of the nets. This contradicts the
+bending argument.
+
+The first straight segment must therefore go to a junction.
+If that junction were on the hull boundary, any supporting
+normal there would have nonpositive scalar products
+with all three outgoing rays. Since they sum to zero
+all products vanish. The straight arm would again be
+on the hull boundary. This proves Theorem~\ref{main}.
+
+\section{A finite direction bound}
+We show that a maximizing polygonal tree or a maximizing
+polygonal traversal for its own unrestricted problem
+would have at least nine unoriented tangent directions.
+Suppose there are at most eight and choose a line of
+largest length mass $\alpha\ge1/8$ with unit vector $z$.
+Let $S$ be total projected length on $z^\perp$. Isotropy
+and the directional estimate of \cite{Strain} give
+\[
+  S^2\le (1-\alpha)2/3,\qquad
+  3M\le\sum_{i<j}|\det(z,v_i,v_j)|,
+\]
+where $v_i$ are the original edge vectors. The sum is
+the area of the Minkowski sum of the projected segments.
+Indeed adding one segment increases area by its length
+times the old transverse width, and widths add.
+This polygon has perimeter $2S$ and at most fourteen
+sides, since each projected line contributes just two
+opposite sides with lengths the sum on that line.
+The planar polygonal isoperimetric bound gives
+\[
+             3M\le S^2/(14\tan(\pi/14)).
+\]
+
+For completeness the maximum area at fixed perimeter
+among convex polygons with at most $N$ sides is attained
+by compactness after anchoring. A maximizer uses all
+$N$ sides, since otherwise replacing one edge by a
+shallow outward bend gains first order area for second
+order perimeter cost before rescaling. At a strictly
+convex optimum varying one vertex on the ellipse with
+fixed sum of distances to its two neighbours forces
+equal incident lengths, by maximizing the altitude.
+Thus all sides are equal. For $N\ge4$ any four consecutive
+vertices form a cyclic quadrilateral. Indeed vary the
+middle two with the end vertices fixed and all three
+lengths preserved. With intervening diagonal $d$ splitting
+the quadrilateral into two triangles, their area derivatives
+in $d$ are $(d/2)\cot A,(d/2)\cot B$, where $A,B$ are
+the opposite angles facing the diagonal, by the cosine
+law. Hence $A+B=\pi$. Consecutive circles share three
+vertices, proving cyclicity and thus regularity. Its area
+is the squared perimeter divided by $4N\tan(\pi/N)$.
+
+With $x=\pi/14$ this implies
+\[
+    \frac{\sqrt3}2\,(1+9/588)
+    \le\frac{9\pi M}{2}\frac{\tan x}{x}
+    \le 1-\alpha\le 7/8,
+\]
+impossible by squaring. Here $\tan x\ge x+x^3/3$
+follows by integrating $1+\tan^2 x\ge1+x^2$.
+
+\section{The polygonal case}
+Choose a maximizing polygonal tree with the smallest
+number of segments if one exists. Two parallel segments
+would allow transfer of length from one to the other
+in either direction up to contraction of one. All vertices
+move parallel to one line. The hull volume is convex
+in the transfer parameter by the fibre argument of
+\cite{Strain} and bounded above by its value at zero.
+Hence it is constant up to an endpoint. After contraction
+the remaining positive segments still have total length
+one, and form a maximizing tree. For precision, no
+overlap of positive length is possible by scaling.
+If distinct points of the contracted abstract tree had
+the same image, delete a short open straight subinterval
+on the path between them. The image stays connected
+and its hull is unchanged by the chord, contradicting
+scaling. This proves minimality excludes parallel pairs.
+
+The finite tree also maximizes among trees up to its
+vertex count. By Theorem 1 of \cite{Strain}, cutting
+any two leaf edges gives a boundary triangle containing
+both leaves, for every triangulation of the boundary.
+They therefore form a clique in a planar graph and
+there are at most four leaves. In fact their pairwise
+segments are polytope edges since one may avoid any
+given diagonal in triangulating a polygonal facet.
+Four such vertices cannot be coplanar, since the
+diagonals of a convex quadrilateral would intersect.
+
+By Theorem~\ref{main} each terminal arm runs straight
+to a junction. Two leaves alone are impossible and
+three give just one balanced junction with three straight
+coplanar arms. Thus there are four leaves and two
+junctions by the tree degree sum. At least nine directions
+are necessary, so after the four terminal segments at
+least five remain on the connecting arc. This proves
+Theorem~\ref{finite}.
+
+The file \texttt{Item20Ends.lean} verifies the scalar
+bending, scaling, reattachment, degree and numerical
+inequalities. The geometric arguments, including the
+limiting cut and the planar polygon bound, are written
+proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Leaves} P. Gaur, At most four leaves for a spatial hull
+volume maximizer, manuscript (2026), Paper 071.
+\bibitem{Strain} P. Gaur, Length transfers and tangent directions
+at a spatial convex hull volume maximum, manuscript (2026), Paper 084.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

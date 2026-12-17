@@ -1,0 +1,318 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Return chords of a maximizing tree]{A return chord is necessary for a spatial volume maximizer with three leaves}
+\begin{abstract}
+Suppose a tree with three leaves maximizes the volume
+of the convex hull among spatial continua of unit length.
+Then some arm, after reaching the hull boundary, must
+leave it through a straight chord with both endpoints
+on the boundary. The proof approximates disjoint boundary
+arcs on smooth strictly convex surfaces while controlling
+lengths in three projections. Fine samples on these
+surfaces admit a prescribed order of hull edges. This
+allows the use of the junction pressure estimate even
+when direct samples on the original boundary do not have
+the required edges.
+\end{abstract}
+\maketitle
+
+\section{The statement}
+Let $E$ be an embedded tree of three rectifiable arcs
+with one common endpoint $o$ and otherwise disjoint.
+Suppose the arcs have outgoing unit tangent limits at
+$o$. Set $K=\conv E$ and write $W=6\vol_3$. Consider
+the maximum $M$ of $W(\conv C)$ over compact connected
+$C\subset\R^3$ with $\mathcal H^1(C)\le1$, as in
+\cite[II.4]{K}. We have $M\ge1/(3\sqrt3\pi)$ by
+the helix. The tree reduction in \cite{Leaves} allows
+a choice of optimizer with at most four leaves and
+bounded variation tangents.
+
+\begin{theorem}\label{main}
+If $\mathcal H^1(E)=1$ and $W(K)=M$, then some arm
+contains a nonconstant straight segment with endpoints
+in $\partial K$ and relative interior in $\operatorname{int} K$.
+The segment may start at $o$ if $o\in\partial K$.
+\end{theorem}
+This concerns the three-leaf case only. An initial
+straight stem from an interior junction to the boundary
+does not count as the required chord. In particular a
+tree consisting of three such stems continued by
+boundary arcs cannot maximize. The result is a necessary
+condition.
+
+The leaves are on $\partial K$, since trimming a short
+terminal interval in the interior would preserve the
+hull and allow scaling up. Similarly each open component
+in the interior along an arm is straight by replacing
+compact subintervals by chords. These replacements
+preserve all extreme points and thus the hull. Hence
+if the theorem fails, each arm consists of a possibly
+empty initial straight stem followed by a boundary
+arc, possibly a singleton. For a boundary junction all
+three arms would lie entirely on the boundary.
+The union of the boundary parts spans $K$, as every
+extreme point of $K$ lies in $E$.
+
+\section{Sampling boundary arcs}
+For an oriented rectifiable arc $\gamma$ write
+$P_z(\gamma)$ for its projected traversal length on
+the plane perpendicular to a unit vector $z$. Thus it
+is the integral of $|z\times\gamma'|$ in an absolutely
+continuous parametrization.
+
+\begin{lemma}\label{sample}
+Given finitely many disjoint compact simple rectifiable
+arcs or singletons on the boundary of a convex body in
+$\R^3$, one can choose finite ordered lists, one for each
+arc, with the following properties along a sequence.
+\begin{enumerate}
+\item Each list converges in Hausdorff distance to its arc
+and the two end sites converge to the prescribed ends.
+\item Every site is extreme in the hull of all sites.
+Consecutive sites of a list are joined by exposed edges
+of that hull.
+\item For each of finitely many prescribed directions $z$,
+the upper limit of the projected polygonal length of
+each list is at most $P_z$ of the original arc.
+\end{enumerate}
+Sites may move off the original boundary.
+\end{lemma}
+\begin{proof}
+We give the approximation details because perturbing
+each site independently could change the lengths.
+
+\smallskip
+\noindent\emph{Smoothing the surface.}
+Move the origin inside the body and let $p$ be its
+gauge, so $p=1$ on the boundary. It is convex and
+Lipschitz by subadditivity and the inscribed ball.
+Convolve with a smooth nonnegative kernel of integral
+one supported in the ball of radius $\epsilon$, then
+add $\epsilon|x|^2$ to obtain $f_\epsilon$.
+This is smooth with Hessian at least $2\epsilon I$,
+converges locally uniformly to $p$, and has bounded
+gradients on fixed compact sets uniformly for small
+$\epsilon$. The level $f_\epsilon=1$ is a smooth closed
+strictly convex surface with positive normal curvatures.
+Indeed its gradient is nonzero there by the smaller
+value at zero. Map each boundary point $x$ radially to
+$\lambda_\epsilon(x)x$ on this level. This preserves
+disjointness and injectivity and $\lambda_\epsilon\to1$
+uniformly by comparison with $p$ on a fixed annulus.
+
+For an arclength parametrization $x(s)$ let
+$N_\epsilon=\nabla f_\epsilon(\lambda_\epsilon x)$.
+By convexity
+$\lambda_\epsilon N_\epsilon\cdot x\ge1-f_\epsilon(0)$.
+The radial factors along the curve are absolutely
+continuous by the implicit function theorem, with
+\[
+ \lambda_\epsilon'=-\lambda_\epsilon
+               \frac{N_\epsilon\cdot x'}{N_\epsilon\cdot x}
+                              \quad\text{almost everywhere}.
+\]
+At a differentiability point of $x$ every limit of
+$N_\epsilon$ is a subgradient of $p$ at $x$, by passing
+to the limit in the supporting inequalities. It annihilates
+$x'$ by testing the two adjacent sides of the curve on
+$p=1$. Thus $\lambda_\epsilon'\to0$ almost everywhere
+with uniform bound. The moved velocities converge in
+$L^1$ by dominated convergence, which gives all the
+claimed projected length limits at this stage.
+
+\smallskip
+\noindent\emph{Smoothing the traces.}
+On a fixed new surface approximate each nonsingleton
+arc by short pieces obtained by radial projection of
+chords of a fine partition back to this surface.
+The radial map is smooth on an annulus containing all
+short chords. Its derivative is Lipschitz there locally
+with uniform bounds. A lifted chord of displacement $v$
+has derivative $v+O(|v|^2)$ in unit interval time,
+since its derivative varies by $O(|v|^2)$ and integrates
+to $v$. The projected length increase over the original
+subarc is therefore at most $O(|v|^2)$, summable to
+$o(1)$ as the mesh decreases. The approximations converge
+uniformly and stay disjoint between distinct arcs.
+
+For each fixed partition one may first perturb the
+finitely many nodes on the surface by arbitrarily small
+amounts, with projected length change tending to zero,
+so the corresponding arcs of great circles in radial
+directions have only finitely many crossings and no
+overlaps. This follows by avoiding finitely many planes
+through the origin and pairs of directions when choosing
+successive points. Erase loops between repeated points,
+retaining a simple piecewise smooth path between the ends.
+The projected lengths cannot increase. The erased parts
+also have vanishing maximum diameter: two equal values
+of uniformly converging approximations to a simple arc
+must have parameter distance tending uniformly to zero
+by uniform continuity of the inverse. This applies to
+the full original parameter interval of each deletion,
+even if some loops within it had already been erased.
+
+One can round each remaining corner in a disjoint small
+surface chart at arbitrarily small length cost. In detail,
+in radial coordinates use central projection of the
+sphere onto a tangent plane, making the two pieces
+straight. If they do not already continue straight,
+choose a coordinate increasing along both directed
+pieces. The broken line is a graph with one change of
+slope. Convolve this graph function locally with an
+even smooth kernel of small support. It agrees with
+the lines outside the rounding interval and has bounded
+slope. Taking sufficiently small intervals at finitely
+many corners preserves simplicity and disjointness.
+This yields smooth regular arcs, with arbitrarily small
+errors in Hausdorff distance and the upper bounds on
+projected lengths.
+
+\smallskip
+\noindent\emph{Exposing the edges.}
+Fix these smooth arcs on the smooth positively curved
+surface. At a point $\gamma(s)$ of one such arc the
+outward unit normal $N$ exposes it uniquely. For
+arclength parameter, $N\cdot\gamma''(s)<0$ by the
+positive second fundamental form. For two nearby
+parameters $s<s'$ tilt $N$ by adding
+\[
+       -\gamma'(s)
+       \frac{N\cdot(\gamma(s')-\gamma(s))}
+            {\gamma'(s)\cdot(\gamma(s')-\gamma(s))}.
+\]
+This tends uniformly to zero and equalizes the support
+values at the two points. The tilted functional is
+strictly concave on a uniform small parameter interval
+about $s$ by compactness. Hence it is strictly smaller
+there outside $[s,s']$. On the rest of the arc and
+the other arcs it stays strictly smaller for sufficiently
+close parameters by compactness and unique exposure.
+This also works at endpoints with one-sided intervals.
+Thus taking sufficiently fine ordered samples gives
+the asserted edges, as no sample is between consecutive
+parameters. Strict convexity exposes all sites, including
+singletons. Chords cannot increase projected traversal
+length. Diagonal choice of the three approximation
+stages proves the lemma.
+\end{proof}
+
+\section{Applying the junction pressure estimate}
+Suppose no required chord exists. Let the outward
+directions at $o$ be $u_a$ for $a=1,2,3$. They sum to
+zero by the junction comparison of \cite{Leaves}.
+Let $z_a$ be the cyclic differences of these three
+vectors divided by $\sqrt3$. Use Lemma~\ref{sample}
+on the three boundary parts for these directions.
+If $o$ lies on the boundary, first trim an initial
+interval of length tending to zero from each arm so
+that the parts are disjoint, and take a diagonal sequence.
+Connect $o$ to the first site in each list, giving a
+formal three-arm tree. Use its step vectors $v_i$
+directed outwards, including the three new connections,
+but omit $o$ as a hull label. We do not require the
+formal tree to be embedded. For each $a$,
+\[
+       \limsup\sum_i|z_a\times v_i|\le S_a,
+        \qquad S_a=\int_E |z_a\times U|\,d\mathcal H^1 ,
+\]
+where $U$ is the unit tangent, because the initial
+connections converge to the straight stems or to zero.
+
+We recall why moving the samples off the tree and
+omitting stems does not invalidate the pressure argument.
+Write $g_a$ for the gradient of the oriented sum of
+triangle determinants under translation of list $a$,
+after triangulating the sampled hull boundary.
+At zero these hulls converge to $K$ since the boundary
+parts span it. At every fixed translation $w$ of list
+$a$ their limit is contained in the hull obtained by
+translating the entire original arm while keeping $o$
+also on the stationary side. Denote six times the
+volume of this latter hull by $G_a(w)$. The affine
+tangent inequality of \cite[Section 2]{J} and boundedness
+by testing both signs of coordinate translations imply
+for each subsequential gradient limit $g$ that
+\[
+                 M+g\cdot w\le G_a(w).
+\]
+The proof needs only containment here. As in \cite{J},
+$G_a(w)\le M(1+|w|)^3$, and
+$G_a(-tu_a)\le M-3Mt+o(t)$ for $t\downarrow0$
+by the balanced junction and shortening. Hence
+$g_a\to3M u_a$.
+
+For clarity the combinatorial part of \cite{J} uses
+only the sampled sites, not the original positions.
+Expanding the determinant gradients in the formal steps,
+\[
+                 g_a=\sum_{i<j} c_{aij}\,v_i\times v_j .
+\]
+For each pair the coefficients sum to zero and are
+bounded in magnitude by one. Indeed cutting a formal
+stem of the translated arm together with two steps
+leaves three nonroot components that are intervals
+of the ordered lists or have no sites. Their hull
+vertices induce connected graphs when present by
+Lemma~\ref{sample}. The four-colour lemma in \cite{J}
+therefore applies.
+
+The range of the numbers $u_a\cdot w$ equals
+$\sqrt3\sum_a|z_a\cdot w|/2$. The zero-sum coefficient
+bound and the planar pair estimate in \cite{Strain}
+now give
+\[
+   \sum_a u_a\cdot g_a\le
+   \frac{\sqrt3}{2}\sum_a\sum_{i<j}|\det(z_a,v_i,v_j)|
+   \le\frac{\sqrt3}{2\pi}\sum_a
+                       \left(\sum_i|z_a\times v_i|\right)^2 .
+\]
+By the three-projection variance lemma of \cite{J}
+the \emph{original} maximizing tree satisfies
+$\sum_a S_a^2\le47/24$. Taking limits yields
+\[
+           \sqrt3/\pi\le9M\le
+                   \frac{\sqrt3}{2\pi}\frac{47}{24},
+\]
+a contradiction. This proves Theorem~\ref{main}.
+
+\section{Scope}
+An interior chord joining two boundary visits cannot
+be replaced freely in this proof. Its endpoints need
+not form a hull edge and a detour on the surface may
+increase projected lengths. Neither the remaining
+three-arm case nor the four-leaf case is excluded.
+
+The file \texttt{Item20Trace.lean} checks supporting
+scalar inequalities for radial perturbations, strict
+support and the final gap. The surface approximation
+and geometric pressure arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Leaves} P. Gaur, At most four leaves for a spatial hull
+volume maximizer, manuscript (2026), Paper 071.
+\bibitem{Strain} P. Gaur, Length transfers and tangent directions
+at a spatial convex hull volume maximum, manuscript (2026), Paper 084.
+\bibitem{J} P. Gaur, A quantitative obstruction to branching at a
+spatial convex hull volume maximum, manuscript (2026), Paper 086.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

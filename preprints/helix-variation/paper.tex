@@ -1,0 +1,305 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[First variations at the helix]{First variations of convex hull volume at the helix\\ with cuts and branches}
+\begin{abstract}
+For a circular helix of one turn with tangent making a
+constant angle of cosine $1/\sqrt3$ with its axis, consider
+piecewise smooth variations allowing cuts joined by small
+networks. We prove that the right derivative of hull volume
+divided by the cube of total length is nonpositive. Interior
+branches of positive first-order length give strict loss.
+An endpoint branch has zero cost in the normalized derivative
+only for outward tangent extension. The proof computes the
+variation on two ruled surfaces and uses a rational interval
+certificate for the endpoint normal integrals.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+We study the maximum hull volume at fixed length for space curves and connected sets \cite[II.4]{K}. The one-turn helix is a candidate for
+both problems. This paper tests it against variations that
+can immediately leave the class of convex curves.
+Let $T=2\pi$ and
+\[
+ r(t)=(\cos t-1,\sin t,t/\sqrt2),\qquad 0\le t\le T,
+ \qquad \tau(t)=r'(t)/\|r'(t)\|.
+\]
+Its length is $L=T\sqrt{3/2}$ and its hull volume is
+$V=T^2/(6\sqrt2)$, as verified below. Thus
+$V/L^3=1/(18\sqrt3\pi)$.
+
+Choose a fixed finite partition of $[0,T]$. On each closed
+piece separately replace $r$ by $r+\epsilon f$, with $f$
+continuously differentiable on that piece. At each internal
+cut $s$ choose a finite connected straight-edge network
+$B_s$ containing $f(s-)$ and $f(s+)$, and add
+$r(s)+\epsilon B_s$. At either endpoint allow the same
+construction with a network containing the single adjacent
+value. A network can be just a point. Subdivide at all
+required contacts. Let $\ell_s$ be the sum of its edge
+lengths. Write $L_\epsilon$ for total piece length plus
+$\epsilon\sum_s\ell_s$, and $V_\epsilon$ for hull volume.
+
+\begin{theorem}\label{main}
+With this convention,
+\[
+           \left.\frac{d}{d\epsilon}\right|_{0+}
+                  V_\epsilon/L_\epsilon^3\le0 .
+\]
+Equality requires and suffices that every internal network
+be the straight link from $f(s-)$ to $f(s+)$ along the
+positive tangent, and each endpoint network a straight
+outward tangent extension. Zero lengths are allowed, and
+subdivision is immaterial.
+\end{theorem}
+
+The theorem applies to parametrized paths with the indicated
+links and to connected sets when length is counted without
+multiplicity and the pieces overlap only on sets of zero
+length. For general coincidences the stated cost is the
+construction length. Smooth variations without cuts have
+zero normalized derivative. No assertion about second order
+or global optimality follows.
+
+\section{The two families of rulings}
+Write $Z=r(T)$ and
+\[
+ v(t)=r(t)\times r'(t)=
+ \left(\frac{\sin t-t\cos t}{\sqrt2},
+       \frac{1-\cos t-t\sin t}{\sqrt2},1-\cos t\right).
+\]
+Write $H=\int_0^T v=(0,\sqrt2 T,T)$. Put $n_0=-v$ and $n_T=v-Z\times r'$. The surface from
+$e=0,T$ is parametrized by $(1-u)r(e)+u r(t)$ with
+$0<u<1$. Its outward vector area element is $u n_e(t)\,du\,dt$.
+
+Indeed a plane through the endpoint and tangent at $t$
+supports the helix. Its affine evaluation is a constant
+plus a linear function and a first harmonic, with a double
+zero at $t$ and a zero at the endpoint. There can be no
+other zero, nor a higher multiplicity at $t$, since the
+derivative has at most two zeros in the open period counting
+multiplicity. The opposite endpoint fixes the indicated
+outward sign by the last component. Conversely a supporting
+plane cannot touch at two interior parameters by the same
+argument. Each boundary point is a convex combination of
+contact points, giving the two surfaces apart from the
+curve and the endpoint chord. Integrating the cones from
+zero to the second surface gives $V=Z\cdot H/6$.
+
+For a compact set $B$ put $h_B(n)=\max_{b\in B}n\cdot b$.
+We claim
+\begin{equation}\label{var}
+ 6V'_+=\sum_{e=0,T}\int_0^T
+       \big(h_{B_e}(n_e(t))+2n_e(t)\cdot f(t)\big)\,dt .
+\end{equation}
+Here the sum is over the two endpoints only. At a ruling
+point with $t$ away from the cuts, the outward normal speed
+times $\|n_e\|$ is
+\[
+           (1-u)h_{B_e}(n_e)+u n_e\cdot f(t).
+\]
+To justify this, take rays from an interior origin. At the
+chosen point the normal is unique and transverse to the
+ray. A maximizing endpoint displacement and the nearby
+perturbed arc give a ruled patch inside the new hull.
+The implicit function theorem on this patch gives the
+stated speed as a lower bound for radial motion projected
+onto the normal. For the upper bound express the new radial
+boundary point as a convex combination of at most four
+generating points. Pass to a subsequence with converging
+coefficients, original points and displacements. All original
+points lie in the old supporting half-space. Every term of
+positive limiting weight must limit to a contact. The two
+possible original contacts have total limiting weights
+$1-u,u$ by the unique representation on the ruling.
+Their limiting displacements lie respectively in $B_e$
+and at $f(t)$. This proves the upper bound, including
+networks shrinking at a cut.
+
+The hulls are at Hausdorff distance $O(\epsilon)$, so radial
+increments are uniformly $O(\epsilon)$ by comparison with
+dilations about the interior origin using a fixed inscribed
+ball. The excluded curves and finitely many rulings have
+zero solid angle. Differentiating the radial volume integral
+by dominated convergence gives the integral of normal speed
+against area, since solid angle is area times the radial
+direction cosine divided by squared radius. Integration of
+$u(1-u)$ and $u^2$ now gives \eqref{var}.
+
+\section{The endpoint inequality}
+\begin{lemma}\label{endpoint}
+For a unit vector $a$,
+\[
+       \int_0^T (a\cdot v(t))_+\,dt\le \|H\|,
+\]
+with equality precisely for $a=H/\|H\|$.
+\end{lemma}
+\begin{proof}
+The positive set is an interval or its complement up to
+null sets. In fact divide the first two coordinates by the
+third and multiply them by $\sqrt2$. The second resulting
+coordinate has derivative $(t-\sin t)/(1-\cos t)>0$,
+and the derivative of the first with respect to the second
+is $\cot(t/2)$, strictly decreasing. A line meets this
+strictly concave graph at most twice.
+
+Let $D$ be the omitted set, an interval or the union of
+two end intervals. Put $m=\|v\|$ and
+\[
+ w=2H\cdot v=4\pi(2(1-\cos t)-t\sin t).
+\]
+Then $w>0$ in the open period. Indeed its derivative
+divided by $4\pi$ is $\sin t-t\cos t$, which rises and
+then falls with derivative $t\sin t$, and $w$ vanishes
+at both ends. Thus its minimum on any subinterval is at
+an endpoint. Also $(m^2)'=(1-\cos t)(t+2\sin t)\ge0$,
+so $m^2\le2\pi^2$. We prove for $|D|>0$ that
+\begin{equation}\label{gap}
+                   \left\|\int_D v\right\|^2<\int_D w .
+\end{equation}
+This gives $\|H-\int_D v\|<\|H\|$. For a null omitted set
+the asserted equality condition follows from Cauchy and
+$w>0$.
+
+\emph{End regions.} Suppose $D$ lies within the first and
+last eighths of the period. On the first eighth $t<4/5$
+and $m^2\le3t^4/8$ by the derivative above. Also
+$w\ge4\pi(t^4/12-t^6/180)\ge24t^4/25$ by integrating
+$t\sin t\ge t^2-t^4/6$ twice. Hence on this part the norm
+of the integral squared is at most $8/25$ times the integral
+of $w$, by Cauchy. For the last eighth put $d=T-t$.
+Using $2(1-\cos d)\ge d\sin d$ and $\sin d\ge5d/6$
+gives $w\ge4\pi T(5d/6)$. A subset of length $l$ there
+has integral of $d$ at least $l^2/2$, and its vector
+integral has squared norm at most $2\pi^2l^2$.
+This gives factor $3/5$ on this part. The two factors sum
+to less than one, so Cauchy proves \eqref{gap}.
+
+\emph{Remaining parameters.} The exact finite calculation
+is given in \texttt{verify.py}. We specify the tests and
+enclosures for reproduction. A primitive of $v$ vanishing
+at zero is $(A/\sqrt2,B/\sqrt2,C)$ with
+\[
+ A=2(1-\cos t)-t\sin t,\quad
+ B=t+t\cos t-2\sin t,\quad C=t-\sin t .
+\]
+Thus $W=4\pi(B+C)$ is the primitive of $w$.
+Write $D=[Tu,Tz]$ or its complement with $u\le z$.
+Start with the unit square and bisect both sides whenever
+no test succeeds. In a box $a\le u\le b$, $c\le z\le d$
+discard $a>d$ and use the end test above when applicable.
+For an omitted interval a second test is
+\[
+             T(d-a)m(Td)^2 < \min(w(Ta),w(Td)).
+\]
+This suffices by multiplying by the actual positive
+interval length. Otherwise take the common part
+$[Tb,Tc]$ when $b\le c$ for an interval, or
+$[0,Ta]\cup[Td,T]$ for a complement. For intervals
+with $b>c$ subdivide. Bound the right of \eqref{gap}
+below by the mass of this common part. Bound the norm
+on the left before squaring by its norm on the common
+part plus
+\[
+                 T(b-a)m(Tb)+T(d-c)m(Td).
+\]
+A strict comparison finishes the box. The terminal counts
+are as follows.
+\[
+\begin{array}{lrrrrr}
+\toprule
+ D&\text{empty box}&\text{ends}&\text{short}&\text{gap}&
+      \text{max depth}\\\midrule
+ \text{interval}&0&4&28&131&5\\
+ \text{complement}&24&1&0&312&8\\\bottomrule
+\end{array}
+\]
+
+For the arithmetic use $S=10^{13}$. The identity of Machin
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ and alternating
+sums enclose $\pi$ between $P$ and $P+10^{-20}$ with
+$P=3.14159265358979323846$. At rational normalized argument
+$x$ use $t=2Px$ and sine and cosine polynomials through
+degrees 61 and 60. The Taylor errors are below $10^{-25}$
+since $7^{61}/61!<10^{-25}$ and the sine remainder is
+smaller. The change in each trigonometric value from the
+argument error is at most $2\cdot10^{-20}$. Substitution
+with $|t|<7$ gives errors below $10^{-15}$ in
+$A,B,C,W,w$ and $m$ before rounding, using the triangle
+inequality on the vector for $m$. All six are stored in
+units $1/S$ with error at most ten units, denoted by $E$
+in the script.
+
+Square roots are rounded down by integer
+square root. A difference of two primitive vectors has
+norm error at most $2\sqrt2 E+1<4E$ in these units, and
+three vectors cost less than $6E$. Each interval length
+is bounded above by truncating its value using $P$ and
+adding one unit. To justify the last operation, all tested
+length fractions are dyadic with denominator at most 256.
+The script checks the upward rounding directly
+against $P+10^{-20}$.
+\end{proof}
+\section{Proof of Theorem~\ref{main}}
+First retain only the adjacent displacement at each
+endpoint in \eqref{var}. Since $n_0+n_T=-Z\times r'$
+and $\int n_T=H$, the resulting expression for $6V'_+$
+is
+\[
+ H\cdot(f(T-)-f(0+))-2\int_0^T (Z\times r')\cdot f .
+\]
+Integration by parts piece by piece, using
+$H+2Z\times r(s)=\|H\|\tau(s)$, gives
+\[
+ \|H\|\left(\int_0^T\tau\cdot f'
+             +\sum_{0<s<T}\tau(s)\cdot(f(s+)-f(s-))\right),
+\]
+where the sum runs over internal cuts. The term at each
+cut is bounded by $\ell_s$, with equality precisely for a
+straight link in the stated direction.
+
+For either endpoint root the network at its adjacent
+displacement and choose a spanning tree. The extra support
+above the root value is at most
+$\sum_j (n_e\cdot a_j)_+$ over the directed edges away
+from the root, by summing on the path to a maximizing vertex.
+Lemma~\ref{endpoint} for $n_0=-v$ bounds the integrated
+gain by $\|H\|\ell_0$, with equality requiring every edge
+to point along $-\tau(0)$ and the total length to be
+realized on one path. At $T$ use the isometry taking
+$r(t)$ to $r(T-t)$, which interchanges the surfaces.
+Conversely each straight outward extension achieves its
+bound. We have proved
+\[
+  6V'_+\le\|H\|\left(\int_0^T\tau\cdot f'
+                 +\sum_s\ell_s\right)=\|H\|L'_+ .
+\]
+Since $\|H\|/6=3V/L$, differentiation gives the theorem.
+
+The module \texttt{Item20HelixVariation.lean} checks scalar
+inequalities for the two end regions and box tests, the
+tangent norm identity and the normalization step. The
+surface variation, trigonometric bounds and finite interval
+calculation are outside Lean.
+
+\begin{thebibliography}{9}
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,227 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,tikz,hyperref}
+\emergencystretch=2em
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\title{Every intermediate convex-hull area occurs for polyiamonds}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\begin{document}
+\begin{abstract}
+The maximum convex-hull area of an $n$-cell polyiamond, measured in cell areas, is $\lfloor(n^2+10n+4)/12\rfloor$. We prove that every integer between $n$ and this maximum occurs. The proof is constructive. Bracket-shaped arrangements cover a lower interval, and a three-arm family with a movable arm covers the remaining values. In both families, transferring cells between arms changes the hull area one unit at a time. The existence theorem, including connectivity, cell counts and exact geometric hull areas, is formalized in Lean for every $n\ge1$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Once the largest convex-hull area of a polyform is known, one can ask which intermediate areas occur. For square cells, the answer has an arithmetic exception related to the primality of one more than the number of cells. For hexagonal cells, there are missing values even immediately below the maximum. For triangular cells, the behavior is simpler: there is no gap anywhere in the integer interval from the area of the cells to the extremal hull area.
+
+A polyiamond is an edge-connected union of unit equilateral triangles from a fixed triangular tiling. The monograph's maximum-area theorem~\cite[II.8]{source} gives
+\[
+A(n)=\left\lfloor\frac{n^2+10n+4}{12}\right\rfloor.
+\]
+The problem treated here is attainment of each intermediate value, rather than another proof of this upper bound. The construction has to control area at unit resolution while keeping the number of cells fixed.
+
+We use two kinds of arrangement. A bracket with two variable arms supplies the lower part of the interval. Above that range, a bar with three arms supplies a larger quadratic term. Transferring two cells from one arm to another changes the excess area by one, and the resulting intervals overlap. The last step is an arithmetic covering argument which treats the two parities of $n$ separately.
+
+\section{Coordinates and statement}
+We use lattice coordinates in which the two triangular cells at $(x,y)\in\Z^2$ have vertices
+\[
+\begin{aligned}
+U(x,y)&:\ (x,y),(x+1,y),(x,y+1),\\
+D(x,y)&:\ (x+1,y),(x,y+1),(x+1,y+1).
+\end{aligned}
+\]
+One cell has coordinate area $1/2$. In what follows, area always means twice this coordinate area, so that each cell has area one. Write $\mathcal A(P)$ for the area of the convex hull of the cell union.
+
+\begin{theorem}\label{main}
+For every integer $n\ge1$ and every integer $a$ satisfying
+\[
+n\le a\le A(n),
+\]
+there is a polyiamond $P$ with $n$ cells and $\mathcal A(P)=a$.
+\end{theorem}
+
+The hull vertices are lattice points. The shoelace formula therefore gives an integer after multiplication by two, so every polyiamond hull area is integral in this normalization. Its area is at least $n$, since the cell interiors are disjoint. Combining these facts with the known upper bound and Theorem~\ref{main}, the entire spectrum is
+\[
+\{n,n+1,\ldots,A(n)\}.
+\]
+
+It is convenient to prescribe the excess $e=a-n$. Set
+\[
+h=\lfloor n/2\rfloor,\qquad B(n)=\lfloor h/2\rfloor\lceil h/2\rceil.
+\]
+The bracket construction covers $0\le e\le B(n)$. The three-arm construction covers $B(n)+1\le e\le A(n)-n$.
+
+\section{The bracket construction}
+Start with the horizontal strip consisting of $U(x,0)$ and $D(x,0)$ for $0\le x\le X$, where $X\ge1$. Add an arm of $j$ cells above its left end and an arm of $r$ cells above its right end. An arm of length $l$ in column $x$ contains the first $l$ cells of the alternating sequence
+\[
+U(x,1),D(x,1),U(x,2),D(x,2),\ldots.
+\]
+Each arm is attached by an edge to the strip, and successive cells share an edge. Thus the arrangement is connected. Since the two columns are distinct and both are above the strip, the cells counted in the three pieces are distinct.
+
+Choose $j+r=2k+1$ and $0\le j\le k$. The cell count is
+\[
+n=2X+2k+3.
+\]
+\begin{lemma}\label{bracket}
+The bracket has hull area
+\[
+\mathcal A=n+X(k+1)-j.
+\]
+If the additional cell $D(0,-1)$ is placed below the left end, the cell count becomes $n'=2X+2k+4$ and the excess becomes $X(k+2)-j$.
+\end{lemma}
+\begin{proof}
+Write $j=2u+\varepsilon$, where $\varepsilon\in\{0,1\}$, and set $v=k-u$. For $\varepsilon=0$, the hull has vertices, in cyclic order,
+\[
+(0,0),(X+1,0),(X+1,v+1),(X,v+2),(0,u+1).
+\]
+For $\varepsilon=1$, the vertices are
+\[
+(0,0),(X+1,0),(X+1,v+1),(X,v+1),(0,u+2).
+\]
+Some consecutive vertices may be collinear. Every listed vertex is a cell corner, and the inequalities $X\ge1$ and $j\le k$ put all cell corners inside the listed polygon. Applying the shoelace formula gives the first expression. Equivalently, the horizontal strip and the two columns can be checked separately against the five supporting lines.
+
+The additional cell is attached below $U(0,0)$ and contributes the new hull vertex $(1,-1)$. The resulting area increases by $X+1$ while the number of cells increases by one. The excess therefore increases by $X$, giving the second expression.
+\end{proof}
+
+\begin{proposition}\label{low}
+For every $n\ge1$, every excess $0\le e\le B(n)$ occurs.
+\end{proposition}
+\begin{proof}
+Excess zero is attained by an even strip, by that strip with one additional up cell at its right end, or by a single cell.
+
+First suppose $n=2s+3$ is odd. In Lemma~\ref{bracket}, take $k=s-X$. For a fixed $X$, the available excesses are all integers in
+\[
+[X(s-X+1)-(s-X),\ X(s-X+1)].
+\]
+For $e\ge1$, choose the least positive $X\le s$ with $X(s-X+1)\ge e$. Such an $X$ exists because the maximum is $\lfloor(s+1)^2/4\rfloor=B(n)$. Set $j=X(s-X+1)-e$. If $X=1$, then $j=s-e\le s-1$. If $X>1$, minimality gives
+\[
+(X-1)(s-X+2)<e,
+\]
+so $j\le s+1-2X\le s-X$. Hence the required arm parameter is allowed.
+
+Now suppose $n=2s+4$ is even. The modified bracket gives intervals with upper endpoint $X(s-X+2)$ and length $s-X$. For $e\ge2$, choose the least $X$ for which that upper endpoint is at least $e$. If $X=1$, then $j=s+1-e\le s-1$; if $X>1$, the difference of consecutive upper endpoints gives $j\le s+2-2X\le s-X$. The maximum is $B(n)$ when $s\ge1$.
+
+It remains to supply excess one for even $n\ge4$. For $n=4a+2$, take the bottom strip $U(x,0),D(x,0)$ for $0\le x\le a$, together with $D(x,1)$ for $0\le x<a$ and $U(x,1)$ for $1\le x\le a$. The hull area is $4a+3$. Removing $U(0,0)$ and $D(0,1)$ gives a connected arrangement with $4a$ cells and hull area $4a+1$. Direct shoelace computations verify both values. These families also cover $n=4$, and the cases $n\le3$ have only excess zero.
+\end{proof}
+
+\section{A three-arm family for the upper band}
+Choose integers $p,U,V\ge0$ and $W\ge1$, with $U\le W$. Start with a bar $U(x,0),D(x,0)$ for $0\le x\le p$. Attach the following three arms:
+\begin{itemize}
+\item Below the left end, the $2U$ cells $U(0,y),D(0,y)$ for $-U\le y\le-1$.
+\item Above the right end, the $2V+1$ cells $U(p,y)$ for $1\le y\le V+1$ and $D(p,y)$ for $1\le y\le V$.
+\item Beyond the right end, the $2W$ cells $U(x,p+1-x),D(x,p-x)$ for $p+1\le x\le p+W$.
+\end{itemize}
+Call this arrangement $H(p,U,V,W)$. Let $H'$ be the arrangement with the additional cell $D(-1,0)$. All cells are distinct, each arm is a chain of adjacent cells, and each chain meets the bar by an edge. The extra cell of $H'$ meets the left end of the bar.
+
+Put $P=U+V$, $Q=W$ and $c=P+Q$. The letter $P$ in the next formulas is an arm parameter, not a cell union.
+\begin{lemma}\label{H}
+The cell counts and excesses are
+\[
+\begin{array}{c|c|c}
+ &\text{number of cells}&\text{excess}\\\hline
+H&2p+2c+3&p(c+1)+PQ+Q-U\\
+H'&2p+2c+4&p(c+1)+PQ+c+1-U.
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+For $H$, the cyclic hull vertices are
+\[
+\begin{gathered}
+(p+1+W,-W),\quad(p+1+W,1-W),\quad(p+1,V+1),\\
+(p,V+2),\quad(0,1),\quad(0,-U).
+\end{gathered}
+\]
+For $H'$, replace $(0,1)$ by $(-1,1)$. All these points are corners of occupied cells. Checking each of the four pieces against the supporting lines proves containment of all cell corners. The condition $U\le W$ is needed for the corner $(1,-U)$ of the lower arm. The shoelace sums give the displayed excesses after subtracting the cell counts.
+\end{proof}
+
+For fixed $p,P,Q$, vary $U$ between zero and $\min(P,Q)$ and put $V=P-U$. This transfers a pair of cells between the lower and upper arms. The cell count is unchanged, and the excess decreases by exactly one each time. The resulting areas therefore form a full integer interval.
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x={(.55cm,0cm)},y={(.275cm,.4763cm)}]
+\foreach \x/\y in {0/0,1/0,2/0,0/1,2/1,2/2}{\filldraw[fill=blue!15] (\x,\y)--+(1,0)--+(0,1)--cycle;}
+\foreach \x/\y in {0/0,1/0,2/0,2/1,2/2}{\filldraw[fill=blue!15] (\x+1,\y)--+(0,1)--+(-1,1)--cycle;}
+\node at (1,-1) {bracket: $n=11$, $\mathcal A=16$};
+\begin{scope}[xshift=6cm]
+\foreach \x/\y in {0/0,1/0,0/-1,1/1,1/2,2/0,3/-1}{\filldraw[fill=blue!15] (\x,\y)--+(1,0)--+(0,1)--cycle;}
+\foreach \x/\y in {0/0,1/0,0/-1,1/1,2/-1,3/-2}{\filldraw[fill=blue!15] (\x+1,\y)--+(0,1)--+(-1,1)--cycle;}
+\node at (1,-3) {$H$: $n=13$, $\mathcal A=23$};
+\end{scope}
+\end{tikzpicture}
+\caption{Examples of the two constructions. The bracket uses $X=2$, $k=2$, $j=1$. The three-arm family uses $p=1$, $U=V=1$, $W=2$.}
+\end{figure}
+
+\section{Covering the upper band}
+For $n=2s+3$, set $p=s-c$, $P=\lfloor c/2\rfloor$ and $Q=\lceil c/2\rceil$. The upper endpoint of the interval from Lemma~\ref{H} is
+\[
+T_o(c)=(s-c)(c+1)+\lfloor c/2\rfloor\lceil c/2\rceil+\lceil c/2\rceil.
+\]
+For $n=2s+4$, the corresponding endpoint is
+\[
+T_e(c)=(s-c)(c+1)+\lfloor c/2\rfloor\lceil c/2\rceil+c+1.
+\]
+For either parity, the family supplies all excesses in
+\[
+[T(c)-\lfloor c/2\rfloor,T(c)]\qquad(1\le c\le s).
+\]
+
+\begin{lemma}\label{cover}
+For either choice of $T$ and every $c<s$,
+\[
+T(c)\le T(c+1)+\lfloor c/2\rfloor+1.
+\]
+Moreover $T(s)-\lfloor s/2\rfloor\le B(n)+1$, and some $c\le s$ has $T(c)\ge A(n)-n$ whenever the upper band is nonempty.
+\end{lemma}
+\begin{proof}
+The parity expansions are
+\[
+\begin{array}{c|cc}
+ &c=2r&c=2r+1\\\hline
+T_o(c)&s(2r+1)-3r^2-r&2s(r+1)-3r^2-4r-1\\
+T_e(c)&s(2r+1)-3r^2+1&2s(r+1)-3r^2-3r.
+\end{array}
+\]
+Subtract consecutive expressions. The asserted inequality follows from $c<s$. Substitution of $c=s$, using the two parities of $s$, gives the endpoint estimate.
+
+For the top endpoint, choose $c=\lfloor(2s+1)/3\rfloor$ in the odd case and $c=\lfloor(2s+2)/3\rfloor$ in the even case. The same parity formulas, with $s$ split into its six residue classes, give respectively
+\[
+T_o(c)=\left\lfloor\frac{(s+1)^2}{3}\right\rfloor=A(2s+3)-(2s+3)
+\]
+and
+\[
+T_e(c)=\left\lfloor\frac{s^2}{3}\right\rfloor+s+1=A(2s+4)-(2s+4).
+\]
+For $s\ge1$ the chosen indices are at most $s$. The exceptional smaller cases have an empty upper band.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Proposition~\ref{low} handles $e\le B(n)$. Suppose $B(n)+1\le e\le A(n)-n$. Choose the largest $c\le s$ with $T(c)\ge e$, which exists by Lemma~\ref{cover}. If $c=s$, the endpoint inequality gives $e\ge T(c)-\lfloor c/2\rfloor$. Otherwise maximality gives $T(c+1)<e$, and the step inequality gives the same conclusion. Thus
+\[
+0\le U=T(c)-e\le\lfloor c/2\rfloor.
+\]
+The appropriate family of Lemma~\ref{H}, with $V=\lfloor c/2\rfloor-U$ and $W=\lceil c/2\rceil$, has the required area. Finally $c\ne0$: $T_o(0)=s$ and $T_e(0)=s+1$, both below the nonempty upper band. Consequently $W\ge1$, as required by the construction.
+\end{proof}
+
+\section{Formal verification and scope}
+The theorem \texttt{DiscreteGeometry.Item10.item10a} in \texttt{Item10Up.lean} constructs a finite triangular cell set for every admissible $n$ and $a$. It proves edge connectivity, the exact cell count, and Lebesgue measure $a/2$ for the hull in the lattice coordinates used above. The factor $1/2$ is the coordinate area of one triangular cell.
+
+The lower-band construction is \texttt{low\_band} in \texttt{Item10Low.lean}. The upper constructions are verified by \texttt{famH\_hull} and its primed version, while \texttt{upper\_odd} and \texttt{upper\_even} implement the interval covering. Exact hull areas follow from verified polygon containment and shoelace arguments. The proofs use only the standard Lean axioms and do not rely on enumerating all polyiamonds of a bounded size.
+
+The paper concerns attainable areas.
+
+\begin{thebibliography}{9}
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\end{thebibliography}
+\end{document}

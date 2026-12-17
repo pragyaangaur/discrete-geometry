@@ -1,0 +1,412 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{67pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=2em
+\title[A long sixth segment]{A long sixth segment and two planar trees}
+\begin{abstract}
+For five arbitrary positive lengths and one sufficiently long
+sixth length, a convex polygonal arc maximizes the convex hull
+volume of a connected system of six segments in space.
+The threshold is uniform over compact sets of the five lengths.
+Compressing the long segment gives a prismoid whose two bases
+are convex chains at equality. We enumerate the two base
+triangulations together with the attachment vertices. Orthogonal
+complementation then changes the problem to a comparison at
+small weight on a five-dimensional space. The finite part uses
+integer polynomial arithmetic.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $M(l)$ denote the maximum hull volume among connected
+unions of segments in $\R^3$ of positive lengths $l$. Let
+$C(l)$ be the maximum among injective polygonal arcs with
+all increasing affine four-point determinants nonnegative
+and at least one positive. Lengths may be reordered.
+The equality $M(l)=C(l)$ is the spatial case of
+Gori's conjecture \cite[Conjecture 1.9]{G}, discussed in
+\cite[II.4]{K}.
+
+\begin{theorem}\label{main}
+For every compact $K\subset(0,\infty)^5$ there is $T_K$
+such that $M(l,t)=C(l,t)$ for every $l\in K$ and $t>T_K$.
+\end{theorem}
+
+Together with \cite{Short}, this confines any failure at five
+fixed lengths to a closed bounded interval of positive sixth
+lengths. Neither argument produces numerical endpoints.
+The long length leads to two planar trees, whereas a short
+length contracts to one spatial tree. The two cases share
+a polynomial comparison on five coordinates.
+
+We use the convex arc theorem of \cite{Arc}. In particular
+the sum of increasing step determinants is bounded above by
+$6C(l)$ for arbitrary step directions. In the plane let $B(l)$
+be the largest sum of increasing two-column determinants
+at the five lengths. This equals the largest sum of absolute
+two-column determinants since the vectors may be reoriented
+into a half-plane and sorted. At equality in this latter problem
+every pair is independent by the strict positivity assertion
+of \cite{Arc}. The maximum varies continuously by compactness
+of the direction space. Appending a perpendicular step gives
+\begin{equation}\label{lower}
+                        6C(l,t)\ge t B(l).
+\end{equation}
+
+\section{The limiting prismoid}
+Suppose there are violations with $t\to\infty$ and $l\in K$.
+Use the endpoint reduction in \cite{Six} to choose trees with
+volume strictly greater than $C(l,t)$. We may perturb directions
+to put the vertices in general position, as in \cite{Short}.
+After passing to a subsequence assume the labelled tree is
+fixed, the five lengths converge to $l^*\in K$, the long segment
+runs from zero to $t e_3$, and all remaining edge vectors
+converge. Divide the last spatial coordinate by $t$.
+
+The two components after removing the long edge now converge
+to planar trees at heights zero and one. Let $P,Q$ be their
+planar convex hulls and write $p_i,q_j$ for the respective
+planar step vectors. A component may be a point. The section
+of the limiting hull at height $s\in[0,1]$ is $(1-s)P+sQ$.
+Writing $A$ for area and $V$ for mixed area with $V(P,P)=A(P)$,
+integration gives six times the limiting volume as
+\begin{equation}\label{prism}
+                   2(A(P)+V(P,Q)+A(Q)).
+\end{equation}
+
+By the planar projection inequality,
+$2A(P)\le\sum_{i<i'}|\det(p_i,p_{i'})|$, and similarly for $Q$.
+Each tree is contained in a translate of the zonotope of
+its edges, say $Z_P$ or $Z_Q$, by taking paths from a root.
+Monotonicity and additivity of mixed area give
+\[
+ 2V(P,Q)\le 2V(Z_P,Z_Q)=\sum_{i,j}|\det(p_i,q_j)|.
+\]
+For clarity, mixed area is the cross coefficient divided by
+two in the area of a Minkowski sum with scalar multipliers.
+For polygons, merging their boundary edge lists in angular
+order and using the shoelace formula gives this quadratic
+polynomial and additivity in each argument. Monotonicity
+in the second argument follows by comparing areas of $P+sQ$
+at $s\downarrow0$. For a segment the cross coefficient is
+its length times the transverse width, by slicing. These
+formulas include the lower-dimensional cases by continuity.
+
+Thus \eqref{prism} is bounded by the absolute determinant sum
+of the projected steps, at most $B(l^*)$ by extending their
+lengths. By \eqref{lower} equality holds everywhere. In
+particular the planar steps have their full lengths and no
+two are parallel. Indeed extend even a zero projection in
+any direction to the prescribed length. The extended list
+must attain the maximum and all its pair determinants are
+nonzero. Any actual increase of length would have increased
+their absolute sum strictly.
+
+\begin{lemma}\label{blocks}
+The two nonempty edge lists can be oriented in path order,
+with the two components interchanged if necessary, so that
+all increasing pair determinants in the concatenation are
+positive. The assertion holds also if one list is empty.
+\end{lemma}
+\begin{proof}
+When both lists are nonempty, equality in the mixed bound
+forces $V(P,Z_Q)=V(Z_P,Z_Q)$ and the symmetric equality.
+Thus each transverse width of $P$ normal to a $q_j$ equals
+the sum of all projected edge lengths of its tree.
+The width is attained on a single path. Since every summand
+is positive, the tree is a path, monotone in that projection.
+The same holds for $Q$ against every $p_i$.
+
+If only one list is nonempty, its five-edge tree is still
+a path. Indeed equality in the planar area bound requires
+that removing any leaf leave a path. This follows from
+the same width argument on adding the leaf back, using the
+triangle area estimate of \cite{Six}. A branch of degree at
+least four survives any single leaf removal as a branch.
+At a vertex of degree three with five edges in the tree
+there is a leaf at distance at least two. Its removal also
+leaves a branch.
+
+For each path, remove the first edge. All remaining steps
+must have projections of the same sign on its normal by
+equality in width. Repeating from either end shows all
+increasing determinants have one sign, since the first row
+and last column of pairs overlap and the argument applies
+to each subpath. Reverse traversal when needed to obtain
+positive signs. In the two-list case the mixed width equalities
+give constant signs in every row and column of the cross
+determinants. Hence all cross signs agree. If negative,
+interchange the bases by reflecting the height coordinate.
+\end{proof}
+
+\section{The face lists}
+
+Use $h$ bottom edges and $5-h$ top edges in the order of
+Lemma~\ref{blocks}. Write $A_0,\ldots,A_h$ and
+$B_0,\ldots,B_{5-h}$ for the two sets of path vertices.
+Each chain with at least two edges closes to a strictly
+convex counterclockwise polygon, since all increasing
+three-point determinants are sums of positive step
+determinants. All step directions lie in an open semicircle
+in the given order. The closing edge, up to reversal, lies
+in the angular interval of its own block, so no edge of
+one base is parallel to an edge of the other.
+
+Write $a=A_h$, $b=B_{5-h}$. The outward oriented side
+triangles are
+\begin{align*}
+ &(A_i,A_{i+1},B_0)\quad(0\le i<h),\qquad
+       (a,A_0,b)\quad(h>0),\\
+ &(B_{j+1},B_j,a)\quad(0\le j<5-h),\qquad
+       (B_0,b,A_0)\quad(h<5).
+\end{align*}
+Indeed each bottom forward edge sees the initial top vertex
+as unique maximizer of its outward horizontal normal, by the
+cross signs. The closing edge sees the final one. The top
+list follows by reversing the comparison. For a one-edge
+base use both orientations of that edge. This accounts
+for all side faces, since a side face touches both bases
+and cannot have two edges parallel across them.
+
+All these triangles persist under sufficiently small
+perturbation. Any remaining triangle in the perturbed hull
+along our sequence must limit to a supporting triangle in a
+single base. The two caps triangulate their base polygons.
+To see this, their normals converge to the respective vertical
+normals since no three vertices of either polygon are collinear.
+Thus on each cap the projections of distinct face interiors
+are disjoint, being on the same upper or lower graph.
+The side triangles supply the entire boundary cycle there,
+so the projected triangles tile the polygon. For a segment
+or a point that cap is empty.
+
+Return to the uncompressed coordinates. Choose the two
+attachment vertices arbitrarily and denote the five ordered
+short steps by $v_0,\ldots,v_4$, the oriented long step by
+$v_5$. Translate the bottom attachment to zero. Each vertex
+is now a sum of signed steps from the attachment in its own
+path, with $v_5$ added at the top. Expanding the sum of the
+oriented face determinants gives six times the volume as
+\begin{equation}\label{expand}
+              \sum_{i<j<k} C_{ijk}\det(v_i,v_j,v_k).
+\end{equation}
+For every face list below $C_{ij5}=1$ for $i<j<5$.
+We include this check in the integer calculation.
+
+\section{Complementary triples}
+
+For positive weights $w$ and any array $C$ write $A_C(w)$
+for the squared comass of the three-form with increasing
+coefficients $C_I\sqrt{w_I}$, where $w_I=\prod_{i\in I}w_i$.
+Use $Y(w)$ for the all-ones case. By \cite{Arc} there are
+weights satisfying
+\[
+     \sum_i \|v_i\|^2/w_i=3,\qquad Y(w)=(6C(l,t))^2 .
+\]
+The array in \eqref{expand} is distinguished from the volume
+function $C(l,t)$ by its indices. Dividing each step by
+$\sqrt{w_i}$ gives a matrix of row volume at most one by
+arithmetic-geometric mean. Thus \eqref{expand} is at most
+$\sqrt{A_C(w)}$ and a violation requires $A_C(w)>Y(w)$.
+
+Along the proposed sequence $w_5\ge t^2/3$ and the other
+weights are bounded away from zero by compactness of $K$.
+They are bounded above as well. In fact $Y(w)=O(t^2)$
+by the signed sum formula for the convex arc and boundedness
+of the other lengths. Each $w_iw_jw_5\le Y(w)$ by testing
+a coordinate triple. We may therefore pass to a subsequence
+where the five reciprocal weights tend to positive limits
+and $x=1/w_5\to0$.
+
+For $J$ a triple put $C'_J=C_{J^c}$. Orthogonal
+complementation gives
+\[
+             A_C(w)=\Big(\prod_iw_i\Big)A_{C'}(1/w).
+\]
+Indeed the alternating sign of complementation is
+$(-1)^{\sum_{j\in J}j}$ in zero-based indexing and is
+removed by switching axis $j$ by $(-1)^j$. The same formula
+holds for $Y$. The transformed array is one on the triples
+of the first five coordinates. Its other entries are
+$c_{ij}=C'_{ij5}$ for $i<j<5$.
+
+\section{Comparison at zero weight}
+Denote the first five reciprocal weights by $u$.
+On $\R^5$ define the forms
+\[
+ F_u=\sum_{i<j<k}\sqrt{u_i u_j u_k}\,e^{ijk},
+ \qquad D_{u,c}=\sum_{i<j} c_{ij}\sqrt{u_i u_j}\,e^{ij}.
+\]
+For an orthonormal pair $p=(s,r)$ in $\R^5$ let
+\[
+    a(u,p)=\|F_u(s,r,\cdot)\|^2,
+    \qquad b_c(u,p)=D_{u,c}(s,r)^2 .
+\]
+Then
+\begin{equation}\label{max}
+        A_{C'}(u,x)=\max_p\{a(u,p)+x b_c(u,p)\}.
+\end{equation}
+Every three-plane in six-space meets the first five coordinates
+in dimension at least two. For a fixed pair in this intersection,
+optimizing the last unit vector gives the squared norm of the
+contraction, which is the sum displayed. Write $b_1$ for the
+all-ones case.
+
+\begin{lemma}\label{compact}
+Fix a positive limiting vector $u_0$. If
+\[
+ \max_{p\in P_0} b_c(u_0,p)<\max_{p\in P_0} b_1(u_0,p),
+ \qquad P_0=\mathop{\rm argmax}_p a(u_0,p),
+\]
+then $A_{C'}(u,x)\le Y(u,x)$ for $u$ sufficiently close to
+$u_0$ and $x>0$ sufficiently small.
+\end{lemma}
+\begin{proof}
+By the normal form in \cite[Lemma 4]{Short}, the three-form
+$F_u$ has a unique maximizing unoriented three-plane $L_u$.
+The set of leading maximizers consists of exactly the
+orthonormal pairs in $L_u$. These planes vary continuously
+by compactness and uniqueness, or by the explicit formula
+there. Along a violating sequence choose $p$ maximizing
+\eqref{max}, and $q$ maximizing $b_1$ among leading
+maximizers at the current $u$. The latter maximum converges
+to the corresponding maximum at $u_0$ by projecting any
+limiting maximizing pair onto $L_u$ and orthonormalizing,
+with the reverse bound from compactness.
+Since $a(u,p)\le a(u,q)$, a violation implies
+$b_c(u,p)>b_1(u,q)$. Yet every limit of $p$ maximizes
+$a(u_0,\cdot)$ by continuity and boundedness of the slopes.
+This contradicts the strict gap.
+\end{proof}
+
+\section{The finite comparison}
+Let the rows of a matrix with columns $q_i$ form an
+orthonormal basis of $L_u$ attaining positive evaluation of
+$F_u$. Set $z_i=\sqrt{u_i}q_i$. Restricting a two-form
+to a three-space and using the cross product gives
+\[
+    \max_{p\in P_0} b_c(u,p)=
+    \left\|\sum_{i<j} c_{ij}\,z_i\times z_j\right\|^2
+\]
+at $u=u_0$. Here every unit bivector in three-space is simple.
+We give details of the polynomial check so that the calculation
+can be repeated without any data files.
+
+Use $a,d,f$ now for elementary symmetric functions of $u$
+of degrees one, three and five. Let $y>z$ solve
+$X^2-dX+af=0$. For sorted $i<j<k$ set
+\[
+ \tau_{ijk}=(-1)^{j+k-1}u_i-(-1)^{i+k-1}u_j+
+              (-1)^{i+j-1}u_k .
+\]
+Extend $\tau$ symmetrically. With $s_{ijk}$ the sorting sign,
+put
+\[
+ A_i=\sum_{j<k}s_{ijk}c_{jk}u_ju_k,\qquad
+ B_i=\sum_{j<k}s_{ijk}c_{jk}\tau_{ijk},
+\]
+omitting pairs containing $i$. Write $P,Q,R$ for the
+all-ones value minus the current value of the respective sums
+\[
+           \sum_i u_i A_i^2,\quad \sum_i A_i B_i,\quad
+                       \sum_i(f/u_i) B_i^2.
+\]
+By the maximizing plane calculation in \cite[Section 4]{Short},
+the difference of the two maximum slopes, all-ones minus
+current, multiplied by $y(y-z)^2$, equals
+\[
+          yU+fV,\qquad U=dP-2fQ,\quad V=R-aP.
+\]
+That calculation concerns arbitrary positive weights
+and arbitrary pair coefficients. Since $9d/10<y<d$ by
+Newton's inequalities, it suffices to check strict positivity
+of $k d U+10 f V$ for $k=9,10$.
+
+The program \texttt{verify.py} generates all triangulations
+recursively by choosing the triangle on the closing side
+and recursing on the two smaller polygons. For each pair
+of triangulations and each pair of attachments it checks
+the oriented boundary edges cancel, expands \eqref{expand}
+by three-column minors and checks $C_{ij5}=1$.
+The counts include repeated arrays.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$h$ & Total & Cyclic & Direct & Square\\
+\midrule
+0 &84&2&82&0\\
+1 &50&2&46&2\\
+2 &24&1&23&0\\
+3 &24&1&23&0\\
+4 &50&2&46&2\\
+5 &84&2&82&0\\
+\midrule
+&316&10&302&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the cyclic column $c_{ij}$ has a common sign, reversed
+precisely for $i<s\le j$ for some $0\le s\le5$. This
+is the all-ones three-form after inserting index five at
+position $s$ and possibly switching that axis. Hence the
+comass equals the comparison value at every weight.
+In the direct column each polynomial has nonnegative integer
+coefficients with some positive. In the last column the
+same holds after subtracting
+\[
+              k u_i^3 u_j^2(u_p+u_q)^2(u_pu_q-u_ju_r)^2
+\]
+for a permutation $(i,j,p,q,r)$ common to both tests.
+The calculation tries all permutations with $p<q$ and
+records success only if both remainders pass. This proves
+the strict slope gap in all remaining cases.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix the face list and attachments on a subsequence of the
+proposed violations. The dual form is either cyclic or has
+the strict gap at the limiting reciprocal weights. The cyclic
+case gives the desired upper bound directly. Otherwise
+Lemma~\ref{compact} gives that bound eventually. Either
+conclusion contradicts the strict violation required after
+\eqref{expand}. The other inequality follows by inclusion.
+\end{proof}
+
+\section{Scope}
+The file \texttt{Item20Long.lean} checks the scalar equality
+and weight bounds. It also proves the compactness step for
+two affine objectives with a strict slope comparison on the
+leading maximizing set. For its comparison slope take the
+continuous maximum of $b_1$ over pairs in $L_u$, independent
+of the pair argument. The continuity proof and the geometry
+above are written arguments. The integer test is outside Lean.
+
+
+\begin{thebibliography}{9}
+\bibitem{Six} P. Gaur, The convex hull of six connected segments
+in space, manuscript (2026), Paper 027.
+\bibitem{Arc} P. Gaur, Convex polygonal arcs with prescribed
+step lengths in arbitrary dimension, manuscript (2026), Paper 029.
+\bibitem{Short} P. Gaur, Adding a short sixth segment to a
+spatial tree, manuscript (2026), Paper 055.
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, J. Convex Anal. \textbf{14}
+(2007), 49--68.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

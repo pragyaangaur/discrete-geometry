@@ -1,0 +1,757 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{38pt}
+\raggedbottom
+\begin{document}
+\title[The optimal stagger for $6h+1$ sides]{The optimal stagger and minimum hulls\\ of animals of regular $(6h+1)$-gons}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\vv}{\mathbf u}
+\begin{abstract}
+We determine the limiting minimum hull area per cell
+for each sufficiently large $k\equiv1\pmod6$. It is the
+area per centre in an array of alternating rows whose
+relative translation solves two linear equations. The
+same coefficient holds for paths without additional
+contacts. Allowing incidental boundary contacts, the
+error has order the square root of the number of cells.
+The exact shift requires order $k^2$ whole-side steps
+between neighbouring rows.
+To prove the lower bound we show that equality
+in a first-order inequality on sectors forces parallel
+rows in the local triangular lattice. We then compare
+the two halves of a Voronoi cell separately with those
+at the optimal translation. In this way an error that
+would otherwise be quadratic in the angular mesh is
+confined to neighbourhoods of strict inequalities.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Fix $k=6h+1$. Let $H_k(n)$ denote the minimum hull area
+of $n$ regular $k$-gons with apothem one half, disjoint
+interiors and a connected graph of whole-side contacts.
+For $H_k^p(n)$ require a path of such contacts with
+nonconsecutive cells disjoint, boundaries included. We
+consider the minimum problem of \cite[II.10 and
+II.11(6)]{K}. For the conventions see \cite{KK}. In
+units of cell area divide our values by $(k/4)\tan t$,
+where
+\[
+ t=\pi/k,\quad D=\sqrt3/2,\quad c=\cos(t/2),\quad
+ s=\sin(t/2),\qquad g=(1+\sec t)/2.
+\]
+Put $\vv_\theta=(\cos\theta,\sin\theta)$ and
+\[
+    \alpha=2\pi/3-t/6,\qquad \beta=\pi/3-5t/6 .
+\]
+Define $X,Y$ by the nonsingular system
+\begin{equation}\label{system}
+ \vv_\alpha\cdot(X-c,Y)=g,\qquad
+ \vv_\beta\cdot(X,Y-s)=1.
+\end{equation}
+
+\begin{theorem}\label{main}
+For sufficiently large $k\equiv1\pmod6$, with $d=\varphi(k)/2$,
+\[
+ cYn+a\sqrt n-C\le H_k(n)\le H_k^p(n)
+                        \le cYn+C_k n^{1/2+1/(2d)}
+\]
+for absolute $a>0,C$. For the ordinary minimum,
+\[
+                  H_k(n)\le cYn+O(k^2\sqrt n).
+\]
+Thus for each such fixed $k$ the excess above $cYn$
+has order $\sqrt n$. Moreover for every fixed integer
+$m\ge1$ the upper bound $cYn+O_m(\sqrt n+nt^m)$ holds
+uniformly in $n$ as $k\to\infty$ in this residue class.
+\end{theorem}
+
+In particular, the first correction $t/4$ obtained in
+\cite{F} is followed by a negative quadratic correction.
+Expansion in \eqref{system} gives
+\begin{equation}\label{first}
+ \begin{gathered}X=1/2+Dt/2+O(t^2),\quad
+ Y=D+t/4+25Dt^2/216+O(t^3),\\
+ cY=D+t/4-Dt^2/108+O(t^3).\end{gathered}
+\end{equation}
+For example to find the quadratic term of $Y$, add the
+equations at that order. The second-order contributions
+of $X$ cancel and one obtains $2D[t^2]Y=25/144$.
+We do not give a numerical threshold in $k$ or a
+classification for finite $n$.
+
+\section{The comparison array}
+Use type $A$ with side normals at $t/2+2t\mathbb Z$ and
+type $B$ with the opposite normals. A row consists of
+\[
+            (2ic,0)\text{ of type }A,\qquad
+            ((2i+1)c,s)\text{ of type }B
+                      \qquad(i\in\mathbb Z).
+\]
+Consecutive cells along it share whole sides. Translate
+the row by multiples of $(x-c,y)$ with
+$x=1/2+Dt/2+o(t)$ and $y=D+t/4+o(t)$. There are three
+kinds of vectors to nearby centres in the row above:
+\[
+        (x,y+s),\qquad (x-c,y),\qquad (x,y-s).
+\]
+The first goes from a low to a high centre and has length
+$1+Dt+o(t)$, greater than two circumradii. The second
+joins like types. The third goes from a high to a low
+centre. All other interrow distances exceed two circumradii
+by a fixed margin.
+
+The difference body for like types is a regular $2k$-gon
+of apothem $g$, with facet normals on both normal grids.
+For opposite types it is twice the polygon at the starting
+centre. The directions of the last two vectors above are
+$2\pi/3-t/2+o(t)$ and $\pi/3-t/2+o(t)$. Their respective
+normal offsets from $\alpha,\beta$ are $-t/3+o(t)$ and
+$t/3+o(t)$. Since $\alpha=t/2+4ht$ and
+$\beta=-t/2+2ht$, these are indeed the facets met by
+the rays. Thus nonoverlap is equivalent to
+\begin{equation}\label{cone}
+          \vv_\alpha\cdot(x-X,y-Y)\ge0,\qquad
+          \vv_\beta\cdot(x-X,y-Y)\ge0 .
+\end{equation}
+This also proves that $(X,Y)$ gives a packing with
+area per centre $cY$. Strict inequalities remove the
+additional contacts.
+
+\section{The first-order inequality with its slack}
+We recall the estimates of \cite{F,S} and retain the
+amounts left after the transfers. Assume $n\ge2$ and
+choose a spanning tree of the whole-side contacts.
+The two types alternate along every edge. Put $R=1/\sqrt3$.
+At each centre $z$ intersect its Voronoi cell with the
+disk of radius $R$ about $z$. The area is $D+\delta_z$
+with $\delta_z\ge0$. By the cap lemma of \cite{S},
+with at most a bounded number of exceptions at least
+$D+\min(\delta_z,c_0)$ of that area lies in the hull of
+the centres enlarged by a disk of radius $1/2$, where
+$c_0>0$ is absolute. For small deficit there are six
+neighbours at distances $1+O(\delta_z)$ and successive
+angles $\pi/3+O(\delta_z)$, including every unit neighbour.
+In this case we use the full Voronoi cell. It lies inside
+the centre hull, since its radius is $R+O(\delta_z)$
+and the neighbours enclose a disk of radius $D-O(\delta_z)$.
+No further bisectors intervene by unit separation.
+
+Call a centre good if $\delta_z\le100t$. Write $b$ for
+the number of bad centres. Use as sector centres those
+with no bad centre within distance two, including themselves.
+At most $25b$ centres are omitted by packing disks of
+radius $1/2$. For good pairs at distance below $2R$ set
+\[
+                  w_e=\sqrt3(|e|-1)/t .
+\]
+These are bounded nonnegative weights. Each sector centre
+has six incident rays in cyclic order, all to good centres,
+forming a fan of six near-equilateral triangles. All
+outer edges have weights too. The tree edges have weight
+zero. Between consecutive tree rays consider the sector
+of $m$ triangles, allowing a complete turn for a leaf.
+Write $I$ for the sum on the $m-1$ internal rays and $W$
+for the sum on the outer edges. The sector angle is $2pt$
+for an integer $p$. With $j=p-mh$ one has
+\begin{equation}\label{sector}
+         I-W=m/2-3j+O(t),\qquad \sum_{\rm sectors}j=1
+\end{equation}
+at each sector centre. Indeed the triangle angle on
+radial weights $u,v$ with opposite weight $w$ is
+$\pi/3+(2w-u-v)t/3+O(t^2)$ by the cosine law.
+
+Assign to each end of a weighted edge half its weight.
+The demand at a sector is $3(1-j)/4$. If $m=2,j=0$
+and the internal weight is below $3/2$, transfer $1/4$
+from the other end of the internal edge to this centre.
+Let $\tau_z$ be the net incoming amount. The transfer
+can only come from a ray separated from both bounding
+tree edges by at least one further ray on each side.
+Indeed if either adjacent edge at the donor were a tree
+edge, two contacts at a common neighbour would make an
+angle $2pt$ near $\pi/3$. Their opposite edge would have
+weight $3(p-h)-1/2+O(t)$, at least $5/2-O(t)$ by
+nonnegativity. This is the edge requesting the transfer,
+a contradiction.
+
+Write $r$ for the number of outgoing transfers in a sector
+and $G$ for its incoming amount. Its slack is
+\[
+             \sigma=I/2+G-r/4-3(1-j)/4 .
+\]
+Every slack is at least $-O(t)$. In fact $m=1$ forces
+$j\ge1$. If $j\ge1$ each donor pays from its own half
+weight, at least $1/2-O(t)$ by \eqref{sector} at the
+requesting end. For $m\ge3,j\le0$ we have
+\begin{equation}\label{large}
+       \sigma=W/2+(m-3-r)/4-3j/4+O(t),
+                    \qquad r\le m-3.
+\end{equation}
+For $m=2,j\le0$ use $I\ge1-3j-O(t)$ and the transfer
+rule. These estimates also show that a good omitted
+centre has nonnegative remaining half weights.
+
+\section{What vanishing slack forces}
+We give a local argument by passage to a limit. Consider
+disks of radii tending to infinity about chosen centres,
+with $t\to0$, all vertices in the disks sector centres
+and the slacks tending uniformly to zero. On each fixed
+disk the limiting arrangement is the triangular lattice
+after a rotation and translation. Indeed the six unit
+neighbours at one point force the same grid at the next,
+and two centres tending to the same position must coincide
+by unit separation. Induction supplies the entire lattice
+and its covering radius excludes any additional points.
+Pass diagonally to fixed tree incidences, transfer decisions
+and sector integers, and to limiting weights. The integers
+are bounded by \eqref{sector}. All statements about
+equalities in the next lemma refer to this labelled limit.
+
+\begin{lemma}\label{tight}
+The only possible degrees are one and two. At degree
+two there is a sector of three triangles with $j=0$
+and one with $j=1$. The former has internal weights
+$0,3/2$ in some order, and the latter has two zero
+internal weights. There are no transfers.
+\end{lemma}
+\begin{proof}
+Call $j\le0$ active. For $j\ge1$ equality requires
+$j=1$, $I=0$ and no outgoing transfers, since a donor
+retains at least $1/4$ on its ray. For active $m\ge3$,
+\eqref{large} forces $j=0,W=0,r=m-3$. For active $m=2$
+the only possibilities are
+\[
+       j=0,\quad (I,G)=(1,1/4)\quad\text{or}\quad(3/2,0).
+\]
+Indeed a negative $j$ already gives strict excess, and
+the other alternatives follow by setting the slack to
+zero. In the second alternative the other end cannot
+be next to a tree ray by the same two-contact argument
+as for a request. It is therefore an internal ray away
+from the ends of a sector of at least four triangles.
+That sector must be active because the weight is positive.
+But every such interior position must donate by $r=m-3$,
+contrary to $G=0$. Thus every active sector has $W=0$.
+
+Two positive edges cannot meet in a single triangle.
+Otherwise at the remote end of one such edge it is an
+internal ray of an active sector with a positive outer
+edge. This rules out active sectors of five or more
+triangles, since they must donate on consecutive internal
+rays. For four triangles the middle internal ray must
+donate, so has weight one by the two-triangle calculation
+at its other end. Its neighbours are zero, contradicting
+$I=2$. Now no donations are possible, excluding active
+two-triangle sectors as well. An active sector of three
+triangles has $I=3/2$ and just one positive ray.
+
+Any one-triangle sector has $j=1$ and its outer weight
+would be $5/2$. No positive internal ray can have that
+weight. We have exactly one inactive sector by
+\eqref{sector}, and each other sector takes three
+triangles. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{parallel}
+If the limiting lattice also has no leaves, the tree
+edges are parallel rows in lattice coordinates. On each
+row the active side alternates. Between two adjacent rows
+the positive edges match every second vertex of one row
+to every second vertex of the other with a common offset.
+\end{lemma}
+\begin{proof}
+The tree edges at each vertex are opposite in lattice
+coordinates, hence continue in both directions indefinitely.
+Nonparallel lattice lines of these three families intersect
+at a lattice point, so all the lines are parallel.
+Call a vertex facing a particular gap if its active
+sector lies in that gap. Each facing vertex is incident
+with one positive edge across the gap, whose other end
+must face it too. The two opposite vertices of the
+triangles on this edge face away, since the positive
+edge is an outer edge there. Each vertex facing away
+has exactly one such positive outer edge in the gap,
+as $W=3/2$ in its inactive sector.
+
+Index the two rows by $A_i,B_i$ so $A_i$ sees
+$B_{i-1},B_i$ across the gap. If $A_iB_i$ is positive
+then $A_{i+1}$ and $B_{i-1}$ face away. Also $A_{i-1}$
+must face away: otherwise it must match $B_{i-2}$ and
+$B_{i-1}$ would see two positive outer edges. Reflection
+handles the other offset. Thus no adjacent pair faces
+the same gap. Applying this on both sides of every row
+forces alternation. The facing vertices now have fixed
+parities on the two rows, determining the matching.
+\end{proof}
+
+\begin{figure}
+\centering
+\begin{tikzpicture}[scale=1.34]
+\foreach \i in {0,...,5}{
+  \pgfmathsetmacro{\bot}{.10*mod(\i,2)}
+  \pgfmathsetmacro{\top}{1.14-.10*mod(\i,2)}
+  \coordinate (A\i) at (\i,\bot);
+  \coordinate (B\i) at (\i+.56,\top);
+}
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5}{
+ \draw[very thick] (A\i)--(A\j) (B\i)--(B\j);
+ \draw[gray,dashed] (B\i)--(A\j);
+}
+\foreach \i in {0,2,4}{\draw[blue!80!black,very thick] (A\i)--(B\i);}
+\foreach \i in {1,3,5}{\draw[gray,dashed] (A\i)--(B\i);}
+\foreach \i in {0,...,5}{
+ \fill (A\i) circle(.035) node[below] {$A_{\i}$};
+ \fill (B\i) circle(.035) node[above] {$B_{\i}$};
+}
+\end{tikzpicture}
+\caption{A gap with the turns exaggerated. Heavy horizontal
+chains are tree edges. Blue edges have limiting weight
+$3/2$ and dashed edges have limiting weight zero.
+The subscripts index positions, independently of cell type.}
+\end{figure}
+
+\section{Exact comparison in a regular neighbourhood}
+We explain how the labelled limit determines actual geometry
+for small positive $t$. In the configurations giving
+Lemma~\ref{parallel}, on any fixed patch the active sector
+angle is exactly $6ht=\pi-t$, and its opposite is $\pi+t$.
+Thus each row follows alternating steps at angles $\pm t/2$
+relative to its mean direction. Normalize a lower row
+horizontally and choose a facing vertex at the origin
+whose positive edge runs up to the right, reflecting
+when necessary. Its rightward tree edge has angle $t/2$.
+Write $F$ for the opposite end of the positive edge.
+By the angle calculation in \eqref{sector}, the angle
+from the rightward tree edge to $F$ is
+$\pi/3-t/2+o(t)$, since the adjacent outer weight tends
+to zero and the radial weights to $0,3/2$. Hence the
+direction of $F$ is $\pi/3+o(t)$. At $F$ the angle from
+the leftward tree edge to the reverse positive ray is
+also $\pi/3-t/2+o(t)$. The leftward edge therefore has
+direction $\pi+t/2+o(t)$. In fact it is exactly $\pi+t/2$,
+since the two normal grids together have spacing $t$.
+
+Consequently the rows are translates with the types
+specified in the comparison array. Since
+$|F|=1+Dt+o(t)$, writing $F=(x,y+s)$ gives precisely
+$x=1/2+Dt/2+o(t)$ and $y=D+t/4+o(t)$. This argument
+applies at every gap, possibly with a reflection. The
+two sides of a row need not have the same translation.
+
+\begin{lemma}\label{fans}
+In these patches each full Voronoi cell has area at
+least $cY$ for all sufficiently late members of the
+sequence.
+\end{lemma}
+\begin{proof}
+For one gap let $F_+(x,y,t)$ be the sum of the Voronoi
+portions in the three triangles of a facing sector, and
+$F_-(x,y,t)$ the corresponding sum in an away sector.
+The functions are independent of the side of the gap:
+the half-turn interchanging the two rows interchanges
+low and high cells and preserves the staggered centres.
+Reflection handles the other choice of matching.
+Only the two adjacent rows enter each sum.
+
+At $(x,y,t)=(1/2,D,0)$ both gradients in $x,y$ equal
+$(0,1/2)$. To verify this, in a triangle with incident
+lengths $a,b$ and corresponding opposite angles $A,B$
+the Voronoi portion is $(a^2\cot A+b^2\cot B)/8$.
+Its differential at the equilateral triangle is
+$(da+db)/(4\sqrt3)+d\gamma/6$, where $\gamma$ is
+the angle at the centre. In the fan the angle sum
+is fixed when $x,y$ vary. The two internal lengths
+have gradients $(1/2,D),(-1/2,D)$ in some order and
+each occurs twice. This gives the assertion.
+
+Both functions are smooth near the stated point since
+the triangles remain acute. By \eqref{cone},
+$y-Y\ge0$ and $|x-X|\le(5/2)(y-Y)$ for small $t$,
+using $\cos\alpha<-2/5$, $\cos\beta>2/5$. Along
+the segment from $(X,Y)$ to $(x,y)$ both functions have
+horizontal derivative of magnitude at most $1/40$
+and vertical derivative at least $1/5$. Hence neither
+decreases. The two reference values sum to $cY$.
+Indeed in the periodic comparison array at $(X,Y)$
+each centre has one fan of each kind, and a period
+parallelogram of area $2cY$ contains two centres.
+The full Voronoi cell is the sum of its two fans,
+proving the lemma even for different translations on
+its two sides.
+\end{proof}
+
+\section{Summing without a quadratic error}
+The limiting argument has two uniform consequences.
+There exist a fixed radius $L$, $\eta>0$ and a threshold
+in $k$ with the following properties. If every centre
+within $L$ is a sector centre with total slack below
+$\eta$, the central degree is at most two. If, moreover,
+there are no leaves within $L$, the central degree is
+two, the central transfer is zero and the full Voronoi
+area is at least $cY$. Otherwise we could choose radii
+tending to infinity, slack thresholds tending to zero
+and $k$ tending to infinity, contradicting
+Lemmas~\ref{tight}--\ref{fans}. Total slack tending to
+zero suffices because each individual slack is bounded
+below by $-O(t)$.
+
+Let $q$ be the number of sector centres with total slack
+at least $\eta$. The first consequence bounds the number
+of branch vertices by $O(b+q)$ by unit separation. The
+number of leaves is then $O(1+b+q)$ by the tree degree
+sum. Hence the second consequence applies outside a set
+of $O(1+b+q)$ centres. The constants here are fixed and
+may depend on $L,\eta$.
+
+To sum the estimates, use the full Voronoi area $V_z$
+at good centres and the part of the truncated area within
+$P+\tfrac12 B$ at bad centres, with $P$ the hull of the
+centres and $B$ the unit disk. Put
+\[
+            V'_z=V_z+\frac t3\left(\tau_z-
+                                  \tfrac34(d_z-2)\right),
+\]
+where $d_z$ is the tree degree. The sums of $V'_z$ and
+$V_z$ differ by $t/2$, since transfers cancel.
+For a sector centre the fan differential about the
+equilateral configuration, summed over the full circle,
+gives
+\[
+ V_z=D+\frac t6\sum_{e\ni z}w_e+O(t^2),\qquad
+ V'_z=cY+\frac t3\sum_{\text{sectors at }z}\sigma+O(t^2).
+\]
+Here we used \eqref{first} and that demands sum to
+$3(d_z-1)/4$. Thus we have at least $cY-O(t^2)$,
+with an additional $\eta t/3$ at the $q$ centres. At
+centres covered by the second uniform consequence use
+$V'_z\ge cY$ directly.
+
+At good omitted centres the same differential can be
+used with all six distances, dropping nonnegative
+contributions from bad neighbours. The remaining half
+weights after donations are nonnegative. Thus we have
+$V'_z\ge cY-5t/4-O(t^2)$ by $d_z\le6$. At bad centres
+there is no transfer and the cap estimate gives the same
+bound with an additional $100t$, apart from a bounded
+total loss. Summing, and using $100>25\cdot5/4$, gives
+\[
+ \sum_z V_z\ge cYn+60tb+\eta tq/3-O((1+b+q)t^2)-O(1).
+\]
+The quadratic errors are absorbed for small $t$.
+
+For the positive boundary term, let $b'$ count the bad
+centres whose disks of radius $R$ extend outside $P$.
+Their deficits are bounded below by an absolute constant,
+since a near-regular hexagon of neighbours encloses that
+disk. Thus the preceding sum gains a further absolute
+positive multiple of $b'$ up to bounded error. Also
+at least $\max(0,p/2-\pi R^2b')$ of the outer strip
+is uncounted, where $p$ is the perimeter of $P$ counted
+twice on a segment. Together these terms give a positive
+multiple of $p$ up to bounded error. The disjoint
+inscribed disks imply $p\ge\sqrt n-1$. This proves the
+lower bound of Theorem~\ref{main}.
+
+\section{Strict connections}
+We give details of the upper bound because the strict
+inequalities in \eqref{cone} require two independent
+adjustments. The construction adapts the descending
+legs of \cite{T}. A legal step from type $A$ has complex
+direction $v\omega^j$, and from $B$ the negative of such
+a direction, where $v=\exp(\mathrm i t/2)$ and
+$\omega=\exp(2\mathrm i t)$.
+
+\begin{lemma}\label{motions}
+Two paths with equal numbers of steps from type $A$,
+ending at type $A$, can be arranged to have displacement
+difference within $O_k(Q^{1-d})$ of any target of norm
+at most two, with lengths $O_k(Q)$ for integers $Q\ge2$.
+Their horizontal deviations from their respective initial
+points are bounded absolutely. Each path goes down in
+blocks of four steps, with isolated changes as specified
+below. For every fixed $m$ the error may instead be made
+$O_m(t^{m+1})$ with $O_m(1)$ steps as $t\to0$.
+\end{lemma}
+\begin{proof}
+One type has the downward vertical among its normals,
+the other has choices at offsets $\pm t$. In a standard
+block use both offsets once at that type and the vertical
+twice at the other. In a modified block one position on
+each path may be replaced by different legal directions
+within $\pi/2+2t$ of downward. Keep at least two standard
+blocks between modifications and at both ends.
+
+Every difference $v(\omega^{j+1}-\omega^j)$ or its negative
+can be realized by one such modification. Choose the
+type for which the midpoint direction of the two steps
+is in the closed downward semicircle and choose the
+order. Therefore any element of $v(1-\omega)\mathbb Z[\omega]$
+written with integer coefficients of total absolute
+value $B_0$ in the generators can be realized with
+$O(1+B_0)$ blocks. For bounded resulting displacement
+we can order the horizontal differences greedily, each
+time choosing the sign opposite the current sum when
+available. The partial sums then stay bounded by the
+larger of two and the final absolute value. Restore the
+horizontal average after each pair of modifications by
+identical steps on the two paths, replacing a vertical
+step at a tilt near $30^\circ$ on the appropriate side.
+Each correction has horizontal size between $0.4$ and
+$0.6$, so a bounded number suffice. This preserves the
+difference and bounds the horizontal deviations.
+
+Write $\xi=\omega+\omega^{-1}$. The real field has
+degree $d$. Any bounded real number can be approximated
+within $O_k(Q^{1-d})$ by a polynomial in $\xi$ of degree
+below $d$ with integer coefficients of size $O_k(Q)$.
+Indeed the $(Q+1)^d$ distinct values with coefficients
+from zero to $Q$ lie in an interval of length $O_k(Q)$.
+A nonzero difference $\lambda$ is $O_k(Q^{1-d})$ with
+all conjugates $O_k(Q)$. In the real embeddings round
+the coordinates of the vector with the target in the
+first component and zeros elsewhere in the basis
+$\lambda,\lambda\xi,\ldots,\lambda\xi^{d-1}$. The
+errors are $O_k(Q^{1-d})$ in the first component and
+$O_k(Q)$ elsewhere. Inverting the fixed embedding
+matrix of the power basis proves the assertion, as
+in \cite{E}. Apply this to the two real coordinates
+in the basis $v(1-\omega),v(1-\omega)\omega$ of the
+complex plane. Expanding the powers of $\xi$ proves
+the first claim.
+
+For the uniform version use directions in an open arc
+of width $\pi/2$ about the downward vertical. Signed
+differences of boundedly many such unit vectors fill
+any prescribed bounded disk, by the inverse function
+theorem at two nonparallel directions and subtraction
+of two copies of an open disk in the image. Round to
+legal directions at one fixed type to get error $O(t)$.
+For $j=1,\ldots,m$ divide the current residual of order
+$t^j$ by $(\omega-1)^j$ and perform the same approximation
+on the bounded quotient. Multiply the result back by
+$(\omega-1)^j$ using the binomial expansion. The sum
+of its coefficients is zero so the directions can be
+paired as differences at the same type. All rotations
+remain in the permitted arc of modifications for small
+$t$. This improves the error to $O_m(t^{j+1})$ using
+boundedly many blocks, as required.
+\end{proof}
+
+\subsection*{An exact translation when boundary contacts are allowed}
+The two equations in \eqref{system} happen to give a
+translation in the difference module itself. The
+horizontal coordinate of the translation from one low
+cell to the next low cell is $X-c$, not the horizontal
+coordinate $X$ of the neighbouring high cell. Put
+\[
+ R=\mathbb Z[\omega],\quad
+ u=\omega^{3h}=-e^{-\mathrm i t},\quad U=u+u^{-1},
+ \qquad r=(X-c+\mathrm i Y)/v .
+\]
+Then $U=-2\cos t$ is a unit of $R$. Indeed $u^2$
+has odd order $k$ and the inverse of $1+u^2$ is
+the negative sum of the odd powers of $u^2$ with
+exponents between one and $k-2$. Multiply by $u$
+to obtain $U^{-1}$.
+
+\begin{lemma}\label{exact}
+The displacement $vr$ is a sum of $O(k^2)$ signed
+differences $v(\omega^i-\omega^j)$.
+\end{lemma}
+\begin{proof}
+Write
+\[
+ a=e^{\mathrm i\alpha}/v=\omega^{2h},\quad
+ b=e^{\mathrm i\beta}/v=-\omega^{-2h-1},\quad
+ z=e^{-\mathrm i t}=-u .
+\]
+The two projected vectors divided by $v$ are $r$ and
+$r+z$. Doubling the projections and multiplying them
+by $a,b$ respectively gives
+\begin{align*}
+ r+a^2\bar r &= a(1-2/U)=-a(1-u)(1-u^{-1})/U,\\
+ r+b^2\bar r &=2b-z-b^2/z=-(b-z)^2/z.
+\end{align*}
+Put $w=b^2/a^2=\omega^{-(2h+1)}$. Since
+$3(2h+1)-k=2$ and $k$ is odd, $w$ generates the
+same cyclic group as $\omega$. Each right side
+contains two factors divisible by $1-w$ in $R$.
+Subtracting the equations and dividing by
+$a^2(1-w)$ therefore gives $\bar r\in(1-w)R$.
+The first equation gives the same conclusion for $r$.
+
+For the count, write each of $1-u,1-u^{-1},b-z$
+as $1-w$ times a signed sum of at most $k$ powers,
+using the geometric series. In the subtraction divide
+only one of the two factors in each term. The other
+factor remains a difference of powers. The expansion
+of $U^{-1}$ has at most $k$ terms. Thus $\bar r$ is
+a sum of $O(k^2)$ differences of powers and conjugation
+gives the claim.
+\end{proof}
+
+Each difference costs at most two modified blocks.
+If both steps lie in the same closed semicircle cut
+out by the horizontal line, choose the downward sign
+and the order giving the desired difference. Otherwise
+split the difference through a direction $v\omega^j$
+within $t$ of the horizontal. This intermediate choice
+is allowed with either sign. The width argument in
+Lemma~\ref{motions} still applies, since horizontal
+differences have magnitude at most two and the final
+displacement is bounded.
+
+\begin{corollary}\label{cost}
+The fewest whole-side steps between low cells on
+successive rows of the exact array, allowing any
+horizontal period and cells outside the array in the
+connecting walk, has order $k^2$.
+\end{corollary}
+\begin{proof}
+For the upper bound use the two descending legs and
+the fixed connecting row described below. For the
+lower bound divide all steps by $v$. Every step is a
+signed power of $\omega$, so its modulus remains one
+under every cyclotomic automorphism. The required
+displacement is $r+m(1-u)$ for some integer $m$ since
+$2c/v=1-u$.
+
+Use the automorphism $\sigma$ raising $\omega$ to the
+power $(k+3)/2$, coprime to $k$. It commutes with
+conjugation. Then
+\[
+ \sigma(a)=u,\quad \sigma(w)=\omega^{-1},\qquad
+ \sigma(u)=(-1)^{(k+3)/2}e^{-\mathrm i(\pi/2+3t/2)} .
+\]
+In particular $|\sigma(U)|=2\sin(3t/2)$.
+In the subtraction in Lemma~\ref{exact} the first
+right side now has modulus asymptotic to $2/(3t)$
+and tends in direction to the real axis. The second
+has modulus at most four. The divisor
+$u^2(1-\omega^{-1})$ is asymptotic to $2\mathrm i t$.
+Thus $|\sigma(r)|\sim 1/(3t^2)$ and its direction
+approaches the imaginary axis up to sign. The line
+through $1-\sigma(u)$ makes limiting acute angle
+$\pi/4$ with this axis. Projecting perpendicular to
+that line gives a lower bound
+$(1+o(1))/(3\sqrt2\,t^2)$ on the number of steps,
+uniform in $m$.
+\end{proof}
+
+\subsection*{Joining the rows}
+Take $J=\lceil\sqrt n\rceil$, $L=\lceil n/(2J)\rceil$
+and $J$ rows of $2L+2$ centres, each extending to the
+left from a low right endpoint through alternating high
+and low cells. Their right endpoints are the first $J$
+multiples starting at zero of
+\[
+                      (2Mc+x-c,y),
+\]
+where $M$ is a sufficiently large absolute integer.
+In Lemma~\ref{motions} target $(X-c,Y+C_k' Q^{1-d})$
+with $C_k'$ larger than four times the error constant.
+For sufficiently large $Q$ the resulting difference
+$(x-c,y)$ gives strict inequalities in \eqref{cone} and
+is as close to $(X,Y)$ as needed. In the uniform version
+target $(X-c,Y+10t^{m+1})$ and use the lemma with $m+1$.
+In applying the facet test for fixed $k$, use the open
+neighbourhood of $(X,Y)$ in which the same facets apply.
+For the ordinary minimum use $(x,y)=(X,Y)$ exactly
+by Lemma~\ref{exact}.
+
+At alternate pairs of right endpoints extend by the
+rightward step at $t/2$ and then by 39 nearly vertical
+descending steps with alternating choices of ties.
+The ends have type $A$. Append the paths in
+Lemma~\ref{motions}, the first at the lower row and the
+second at the upper. Their bottoms are now separated by
+$(2Mc,0)$. Join by $M$ pairs of steps at $t/2,-t/2$.
+At the remaining pairs use the half-turned construction
+at the left ends, reversing the row indices. The half-turn
+about the midpoint between the first right and last left
+endpoints preserves the set of rows and interchanges
+the two types.
+
+We check the clearances. Include the first rightward
+extension in the row test. The next point is nearly
+one unit below it and at distance tending to $\sqrt2$
+from the original endpoint. All subsequent points are
+farther below. The higher rows lie at least $1+D-o(1)$
+above this next point. Earlier rows end far to the left
+by the horizontal increment. The two legs of a connection
+and the legs of successive connections on the same side
+are horizontally separated by the choice of $M$. Within
+the legs two successive steps have resultant length at
+least $\sqrt{2-2\sin(3t)}$, and any three successive steps
+after the first descend by at least $2\cos t-\sin(2t)$.
+The bottom path stays within $s$ of its horizontal line.
+The last steps on each leg are standard, giving distance
+$\sqrt2-O(t)$ across the turns, and from two steps along
+the bottom path the horizontal separation from the near
+bottom is at least $2c$. Points two or more steps above
+the bottom are separated by height. The buffer blocks
+ensure the same clearance even when an isolated step
+has a small upward component. Thus all these comparisons
+have fixed strict margins above $\sec t$.
+
+If the legs have length at most $F=o(\sqrt n)$, the
+parallel lines of opposite endpoints have separation
+of order $\sqrt n$ since $M$ is fixed. Hence opposite
+connections cannot meet. The rows alone contain at least
+$n$ cells. Truncate the resulting path at $n$ cells.
+The enclosing parallelogram of base $2Lc$ and height
+$(J-1)y$ has perimeter $O(\sqrt n)$, and enlargement
+by $O(1+F)$ covers all cells. The area is therefore at
+most $cyn+O((1+F)\sqrt n)$. Take $Q=\lceil n^{1/(2d)}\rceil$
+for fixed $k$. For the uniform version $F=O_m(1)$;
+one row handles bounded sizes by increasing the constant.
+For the exact translation $F=O(k^2)$, use the construction
+when $n\ge C_0 k^4$ for a sufficiently large absolute
+$C_0$. The legs then have length at most a sufficiently
+small constant times $\sqrt n$ for the same separation
+and area estimates. Below that threshold one row costs
+$O(n)=O(k^2\sqrt n)$. This finishes the proof.
+
+\section{Verification scope}
+The file \texttt{Item21Fan.lean} verifies the scalar
+equality conditions for the sectors, the isolated positive
+edge implication, the facet system algebra, the gradient
+comparison and the final absorption inequality.
+
+The file \texttt{Item21ExactRows.lean} proves the
+trace inversion and step ideal calculation from the
+two complex projection equations and root relations. The local
+lattice argument, Voronoi geometry and connected path
+construction are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{F} P. Gaur, Sheared rows and the minimum hull area
+of regular polygon animals with $6h+1$ sides, manuscript
+(2026), Paper 048.
+\bibitem{S} P. Gaur, Minimum hulls of odd polygon animals
+to second order, manuscript (2026), Paper 046.
+\bibitem{T} P. Gaur, The exact leading term for minimum
+hulls of odd polygon animals with $3\mid k$, manuscript
+(2026), Paper 052.
+\bibitem{E} P. Gaur, The leading term for minimum convex
+hulls of animals of even regular polygons, manuscript
+(2026), Paper 041.
+\bibitem{KK} Enumeration of generalized
+polyominoes, \href{https://arxiv.org/abs/math/0605144}{arXiv:math/0605144} (2006).
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

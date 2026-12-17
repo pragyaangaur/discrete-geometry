@@ -1,0 +1,101 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Large coefficients at a balanced junction]{Unbounded determinant coefficients at a balanced spatial junction}
+\begin{abstract}
+In the connected hull volume problem a known necessary condition in this series forces excess in a weighted sum of determinant coefficients at a junction. We construct length-one polygonal tripods with arbitrarily large excess. The junction is balanced, every edge cut separates the tree by a perpendicular plane, and every pair of leaves has a common supporting plane. The long arm can have all its directions in an arbitrarily small cap. A single pair of edges accounts for the divergent lower bound, which persists under subdivision. This limits the use of cut separation in trying to exclude branching.
+\end{abstract}
+\maketitle
+
+\section{A test for branching}
+In the spatial connected-set problem one maximizes six times the volume of the convex hull of a connected compact set of length one. A maximizing tree can be chosen with at most four leaves \cite{Leaves}.  We examine a possible route to excluding three leaves using the junction estimate of \cite{Pressure}.
+
+Root a polygonal tripod at its junction. Orient the edges away from the root and denote their vectors by $v_i$. Omit the root from the list of sites and triangulate the boundary of their convex hull using its vertices. At each such vertex let $b_a$ indicate membership of branch $a$, and let $s_i$ indicate that the path from the root uses edge $i$. Put
+\[
+ c_{aij}=\sum_{(p,q,r)}\det
+ \begin{pmatrix}b_a(p)&s_i(p)&s_j(p)\\b_a(q)&s_i(q)&s_j(q)\\b_a(r)&s_i(r)&s_j(r)\end{pmatrix},
+ \quad
+ \Delta=\sum_{i<j}(\max_a |c_{aij}|-1)_+ |v_i\times v_j|.
+\]
+The triangles are oriented outwards. In this convention the coefficient multiplies the cross product in the gradient of sixfold volume for translation of one branch. At a maximizing junction the lower limit of $\Delta$ over fine approximations must be at least $1/(48\pi)$ by \cite{Pressure}. Thus proving $|c_{aij}|\le1$ for a suitable sequence would exclude such a junction. For example the bound follows if for every triple of cuts at least three of the four colours induce connected graphs, whenever all four occur.
+
+\begin{theorem}
+For integers $m\ge4$ and real $H\ge256$ there is an embedded polygonal tripod of length one with the following properties.
+\begin{enumerate}
+\item The angles at the junction are $120^\circ$. The two outward directions at any other bend form an angle greater than $120^\circ$.
+\item At each interior edge point the perpendicular plane strictly separates the two components after deleting the point. Every pair of leaves belongs to a common supporting plane.
+\item All forward directions along one arm lie within angle $\arctan(59/H)$ of the vertical. Each other arm is a single segment.
+\item For every triangulation as above, some $|c_{aij}|=m$ and
+\[
+                    \Delta\ge (m-1)/(169H).
+\]
+Both conclusions persist upon arbitrary finite subdivision retaining the original vertices.
+\end{enumerate}
+\end{theorem}
+Fixing $H$ arbitrarily large and then sending $m$ to infinity gives the claim in the abstract. The examples need not satisfy other necessary conditions for maximality, including isotropy of tangent second moments.
+
+\section{The tripod}
+We construct the tree before rescaling. Take the root $O=0$ and short leaves
+\[
+             A=(-\sqrt3,0,-1),\qquad E=(\sqrt3,0,-1).
+\]
+For $b=0,1,2$ and $j=0,\ldots,m-1$, use index $i=3j+b$, except that we interchange $0,3$ in block $b=0$. Define
+\[
+ t_i=\frac{i-3}{3m},\quad w_i=1+2b+\frac jm,\quad
+ P_i=A+w_i\big(\sqrt3(1+t_i^2),t_i,H\big).
+\]
+Visit the points in increasing order of $w_i$ from the root. The first is $P_3=(0,0,H-1)$. The two short directions and the vertical are balanced. Strict increase in height and the negative heights of the other two arms away from the root give embeddedness.
+
+For consecutive points let $d$ denote the increase of $w$. Within blocks the change in $t$ is at most $2/m$, and across blocks it is less than one with $d=1+1/m$. Hence $|\Delta t|\le2d$. Using $|t|\le1$ and $w\le6$ gives
+\[
+       |\Delta(wt)|\le13d,\qquad |\Delta(w(1+t^2))|\le26d.
+\]
+Consequently the horizontal norm is at most $(26\sqrt3+13)d<59d$ and the vertical component is $Hd$. The long edges have pairwise positive scalar products and negative scalar products with both short directions. In fact their pairwise angles are less than $2\arctan(59/256)<60^\circ$. These signs prove strict separation at every cut by summing along paths on each side. Each long edge has length at most twice its vertical increment, so the total length $L$ is below $12H+4\le13H$.
+
+\section{The triangles at the short leaf}
+In coordinates relative to $A$, divide the first coordinate by $\sqrt3$ and the third by $H$. This preserves orientation. The rays to the long sites have representatives
+\[
+                   R(t)=(1+t^2,t,1),
+\]
+and the ray to $E$ has representative $(1,0,0)$. The cone of these rays has boundary in cyclic order
+\[
+                  E,P_0,P_1,\ldots,P_{3m-1},E .
+\]
+Indeed for consecutive $s<t$ the form $x-(s+t)y-(1-st)z$ on $R(u)$ equals $(u-s)(u-t)$, strictly positive at every other listed parameter. It is positive on the ray to $E$. The extreme parameters give the two remaining sides by bounding $y$ between $t_0 z$ and $t_{3m-1}z$. These supporting pairs exhaust the sides, since the section of the cone by $x=1$ is a convex polygon and the pairs already form a cycle.
+
+Thus all the indicated triangles through $A$ are forced facets. In particular $A,E,P_{3m-1}$ lie on one facet and are the three leaves. The root lies in the relative interior of the triangle $A,E,P_3$ with points of the hull on both sides of its plane, hence in the interior of the hull. Subdivision introduces no extreme sites.
+
+Use branch $a=OA$ and let $i,j$ now denote the two edges entering blocks one and two respectively. Only triangles through $A$ contribute. In the displayed cyclic order the other two columns on the long sites have rows $(0,0),(1,0),(1,1)$ repeated $m$ times. The row on $E$ is zero. Only transitions from $(1,0)$ to $(1,1)$ contribute, with one sign throughout since the link has coherent orientation. This proves $|c_{aij}|=m$.
+
+\section{The weight}
+Write $r=1/m$ and let $a_1,a_2$ be the second coordinates of the two transition vectors. Both vertical increments are $H(1+r)$. Direct substitution gives
+\begin{align*}
+ a_1&=3(-2r/3)-(2-r)(1-2r),\\
+ a_2&=5(-r/3)-(4-r)(1-5r/3),\\
+ a_2-a_1&=-2+3r+r^2/3\le-1 .
+\end{align*}
+The first coordinate of their cross product is therefore at least $H$. Rescaling gives the single-pair contribution at least $(m-1)H/L^2$, as claimed. Under subdivision every pair of subedges from these two edges has the same indicators on the hull vertices. The norms of the new cross products sum to the old norm by positive proportionality. This completes the proof.
+
+The coefficient can grow because consecutive vertices around the short leaf need not have consecutive labels along the long arm. The cut planes control whole tails, whereas an intermediate block of labels can have many disconnected pieces on the boundary.
+
+The accompanying \texttt{verify.py} checks selected instances by rational arithmetic. The file \texttt{Item20Winding.lean} proves scalar support and slope calculations, the periodic count and the cross product estimate. The hull and tree arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Leaves} P. Gaur, At most four leaves for a spatial hull volume maximizer, Paper 071 (2026).
+\bibitem{Pressure} P. Gaur, A quantitative obstruction to branching at a spatial convex hull volume maximum, Paper 086 (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,248 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{14pt}
+\begin{document}
+\raggedbottom
+\title[Counting extremal polyiamonds]{Changing the middle row and counting extremal polyiamonds}
+\begin{abstract}
+A polyiamond of maximum convex hull area may be described by several different middle rows. We give uniform changes of row for the attachments in cases (iii)--(v) of the monograph, including the transformation of a tip attachment into a bump on an outer arm. We verify the small thresholds by testing the actual side of attachment. Combining the family counts of the monograph with the classification by junctions and turns gives the enumeration of all maximizers. The ordinary generating function has reduced denominator $(1-z^3)(1-z^6)^2(1+z^2)$ and the eventual quasipolynomial has least period twelve.
+\end{abstract}
+\maketitle
+
+\section{The counting problem}
+
+A polyiamond is a side-connected set of unit triangles of the triangular lattice. It is extremal if its convex hull has maximum area among polyiamonds with the same number $n$ of cells. In units of one triangle this area is
+\[
+ F(n)=\left\lfloor(n^2+10n+4)/12\right\rfloor
+\]
+by ~\cite[II.8]{source}. Let $c_n$ count extremal polyiamonds up to translations and the twelve lattice symmetries.
+
+The monograph gives a table of conjectural counts on p.~82 and proves the large-size formulas within four families on p.~105. The classification in \cite{junctions} supplies the passage from those families to all extremal figures. Two issues deserve separate attention. The precise change of parameters of a figure can be difficult to see when the choice of its middle row changes. Also, a computation recognizing the final figure up to congruence need not certify which side of the original figure was used. We address these issues before giving the generating function.
+
+\begin{theorem}\label{count}
+Put $n=6t+r$, $0\le r\le5$. For $n\ge15$ the count $c_n$ is given by the following table.
+\begin{center}
+\begin{tabular}{clcl}
+\toprule
+$r$ & $c_n$ & $r$ & $c_n$\\
+\midrule
+0 & $\lfloor(3t^2+2t+5)/2\rfloor$ & 1 & $t(t+9)/2$\\
+2 & $\lfloor(3t^2+4t+6)/2\rfloor$ & 3 & $(3t^2+27t+4)/2$\\
+4 & $\lfloor(t^2+2t+3)/2\rfloor$ & 5 & $(3t^2+29t+14)/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $1\le n\le14$ the counts in increasing order are
+\[
+ 1,1,1,1,3,5,5,11,19,5,25,15,11,17 .
+\]
+\end{theorem}
+
+\section{Frames and arms}
+
+Write $M_0,\ldots,M_{m-1}$ for the horizontal row of $m\ge4$ cells, beginning with an up triangle. In $H(m;a,b,c,d)$ attach arms of the indicated lengths at $M_0,M_1,M_{m-1},M_{m-2}$ respectively. Each arm first crosses a side parallel to the row and then leans outwards. We use $A_i,B_i$ for the $i$-th cells along the two left arms, starting with index one.
+
+An edge word lists the parallel classes of the sides crossed. Choose letters $p,q,k$ so the row starts $p,q$ and the first arm step has letter $k$. In the numbering of \cite[p.~98]{source} they are $3,2,1$ respectively. The left outer arm alternates $k,p$ and the left inner arm $k,q$. At the right end the same rule applies after reading the row backwards. We can prescribe the first cell and permute the three directions at will. Indeed a symmetry of the equilateral triangle realizes any bijection of its sides, and across each side the next cell is unique. We may also reverse a row, interchanging the two pairs of arm lengths.
+
+Call an edge from an arm cell a side attachment if it uses the third letter, absent from the alternating word of the arm. This specifies the side uniquely, even at an arm tip where two sides might be free. Only attachments adding a new cell are considered.
+
+\begin{theorem}\label{change}
+Start with $H(m;a,b,0,0)$. In each row of the following table attach one cell by a side attachment at the indicated cell. The resulting figure is congruent to the displayed member of $H$.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Base cell & Conditions & Result\\
+\midrule
+$B_b$ & $b\ge2$ & $H(b+2;1,0,m-3,a+1)$\\
+$B_{b-1}$ & $b\ge2$ & $H(b+2;0,1,m-3,a+1)$\\
+$A_a$ & $a\ge2,\ b\ge1$ & $H(a+3;1,0,b-1,m-2)$\\
+$A_{a-1}$ & $a\ge2,\ b\ge1$ & $H(a+3;0,1,b-1,m-2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+No parity restriction is necessary for these geometric identities.
+\end{theorem}
+\begin{proof}
+In the first two cases take the new row in the order
+\[
+ M_2,M_1,B_1,\ldots,B_b.
+\]
+Its first pair is $q,k$, so its normal letter is $p$. The old cells $M_3,\ldots,M_{m-1}$ form the outer arm at the start, with word alternating $p,q$. The inner arm is $M_0,A_1,\ldots,A_a$, alternating $p,k$. Their lengths are $m-3$ and $a+1$. The extra edge has letter $p$, and its base has row index $b+1$ or $b$. Reverse the row to obtain the first two formulas.
+
+For the last two cases read
+\[
+ B_1,M_1,M_0,A_1,\ldots,A_a .
+\]
+This row starts $k,p$ and has normal $q$. Its outer arm at the start is $B_2,\ldots,B_b$, alternating $q,k$, and its inner arm is $M_2,\ldots,M_{m-1}$, alternating $q,p$. The extra edge has letter $q$ at row index $a+2$ or $a+1$. Again reverse the row.
+\end{proof}
+
+These are the parameter readings of \cite[case (iii), p.~94]{source}. The parity assumptions there select possible maximizers. They play no role in the change of frame.
+
+\section{Transferring a bump}
+
+For an even row the $B$ attachment to $H(m;0,b,c,0)$ is a cell below $M_j$ for an even index $j$. For an odd row the $A$ attachment to $H(m;a,0,c,1)$ with odd $c\ge3$ is a cell on the outer side of cell $2j$ of the right outer arm, $1\le j\le(c-1)/2$. The family letters $A,B$ are distinct from the indexed cell names above.
+
+\begin{lemma}\label{prepend}
+For odd $m\ge5$, extending the row of $H(m;a,1,c,0)$ by one cell beyond $M_0$ gives the $B$ attachment at index two to $H(m+1;0,a,c,0)$.
+\end{lemma}
+\begin{proof}
+The new row starts $q,p$ and has normal $k$. The old outer arm at $M_0$ becomes the inner arm at index one with precisely the required word $k,p,\ldots$. The right outer arm is unchanged. The old inner arm at $M_1$ now consists of a single cell at index two on the normal side. In the normalization with the first cell up this side is below the row.
+\end{proof}
+
+This is the $j=0$ identification in case (iv) of \cite[p.~94]{source}. At a positive index $j$ the end swap already gives $A$.
+
+\begin{theorem}\label{transfer}
+Let $m\ge6$ be even and $b\ge3$ odd. Add a cell on the inner side of the tip of the left inner arm of $H(m;0,b,0,1)$. The result is congruent to the $A$ attachment to
+\[
+ H(b+2;1,0,m-3,1),\qquad j=(m-4)/2 .
+\]
+It is extremal precisely for
+\[
+ (m,b)=(6,3),(6,5),(6,7),(8,5),(8,7).
+\]
+\end{theorem}
+\begin{proof}
+Set aside the right inner singleton and apply the first row of Theorem~\ref{change}. In the reversed new row $B_b,\ldots,B_1,M_1,M_2$ the new right outer arm runs from $M_2$ through $M_3,\ldots,M_{m-1}$. The set-aside cell was at $M_{m-2}$. Hence its offset on that arm is $m-4$. Its edge has letter $k$, missing from the arm word $p,q,p,q,\ldots$. The offset is even, so this is the outer side. The arm length $m-3$ is odd and the attachment is at the last admissible even position.
+
+Write $m=2u$ and $b=2h-1$. In the original frame the counts in classes $1,2,3$ after attachment are
+\[
+ h+1,\quad u+h-2,\quad u+1.
+\]
+Indeed the old row contributes $u$ edges of class 3 and $u-1$ of class 2, the long arm contributes $h$ of class 1 and $h-1$ of class 2, and the remaining edges are one each of classes 1 and 3. In the $A$ description every positive arm is odd. The base therefore has zero slack by the exact slack lemma of \cite{source}. By the corollary on $H$ plus one cell in \cite[p.~92]{source} equality in the potential bound persists. The two old inner arms have opposite colour surpluses, the row is balanced and the added cell is down. Thus the absolute imbalance is one. Extremality is thus equivalent to balance of the displayed counts. Pairwise differences of absolute value at most one give
+\[
+ |u-3|\le1,\qquad |h-3|\le1,\qquad |u-h|\le1.
+\]
+With $u\ge3$ and $h\ge2$ these give exactly the five pairs.
+\end{proof}
+
+The last three pairs are case (v) of \cite[p.~94]{source}, and $(6,5)$ gives its size 13 analogue. Reversing the original row gives the end-swapped identification in Remark (2) on p.~97. The same change of row works at size 11.
+
+\section{Which positions occur at the small thresholds?}
+
+The geometric identities above are independent of the size thresholds. To check the exclusions at small sizes one must keep track of the ordered pair consisting of the original tuple and the actual added cell. We use axial coordinates. The index $(x,y,0)$ stands for the triangle with corners $(x,y),(x+1,y),(x,y+1)$, and $(x,y,1)$ replaces the first corner by $(x+1,y+1)$. In these coordinates $M_j=(\lfloor j/2\rfloor,0,j\bmod 2)$. For $p=\lfloor m/2\rfloor$, the end swap on a cell $(x,y,e)$ is
+\[
+ \begin{cases}
+ (p-1-x,-y,1-e)&m\text{ even},\\
+ (p-x-y-e,y,e)&m\text{ odd}.
+ \end{cases}
+\]
+These follow by applying the half-turn or reflection to the three corners. The outside cell of $A$ at parameter $j$ is $(p+j,-j,1)$.
+
+For each $12\le N\le17$ enumerate all tuples by distributing $N-5$ over $m-4,a,b,c,d$. For each, try all distinct adjacent cells not in the base. Compute the hull of the triangle corners with integer orientation tests and retain an attachment if the absolute sum of successive determinants is $F(N)$. The base cell is unique by the tree theorem of \cite{source}. We inspect it and the crossed side in the original frame and, if necessary, after the end swap.
+
+The first column after the total covers class-1 prolongations and starts of arms. The other class-1 positions are $U$ (an interior bump above an odd row with both inner arms absent) and $B$. The remaining columns use the cases of \cite[p.~94]{source}. Case (i) prolongs an odd arm, and (ii) extends the row beyond an end with no inner arm. The four positions in (iii) are tested with the original parity restrictions. The two columns for (iv) separate the row extension and the positive arm indices. We include $(6,5)$ in (v).
+\begin{center}
+\small
+\begin{tabular}{rrrrrrrrrrr}
+\toprule
+$N$&Total&Arm&$U$&$B$&i&ii&iii&iv$_0$&iv$_+$&v\\
+\midrule
+12&126&56&4&6&18&24&8&4&6&0\\
+13&80&36&0&4&10&12&12&2&2&2\\
+14&131&66&5&4&18&22&10&2&4&0\\
+15&270&132&0&14&32&38&36&6&8&4\\
+16&44&26&2&0&6&6&4&0&0&0\\
+17&304&160&0&16&34&40&36&6&10&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+There is no residual position in these ranges. In particular the same alternatives for classes 2 and 3 apply already at 12 and 13 with the stated extension of (v). Each pair is counted once, without quotienting by end swap. This is why the two occurrences at 13 from Theorem~\ref{transfer} appear separately. These totals do not count congruence classes of the resulting figures.
+
+\section{A small catalogue and the proof of Theorem~\ref{count}}
+
+For an independent check of the passage to unlabelled figures we use the equality recursion after Proposition E3 of \cite{source}. Starting with a single cell or a domino, attach a new neighbour of a cell and one or both of the two forward neighbours of the new cell. Keep trees satisfying
+\[
+ |\conv S|=n+\sum_{i<j}a_i a_j-
+ \frac{(n-1)^2-1+\iota^2}{4},
+\]
+where $a_i$ count the three edge classes and $\iota$ is the up count less the down count. Every equality tree of size at least three reduces to a smaller one by removing a pendant domino or cherry. Thus generating from both preceding sizes $n-2,n-3$ is exhaustive. For the one-cell and two-cell trees we use the initial values directly. At each stage quotient by the twelve symmetries and translation using sorted triples of vertices. All extremal polyiamonds occur by Proposition E1.
+
+To make the lists recoverable without the generator we encode each extremal tree a second way. Root it at any cell. Give a vertex the digit $\sum 2^{i-1}$ over the labels $i$ of its child edges, and write these digits in preorder, visiting children in increasing label order. Choose the least string over all roots and the six permutations of the labels. The code reconstructs a figure by starting with the up cell at the origin and crossing the specified sides. Uniqueness follows from the symmetry of the initial triangle. We checked each reconstruction against the geometric canonical form and checked that no code repeats within a size.
+
+\begin{center}
+\begin{tabular}{rrrr@{\qquad}rrrr}
+\toprule
+$n$ & Eq. & $c_n$ & In $H$ & $n$ & Eq. & $c_n$ & In $H$\\
+\midrule
+1&1&1&0 &10&95&5&3\\
+2&1&1&0 &11&134&25&18\\
+3&1&1&0 &12&207&15&11\\
+4&3&1&0 &13&278&11&8\\
+5&4&3&2 &14&395&17&12\\
+6&10&5&4 &15&500&35&24\\
+7&17&5&5 &16&680&5&4\\
+8&35&11&9 &17&826&42&29\\
+9&54&19&15 &&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here Eq. counts equality trees up to congruence and the final column of each half counts extremal figures in $H$ with $m\ge4$. The catalogue stores the 202 strings for sizes one through seventeen. From size six onwards it includes a tuple and, if necessary, the coordinates of an added cell. A tuple is found by matching the original figure or the result of deleting a leaf to the complete list of row figures.
+
+\begin{proof}[Proof of Theorem~\ref{count}]
+The computation gives the initial values. By \cite[Theorem 2]{junctions}, for every $n\ge15$ the four families exhaust the extremal polyiamonds. For each residue the first applicable sizes are $18,19,20,15,16,17$ respectively, within the ranges of the family counts on p.~105 of \cite{source}. Applying those counts, which already account for congruences and exclude duplicate descriptions, gives the six expressions in the theorem.
+\end{proof}
+
+\section{Generating function and least period}
+
+\begin{corollary}
+The ordinary generating function of the numbers of extremal polyiamonds is
+\[
+ \sum_{n\ge1}c_n z^n=\frac{P(z)}{(1-z^3)(1-z^6)^2(1+z^2)},
+\]
+where the coefficients of $P$ in increasing order from degree zero are
+\[
+\begin{array}{rrrrrrrr}
+0&1&1&2&1&3&4&4\\
+10&14&6&22&-12&9&-35&-8\\
+-29&-8&-10&4&0&16&7&17\\
+5&3&5&-7&2&-9&0&-4 .
+\end{array}
+\]
+The fraction is reduced. The eventual quasipolynomial has least period twelve.
+\end{corollary}
+\begin{proof}
+Set $c_j=0$ for $j\le0$ and let $L_n=1$ for $n\equiv1\pmod3$ and $L_n=3$ otherwise. In Theorem~\ref{count} the coefficient of $t^2$ in the numerator over two is $L_n$. The amount subtracted from that numerator before dividing by two is $e_n=[4\mid n]$, as is seen by reducing each expression modulo two. For $n\ge27$ the second difference
+\[
+ d_n=c_n-2c_{n-6}+c_{n-12}
+ =L_n-\tfrac12(e_n-2e_{n-6}+e_{n-12})
+\]
+therefore satisfies $d_n+d_{n-2}=L_n+L_{n-2}$ for $n\ge29$. The right side is periodic modulo three. Thus for $n\ge32$ we have
+\[
+ d_n+d_{n-2}-d_{n-3}-d_{n-5}=0 .
+\]
+This gives the denominator and leaves only degrees zero through 31, where multiplication gives the displayed coefficients.
+
+Reducing $P$ modulo $z-1,z+1,1+z+z^2,1-z+z^2,1+z^2$, respectively, gives
+\[
+ 14,\quad -104,\quad -2-2z,\quad 14-14z,\quad -1-z .
+\]
+The five moduli exhaust the distinct irreducible factors of the denominator. In particular primitive third and fourth roots are poles. An eventual quasipolynomial of period $q$ has poles only at $q$-th roots of unity, by summing its polynomial on each residue class. Thus $12\mid q$, and period twelve suffices by the theorem.
+\end{proof}
+
+\subsection{Verification}
+The accompanying scripts in \texttt{results/code} are as follows.
+\begin{itemize}
+\item \texttt{item06\_positions.py} verifies the positions and their exact sides.
+\item \texttt{item06\_catalogue.py} generates the small catalogue, including the reconstruction tests.
+\item \texttt{item06\_counts.py} computes the numerator and the five remainders.
+\end{itemize}
+The Lean module \texttt{Item06Rows} proves the cell-set identities for the changes of frame with involutive neighbour maps. It verifies involutivity and adjacency for the triangle steps, the index and balance tests of Theorem~\ref{transfer}, and the recurrence given the doubled count formulas. The interpretation of frames as congruences, the area results and the exhaustive computations are outside those formal proofs.
+
+\begin{thebibliography}{9}
+\bibitem{junctions} P. Gaur, \emph{Junctions and turns in polyiamonds of maximum convex hull area}, manuscript, 2026.
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\end{thebibliography}
+\end{document}

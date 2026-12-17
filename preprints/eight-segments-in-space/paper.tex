@@ -1,0 +1,307 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{14pt}
+\raggedbottom
+\begin{document}
+\title[Eight segments in space]{The maximum hull volume of eight\\ connected unit segments in space}
+\begin{abstract}
+For eight connected segments in three-space we give a sharp
+volume bound in terms of the sum of their squared lengths.
+For eight unit segments the maximum is $32(1+\sqrt2)/(9\sqrt3)$
+and is attained by an injective convex polygonal helix. The same
+existence assertion holds in an explicit range of unequal
+lengths. A three-term minor identity allows an exact sign
+enumeration to discard most of the $2^{55}$ normalized assignments
+before testing the volume bound.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For positive lengths $l_0,\ldots,l_7$ let $M(l)$ denote the largest
+volume of the convex hull of a connected system of eight segments
+of the prescribed lengths in $\mathbb R^3$. Write $C(l)$ for the
+maximum over injective nonnegative convex polygonal arcs with
+these successive lengths. Nonnegative convexity means that the
+affine determinants on increasing quadruples of vertices are
+nonnegative, with at least one positive. The value $C(l)$ is
+independent of the order \cite{S,C}. Gori \cite[Conjecture 1.9]{G}
+asks if one can always attain the unrestricted maximum by such
+an arc. See also \cite[Section II.4]{K}.
+
+Put $R^2=\sum_i l_i^2/8$, $P=\prod_i l_i$ and
+\[
+ B=8\cot^2(\pi/8)=24+16\sqrt2,\qquad b=233/5 .
+\]
+The strict comparison $B>b$ follows by squaring $16\sqrt2>113/5$.
+
+\begin{theorem}\label{main}
+For eight segments in space one has
+\begin{equation}\label{upper}
+ 6M(l)\le\max\left\{6C(l),\,(8R^2/3)^{3/2}\sqrt b\right\}
+ \le(8R^2/3)^{3/2}\sqrt B .
+\end{equation}
+Equality in the outer bound holds for equal lengths. In particular
+$M(l)=C(l)$ if
+\begin{equation}\label{range}
+ (P/R^8)^{3/4}\ge b/B .
+\end{equation}
+\end{theorem}
+
+The geometric part of the proof is a projection argument. For
+a branching tree it already discards ten determinants. The
+remaining difficulty is a path with increasing step determinants
+of both signs. The interval recursion for seven segments in
+\cite{S} would have to accommodate fifty-six signs here. We
+combine it with a consistency check on determinants before doing
+the matrix tests. This check uses only a necessary condition
+for realizability.
+
+\section{Projection and contraction}
+
+First we give the reduction for arbitrary connected systems.
+Choose a spanning tree in the intersection graph of the segments.
+Mark a meeting point on the two segments for each adjacency,
+using a parameter in $[0,1]$ on each segment. At fixed directions,
+varying one parameter translates one side of a cut as a whole.
+The hull volume is convex in the parameter. Indeed the projection
+perpendicular to the translation stays fixed. Over each projected
+point the upper and lower heights are extrema of affine functions
+of the parameter, indexed by the fixed set of convex combinations
+of projected endpoints giving that point. Integrating the convex
+difference proves the claim. Each parameter can therefore be
+moved to a maximizing endpoint. This yields a tree of eight
+segments joined at endpoints, possibly with additional incidences.
+
+Use the edge matrix $A=[a_0\ \cdots\ a_7]$ and write
+$D_{ijk}=\det(a_i,a_j,a_k)$. Remove a leaf edge $k$. The loss
+in six times hull volume is at most $2l_k$ times the area of
+the remaining hull projected onto $a_k^\perp$. More generally,
+adjoining $p+v$ to a polytope containing $p$ in dimension $m$
+adds at most $\|v\|/m$ times the volume of the projection
+perpendicular to $v$. Sum pyramids over visible facets, bounding
+heights by the positive outward normal components of $v$.
+The facets facing the direction project with disjoint interiors.
+Approximation handles lower-dimensional polytopes.
+
+Apply the same estimate in the plane, removing leaves $j$ of
+the projected tree. Each projected width is realized by two
+remaining vertices. Their difference is given by the path $J$
+joining them. Including the factor $2l_k$, each group therefore
+contributes at most
+\begin{equation}\label{group}
+ \left|\sum_{i\in J}\epsilon_i D_{ijk}\right|,
+\end{equation}
+where $\epsilon_i$ orients the edge along that path.
+Each spatial removal starts a new planar order. Before restricting
+to $J$, every triple belongs to one group, indexed by its first
+spatial removal and then its first planar removal.
+
+If the tree branches, retain three incident edges and prune from
+the outside, preserving them as long as possible in each order.
+Every pair among the other five edges specifies a group with
+the tripod intact. No simple path covers all three tripod edges,
+so this loses at least one determinant per pair. The ten losses
+are distinct. At most forty-six absolute determinants remain.
+
+For a path take all steps forward in traversal order. Removing
+end edges in each dimension leaves an interval of indices.
+Sorting $(i,j,k)$ in \eqref{group} has constant parity throughout
+that interval, and the path $J$ is traversed in one sense.
+Consequently a group contributes at most the larger of the total
+positive mass and absolute negative mass of its increasing
+determinants. In each group containing both signs, we can bound
+the result by checking both choices of which sign class to drop.
+
+A retained sum of absolute determinants is an evaluation on the
+rows of $A$ of an alternating three-form $F$ whose increasing
+coefficients $c_{ijk}$ are the retained signs, with zeros for
+dropped terms. Its comass $\|F\|_*$ is its largest absolute value
+on an orthonormal triple. Orthogonalization gives
+\begin{equation}\label{trace}
+ |F(A)|\le\sqrt{\det(AA^t)}\,\|F\|_*
+ \le (8R^2/3)^{3/2}\|F\|_* .
+\end{equation}
+If the support has size at most forty-six, Cauchy--Schwarz and
+Cauchy--Binet give $\|F\|_*^2\le46$. Otherwise form
+\[
+ G_{ij}=\sum_{k<m} c_{ikm}c_{jkm}
+\]
+by alternating extension. It suffices that at most two eigenvalues
+of $G$ exceed $b$. Every three-space then contains a unit vector
+$u$ in the span of the eigenvectors of eigenvalue at most $b$.
+Complete $u$ to an orthonormal basis $u,v,w$ of the three-space.
+Pairing the contraction by $u$ with $v\wedge w$ shows
+$|F(u,v,w)|^2\le u^tGu\le b$.
+
+\section{Signs and end removals}
+
+\begin{lemma}\label{cert}
+Suppose the fifty-six increasing determinants of a spatial
+eight-step path are nonzero and have both signs. There is a
+scheme of end removals such that every retained form either
+has at most forty-six terms or passes the preceding matrix test.
+\end{lemma}
+
+\begin{proof}[Computer-assisted proof]
+Index the triples lexicographically from zero. The bit of a
+triple is one for negative sign and zero for positive. Fix bit
+$55$ to zero by simultaneous sign reversal. The source file
+\texttt{item20\_eight.cpp} checks all remaining assignments by
+the following recursion, assigning bits from high to low.
+
+For each index $i$ and four other indices $a<b<c<d$, the
+three-term identity is
+\[
+ D_{iab}D_{icd}-D_{iac}D_{ibd}+D_{iad}D_{ibc}=0 .
+\]
+It is the planar determinant identity after quotienting by
+the direction $a_i$, or follows by expansion. Sorting each triple
+introduces the same combined parity in all three products,
+since the same four indices pass $i$ in total. Thus if $x,y,z$
+are the three XORs of the paired bits, $x=z\ne y$ is impossible.
+We check each relation as soon as its lowest bit has been assigned,
+and discard the whole branch on failure.
+
+For a remaining interval $I$, let $m(I,j,k)$ be the smaller
+of the two counts of assigned signs on the triples formed by
+$i\in I$ and the removed ends $j,k$. This bounds omissions
+from below under any completion. With $\partial I$ denoting
+the two ends compute
+\[
+ D_k(I)=\max_{j\in\partial I}\{m(I-j,j,k)+D_k(I-j)\},
+ \quad
+ S(I)=\max_{k\in\partial I}\{D_k(I-k)+S(I-k)\}.
+\]
+Here $I-j$ removes end $j$. The initial values are zero for
+interval sizes at most two and three respectively, since a
+single-term group costs zero. The recurrence reconstructs a
+scheme by choosing the maximizing end at each step. A score
+of ten at the root interval suffices to prune by support size.
+An early exit when a subproblem already reaches ten is valid
+because the other contributions are nonnegative.
+
+For a surviving nonconstant complete assignment reconstruct
+the maximizing choices. Each mixed group costs at least one,
+so there are at most nine. Try both ways to discard a sign class
+independently in every mixed group. If fewer than ten terms are
+dropped, use Newton's identities for the coefficients of
+$\det(tI-H)$ with $H=5G-233I$,
+\[
+ p_0=1,\qquad p_k=-\frac1k\sum_{j=1}^k p_{k-j}\operatorname{tr}(H^j).
+\]
+At most two sign changes after omitting zero coefficients suffice
+by Descartes' rule. Exact divisions are checked. Absolute row
+sums of $H$ are at most $233+7\cdot5\binom62=758$.
+Thus $|p_j|\le\binom8j758^j$ by the eigenvalue bound, and
+partial sums in Newton's identities through degree eight are
+bounded by $8\cdot2^8\cdot758^8<2^{127}$. The matrix calculation
+uses signed 128-bit integers.
+
+Resolve ties first to the left. On failure try the remaining
+rules numbered one through three, with bit zero choosing right
+in the planar recursion and bit one choosing right in the
+spatial recursion. One fixed rule must work for all retention
+choices of the word. The recorded counts include tests made
+during retries.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Count\\
+\midrule
+Excluded by minor identities & $35\,923\,769\,316\,342\,952$\\
+Excluded by support pruning & $105\,027\,702\,467\,773$\\
+Nodes reaching the interval test & $12\,018\,843$\\
+Survivors at $0$ through $4$ & $1,\ 8,\ 36,\ 144,\ 517$\\
+Survivors at $5$ through $9$ & $1679,\ 5064,\ 14256,\ 37496,\ 94042$\\
+Words using retries & $66$\\
+Settled by support size & $25\,316\,344$\\
+Matrix tests & $2\,898\,213$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first two counts include all completions below each pruned
+node and, together with the survivors, sum to $2^{55}$. Only
+the all-positive word has score zero. Every nonconstant survivor
+passes the test.
+\end{proof}
+
+\section{The sharp example}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The projection argument, Lemma~\ref{cert} and \eqref{trace}
+give the bound $(8R^2/3)^{3/2}\sqrt b$ on six times the volume
+of every branching tree or mixed-sign path. The estimates extend
+by continuity to degenerate configurations of these types, since
+two strict opposite signs persist under small perturbations.
+For one weak sign the absolute sum of determinants equals the
+absolute signed sum, which is bounded by $6C(l)$ by \cite{S}.
+The order of steps is immaterial. This proves the first part
+of \eqref{upper}.
+
+For the second part, the scalar comparison for convex spatial
+arcs \cite[Theorem 1]{S} at the constant scale
+$r_i=\sqrt{8/3}\,R$ gives $6C(l)\le(8R^2/3)^{3/2}\sqrt B$.
+For unit lengths the convex polygonal extremum of Nudel'man
+\cite{N} is realized by the directions
+\[
+ a_j=\frac1{\sqrt3}\left(1,\sqrt2\cos(j\pi/4),
+                  \sqrt2\sin(j\pi/4)\right),\qquad 0\le j<8 .
+\]
+Their increasing determinants are positive by cyclic order
+on the circle. The path is injective by its first coordinate.
+The signed determinant sum equals six times the hull volume
+\cite[Theorem 1.3]{G} and gives $(8/3)^{3/2}\sqrt B$ by the
+equal-length formula in \cite{S}. This proves sharpness.
+
+Scaling step $j$ by $l_j$ preserves injectivity and convexity,
+since every increasing affine vertex determinant expands into
+a positive sum of increasing step determinants. Normalize the
+unit determinants to weights summing to one. Cyclic symmetry
+gives combined weight $3/8$ at each index. Weighted
+arithmetic--geometric means on the triple products give
+$6C(l)\ge(8/3)^{3/2}\sqrt B\,P^{3/8}$.
+Condition \eqref{range} makes this at least the second term
+in the maximum in \eqref{upper}.
+\end{proof}
+
+For lengths outside the stated range, \eqref{upper} can still
+be applied with the optimized value of $C(l)$.
+
+\medskip
+\noindent\textit{Verification.}
+The Lean file \texttt{Item20Eight.lean} verifies the determinant
+identity, the forbidden sign pattern, the strict comparison of
+the constants and the integer bound. The exhaustive test runs
+separately in C++. The projection and spectral arguments are
+written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{S} P. Gaur, Seven connected segments in space and the
+optimal convex arc with prescribed steps, companion manuscript (2026).
+\bibitem{C} P. Gaur, Convex polygonal arcs with prescribed step
+lengths in arbitrary dimension, companion manuscript (2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, \emph{J. Convex Anal.} \textbf{14}
+(2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\bibitem{N} A. A. Nudel'man, Isoperimetric problems for the convex hulls
+of polygonal lines and curves in multidimensional spaces,
+\emph{Math. USSR-Sb.} \textbf{25} (1975), no. 2, 276--294.
+\end{thebibliography}
+\end{document}

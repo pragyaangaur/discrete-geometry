@@ -1,0 +1,170 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Limits of endpoint fans]{Rigidity at the sharp bound for spatial paths with an endpoint fan}
+\begin{abstract}
+Consider a recursive sum of ordered step determinants which, at each split, counts only mixed triples taking two steps from the left. This sum computes six times the hull volume for a boundary cycle triangulated on one side by an endpoint fan. We show that all unit length paths approaching the sharp continuous bound for this sum converge, up to rigid motions, to a one-turn circular helix. The tree may vary with the path. The proof excludes large splits near the root by a strict support inequality and recovers the full displacement and area from a terminal arc.
+\end{abstract}
+\maketitle
+\section{The limit statement}
+For a spatial path starting at zero let $D$ be the endpoint, $Y=\int x\times dx$ and $H=D\cdot Y$. Compute subpath data after translating the subpath to start at zero. For two consecutive pieces,
+\[
+ D=D_L+D_R,\quad Y=Y_L+Y_R+D_L\times D_R,\quad
+ H=H_L+H_R+p+q,
+\]
+where $p=Y_L\cdot D_R$ and $q=D_L\cdot Y_R$. A rooted binary tree $T$ subdividing a polygonal path into its steps defines $F_T$ by zero at leaves and
+\[
+                       F_T=F_L+F_R+p.
+\]
+Put $b=1/(3\sqrt3\pi)$. The bound $|F_T|\le b$ for paths of length one follows from \cite{Fan,Swept}. It is sharp by taking inscribed polygons on the optimal helix, scaling to length one and peeling single final steps, which gives $F_T=H$.
+\begin{theorem}\label{main}
+Let polygonal paths of length one with arbitrary such trees satisfy $|F_T|\to b$. In arclength, up to rigid motions including reflections, they converge uniformly and strongly in $W^{1,2}$ to the path with velocity
+\[
+       (\sqrt{2/3}\cos(2\pi t),\sqrt{2/3}\sin(2\pi t),1/\sqrt3)
+              \qquad(0\le t\le1).
+\]
+\end{theorem}
+In particular this applies if the paths close by their chords to simple triangulated hull boundary cycles with all vertices at the labels, one disk a fan from a path endpoint, and hull volumes tending to $b/6$. Indeed reverse as needed and use the volume identity of \cite{Fan}. This hypothesis on the boundary remains a restriction.
+
+\section{Support on an interval}
+On an interval of duration $l$ take velocities of energy $\int |v|^2\le l$. Denote by $V_l(X,Z)$ the maximum of $|H|+X\cdot Y+Z\cdot D$ on this ball. Weak compactness suffices since weak convergence gives uniform convergence of primitives by equicontinuity, and hence convergence of $Y$. The same holds on varying positive durations by linear rescaling. By Cauchy--Schwarz and reparametrization the attainable endpoint data are precisely those of paths of speed at most one.
+
+We use the following two consequences of \cite{Var}. A finite binary expression using at each split either $p$ or $p+q$, with arbitrary node signs and with $\pm H$ allowed on unsplit subpaths, is bounded above after addition of $X\cdot Y+Z\cdot D$ by $V_l(X,Z)$. Indeed approximate each piece by chords with weights equal to elapsed times and refine the terminal signed sums. The comparison over permuted weights is at most $V_l$ by traversing the comparison steps in their assigned times. The same argument allows arbitrary child budgets adding to at most $l$.
+
+Second, for a subtree the terms outside it contribute a constant plus a linear functional on its $D,Y$. The expression on that subtree with these linear terms can be raised to $V_{l'}$ for its duration $l'$ by replacing it with a signed maximizing path and choosing the internal sign. The resulting whole expression still has the same global upper bound. In particular any strictly positive local improvement at a limiting subtree of positive duration contradicts global saturation.
+
+\begin{lemma}\label{strict}
+Suppose $1/2\le l\le1$ and $|X|+|Z|$ is sufficiently small. Assume $X\ne0$ or both data vanish. At every division into two positive durations, all admissible paths satisfy
+\[
+          |H_L|+|H_R|+|p|+X\cdot Y+Z\cdot D<V_l(X,Z).
+\]
+\end{lemma}
+We give details of strictness, since strict bounds on individual finite lists alone would not suffice here.
+
+\section{Signed optimizers for nonzero displacement data}
+Take $x=|X|>0$ and $X\cdot Z\ge0$, negating steps and $Z$ if needed. Independent sign changes of $D,Y$ and proper rotations are available. The rotation formula of \cite[Section 2]{Support} shows that the maximum of $(X+D)\cdot(Z+Y)$ is $V_l+X\cdot Z$, and when $X\cdot Z>0$ every maximizer for $V_l$ has $H\ge0$. For the stated small data every product maximizer has $H>0$, by comparison with $bl^3$ and $|D|\le l$, $|Y|\le l^2/2$.
+
+We recall the continuous version of the scalar argument of \cite[Section 3]{Support}. For $\mu>l/\pi$ put $\theta=l/\mu$. At fixed $X+D=se$, $s>0$, $|e|=1$, $c=X\cdot e$, the product is at most
+\[
+ G_\mu=s\left[Z\cdot e+\tfrac12\{\mu l-(s-c)^2/\theta
+                              -\cot\theta\,(x^2-c^2)\}\right].
+\]
+In fact this is the optimum with the penalty $s\mu(l-\int |v|^2)/2$ added and the energy restriction dropped. To see this, use nested equal subdivisions with piecewise constant velocities. The finite formula has the same quadratic displacement cost and replaces $\theta$ inside the cotangent by $n\arctan(l/(n\mu))$. These spaces are dense with prescribed integral. On zero-mean variations the area operator has norm at most $l/\pi$ by periodic Wirtinger on their primitives after subtracting the mean, with the area quadratic bounded by $l/(2\pi)$ times energy. Thus the penalized quadratic is coercive downwards and has a unique maximizing velocity, smoothly dependent on the parameters by inversion of its positive definite negative Hessian.
+
+The minimum over $\mu$ of $\max_{s,e}G_\mu$ equals the product optimum. Indeed write $\beta=X\cdot Z/x^2$, $\delta=|Z-\beta X|/x$. For fixed $s>0$ maximize in $c$ the expression
+\[
+ (\beta+s/\theta)c+\delta\sqrt{x^2-c^2}
+                -(1/\theta-\cot\theta)c^2/2 .
+\]
+The quadratic cost coefficient is positive. The unique maximizer $c(s)>0$ is nondecreasing and concave, by inverting the increasing convex derivative of the cost on $[0,x)$, or capping the linear solution at $x$ when $\delta=0$. The optimized bracket in $G_\mu$ has derivative $-(s-c(s))/\theta$. Thus the positive product maximum has unique $s>c(s)$, since once $s>c(s)$ the difference increases strictly and the bracket decreases. The maximum diverges at both ends of the $\mu$ interval by taking respectively $c=0$ with fixed positive $s$, and $s=c=x$. At an interior minimum its derivative vanishes. Uniqueness of $s,c$ justifies differentiation at the optimizing pair by squeezing difference quotients, since optimizing radii stay locally bounded. Differentiating the penalized optimum then gives energy $l$ for the unique velocity at each maximizing displacement. This proves the assertion.
+
+At fixed minimizing $\mu$, every product optimizer attains the penalized bound. Its velocity satisfies
+\[
+              \mu v(t)=u+e\times(2x(t)-D)
+\]
+for a constant vector $u$, by varying with fixed integral, where $x(t)$ denotes path position. Its axial component is $(s-c)/l>0$, and the transverse part rotates at speed $2/\mu$, through an angle less than $2\pi$. Its radius is nonzero since $H>0$, and $c<x$ since the rotating component has nonzero integral. The determinants of three velocities at strictly increasing times are positive, by the orientation of three points on a circle.
+
+If $X\cdot Z>0$ and equality held in Lemma~\ref{strict}, the tested pair $(D,Y)$ would be a convex combination of maximizing pairs for $V_l$. Indeed the tested affine function touches $V_l$ from below at these data, and the directional derivative of $V_l$ is the largest attaining slope by compactness. For nonparallel data $e$ is unique at the optimizing $c$, so the velocity is unique. For parallel data all maximizing pairs have the same axial components along $X$ and fixed transverse radii by rotational symmetry and uniqueness at fixed $e$. Stationarity under rotation gives $Y_\perp=-\beta D_\perp$. In either case the dot product of the averaged pair is at least the average dot product, by convexity of squared norm. Thus the tested path maximizes the signed product itself. But then $q>0$ and all four terms in $H$ are positive, by integration of the strict velocity determinants. This contradicts equality.
+
+\section{Perpendicular data}
+We detail the passage to continuous blocks in the compression argument of \cite{Fan}. Normalize time by dividing by $\mu$ and velocity by multiplying by $\mu$. The energy bound becomes $\mu l$. A block of normalized duration $m$ has weight vector $a$ the constant one in $L^2[0,m]$, unit direction $d=a/\sqrt m$, and skew form
+\[
+ K(f,h)=\int_{u<v}\big(f(u)h(v)-h(u)f(v)\big)\,du\,dv .
+\]
+On $d^\perp$ the skew operator $J$ has norm at most $m/\pi$ by the area estimate above. For $m<\pi$ the compression coefficient is
+\[
+                 g_m=1-m\cot m .
+\]
+Indeed on step functions of $n$ equal cells this coefficient is $1-m\cot(n\arctan(m/n))$ by \cite{Block}. The compressed operators converge in norm on nested subdivisions, since the kernel is square integrable and its cell averages converge in $L^2$. The coefficient is continuous in this limit by its resolvent formula $\langle p,(1+J^2)^{-1}p\rangle$, $p=K(d,\cdot)$ on $d^\perp$.
+
+The compression lemma of \cite{Block} applies with strict evaluation on every orthonormal triple. For a form $F+U\wedge K$, with $F$ on the retained space, $|U|\le1$ there and only $d$ retained from the block, replace $K$ by $\sqrt{g_m}\,d\wedge e'$ on adjoining a fresh unit direction. For a test triple choose rows $y,z$ perpendicular to $U$ and write $t$ for the scalar product of the first row with $U$. With subscript zero for retained projections and $u=d\cdot y$, $v=d\cdot z$, the estimate
+\[
+  2tK(y,z)\le |y-y_0|^2+|z-z_0|^2+t^2g_m(u^2+v^2)
+\]
+passes from cell averages by convergence. If $y_0=z_0=0$ use $\|J\|<1$ directly. Otherwise test the compressed form on the projected first row and $y_0-t\sqrt{g_m}v e',z_0+t\sqrt{g_m}u e'$. Twice its evaluation is strictly below the sum of squared lengths of the last two rows by the strict hypothesis and arithmetic-geometric means, including dependent triples. Substitution gives the required strict evaluation before compression.
+
+Suppose $X\perp Z$, $x>0$. Set $r=\sqrt{x^2-c^2}$, $h=(s-c)/\theta$, $C=c/h$, $q_0=\pi-\theta$, $S=\theta+C$. As $r>0$, stationarity as in \cite[Section 3]{Fan} gives
+\[
+ g=1-C\cot q_0=\delta C/r,\quad
+ \mu l+x^2/C+g r^2/C=3sh,\quad V_l=s^2h .
+\]
+Adjoin a virtual pair with axes $d_C,e_C$, columns $X/\sqrt C$ and $w$ perpendicular to it, $|w|=\sqrt g\,r/\sqrt C$ and $\sqrt g(X/\sqrt C)\times w=Z$. Use $w=0$ if $g=0$. Write $a_C=\sqrt C\,d_C$, $K_C=\sqrt g\,d_C\wedge e_C$. For blocks $A=L,B=R$ the form
+\begin{align*}
+  &(\sigma a_A+a_B+a_C)\wedge K_A+(\tau a_B+a_C)\wedge K_B\\
+  &\qquad +(a_A+a_B)\wedge K_C+a_A\wedge a_B\wedge a_C
+\end{align*}
+evaluates to $\sigma H_L+\tau H_R+p+X\cdot Y+Z\cdot D$. The two signs are arbitrary, and negating velocities and $Z$ permits either sign of $p$.
+
+Divide by $\sqrt S$ and compress $A,B$ successively. Both coefficient vectors have norm at most one. Their internal signs disappear. This gives exactly the virtual pair lemma of \cite[Section 4]{Fan}, with block masses and angles both equal to the respective normalized durations for $A,B$. To check its range, $m>\sin m$ and $m<\tan m$ for acute $m$, and the three angles sum to $\pi$. The case $g=0$ means $C=\tan q_0$ and the auxiliary block is a singleton of weight $C$. Its polynomial is $1+\mathrm i C/\sqrt U$ in the pencil variable $U$, so the same affine block formula holds. The strict tangent addition inequality for the two outer blocks still holds when their angle sum is acute. The coefficient inequalities of \cite{Pair,Block} are unchanged. Thus every normalized triple evaluates strictly below one in absolute value. The squared row lengths sum to at most $3sh$, giving strict comparison with $\sqrt S(sh)^{3/2}=V_l$.
+
+At zero data take $\mu=l/\pi$, $S=\pi$ and omit $C$. The same two compressions leave only $a_B\wedge\sqrt{g_{m_A}}d_A\wedge e_A$ before division. Its squared norm is $m_B(1-m_A\cot m_A)<\pi$, since $1+m_B\cot m_A=1-m_B\cot m_B>0$. The row bound now gives strict comparison with $bl^3$. This completes Lemma~\ref{strict}.
+
+\section{Following the larger child}
+Orient the paths so $F_T\to b$, start at zero and pass to a uniformly convergent subsequence, with velocities converging weakly in $L^2$. Write $\epsilon=b-F_T$. From the root always follow a child of greater or equal duration. At a visited node let $a,c$ be the lengths already discarded on the left and right, $e=a+c$. Fix $\eta>0$ small, with $2\eta<b$. Consider all visits with $e\le\eta$.
+
+First $a\to0$ uniformly at these visits. Set every discarded left step to zero. Each triple lost either has two or more such steps, or has a discarded right step as well. Indeed a lone discarded left step with two steps of the current node would stand alone on the left at their first separation. Every increasing triple occurs at most once. Hence
+\[
+             b-\epsilon\le b(1-a)^3+a^2/2+ac .
+\]
+Since $1-(1-a)^3\ge a$, this gives $a\le2\epsilon/b$.
+
+Write $I$ for the current interval, $l=1-e$. The external data on it are
+\[
+ X=\sum_j D_j,\qquad
+ Z=\sum_{i<j}D_i\times D_j+O(a)
+\]
+where $j$ lists the discarded right pieces in path order. Indeed after zeroing discarded left steps the successive terms are the preceding area dotted with each right displacement, besides internal terms. Restoring the left steps changes only the displacement coefficient, by at most $a$ from triples using one current and at least one discarded left step. In particular $|X|+|Z|$ is uniformly small by choice of $\eta$. The terms using at least two discarded steps are bounded in absolute sum by $e^2/2$. Thus
+\[
+        b-\epsilon\le b(1-e)^3+|X|/2+e^2 .
+\]
+Consequently $|X|\ge be-2\epsilon$. In a subsequential limit either $X\ne0$ or both data vanish.
+
+No such visit can split into two children with durations bounded away from zero along a subsequence. Otherwise pass to limits in the durations and external data. Replace the two children successively by signed optimizers for their respective linear terms as in \cite{Fan}. At each replacement the other is held fixed. This raises or preserves the value and yields a local value at most
+\[
+               |H_L|+|H_R|+|p|+X\cdot Y+Z\cdot D
+\]
+for the new children. Compactness on both intervals and Lemma~\ref{strict} leave a positive gap to the limiting $V_l$. Continuity of $V_l$ follows by scaling to the unit interval. Replacing the entire node by its signed optimizer would then exceed the global bound, a contradiction. A leaf at such a visit is also impossible for large indices, since its internal value is zero and the terms involving discarded steps have absolute sum at most $e/2<b$.
+
+It follows that the first visit reaching $e\ge\eta/2$ exists and has $e\to\eta/2$. Up to this visit the largest discarded duration tends to zero. In the limit we have an initial piece $A$ of duration $1-\eta/2$ and a terminal piece $C$ of duration $\eta/2$. Pass also to a limit $f$ of the internal values on the retained nodes. Then
+\begin{equation}\label{terminal}
+                    b=f+H_C+Y_A\cdot D_C+D_A\cdot Y_C .
+\end{equation}
+Indeed left deletions cost $o(1)$. At each right removal the difference between the increment in $H$ and that in $F$ is bounded by twice the cube of the discarded length plus its square, by the joining identities. The summed error tends to zero, and displacement and area converge on moving intervals.
+
+\section{Recovering the entire path}
+In \eqref{terminal} the term $H_C$ can be raised to $|H_C|$ while retaining the upper bound $b$, by using the full mixed term at a single split and the original retained subtree. This holds by passage to the limit, using the actual suffix and translating away the discarded prefix. Hence $H_C\ge0$. Replace the initial piece by a maximizer of $V_{|A|}(D_C,Y_C)$, where $|A|$ denotes duration. This preserves equality since the same upper bound applies. By the rotation argument we can choose the new initial piece with nonnegative signed value, also if $H_C=0$. Thus the new path has $H=b$. Its energy is at most one, so \cite{Swept} and Cauchy--Schwarz make it a unit speed optimal helix. In particular the original terminal piece is exactly a helical arc.
+
+We must still recover the original initial piece. For every square integrable variation $w$ supported strictly inside the terminal interval, vary the velocity there by $tw$. On each approximating path use the retained subtree and join the varied suffix by the full mixed term with signed suffix value. The energy bound on the resulting functional is $b$ times the total energy to power $3/2$, by the length bound. Passing to the limit yields
+\[
+       f+H(v+tw)-H_A\le b(1+2t\langle v,w\rangle+t^2\|w\|^2)^{3/2},
+\]
+where $v$ is the original limiting velocity and the unvaried approximants had energy one. Equality holds at zero. The same touching bound holds for the replacement helix with its own signed functional and identical right side. Thus their first derivatives agree for all such variations.
+
+The velocity gradient of $H$ is $Y+D\times(2x(t)-D)$ by direct differentiation. On the common terminal arc work backwards from the endpoint, writing $x(t)-D=-\int_t^1v$. Hence gradient equality, continuous up to the endpoint, first gives identical $Y$, then identical $D$ because two backward chords are nonparallel. The original limit therefore has $H=b$ and is itself an optimal unit speed helix. Equality of the limiting and approximating velocity norms upgrades weak convergence to strong convergence. Since every subsequence has such a further subsequence, this proves Theorem~\ref{main}.
+
+The file \texttt{Item20FanLimit.lean} checks supporting estimates for deletions, chord length and mesh errors, scalar touching and the two-chord uniqueness implication. The analytic limit, support comparisons and geometric interpretation are written arguments. The polynomial checks used through \cite{Fan} remain separate.
+
+\begin{thebibliography}{9}
+\bibitem{Swept} P. Gaur, Sharp total variation of the signed volume of initial spatial subarcs, Paper 098 (2026).
+\bibitem{Pair} P. Gaur, Deleting a block of determinants through two consecutive steps, Paper 103 (2026).
+\bibitem{Block} P. Gaur, Compressing a consecutive block in a spatial determinant sum, Paper 104 (2026).
+\bibitem{Support} P. Gaur, Reducing weighted determinant comparisons to orthogonal initial data, Paper 105 (2026).
+\bibitem{Fan} P. Gaur, One endpoint fan and an arbitrary opposite triangulation, Paper 106 (2026).
+\bibitem{Var} P. Gaur, Sharp variation over arbitrary binary subdivisions of spatial paths, Paper 107 (2026).
+\end{thebibliography}
+\end{document}

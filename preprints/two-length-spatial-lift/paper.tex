@@ -1,0 +1,116 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Two lengths from spatial directions]{Two lengths beyond the convex arc bound by separating spatial directions}
+\begin{abstract}
+For $d\ge13$ and $n\ge d+3$ we give a list with only two lengths for which a polygonal path has larger hull volume than every convex polygonal arc. The lengths are $1$ and $R$, where $R\ge6(n-d+3)\sqrt{d-3}$. The same result holds starting in dimension eight when $n=d+3$. The construction realizes a sum of absolute spatial determinants by separating the unit directions over the vertices of a simplex. A comparison using the orthogonal components of the vector of minors controls the signed volume at finite $R$.
+\end{abstract}
+\maketitle
+
+\section{The two-length comparison}
+Write $W_d=d!\vol_d$ for normalized hull volume. We use Gori's convex arcs \cite[Conjecture 1.9]{G}, injective polygonal paths with all increasing affine determinants nonnegative and some positive, up to orientation. In the prescribed-length comparison one may permute the lengths.
+
+\begin{theorem}\label{thm}
+Let $s\ge6$ and $m\ge\min(s,11)-1$ be integers. In dimension $d=m+3$, prescribe $s$ segments of length one and $m$ of length $R\ge6s\sqrt m$. Some polygonal path has strictly larger $W_d$ than every convex arc supported by such a list.
+\end{theorem}
+
+Indeed the segment excess is $s-3$. Theorem~\ref{thm} allows integer $R$, for instance $\lceil6s\sqrt m\rceil$. Paper 115 \cite{Subdivision} treats the entire range $d\ge4$, $n\ge d+3$ with three lengths. Here we reduce the number of lengths at the expense of the dimension.
+
+The starting observation appears in the spatial six-segment problem \cite{Six}. On six unit directions the sum of absolute triple determinants can exceed twelve, although the maximum of the signed sum is twelve. In three dimensions, connecting the segments can prevent the absolute sum from being attained. We show how extra dimensions remove precisely this difficulty.
+
+\section{A path with a prescribed determinant sum}
+Choose $q\le m+1$ spatial unit vectors $u_i$ and positive integer multiplicities $w_i$ of sum $s$. In $\R^3\oplus\R^m$ take a base path with vertices
+\[
+           b_0=0,\qquad b_j=R(e_1+\cdots+e_j),\quad 1\le j\le m
+\]
+in the second summand. At the first $q$ vertices, before leaving that vertex, walk $w_i$ unit steps in spatial direction $u_i$, carrying the spatial position along on the next connector. This includes a final spatial walk if $q=m+1$. We claim that
+\begin{equation}\label{det}
+ W_d/R^m=\sum_{i<j<k} w_iw_jw_k|\det(u_i,u_j,u_k)|.
+\end{equation}
+
+Project to the base simplex. At barycentric coordinates $(\lambda_0,\ldots,\lambda_m)$ the fiber is a translate of the sum of segments $[0,\lambda_{i-1}w_i u_i]$, $1\le i\le q$. Indeed collecting convex combinations by vertex gives exactly these coefficients, and the intervening connectors add no extreme points. The ordinary three-volume of this sum is the sum of its absolute generator determinants. To see this, adding a segment increases volume by length times perpendicular projected area by slicing along the segment. In the projected plane the same argument reduces area to lengths, giving each triple once on adding its last generator. In standard simplex coordinates the integral of a product of three distinct barycentric coordinates is $1/(m+3)!$ by repeated beta integration. The base Jacobian is $R^m$, proving \eqref{det}.
+
+\section{Bounding signed volume at finite length}
+A competing convex arc has $W_d$ equal to the signed sum of increasing step determinants \cite[Theorem 1.3]{G}. It suffices to allow each given length as an upper bound. Indeed in an injective parametrization the inverse images of the supporting segments are closed intervals. From the current parameter take a covering interval reaching farthest forward. This uses each interval at most once and partitions the path into straight pieces of at most the assigned lengths. Splitting collinear steps preserves the determinant sum, and unused lengths can be padded by zero vectors.
+
+In the $d$-row step matrix divide the long columns by $R$ and multiply unit columns by $\sqrt{3/s}$. Let $P$ be its vector of maximal minors. Its norm is at most one by Cauchy--Binet and the arithmetic-geometric mean bound on the eigenvalues of the row Gram matrix, whose trace is at most $m+3$. Write $P_j$ for the coordinates omitting exactly $j$ long columns.
+
+The vector $P_0$, indexed by triples, is up to coordinate signs a decomposable three-vector. In fact if the long columns are dependent it vanishes. Otherwise project the short columns perpendicular to the long span, taking their three-row minors times the oriented long volume. Restoring column order changes the sign by the product over the selected short columns of $(-1)$ to the number of long successors. Absorb these signs into the projected columns. Thus the absolute value of the signed sum of the $P_0$ coordinates is at most
+\[
+                    \sqrt{s}\cot(\pi/s)\,\|P_0\|
+\]
+by the equal-weight three-form comass \cite{Arc}. For every $j\ge1$ use Cauchy--Schwarz with $\binom mj\binom s{3+j}$ coordinates.
+
+Restoring the scales, dividing by $R^ms^3$ and applying Cauchy--Schwarz over $j$ gives
+\begin{align*}
+ \left(\frac{W_d}{R^ms^3}\right)^2
+ &\le \frac{\cot^2(\pi/s)}{27s^2}
+ +\frac{1}{s^6}\sum_{j\ge1}\binom mj\binom s{3+j}
+                    (s/3)^{3+j}R^{-2j}.
+\end{align*}
+For clarity, the scaling in this display uses the inverse of the short-column multiplier for every restored column. Consequently the sum is at most
+\[
+ \frac1{27}\sum_{j\ge1}\frac{(s^2m/(3R^2))^j}{j!(3+j)!}.
+\]
+As $s^2m/(3R^2)\le1/108$, the ratio of successive terms is at most $1/540$. Hence this error is at most $540/(539\cdot27\cdot108\cdot24)$.
+
+Set $A_s=0.06127-0.20/s^2$. For $0<x<\pi/2$ we have $\cot x\le1/x-x/3$. Indeed $(1-x^2/3)\sin x-x\cos x$ has derivative $x(\sin x-x\cos x)/3\ge0$. Thus
+\[
+ \frac{\cot(\pi/s)}{3\sqrt3 s}\le
+ \frac{1}{3\sqrt3\pi}-\frac{\pi}{9\sqrt3 s^2}<A_s
+\]
+using $\pi>3.1415$ and $1.732<\sqrt3<1.733$. Since $A_s\ge0.055$, the error is less than $2A_s(0.00014)$. We conclude that
+\begin{equation}\label{upper}
+                W_d/(R^ms^3)<0.06141-0.20/s^2 .
+\end{equation}
+
+\section{Integer directions and multiplicities}
+The following certificate uses $q=\min(s,11)$. The six files \texttt{a6} through \texttt{a11} give $q$ integer rows $v_i$ of nonzero norm at most $10^5$. Normalize each to get $u_i$. For example the six rows are the cyclic shifts of $(0,51449,\pm85749)$. The other rows were found by numerical optimization and truncation. Only integer arithmetic is needed to verify them.
+
+For $s<11$ take weights one. Otherwise write $s=11(1+x)+r$ with $x\ge0$ integral and $0\le r<11$. Give weight $1+x$ to each row and add one at the indices below, numbered from zero.
+\[
+\begin{array}{c|l@{\qquad}c|l}
+ r&\text{indices}&r&\text{indices}\\\hline
+0&\varnothing&6&0,1,2,3,8,9\\
+1&3&7&0,3,5,6,8,9,10\\
+2&0,3&8&0,2,3,4,5,6,8,9\\
+3&3,6,9&9&0,2,3,4,5,6,7,8,9\\
+4&0,3,6,9&10&0,2,3,4,5,6,7,8,9,10\\
+5&0,1,2,3,9&&
+\end{array}
+\]
+In all sixteen cases the integer expression
+\[
+ \sum_{i<j<k}w_iw_jw_k|\det(v_i,v_j,v_k)|
+             -10^{10}(6141s^3-20000s)
+\]
+has strictly positive coefficients, viewing the first five cases as constants and the remaining eleven as cubics in $x$. The smallest constant exceeds $2\cdot10^{14}$ and each nonconstant coefficient exceeds $3\cdot10^{14}$. To reproduce this, for a triple with initial weights $a,b,c$ add its absolute determinant times
+\[
+                    (abc,ab+bc+ca,a+b+c,1)
+\]
+to a four-entry accumulator. Subtract the coefficients of the displayed correction using $s=q+r+qx$ for the cubics. The script \texttt{verify.py} gives all the integers. The Lean file \texttt{Item20ZonoLift.lean} checks the row bounds and coefficient signs independently by kernel reduction, as well as scalar estimates. The geometric and comass arguments are written proofs.
+
+Normalizing the rows costs at most a factor $10^{15}$ per determinant. Equation~\eqref{det} therefore strictly exceeds the bound in \eqref{upper} after the same normalization. This proves Theorem~\ref{thm}.
+
+\begin{thebibliography}{9}
+\bibitem{Six} P. Gaur, The convex hull of six connected segments in space, Paper 027 (2026).
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Subdivision} P. Gaur, Three integer lengths for every dimension and segment count beyond corank two, Paper 115 (2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull of connected systems of segments, \emph{J. Convex Anal.} \textbf{14} (2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\end{thebibliography}
+\end{document}

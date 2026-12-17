@@ -1,0 +1,144 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Two lengths at low curvature]{Two prescribed lengths at low curvature and a test with a single exceptional segment}
+\begin{abstract}
+A regular point below the reference helix curvature on a spatial hull volume maximizer would give counterexamples to the convex arc comparison with just one exceptional length. If such points occupy positive length, the number of exceptional segments can be chosen anywhere from one to a fixed positive fraction of the reciprocal mesh. In particular one obtains lists with only quadratically many steps in the reciprocal mesh. We treat paths and finite trees of arcs. A consequence is a conditional reduction from the spatial isoperimetric problem for continua to a family with two rational lengths.
+\end{abstract}
+\maketitle
+\section{The lists}
+Write $W$ for six times hull volume. Use either the maximum $M$ for spatial paths of traversal length one or that for compact connected sets of Hausdorff length at most one. Consider respectively a maximizing arclength path or an embedded finite maximizing tree of rectifiable arcs of total length one. Assume bounded variation of the unit tangent on each arc, available for paths and for a choice of tree by \cite{Height,Leaves}. We have
+\[
+              M\ge B=\frac1{3\sqrt3\pi}, \qquad K_0=2\pi\sqrt{2/3},
+\]
+where $B,K_0$ are the value and curvature of the optimal one-turn helix in the signed comparison. For a positive list $l$ of sum one let $C(l)$ be the best $W$ on a convex polygonal arc of those step lengths, allowing all orders as in \cite{Arc}. These are the injective arcs with nonnegative ordered affine determinants, some positive. The unrestricted comparison is the spatial question of \cite{G}.
+
+For integers $n>m\ge1$ and $r\ge2$ set
+\[
+       l(n,m,r)=\left(\underbrace{1/n,\ldots,1/n}_{m},
+              \underbrace{1/(nr),\ldots,1/(nr)}_{(n-m)r}\right).
+\]
+Call an interior parameter on an arc regular here if in local arclength its tangent satisfies
+\[
+              \tau(t+x)=u+xA+o(|x|)
+\]
+outside a null set. At almost every parameter this holds by differentiability almost everywhere of functions of bounded variation.
+
+\begin{theorem}\label{main}
+Suppose one regular point has $|A|<K_0$. There are constants $J,\delta>0$ such that for every sufficiently large integer $n$, $m=1$ and every integer $r\ge Jn^2$, a connected system of the prescribed lengths satisfies
+\[
+                       W\ge C(l(n,m,r))+\delta m/n^3 .
+\]
+In the path case a polygonal path suffices. If the regular points with $|A|<K_0$ occupy positive length, there is a constant $0<\rho<1$ such that the same conclusion holds simultaneously for
+\[
+                1\le m\le\rho n,\qquad r\ge Jn^2/m .
+\]
+\end{theorem}
+In particular the first family can be taken with one exceptional segment and integer length ratio $Jn^2$ for a fixed positive integer $J$. For the second take $m=\lfloor \rho n\rfloor$, $r=\lceil Jn^2/m\rceil$. The number of segments is then $O(n^2)$ and the advantage is bounded below by a positive multiple of $n^{-2}$. These are implications from low curvature. No occurrence of such a point on a maximizing object is assumed known.
+
+\section{Choosing the long slots}
+We extend the single chord argument of \cite{Curvature} and the straight interval construction of \cite{Two}. In the positive measure case fix one arc and a positive measure set of regular parameters separated from its ends with $|A|\le K_1<K_0$. Choose a small tolerance $\epsilon>0$. By restricting to a further set $G$ of positive measure we may assume
+\[
+ |\gamma(t)-p|\le\epsilon^2,\quad |A(t)-A_*|\le\epsilon^2,\quad
+ |\tau(t+x)-u(t)-xA(t)|\le\epsilon^2|x|
+\]
+for $t\in G$, almost every $|x|$ below a fixed positive radius, and fixed $p,A_*$ with $|A_*|\le K_1$. Indeed take a countable union over inverse radii using the essential supremum error, then a finite cover for the positions and derivatives. In the single point case let $G$ be that singleton, taking $K_1$ between its curvature and $K_0$.
+
+Concatenate the parameter intervals in any fixed order for bookkeeping only. Set
+\[
+ h=1/n,\quad X=mh^3,\quad c=|A_*|^2/24,\quad q=h(1-cX).
+\]
+Select $m$ distinct slots of the ordinary $n$-division meeting $G$. In the positive measure case take $\rho$ smaller than its measure. Change the durations of selected slots to $q+ch^3$ and all others to $q$. The sum is exactly one. Every boundary moves by at most $cX=O(h^2)$ since the displacement after $i$ slots with $j$ selected is $ch^3(j-im/n)$. Each long slot therefore stays inside the chosen arc and within $2h$ of its reference point in $G$. On each such slot $[a,a+l]$, with local variable $x$ measured from its left end, we have
+\[
+             \tau(a+x)=u_a+xA_*+O(\epsilon^2 h)
+\]
+almost everywhere for a constant vector $u_a$. All implied constants below can be chosen independent of the number and locations of the slots and of the tolerance, once $h$ is sufficiently small depending on it.
+
+\section{A simultaneous displacement}
+Replace each selected slot by its chord. Write $K$ for the hull after all replacements. It contains a fixed ball of radius $R>0$ about $O$ for small $h$, since the Hausdorff error tends uniformly to zero. On each slot let $L(x)$ interpolate the two ends and $b_l(x)=x(l-x)/2$. Integration from the nearer end after subtracting the interpolant of the linear velocity error gives
+\[
+ L(x)-\gamma(a+x)=b_l(x)(A_*+O(\epsilon^2)).
+\]
+Indeed the error is at most $C\epsilon^2 h\min(x,l-x)$ and $l/h\to1$ uniformly. Move each selected part by $b_l(x)v$, with a \emph{single} vector
+\[
+                         v=A_*+\epsilon(O-p).
+\]
+All moved points lie in $K$. Their distances to $(1-\epsilon b_l)L+\epsilon b_l O$ are at most $C b_l(\epsilon^2+\epsilon h)$, since $L$ stays within $\epsilon^2+O(h)$ of $p$. The ball of radius $\epsilon b_l R$ there is in $K$.
+
+Multiply all displacements by $t$. The resulting volume functional is convex in $t$ by the fixed projection along $v$ as in \cite{Curvature}. It is bounded above by $M$ times cubed total arc length with equality at zero. Thus its supporting slope at zero is the derivative of that upper bound. On each slot the length derivative is
+\[
+       \int_0^l \tau(a+x)\cdot v(l/2-x)\,dx
+           =-|A_*|^2l^3/12+O(\epsilon h^3).
+\]
+Since $l=h+O(h^3)$, evaluating at one yields
+\[
+                 W(K)\ge M-6McX-O(\epsilon X+h^2 X).
+\]
+Here $W(K)=6\vol K$. For each chord length $d_a$ we also have
+\begin{align*}
+ l^2-d_a^2
+   &=\tfrac12\int_0^l\int_0^l|\tau(a+x)-\tau(a+y)|^2\,dx\,dy\\
+   &= |A_*|^2l^4/12+O(\epsilon^2h^4).
+\end{align*}
+The second line uses the sum of the two norms times the norm of the difference to compare squared norms. Dividing by $l+d_a$ gives $d_a=q+O(\epsilon^2 h^3+h^5)$.
+
+\section{Placing the short steps}
+Work temporarily with long length $q$ and short length $w=q/r\le X/J$. On the chosen arc keep the long chords, changing each length to $q$ along its direction. Use grid intervals of duration $w$ in the other slots. If a grid interval straddles an arc division, discard its pieces and allocate its single short step to one adjacent arc at that end. More precisely, on each arc retain the ordered list of all whole intervals. At a discarded fragment omit its displacement and add the assigned step, if any, in an arbitrary direction. There are only finitely many such fragments, bounded in terms of the fixed tree, and they cost $O(w)$ in total positional error. No selected slot is affected. One can realize all the lists successively from a root, reversing their order and directions when necessary. All junctions then match exactly.
+
+On a whole short interval use the chord direction with step length $w$, choosing any direction at zero chord. If $V_I$ is the variation on the open interval, chord length differs from $w$ by at most $w V_I$, by comparison with the mean tangent. The sum of these errors is $O(w)$ by bounded variation. Between grid points interpolation costs at most $2w$. Thus the realized system and the path or tree defining $K$ have Hausdorff distance
+\[
+                      O(w+\epsilon^2 X+h^2 X).
+\]
+This follows by adding displacement errors along each route from the root, including at most a bounded number of extra or omitted fragments. The same estimate applies to the hulls and, by the fixed interior ball and dilation, to the sixfold volumes. No factor depending on $m$ multiplies the short step size here.
+
+The total assigned length is $nq=1-cX$. Normalize to length one. The new lengths are exactly those stated and the value is at least
+\[
+           M-3McX-O((\epsilon+J^{-1}+h^2)X)
+\]
+by $(1-cX)^{-3}\ge1+3cX$ and $X\le h^2$. The convex arc penalty in \cite[Section 2]{Curvature} gives
+\[
+          C(l)\le B\left(1-\frac{\pi^2 X}{3(1+\pi^2h^2)}\right)
+\]
+since the long steps alone contribute $X$ to the sum of cubes. If $M>B$ the constant advantage suffices. If $M=B$, then
+\[
+              3c\le K_1^2/8<\pi^2/3 .
+\]
+Take the tolerance sufficiently small, then $J$ sufficiently large, then $h$ small. This proves Theorem~\ref{main}.
+
+\section{A test for the continuum problem}
+\begin{corollary}
+Suppose for each positive integer $J$ the spatial convex arc comparison holds for connected systems with list $l(n,1,Jn^2)$ for arbitrarily large $n$. Then the spatial continuum maximum is $B$, and a maximizing continuum can be chosen to be a path on its hull boundary with strictly positive one-sided radial speeds away from either endpoint. Every regular point on that path has curvature at least $K_0$.
+\end{corollary}
+\begin{proof}
+Select the maximizing tree of \cite{Leaves}. If $M>B$, follow its arcs with the prescribed steps, allocating the one long slot inside one arc. As mesh tends to zero this gives convergence by the chord direction estimate above with error $O(1/n)$, contradicting $C(l)\le B$. Thus $M=B$. A branching maximizing tree of this type has an interior straight interval by \cite{Branch}. Theorem~\ref{main} excludes this, so the tree is a path. As it maximizes also among paths, any visit to the hull interior gives a straight part and the same contradiction. Now apply \cite{RadialBound} and Theorem~\ref{main}.
+\end{proof}
+ The corollary does not establish uniqueness of the helix.
+
+The file \texttt{Item20BinaryGrid.lean} checks the total step duration, the displacement of its boundaries, squared norm comparison and scalar gain estimates. The curvature, hull and approximation arguments are written proofs.
+
+\begin{thebibliography}{10}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Leaves} P. Gaur, At most four leaves for a spatial hull volume maximizer, Paper 071 (2026).
+\bibitem{Height} P. Gaur, Strict increase of height along every spatial convex hull volume maximizing path, Paper 088 (2026).
+\bibitem{Curvature} P. Gaur, A curvature test for counterexamples to the spatial convex arc problem, Paper 096 (2026).
+\bibitem{Branch} P. Gaur, Sampling boundary trees and a necessary interior segment at a spatial hull volume maximum, Paper 097 (2026).
+\bibitem{RadialBound} P. Gaur, Strict radial speed on spatial volume maximizing paths carried by the hull boundary, Paper 110 (2026).
+\bibitem{Two} P. Gaur, Reversible cuts force interior chords and counterexamples with two prescribed step lengths, Paper 111 (2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull of connected systems of segments, \emph{J. Convex Anal.} \textbf{14} (2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\end{thebibliography}
+\end{document}

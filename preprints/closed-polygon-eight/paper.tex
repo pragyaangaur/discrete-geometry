@@ -1,0 +1,110 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[A closed polygon in eight dimensions]{A simple closed polygon beyond the convex curve maximum in eight dimensions}
+\begin{abstract}
+A simple closed polygon of 62 edges in $\R^8$ has hull volume more than $1.007$ times the maximum for closed convex curves of the same length. This gives a strict separation between the two classes while retaining simplicity. The same strict inequality is possible with a real analytic embedding of the circle. A vertical lift gives the corresponding improvement over the open convex curve bound in $\R^9$. We supply the integer vertices by successive differences, a list of supporting simplices and two exact verification algorithms.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Write $W_d=d!\vol_d$ of the convex hull. The maximum of $W_{2p}$ over closed convex curves of unit length in $\R^{2p}$ is
+\[
+                     C_{2p}=\frac{1}{p!\,(2p\pi)^p}
+\]
+by Schoenberg's inequality \cite{S}. The extremal curve has coordinate pairs proportional to $(\cos jt,\sin jt)/j$ for $1\le j\le p$. Here convexity is the higher-dimensional curve condition, with the curve meeting each hyperplane at most $2p$ times in the strict case. Simplicity alone is a different hypothesis.
+
+\begin{theorem}\label{loop}
+There exists a simple closed polygon in $\R^8$ of 62 edges and length $L$ with
+\[
+                       W_8>1.007\,C_8 L^8.
+\]
+There also exists a real analytic embedding of the circle satisfying the same inequality with its own length.
+\end{theorem}
+Thus dropping convexity increases the supremum. The example lies outside the hypotheses of Schoenberg's theorem. We do not identify the unrestricted maximum.
+
+\section{Normalization of the comparison}
+Here is a way to check the constant with the factorial convention above. For a closed convex curve take $r$ equal arclength increments with total length one. The row vectors of the $2p$ by $r$ step matrix are perpendicular to the all-ones vector. By the signed formula \cite[Theorem 1.3]{G}, the normalized volume of its inscribed polygon is the absolute sum of increasing maximal minors. We may take sufficiently fine subdivisions of a full-dimensional curve and cut the parameter circle at the first vertex. To apply the open formula one may first end the polygon just before the repeated initial point and pass to the limit. Indeed the last step is shortened, the affine signs persist by multilinearity, and the distinct sampled vertices are in convex position in the strict case.
+
+Let $\omega_j$ be the alternating $j$-form with coefficient one on every increasing coordinate tuple, and $\alpha=\omega_1$. Then $\alpha\wedge\omega_{2p}=\omega_{2p+1}$ by summing $2p+1$ alternating signs. Evaluating the latter on the normalized all-ones vector followed by the step rows therefore gives $\sqrt r$ times the old signed sum. The row volume of the step matrix is at most $(2pr)^{-p}$ by the trace bound. The comass of $\omega_{2p+1}$ is $\sqrt r\prod_{j=1}^p\cot(j\pi/r)$ by \cite{Arc}. Hence the inscribed hull has
+\[
+          W_{2p}\le(2pr)^{-p}\prod_{j=1}^p\cot(j\pi/r)
+                    \longrightarrow C_{2p}.
+\]
+The hulls converge in Hausdorff distance. For the application we need only $p=4$.
+
+\section{The polygon}
+Read the 62 rows $u_i$ of \texttt{steps8.txt} as integer displacements. Let $p_0=0$ and $p_j=\sum_{i=1}^j u_i$. For these data
+\[
+          p_{62}=0,\qquad
+          L\le L_+=\sum_{i=1}^{62}\lceil\sqrt{u_i\cdot u_i}\rceil
+            =1000000027.
+\]
+Each pair of edge vectors has positive two by two Gram determinant. For each nonadjacent pair $i,j$ the three vectors $u_i,u_j,p_{i-1}-p_{j-1}$ have positive Gram determinant as well, with adjacency interpreted cyclically. Thus nonadjacent supporting lines do not intersect, and adjacent edges meet only at their shared endpoint.
+
+The directions were found by optimizing normalized volume on closed polygons and resampling at increasing resolutions. Specifically a trial list was centered by subtracting its mean step, and the objective divided hull volume by the eighth power of the total length. Within a fixed facet list the derivatives of the hull volume can be computed by differentiating determinants. After optimization the vertices were scaled and rounded to integers, with the last step taken back to the origin. Only the integer measurements enter the proof.
+
+\section{Volume certificate}
+For each of the 132987 different increasing eight-tuples $I$ in \texttt{faces8.txt}, form the matrix $A_I$ with rows $p_i$ for $i\in I$. We compute
+\[
+               h_I=|\det A_I|,\qquad w_I=h_I A_I^{-1}{\bf 1}.
+\]
+The following checks are exact:
+\[
+ h_I>0,\quad p_j\cdot w_I=h_I\ (j\in I),\qquad
+                 p_j\cdot w_I<h_I\ (j\notin I).
+\]
+Hence each tuple defines a simplex facet, and its cone from zero contributes $h_I$ to normalized volume. The cones have disjoint interiors since a ray from zero crossing a cone interior exits the hull in the relative interior of that facet. Missing facets could only increase the lower bound. Summing gives $W_8\ge T$, where the following two strings of digits are concatenated:
+\begin{gather*}
+10524243987936178016859586463041\\
+0434052638126863636362469277624461
+\end{gather*}
+In particular
+\[
+        \left\lfloor\frac{10^6 T\cdot24\cdot(8\cdot314159)^4}
+         {L_+^8\,100000^4}\right\rfloor=1007766 .
+\]
+Since $3.14159<\pi$, this proves the polygonal inequality.
+
+Run \texttt{python3 verify.py} for the length, simplicity, volume and comparison checks. The volume calculation uses fraction-free elimination and exact back substitution. The independent \texttt{python3 exterior.py} uses wedge products of the seven differences on each facet to form a normal and pairs it with the first facet vertex. This gives the same absolute determinant by expansion and permits all support tests with no division. The Lean file \texttt{Item20LoopEight.lean} checks closure, the individual length ceilings and their sum, the final inequality assuming $T$, and scalar identities. The geometric argument and the determinant enumeration are separate from these Lean checks.
+
+\section{Smoothing and lifting}
+Parametrize the polygon by arclength on a circle and convolve periodically with a smooth nonnegative approximate identity of small compact support. Near each corner there is a direction with strictly positive scalar product against both consecutive unit tangents. On straight interiors the tangent itself works. A finite open cover by shorter intervals thus gives uniform local injectivity and regularity after smoothing, by monotonicity of these projections. For pairs farther apart than a Lebesgue number of the cover, compactness and original injectivity give positive separation, preserved by uniform approximation. Length converges because the velocities converge in $L^1$, and the hull volumes converge by uniform approximation. Finally approximate a sufficiently close smooth embedding in $C^1$ by a finite Fourier sum. The same monotonicity and separation proof gives an embedding and preserves the strict inequality. This proves Theorem~\ref{loop}.
+
+\begin{corollary}
+A simple open rectifiable path in $\R^9$ of length one can exceed the open convex curve maximum by a factor greater than $1.007$.
+\end{corollary}
+\begin{proof}
+Take the closed example rescaled to length one, parametrized by arclength as $\gamma(t)$ for $0\le t\le1$. Use the unit-speed lift
+\[
+                   t\longmapsto (\sqrt{8/9}\,\gamma(t),t/3).
+\]
+Its hull contains a vertical segment of height $1/3$ above the projected start. In general, if a convex body projects onto a base $K$ and has a fiber of height $h$ over $x$, then for $0\le s\le1$ fibers above $sx+(1-s)K$ have height at least $sh$ by convexity. Integrating these superlevel sets yields volume at least $h\vol_8(K)/9$. Thus the lifted normalized volume is at least $(8/9)^4 W_8(\gamma)/3$. Since
+\[
+        (8/9)^4 C_8/3=1/(24\pi^4\,9^{9/2}),
+\]
+this gives the claim by the open convex value of \cite{N}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{S}\raggedright  I. J. Schoenberg, An isoperimetric inequality for closed curves convex in even-dimensional Euclidean spaces, \emph{Acta Math.} \textbf{91} (1954), 143--164. \href{https://doi.org/10.1007/BF02393429}{doi:10.1007/BF02393429}.
+\bibitem{Arc} P. Gaur, Convex polygonal arcs with prescribed step lengths in arbitrary dimension, Paper 029 (2026).
+\bibitem{N} A. A. Nudel'man, Isoperimetric problems for the convex hulls of polygonal lines and curves in multidimensional spaces, \emph{Math. USSR-Sb.} \textbf{25} (1975), 276--294.
+\bibitem{G} M. Gori, On a maximization problem for the convex hull of connected systems of segments, \emph{J. Convex Anal.} \textbf{14} (2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\end{thebibliography}
+\end{document}

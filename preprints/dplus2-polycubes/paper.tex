@@ -1,0 +1,101 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,tikz,hyperref}
+\emergencystretch=2em
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\title{Maximum-volume polycubes with one more cell than a simplex}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\begin{document}
+
+\begin{abstract}
+We classify the $d$-dimensional polycubes with $d+2$ cells whose convex hull has maximum volume. Their adjacency graphs are trees with one pair of parallel edges, oriented consistently along their joining path, and one edge in every other coordinate direction. Up to lattice symmetries, the maximizers correspond to trees with an unordered marked pair of distinct edges. The characterization and the correspondence with marked trees are formalized in Lean in every dimension.
+\end{abstract}
+\maketitle
+\section{Introduction}
+A face-connected union of unit cubes can enclose much more volume in its convex hull than in the cubes themselves. In fixed dimension, the sharp upper bound is controlled by how a spanning tree distributes its edges among the coordinate axes. Classifying the shapes that attain the bound requires equality in every projected-volume inequality, which is a stronger demand than maximizing the resulting polynomial.
+
+When the number of cells is at most $d+1$, the extremal configurations admit a description using trees with distinct coordinate directions. At the next size, $d+2$, one direction must repeat. We show that this single repetition is the only new datum: the two repeated edges must be consistently oriented along the path joining them. The classification up to lattice symmetry is consequently described by an abstract tree with an unordered pair of marked edges.
+
+The proof has two parts. Necessity follows from strict balancing of the direction counts and equality in the coordinate-range bounds. For sufficiency, every coordinate projection is either a unimodular simplex or the union of two such simplices. Summing their volumes after adding the unit cube gives the extremal value.
+
+\section{Definitions and statement}
+A $d$-dimensional polycube is a union of translates of $[0,1]^d$ indexed by a finite set $C\subset\Z^d$, whose graph of face adjacencies is connected. Its coordinate extent $l_i$ is one plus the range of the $i$th coordinates of $C$. We regard two polycubes as equivalent if their cell sets differ by a translation and a signed permutation of the coordinate axes.
+Write $P=C+[0,1]^d$ for a face-connected polycube with $C\subset\Z^d$ finite. For a spanning tree, let $a_i$ count its edges in coordinate direction $i$. Lattice symmetries are translations and signed coordinate permutations.
+\begin{theorem}\label{main}
+For every $d\ge1$, a polycube with $d+2$ cells has maximum convex-hull volume if and only if its adjacency graph is a tree with exactly two edges $e,f$ in one coordinate direction and one edge in each of the other $d-1$ directions, and $e,f$ point the same way along the path joining them. The latter condition is equivalent to extent three in the repeated direction.
+The lattice-symmetry classes of maximizers correspond bijectively to isomorphism classes of pairs $(T,\{e,f\})$, where $T$ is a tree on $d+2$ vertices and $e,f$ are distinct edges.
+\end{theorem}
+The monograph gives the tree correspondence for at most $d+1$ cells \cite[II.5]{source}; this theorem treats the next size. The one-dimensional case is the unique interval of three cells, so the proof below may assume $d\ge2$.
+\section{The extremal value}
+The theorem determines the volume as well as the shapes. Define
+\[
+E_d=\sum_{j=0}^d\frac{\binom dj}{j!}.
+\]
+For the maximizing direction counts $(2,1,\ldots,1)$, the projection polynomial below becomes
+\begin{equation}\label{explicit}
+V_d=\sum_{j=0}^{d}\frac{\binom{d-1}{j}+2\binom{d-1}{j-1}}{j!}
+=E_d+\sum_{j=1}^{d}\frac{\binom{d-1}{j-1}}{j!},
+\end{equation}
+with binomial coefficients outside their usual range interpreted as zero. For example,
+\[
+V_1=3,\qquad V_2=5,\qquad V_3=\frac{47}{6},\qquad V_4=\frac{47}{4}.
+\]
+These are volumes for $d+2$ cells, so the first two cases concern three intervals and four squares, respectively. Formula~\eqref{explicit} follows by separating subsets of coordinate axes according to whether they contain the repeated axis.
+
+\section{The volume bound and necessity}
+For $a\in\R_{\ge0}^d$ put
+\[F(a)=\sum_{J\subseteq[d]}\frac1{|J|!}\prod_{j\in J}a_j.\]
+The cube-addition identity and the axis-parallel segment bound give
+\[\operatorname{vol}_d(\conv P)=\sum_{J\subseteq[d]}\operatorname{vol}_{|J|}(\conv\pi_JC)\le F(a).\]
+The zero-dimensional summand is one. These are Lemma B and Lemma 1 in \cite[II.4]{source}, also formalized in the project.
+For two coordinates, $F=\alpha+\beta(a_i+a_j)+\gamma a_i a_j$ with $\gamma\ge1/2$. Moving one unit from $a_j$ to $a_i$ when $a_j\ge a_i+2$ raises $F$ strictly. Thus the maximum under $\sum a_i=d+1$ occurs exactly at permutations of $(2,1,\ldots,1)$. The converse below supplies attainment.
+If a polycube attains that bound, every inequality in the projection sum is an equality, for every spanning tree. In particular its coordinate extents satisfy $l_i-1=a_i$, and $\sum_i(l_i-1)=d+1$.
+Its full adjacency graph is a tree. Indeed, if it had a cycle, some two edges of the cycle would cross the same coordinate level, since a closed walk crosses each level an even number of times. Delete a different edge of that cycle and extend the remaining path to a spanning tree. That tree has at least one edge across each occupied coordinate level and at least two across the chosen level, contradicting its total of $\sum_i(l_i-1)$ edges. There is a different edge to delete because the grid graph has no triangle.
+There are therefore two edges in one axis and one in every other axis. Removing the two repeated-axis edges leaves three components, each constant in that coordinate. Their three coordinate values are distinct exactly when the two edges are oriented consistently along their joining path. Extent three forces this consistency.
+\section{The converse: projected simplices and a circuit}
+Suppose the graph has the asserted form, with repeated axis $1$. For a coordinate set $J$, contract all edges outside $J$. If $1\notin J$, the resulting tree has one edge in each of $k=|J|$ distinct axes. Rooting it and reflecting axes makes vertex coordinates the indicator vectors of root paths. Ordering by depth gives a unitriangular determinant, so its hull is a simplex of volume $1/k!$.
+If $1\in J$, the contracted tree has $k+2$ vertices and two edges in axis 1. Let the first edge have outer endpoint $t$ and inner endpoint $r$, and the second inner endpoint $u$ and outer endpoint $h$; $u=r$ is allowed. Root at $r=0$ and reflect axes so the two steps point positively from $t$ toward $h$. Then $p_t=-e_1$ and $p_h=p_u+e_1$. For the homogeneous vectors $q_v=(1,p_v)$,
+\[q_h+q_t-q_u-q_r=0.\]
+This relation has coefficients $+1$ at $h,t$ and negative coefficients at $u,r$, with coefficient $-2$ if $u=r$.
+The determinant obtained by omitting $h$ has absolute value one. To see this, process the other vertices from deepest to shallowest, replacing each homogeneous row by its difference with its parent. When the parent is $h$, subtract the row of $u$ instead. In the resulting matrix there is the row $(1,0)$, the row $(0,-e_1)$, and one row $(0,e_j)$ or $(0,e_j+e_1)$ for each other axis. Elementary row operations give absolute determinant one. Hence the affine span has dimension $k$ and the displayed relation spans the space of relations. The signed maximal minors are proportional to its coefficients, with absolute proportionality factor one.
+For completeness, a circuit with relation $\lambda$ is triangulated by the simplices omitting indices with $\lambda_v>0$. Given nonnegative barycentric coordinates $\mu$, subtract
+\[\left(\min_{\lambda_v>0}\frac{\mu_v}{\lambda_v}\right)\lambda.\]
+The new coordinates remain nonnegative, still sum to one, and one positive-index coordinate vanishes, proving coverage. Interiors of two such simplices cannot overlap: the two barycentric vectors would differ by a multiple of $\lambda$, whose signs at the two omitted positive indices would have to be opposite. Thus the volume is the sum of their volumes. Here the two positive coefficients are one, giving projected volume $2/k!$.
+In both cases the projected volume is $\prod_{j\in J}a_j/k!$. Summing proves the converse and attainment of $F(2,1,\ldots,1)$.
+\section{Symmetry classes}
+A lattice symmetry induces a tree isomorphism preserving the unique parallel-edge pair. Conversely an isomorphism preserving that pair specifies a coordinate permutation. Root the trees and choose coordinate signs to match the edge orientations; the consistent orientation condition ensures that one sign works for both repeated-axis edges. Translation then matches the roots and all vertices.
+Every abstract marked tree occurs. Assign the repeated direction to the marked edges, oriented consistently along their joining path, and distinct remaining axes to the other edges. This embedding is injective. A path between two different vertices cannot have zero displacement: any singly used axis on it has a nonzero coordinate, and a path using only marked edges has nonzero repeated-axis displacement. Similarly a path of at least two edges cannot create an extra lattice adjacency: either it uses two singly occurring coordinates, or it has one singly occurring coordinate and a nonzero repeated coordinate, or it consists of the two consistently oriented marked edges and has displacement two. Thus the adjacency graph is exactly the prescribed tree, completing the correspondence.
+The map sending an unordered marked edge pair to the two outer endpoints of its joining path is equivariant under tree automorphisms. Its inverse sends a pair of nonadjacent vertices to the first and last edges of their path. This gives an alternative count by trees with a marked nonedge.
+\section{Low-dimensional examples and enumeration}
+For $d=1$ the only tree has three vertices, and the marked pair consists of its two edges. Its realization is the interval of three cells, with hull volume three.
+
+For $d=2$, a tree on four vertices is either a path or a three-leaf star. In the path there are two marked-pair orbits: adjacent edges, and the two end edges. The star has one orbit of marked pairs. Thus there are three lattice-symmetry classes of maximizing tetrominoes. They can be represented by an L, a zigzag, and a T. Each has hull area five. The straight tetromino has area four and is excluded because it has three edges in one coordinate direction; the $2\times2$ square is excluded because its adjacency graph has a cycle.
+
+More generally, the theorem reduces enumeration to a finite graph problem. For each unlabelled tree $T$ on $d+2$ vertices, let $\operatorname{Aut}(T)$ act on the two-element subsets of its edge set. The number of extremal classes is
+\[
+\sum_{[T]}\left|\binom{E(T)}2/\operatorname{Aut}(T)\right|.
+\]
+Counting every edge pair separately would overcount whenever the tree has automorphisms. The equivalent marked-nonedge description in the preceding section supplies another way to compute the same orbit count. Neither description requires enumerating lattice embeddings.
+
+The argument uses the fact that there is exactly one repeated axis. At larger sizes, several directions may repeat or one direction may occur three times. The projected hulls then need not have the single-relation structure used here. Accordingly the theorem does not extend the marked-pair classification to arbitrary numbers of cells.
+
+\section{Formal verification}
+{\raggedright
+The geometric characterization and marked-edge correspondence are formalized for all $d\ge1$ in \texttt{Item07.lean} and \texttt{Item07Count.lean}. Main declarations include \texttt{dplus2\_iff}, \texttt{isMax\_iff\_shape7}, \texttt{sym\_iff\_marked}, and \texttt{exists\_of\_marked}, in namespace \texttt{DiscreteGeometry.Dim}. The circuit-volume argument is handled in Lean through an equivalent inductive simplex-doubling proof. The final alternative marked-nonedge reformulation is not formalized and is not needed for the main marked-edge theorem.
+ This manuscript does not provide a formula for all perfect polycubes.
+\par}
+\begin{thebibliography}{9}
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\bibitem{gori} M. Gori, On a maximization problem for the convex hull of connected systems of segments, \emph{Journal of Convex Analysis} \textbf{14} (2007), 49--68.
+\end{thebibliography}
+\end{document}

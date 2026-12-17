@@ -1,0 +1,347 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{60pt}
+\raggedbottom
+\emergencystretch=2em
+\begin{document}
+\title[Six prescribed lengths]{The convex hull of six connected segments
+of arbitrary prescribed lengths in space}
+\begin{abstract}
+For six segments of arbitrary positive lengths in three-space
+we give a computer-assisted proof that a connected arrangement
+of maximum convex hull volume can be chosen to be an injective
+nonnegative convex polygonal arc. We use the cut reduction
+of Paper 058. A quartic invariant of a three-form and the
+Pfaffian of a skew matrix control the difference between its
+squared comass and the comparison value. For the 118 residual
+forms the required polynomial inequalities follow by subtracting
+83 weighted squares in total and checking coefficients. The
+certificates use rational arithmetic and allow the weights to
+vary independently on the entire positive orthant.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof dependencies}
+For positive lengths $l=(l_1,\ldots,l_6)$ let $M(l)$ be the
+largest volume of the convex hull of a connected union of
+segments of those lengths in $\R^3$. Let $C(l)$ be the
+maximum over injective polygonal arcs with nonnegative
+increasing affine four-point determinants and at least one
+positive determinant. All orders of the lengths are allowed.
+
+\begin{theorem}\label{main}
+For every $l\in(0,\infty)^6$, $M(l)=C(l)$.
+\end{theorem}
+
+This is the six-segment case in dimension three of
+Gori's Conjecture 1.9 \cite{G}. For the problem in the
+context of convex hulls of polyforms see \cite[II.4]{K}.
+The theorem concerns existence.
+
+We use the following reduction from \cite[Theorem 1]{Cuts}.
+Write $w=(w_1,\ldots,w_6)>0$ for auxiliary weights, $e_j$
+for their elementary symmetric functions and $w_I=\prod_{i\in I}w_i$.
+Set
+\[
+ E=e_3,\qquad B=e_1e_5,\qquad f=e_6,\qquad
+ Y=\frac{E+\sqrt{E^2-4B}}2.
+\]
+For an array $c$ on the twenty increasing triples, use the
+three-form
+\[
+ F=\sum_{i<j<k}c_{ijk}\sqrt{w_iw_jw_k}\,e^{ijk}
+\]
+on oriented Euclidean six-space. Its comass is the largest
+absolute evaluation on an orthonormal triple. If $M(l)>C(l)$
+then $\|F\|_*^2>Y$ for some $w$ and one of the 118 ternary
+arrays in \texttt{classes.json} of \cite{Cuts}. The files
+label coordinates from zero, which changes no ordering.
+
+The reduction uses the signed path optimum of \cite{Arc},
+the five-segment comparison of \cite{Gale}, the restoration
+of a consecutive determinant in \cite[Lemma 2]{Pair} and the
+cut arguments and integer certificates in \cite{Cuts}.
+In particular it treats possible coefficients of magnitude
+two before restricting to ternary arrays. We prove the
+following unconditional analytic statement about its output.
+\begin{theorem}\label{analytic}
+For every one of the 118 arrays and every positive $w$,
+$\|F\|_*^2\le Y$.
+\end{theorem}
+
+\section{A bound in terms of two invariants}
+For any real three-form on this oriented space define $K$
+in an oriented orthonormal basis by
+\begin{equation}\label{K}
+ (\iota_i F)\wedge F=\sum_j K_{ij}\,\iota_j\mathrm{vol}.
+\end{equation}
+Here $\iota_i$ is contraction by the $i$th basis vector.
+Put
+\[
+ \lambda=\tfrac16\operatorname{tr}(K^2),\qquad
+ D=\tfrac14(\|K\|_{\mathrm F}^2-2\lambda),\qquad
+ T=\tfrac18\operatorname{Pf}(K-K^t),
+\]
+where the matrix norm is Frobenius. The matrix changes by
+orthogonal conjugation under oriented orthonormal basis
+changes. Thus $D,T$ are unchanged, using the Pfaffian
+congruence rule. The sign of $T$ will not be needed.
+
+\begin{lemma}\label{defect}
+Let $N$ be the squared Euclidean coefficient norm of $F$
+and $U=\|F\|_*^2$. If $U\ge N-U$, then
+\begin{equation}\label{inequality}
+               U\big(D-U(N-U)\big)\le 2|T|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take a maximizing oriented orthonormal triple with evaluation
+$a\ge0$ and complete to an oriented orthonormal basis. All
+terms with exactly two indices in the first triple vanish.
+Indeed rotating one of its three vectors toward any of the
+last three gives zero derivative. The terms with one index
+in the first triple give a real three-by-three matrix after
+identifying two-forms on the orthogonal complement with
+vectors by its Hodge star. Apply singular value decomposition
+with rotations in the two triples, allowing signed diagonal
+entries. We get
+\begin{equation}\label{normal}
+ F=a e^{123}+b e^{156}-c e^{246}+d e^{345}+h e^{456}.
+\end{equation}
+Here $c$ is a scalar local to this proof. In particular
+$U=a^2$ and $N-U=b^2+c^2+d^2+h^2$.
+
+Expanding \eqref{K} gives
+\[
+ K=\begin{pmatrix}
+ ah I_3&-2a\operatorname{diag}(b,c,d)\\
+ -2\operatorname{diag}(cd,bd,bc)&-ah I_3
+ \end{pmatrix}.
+\]
+For example $\iota_1F=a e^{23}+b e^{56}$ gives entries
+$ah$ and $-2ab$ in columns one and four. The diagonal
+blocks of $K^2$ are $(a^2 h^2+4abcd)I_3$ and its off-diagonal
+blocks vanish. Set
+\[
+ S=b^2+c^2+d^2,\quad
+ L=b^2c^2+b^2d^2+c^2d^2,\quad X=abcd .
+\]
+The two invariants become
+\begin{align*}
+ D&=U(N-U)+L-2X,\\
+ T&=(ab-cd)(ac-bd)(ad-bc)\\
+  &=(U+S)X-UL-(bcd)^2 .
+\end{align*}
+In the Pfaffian the matching $(1,4),(2,5),(3,6)$ has
+negative sign, which cancels the three negative factors.
+
+If $L-2X\le0$ the claim follows immediately. Otherwise
+$S\le U$ by hypothesis and
+\[
+ -2T-U(L-2X)=(U-S)L+S(L-2X)+2(bcd)^2\ge0 .
+\]
+This proves \eqref{inequality}.
+\end{proof}
+
+\section{The comparison test}
+For a ternary array write $m=\sum_{c_I=0} w_I$, so $N=E-m$.
+Newton's inequalities give $100B\le9E^2$, implying
+\[
+ 9E/10\le Y,\qquad
+ E-10B/(9E)\le Y
+\]
+by $Y(E-Y)=B$. The second lower bound is at least the first.
+
+\begin{lemma}\label{test}
+Let $0<A\le Y$. If
+\begin{equation}\label{criterion}
+               A(D+Em-B)\ge mB+2|T|,
+\end{equation}
+then $U\le Y$.
+\end{lemma}
+\begin{proof}
+The factor $D+Em-B$ is nonnegative. Replace $A$ by $Y$,
+then use $Y(E-Y)=B$ to obtain
+\[
+ 2|T|\le Y(D-Y(N-Y)).
+\]
+If $U>Y$, then $2U>N$ and
+\[
+ Y(N-Y)-U(N-U)=(U-Y)(U+Y-N)>0.
+\]
+Consequently $D-U(N-U)>D-Y(N-Y)\ge0$. Multiplication
+by $U>Y$ contradicts Lemma~\ref{defect}.
+\end{proof}
+
+\section{Integer polynomials for the 118 tests}
+Let $K^0$ be the matrix from \eqref{K} at unit weights.
+Contraction and diagonal scaling give
+\[
+ K_{ij}=\sqrt{f w_i/w_j}\ K^0_{ij},\qquad
+ \lambda=f\lambda^0,\quad \lambda^0=\tfrac16\operatorname{tr}((K^0)^2).
+\]
+Indeed each contribution contains the five indices other
+than $j$ together with the contracted index $i$.
+Define a skew matrix $P$ by
+\[
+ P_{ij}=w_i K^0_{ij}-w_j K^0_{ji}.
+\]
+With $R=\operatorname{diag}(w_i^{-1/2})$ one has
+$K-K^t=\sqrt f\,R P R$. The Pfaffian is cubic and
+$\det R=f^{-1/2}$, hence
+\begin{equation}\label{factor}
+                 8T=f\operatorname{Pf}(P).
+\end{equation}
+In particular the factor is $f$. Each term of the Pfaffian
+chooses one endpoint of each pair of a perfect matching,
+so it is a square-free cubic in the weights.
+
+For a polynomial $p$ let $[p]_{\rm abs}$ mean the polynomial
+obtained by taking the absolute value of each coefficient
+after collecting equal monomials. Define
+\begin{align*}
+ R_4&=\sum_{i,j}(K^0_{ij})^2w_i\prod_{k\ne j}w_k
+              -2f\lambda^0+4Em-4B,\\
+ Q&=4mB+f[\operatorname{Pf}(P)]_{\rm abs}.
+\end{align*}
+Then $R_4=4(D+Em-B)$ and $Q\ge 4mB+8|T|$ by
+\eqref{factor}. Thus either of the following polynomial
+inequalities suffices for \eqref{criterion}, using the
+corresponding lower bound on $Y$:
+\begin{align}
+   9E R_4-10Q&\ge0,\label{first}\\
+   (9E^2-10B)R_4-9E Q&\ge0.\label{second}
+\end{align}
+
+\begin{proof}[Proof of Theorem~\ref{analytic}]
+We describe the exact calculation in \texttt{verify.py}.
+For each increasing triple $I$ and $i\in I$ remove $i$
+with the contraction sign. For each triple $J$ disjoint
+from the remaining pair, put $j$ equal to the unused index
+of the six. Add $c_I c_J$ times the contraction sign and
+the sign of the word $(j,I\setminus\{i\},J)$ to $K^0_{ij}$.
+The verifier checks that $(K^0)^2$ is scalar and takes
+$\lambda^0$ from its first diagonal entry.
+
+For the Pfaffian take all partitions into three pairs, with
+the lesser member of each pair first and pairs ordered by
+these first members. Multiply the three entries $P_{ij}$
+by the sign of the concatenated word and sum over all
+fifteen partitions. Throughout, a polynomial is stored by
+its six exponents. Products use addition of exponent vectors
+and coefficients of like terms are added with their signs.
+
+Use \eqref{second} for rows 39 and 104 of the zero-based
+list in \cite{Cuts}, and \eqref{first} for the other 116.
+For each row the file \texttt{squares.json} contains the
+choice of inequality (zero for the first) and a list of
+quadruples $(u,v,r,s)$. Subtract from the left side for
+each quadruple
+\[
+          \frac rs\big(w^{u/2}-w^{v/2}\big)^2
+       =  \frac rs\big(w^u+w^v-2w^{(u+v)/2}\big).
+\]
+Here $r,s$ are positive integers, $w^u=\prod_i w_i^{u_i}$,
+and $u,v$ are nonnegative integral vectors of the same
+coordinatewise parity. Thus the right side is a polynomial
+and the subtracted expression is nonnegative. Exactly 100
+rows pass by direct coefficient positivity or vanishing.
+The other 18 use 83 squares in total. After subtraction
+all coefficients in every row are nonnegative. The check
+uses only integers and rational numbers. This proves
+\eqref{criterion} for all 118 arrays and all positive weights.
+Lemma~\ref{test} completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+A strict violation would give an array contradicting
+Theorem~\ref{analytic} by the reduction of \cite{Cuts}.
+The opposite inequality follows by inclusion.
+\end{proof}
+
+\section{A direct check on the larger list}
+There is a second route from the cut lemma to Theorem~\ref{main}.
+It bypasses both the one-coordinate estimate of \cite{Cuts}
+and the restoration of a determinant in \cite{Pair}. After
+the doubled cases are excluded by \cite[Lemma 3]{Cuts},
+apply the test of this paper directly to every ternary
+class, even the path class. In this route one needs the
+signed path optimum and the five-segment comparison as before.
+
+The program \texttt{direct.py} starts by rebuilding the
+tree and boundary lists. It enumerates trees by all $7^5$
+Prüfer words and identifies unrooted shapes. It constructs
+the labelled spheres by replacing triangulated disks of
+one, two or three triangles by cones over their boundary.
+Indeed deleting a vertex of degree at most five and filling
+its link as in \cite[Section 5]{Pair} reverses such an
+operation. The program tries every patch of $k$ triangles
+with $k+2$ distinct boundary edges and $k+2$ boundary vertices
+for $1\le k\le3$. Each insertion label is allowed.
+It propagates orientations across adjacent triangles, computes
+cut connectivity by extending vertex sets, and expands each
+determinant by selecting one path edge per vertex.
+All 40,097 triples of tree, oriented list and coefficient
+array agree with the first enumeration.
+
+For each ternary array take the least negative-entry bit
+mask over all 64 switches, retaining the support. These
+give 31,750 keys. The 720 permutations of each of the
+1,382 representatives in \texttt{classes.json}, followed
+by this sign minimization, cover every key. In particular
+this check does not depend on the binary elimination used
+in \cite{Cuts}.
+
+For 1,362 representatives \eqref{first} has nonnegative
+coefficients. For 17 more, \eqref{second} does. The last
+three have zero-based indices 1357, 1372 and 1373 in this
+larger file. They use \eqref{second}, \eqref{first} and
+\eqref{first}, respectively, with 3, 16 and 23 squares
+recorded in \texttt{direct.json}. The subtraction check is
+the same as for the shorter list. This second computation
+shares the polynomial checker and the exclusion of the
+doubled cases with the first.
+
+\section{Reproduction and scope}
+Run \texttt{python3 verify.py} first in the directory of
+\cite{Cuts} and then in the directory of this paper. The
+second check reads the first paper's list directly. Both
+require assertions enabled and only the Python standard
+library. Run \texttt{python3 direct.py} here for the larger list. The file \texttt{Item20Pfaffian.lean} checks
+the scalar invariant identities, the error estimate,
+the root bounds and the final comparison assuming the
+normal form parameters and the certificate inequality.
+The existence of the normal form, the exterior algebra,
+the cut reduction and the finite polynomial checks have
+written or computational proofs outside Lean. Independent
+review of these arguments remains necessary.
+
+\begin{thebibliography}{9}
+\bibitem{Cuts} P. Gaur, Cut inequalities and a finite list of
+three-forms for six connected segments, manuscript (2026),
+Paper 058.
+\bibitem{Pair} P. Gaur, Two short segments in a spatial tree,
+manuscript (2026), Paper 057.
+\bibitem{Gale} P. Gaur, The largest convex hull of a connected
+system of $d+2$ segments, manuscript (2026), Paper 026.
+\bibitem{Arc} P. Gaur, Convex polygonal arcs with prescribed
+step lengths in arbitrary dimension, manuscript (2026), Paper 029.
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, J. Convex Anal. \textbf{14}
+(2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

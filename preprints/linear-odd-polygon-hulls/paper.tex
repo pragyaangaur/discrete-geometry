@@ -1,0 +1,445 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[A linear range for maximum polygon hulls]{Maximum hulls of odd polygon animals\\ with at least $64n$ sides per cell}
+\begin{abstract}
+We determine the maximum convex hull area of $n$ edge-connected
+regular $k$-gons and all maximizing animals for odd $k\ge64n$.
+This replaces the earlier threshold $64n^{3/2}$ by a linear
+one. The maximizers are strictly convex chains, determined by
+at most two minimum cuts. A deletion estimate forces all
+edges of a spanning tree onto one path. A short fan of
+directions improves a relaxed score whenever a hull side
+hides two or more steps. Finally a spectral estimate for
+the signed area form, followed by individual angle variations,
+controls every step on the scale of the angular mesh.
+\end{abstract}
+\maketitle
+
+\section{The formula}
+As in \cite[II.9]{K} take $n\ge3$ congruent regular $k$-gons
+with disjoint interiors and connected graph of shared whole
+sides. Write $M_k(n)$ for the maximum hull area divided by
+cell area. Throughout $k$ is odd and $k\ge64n$. Take
+apothem $1/2$ and write
+\[
+ s=n-1,\quad t=\pi/k,\quad r=(2\cos t)^{-1},\quad
+ A=\tfrac k4\tan t,\quad \delta=r^2\sin t(1-\cos t).
+\]
+In particular $nt<1/20$. The formula is the one in
+\cite{Many}, with smaller windows for large $n$.
+Choose real angles $\theta_0=0,\dots,\theta_s$ satisfying
+\[
+ |\theta_i-i\pi/n|\le24t,\qquad
+ \theta_i/t\in i+2\mathbb Z\quad (0\le i<s).
+\]
+For odd $n$ require $\theta_s/t\in1+2\mathbb Z$ and set
+$b=2r$, $\sigma=0$. For even $n$ use
+$\theta_s/t=j+1/2$, $j\in\mathbb Z$, $b=2r\cos(t/2)$,
+$\sigma=(-1)^j$. Set
+\[
+ \begin{split}
+ G&=\sum_{0\le i<j<s}\sin(\theta_j-\theta_i)
+ + b\sum_{i<s}\sin(\theta_s-\theta_i)+\sigma\delta,\\
+ C&=2r\cos(t/2)+(-1)^{(k-1)/2}\delta .
+ \end{split}
+\]
+
+\begin{theorem}\label{main}
+For odd $k\ge64n$,
+\[
+                   M_k(n)=1+\frac{sC+\max G}{2A}.
+\]
+All maximizing animals up to isometry are obtained by taking
+unit steps in directions $\theta_0,\ldots,\theta_{s-1}$
+from a cell with a side normal at zero, for lists attaining
+the maximum. The last angle is auxiliary. The centre path
+is strictly convex on closing by its chord. The optimization
+takes at most two minimum cut problems with $O(n)$ vertices
+and $O(n^2)$ arcs and algebraic capacities.
+\end{theorem}
+The result reduces the intermediate range of side counts in
+the problem for odd polygons. We also discuss the uniqueness
+argument of \cite{Turn} below.
+
+\section{The signed relaxation}
+For the hull of the centres let $J$ be twice its area plus
+its perimeter, counting a segment twice. The twice area of
+the cell hull lies between
+\begin{equation}\label{disk}
+       J+\pi/2\quad\text{and}\quad J+\pi/2+\eta,\qquad
+       \eta=(1.02n+1.6)t^2.
+\end{equation}
+Indeed use disks of radii $1/2$ and $r$, and the outer
+parallel body formula. Perimeter is at most $2s$ by a
+doubled spanning tree, $2r-1\le0.51t^2$ and
+$2\pi r^2-\pi/2\le1.6t^2$ for $t\le1/60$.
+
+Consider the signed score
+\[
+ H=\sum_{0\le i<j<n}\sin(\theta_j-\theta_i),\qquad
+ F_n=\tfrac n2\cot(\pi/(2n)).
+\]
+Let $H_*$ be its maximum with the physical grids as above
+but no windows, no ordering, no anchor and a free last angle.
+This maximum exists modulo $2\pi$. Rounding the regular list
+on the physical grids gives $H_*\ge F_n-n^2t^2$ by Taylor's
+formula. The gradient vanishes there before rounding by
+cancellation of cosines. Each pair costs at most $2t^2$.
+
+\begin{lemma}\label{near}
+If such a list has $H\ge H_*-\eta$, common rotation and
+choice of representatives give $\theta_0=0$ and offsets
+$\theta_i-i\pi/n$ of diameter less than $22t$, with all
+physical grids preserved.
+\end{lemma}
+\begin{proof}
+Write $z_i=e^{\mathrm i\theta_i}$. The Hermitian matrix
+with entries $-\mathrm i$ above the diagonal, $\mathrm i$
+below and zero on it has quadratic form $2H$ at $z$.
+For $a=(2j+1)\pi/n$, $0\le j<n$, the vector with entries
+$e^{\mathrm i l a}$, $0\le l<n$, has eigenvalue
+$\cot(a/2)$ by geometric summation. Thus $H\le F_n$.
+Put $x=\pi/(2n)$ and $S=\cot x\ge0.57n$. The gap is
+\[
+ D=\cot x-\cot(3x)=2\cos x/\sin(3x)
+                      \ge 2S/3\ge0.38n .
+\]
+With $w_l=e^{\mathrm i l\pi/n}$ choose $|\lambda|=1$ to
+minimize $\|z-\lambda w\|$. Its square is at most twice
+the squared distance to the complex span of $w$, by
+$1-u\le1-u^2$ for $u=|\langle w,z\rangle|/n$. Therefore
+\[
+ \|z-\lambda w\|^2\le4(F_n-H)/D\le16nt^2,
+\]
+since $F_n-H\le1.52n^2t^2$.
+
+Hold all but angle $i$ fixed. The varying part of $H$ is
+the real scalar product of $z_i$ with entry $i$ of the
+matrix times $z$. This entry is independent of $z_i$ and
+within $4nt$ of $S\lambda w_i$ by Cauchy--Schwarz. Its
+modulus $R$ is between $0.5n$ and $n$. Its direction differs
+from that of $\lambda w_i$ by at most
+$\arcsin(4nt/S)<7.1t$. A grid point within $t$ of this
+direction costs at most $nt^2/2$ from the continuous best.
+For the present angular distance $d\in[0,\pi]$ to the best,
+\[
+ R(1-\cos d)\le nt^2/2+\eta\le2.06nt^2.
+\]
+Thus $d<3t$ since $1-\cos(3t)>4.2t^2$.
+All directions are within $11t$ of their rotated regular
+ones. Subtracting the initial angle preserves the grids
+because it is an even multiple of $t$.
+\end{proof}
+
+A maximizing list for $H_*$ now gives an actual chain.
+Indeed any step list with offset diameter at most $22t$
+has positive turns and span below $\pi$, so it closes
+strictly convexly. After a common rotation all errors are
+at most $11t$. A subchain of $l\ge2$ steps has displacement
+of length at least
+\[
+ \frac{\sin(l\pi/(2n))}{\sin(\pi/(2n))}-11nt
+              \ge\sqrt3-0.55>2r .
+\]
+Consecutive cells fit since the parity of the normals flips
+at each step. The last free angle supplies the closing
+length by maximization. Thus $J=s+H_*$ is attained, and
+at any maximizing animal \eqref{disk} implies
+\begin{equation}\label{budget}
+ J\ge s+H_*-\eta,\qquad s+F_n-J\le3n^2t^2<0.008 .
+\end{equation}
+
+\section{Deleting a branch}
+Take a spanning tree of centres at a maximum. It is plane
+since each half edge runs inside its cell to the shared
+midpoint. We recall the gap argument of \cite{Even,Many}.
+The gaps are the directed sides of the centre hull in
+positive order. Replace each by the tree path joining its
+ends and let $g_i$ be the sum of its vectors. Then
+\[
+              J=\sum_{i<j}\det(g_i,g_j)+\sum_i|g_i|.
+\]
+Each edge separating extreme points occurs in two gaps with
+opposite signs. Indeed either side of its cut has extremes
+in a circular interval, by planar separation. Represent the
+edge by a chord between these two gap indices. The chords
+do not interlace by nesting of the tree cuts. Edges not
+separating extremes do not occur.
+
+We use the same expression for formal vectors obtained by
+zeroing steps or changing their weights. At total integer
+weight $l\ge1$ on the chords the expression is at most
+$l+F_{l+1}$. To recall why, disjoint or coincident chords
+have zero mixed determinant coefficient by cancellation
+of opposite increments. The norm term is convex, so the
+combined weight can be put on one of them without decrease.
+Repeat to obtain a simple star or a triangle. For a triangle
+the bound from \cite[Lemma 4]{Even} is
+$l^2/(2\sqrt3)+\sqrt3 l$, more than $0.03$ below $l+F_{l+1}$
+for $l\ge3$ as in \cite[Section 3]{Many}. In a star the
+increments outside the common gap, read cyclically with
+integer weights expanded, have total norm at most $l$.
+Their sum gives the opposite of the common gap. Append
+a unit direction giving its length as a determinant.
+The resulting signed sum is at most $F_{l+1}$ by the
+spectral bound. This argument applies after deletion
+even though the remaining chords need not describe a tree.
+
+By \eqref{budget} all $s$ edges occur and the concentration
+process ends at a star. Let $d$ be its number of distinct
+spokes. These $d$ chords were present originally.
+We claim $s-d\le n/100$. Take the expanded directions and
+the extra unit direction. Replacing determinants by absolute
+values can only increase the score. On sorting the resulting
+$n$ lines in $[0,\pi)$ with angles $\gamma_i$ put
+$z_i=\gamma_i-i\pi/n$. The line estimate of
+\cite[Lemma 2]{Many} gives
+\[
+     3n^2t^2\ge F_n-\sum_{i<j}\sin(\gamma_j-\gamma_i)
+                  \ge \tfrac n6\sum_i(z_i-\bar z)^2 .
+\]
+In an equal run of length $m$ the squared deviations from
+its own mean sum to $\pi^2 m(m^2-1)/(12n^2)$, at least
+$\pi^2(m-1)/(2n^2)$. The total of $m-1$ is at least $s-d$.
+Consequently $3n^2t^2\ge 3(s-d)/(4n)$ as claimed.
+
+If any original chord misses the common gap, zero it.
+In the determinant term it interacts with at most two
+of the selected $d$ spokes and at most $s-d-1$ others.
+Each interaction costs at most one, since two chords
+sharing just one endpoint have mixed term a single signed
+determinant, by reading the three nonzero gaps. The norm
+loss is at most two. Hence
+\[
+                1+F_n-F_{n-1}-0.008\le s-d+3 .
+\]
+For $n<100$ there is no missing chord by integrality.
+For $n\ge100$ this inequality is impossible by
+$F_n\ge n^2/\pi-0.28$ and $F_{n-1}\le(n-1)^2/\pi$
+(the lower bound follows from $x\cot x\ge1-0.34x^2$
+for $0<x\le\pi/6$, or the estimate in \cite{Many}).
+Thus every original chord meets the common gap.
+Its tree path contains every edge, so the tree is a path.
+
+\section{Opening a hidden group}
+Read the path in the direction of the other gaps. Each
+such gap is a group of consecutive steps, since the other
+gaps together traverse each edge once in the reverse of
+the common traversal. Choose the initial normal as zero.
+The physical directions therefore belong to their respective
+grids even for steps hidden behind a side. Append a unit
+direction giving the length of the closing side as before.
+Let $H_0$ be the signed sum with all within-group pairs
+omitted. Then $J\le s+H_0$.
+
+Suppose a group has size $m\ge2$. With the other directions
+fixed its contribution is the sum of scalar products with
+one vector of norm at most $n$. Write $\psi$ for that
+vector's direction, arbitrary if zero. Replace the $m$ steps
+by nearest allowed grid points to
+\[
+                 \psi+\frac{a_j}{n},\qquad
+       a_j=j-(m-1)/2,\quad 0\le j<m .
+\]
+Include their internal pairs. The external loss is at most
+\[
+ \frac n2\sum_j(|a_j|/n+t)^2
+ \le\frac1{2n}\left(1.1\,\frac{m(m^2-1)}{12}+0.0275m\right),
+\]
+by $(u+v)^2\le1.1u^2+11v^2$. For a pair at distance $l$
+the new angle difference is between $0.9l/n$ and one
+radian. Its sine is at least $0.75l/n$ since $\sin 1>0.84$.
+The gain from included pairs is therefore at least
+$0.75m(m^2-1)/(6n)$. The net gain exceeds $0.39/n$
+for every $m\ge2$.
+
+Repeat for every nonsingleton group, keeping the previously
+included pairs. The final score is admissible for $H_*$
+even if this intermediate construction has no geometric
+realization. It follows that $J\le s+H_*-0.39/n$,
+contrary to \eqref{budget} since $\eta<0.39/n$.
+Thus all groups are singletons. In particular the true
+list with a free closing direction satisfies Lemma~\ref{near}.
+
+\section{Restoring cell area}
+We verify the window changes in the area calculation of
+\cite[Section 4]{Many}. For any physical list in the stated
+windows the turns are at least $\pi/n-48t\ge\pi/(4n)$,
+and the span is at most $(s-1)\pi/n+24t$. Nonconsecutive
+centres have distance greater than $2r$. Indeed for $l\ge3$
+the displacement is at least $2l/\pi-24lt>2r$ since
+$n\ge l+1$ and $nt<1/20$. For $l=2$ use
+$\sqrt3-48t$ when $n\ge4$, and for $n=3$ the first
+step has zero error so $\sqrt3-24t$ suffices.
+The total direction differs from $(s-1)\pi/(2n)$ by at
+most $24t$, by projecting perpendicular to the two limiting
+directions. The relevant angles stay in $[-\pi/2,\pi/2]$
+since $48t<\pi/n$. Thus the turns at the closing side and
+their supplements exceed $\pi/(4n)$, as do the supplements
+at physical turns.
+
+In an interval of radius $t$ around a side normal only
+the two endpoint cells can support. Indeed the outside
+neighbours lose at least $\sin(\pi/(4n)-t)>r-1/2$
+in projection, and projections are monotone along both
+chains from minimum to maximum. Elsewhere the best centre
+beats its neighbours by at least $\sin t$. The transition
+intervals are disjoint. Within each the translated support
+difference is strictly increasing since $2r\sin t<\cos t$,
+and the switch is within $t/4$ of the normal. Hence the
+shoelace calculation in \cite[Section 4]{Many} gives
+$2A$ plus twice the centre area and the bridge contributions.
+Each ordinary bridge contributes $C$. The closing bridge
+contributes the maximum of
+\[
+            b\sum_{i<s}\sin(\theta_s-\theta_i)+\sigma\delta .
+\]
+For clarity, the closing normal $\psi$ is the total step
+direction plus $\pi/2$. For odd $n$ use its nearest allowed
+vertex angle. For even $n$ use the midpoint of the mesh
+interval containing the support switch. As in \cite{Many}
+the difference of consecutive midpoint scores at a mesh
+boundary equals $-2r\sin t$ times the translated support
+difference there. Its defining formula is increasing
+throughout the comparison interval since
+$48t+2t<\pi/3$ and $2r\sin t<1/2$.
+For an arbitrary window list the maximum over allowed
+labels can only underestimate the actual contribution
+if the best label lies outside the window. For the true
+maximizer the normal differs from $s\pi/n$ by at most
+$22t$ by Lemma~\ref{near}, and the best label is within
+$t$ of it. Thus the maximum is attained inside.
+This proves both directions of the formula.
+
+Finally, after splitting by parity if necessary the pair
+costs are Monge since each angle difference stays strictly
+between zero and $\pi$ on the entire window rectangle.
+There are constantly many labels per position. The threshold
+construction in \cite[Section 5]{Many} gives the stated
+cuts. This proves Theorem~\ref{main}.
+
+\section{Uniqueness}
+\begin{corollary}
+The maximizing shape in Theorem~\ref{main} is unique up to
+isometry if $n$ is odd, or if $n$ is even and
+\[
+             \varphi(2nk)/\varphi(2n)>28n .
+\]
+In particular $\varphi(k)>28n$ suffices in the even case.
+\end{corollary}
+\begin{proof}
+For odd $n$ the simultaneous chord slope proof in
+\cite[Section 6]{Many} applies directly. The required
+angular comparisons stay in $(0,\pi)$ since
+$48t<\pi/n$ and its candidate lists have offsets bounded
+by two mesh units.
+
+For even $n$ we give the changes to the rigidity and field
+arguments in \cite[Sections 5, 8 and 9]{Many}. Use mesh
+offsets $q_i=(\theta_i-i\pi/n)/t$. The min and max
+comparisons, including translation by two, apply since
+$50t<\pi/n$. Thus optimal lists form a chain with coordinate
+ranges at most two. At a maximum all offsets have diameter
+at most $23$. Indeed the physical steps give an actual
+maximizer by Theorem~\ref{main}. The free closing direction
+and the physical steps have diameter below $22$ in offset
+units by Lemma~\ref{near}. Every maximizing auxiliary
+angle is within one mesh unit of the free direction by
+the transition rule, including ties.
+
+In fact the diameter is below twelve. Decrease a largest
+offset by two or increase a smallest by two, restoring the
+anchor by translation. For diameter at least two both
+moves are feasible. In the notation $W_{ij}=\sin(|i-j|\pi/n)$,
+put $D_h=\sum_j W_{hj}(q_h-q_j)$ at the maximum index $h$
+and $D_a=\sum_j W_{aj}(q_j-q_a)$ at the minimum index $a$.
+On the segment from the regular list to these offsets,
+the sine in each derivative comparison is at least
+$(1-23u/64)W_{ij}$ at fraction $u$, by concavity.
+Its average exceeds $0.82W_{ij}$. The regular unweighted
+gradient is zero. Restoring the weight costs at most
+$nt^2$ in the derivative and the pure second derivative
+is bounded by $1.001n$. Taylor comparison of the two
+moves yields
+\[
+ 0.82\max(D_h,D_a)\le (1.001+t)n\le1.02n .
+\]
+The overlap $\sum_j\min(W_{hj},W_{aj})\ge0.24n$ for
+$n\ge4$ even, by the row sums for $n\ge6$ and directly
+for four. Thus $q_h-q_a\le2.04/(0.82\cdot0.24)<12$.
+
+The cleared score difference now has degree at most $28n$
+after monomial translation in $\exp(\mathrm i t/n)$ over
+$\mathbb Q(\exp(\mathrm i\pi/n))$ as in \cite[Section 8]{Many}.
+The assumed degree inequality gives an identity, hence common
+correction parity and the exceptional identity in \cite{Turn}.
+Reflection remains feasible since the diameter is below twelve.
+For $2\varphi(g)>g$, $g=\gcd(n,k)$, Corollary 10 of
+\cite{Many} now applies by its proof.
+
+Otherwise $g\ge105$, $n\ge210$ and $t<0.000234$.
+We record the numerical adjustments to the field lemma
+of \cite[Section 9]{Many} so that the use of \cite{Turn}
+does not depend on the old threshold. Put the extra label
+first, use offsets $x$ relative to it with $x_0=0$,
+$T=W/S$, and write $V$ for variance and
+$E=x^t(I-T)x/n$. The same trial list of centred grid
+representatives gives $V(x)\ge A_0$ and trial energy at most
+$A_0+1/105+0.00283$ for the period variance lower bound
+$A_0\le1/3$ in that lemma. These bounds involve only
+the grid and the sine matrix. The Taylor error
+$4tV/0.63+24t/S$ is now at most $0.0015V+0.000043$.
+Consequently
+\[
+ 0.9985E\le1.0015(A_0+1/105+0.00283)+0.000086,
+ \qquad E-V<0.0144 .
+\]
+Thus $|(Tx)_i-m(x)|<0.12$ as before. The single move
+error for $|h|\le2$ in units of $St^2$ is bounded by
+$99|h|t/0.63+t/S<0.075$. This gives
+$|(Tx)_0|\le0.575$ and $|x_i-(Tx)_i|\le1.0375$ at physical
+indices. Hence $|m(x)|<0.695$, $|x_i-m(x)|<1.158$.
+The moves and the trial remain within the new windows.
+
+In the proof of \cite[Theorem 1]{Turn}, these bounds
+still make each shift difference on a physical residue
+zero or $\pm2$. On the advancing set the midpoint bounds
+become $-0.853<z_i<0.158$. Thus all occupied midpoints
+in one parity class still agree modulo two and have
+magnitude below one, so agree exactly. The shift comparison
+and two-moment contradiction there apply unchanged.
+\end{proof}
+
+The file \texttt{Item21LinearRange.lean} checks numerical
+inequalities for repetition, deletion, opening a group,
+the spectral and angle budgets and a finite distance sum.
+The geometric, spectral and arithmetic arguments are written
+proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Even} P. Gaur, Maximum convex hulls of animals of even
+regular polygons, manuscript (2026), Paper 035.
+\bibitem{Many} P. Gaur, Maximum convex hulls of regular odd
+polygons with many sides, manuscript (2026), Paper 036.
+\bibitem{Turn} P. Gaur, One turn and uniqueness for maximum hulls
+of many-sided odd polygon chains, manuscript (2026), Paper 072.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

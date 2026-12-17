@@ -1,0 +1,186 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Seven steps on a hull boundary]{The prescribed-length volume bound for seven steps closing on a spatial hull boundary}
+\begin{abstract}
+Suppose seven spatial steps together with their closing chord form a simple polygon on the boundary of their convex hull. We prove the sharp convex arc bound for arbitrary prescribed positive lengths. We triangulate the boundary using only the eight marked points and complete the disk-pair comparison of Papers 108 and 130--133. The last 32 reversal classes use a cubic power of a skew contraction and exact rational certificates for polynomials of degree nineteen. The path may run across flat faces. The condition on the closing chord and simplicity remain part of the result.
+\end{abstract}
+\maketitle
+\section{Statement}
+Write $C(l)$ for the largest convex arc hull volume with seven prescribed positive step lengths $l$, where convexity means that the increasing step determinants have a common weak sign \cite{Arc}. We consider a special case of the connected segment problem of Gori \cite{G}.
+\begin{theorem}\label{main}
+Let $P_0,\dots,P_7\in\R^3$ be distinct points, $l_i=|P_{i+1}-P_i|$ for $0\le i<7$, and $K=\conv\{P_0,\dots,P_7\}$. If $P_0P_1\cdots P_7P_0$ is a simple polygon contained in $\partial K$, then
+\[
+                               \vol K\le C(l).
+\]
+The bound is attained for every such list of lengths.
+\end{theorem}
+No assumption that the hull is simplicial is needed.
+
+\section{The boundary reduction}
+The planar case is immediate. In dimension three triangulate the boundary with the eight marked points as vertices and all eight polygon sides as edges. Indeed every hull vertex is marked. A straight boundary segment lies in a common supporting face by taking a supporting plane at its midpoint. Subdivide hull edges at marked points. Inside each facet the polygon cuts out disjoint simple polygonal arcs joining boundary points, splitting at each boundary contact. No entire closed component can lie in one facet, by simplicity and dimension. Cut along the arcs and triangulate each resulting polygonal disk. Collinear marks on straight sides may be inserted by subdividing the adjacent triangle. The subdivisions agree on shared edges.
+
+The two sides are triangulated octagons without interior vertices. They cannot have a common internal diagonal, since the straight segment between two fixed points is unique. Adopt the numbering of \cite{Oct}, starting at zero with root edge $[0,7]$ and recursively ordering the third label of the adjacent triangle, the left disk and the right disk. For step vectors $s_h=P_{h+1}-P_h$ and $P_0$ translated to zero, an increasing triangle $(a,b,c)$ contributes
+\[
+ \det(P_a,P_b,P_c)=
+      \sum_{h<a\le j<b\le k<c}\det(s_h,s_j,s_k).
+\]
+Write $c_{hjk}$ for the difference of the triangle coefficient sums of the smaller and larger disk indices, extended by alternation. The absolute value of the resulting determinant sum is $6\vol K$ by the oriented pyramid formula.
+
+We explain why all the supporting inequalities of \cite{Oct} still apply. Orient the larger disk's increasing triangles inward by reflection if needed. The face inequalities hold weakly. At a hull vertex the neighbors in the triangulation meet a transverse section of the tangent cone in cyclic boundary order, with collinear points allowed. Hence any three in the induced cyclic order give the required weak determinant sign. At a mark in the relative interior of a facet all incident rays are coplanar. At a mark inside a hull edge the rays follow two semicircles in the incident facet planes, joining the opposite edge directions. Any triple lies in one plane or has two rays on one semicircle and a third on the other. For a nonzero determinant, sliding the ordered pair along its semicircle without collision or antipodality and the third ray inside the other semicircle preserves the sign. The sign agrees with that of an inward consecutive pair and a ray on the other side. Equivalently the two planar rays in their semicircle order give the oriented facet normal, and the third lies in its inner half-space. Thus the neighbor inequalities also hold.
+
+Among the 2,436 disk pairs, \cite{Oct} excludes 2,175 by subdivision inequalities and support rows. Subsequent tests of the absolute determinant form in \cite{Link,Rot,Second,Transport} leave 32 representatives covering 61 pairs. They use only the coefficient array. Reversal permutes and changes signs of the steps, preserving the comparison. It remains to handle those representatives.
+
+\section{A cubic skew estimate}
+For a three-form $F$ in Euclidean seven-space and unit vector $v$, write $F=v^\flat\wedge J+M$, where $J,M$ are supported on $v^\perp$. Use coefficient norms in the increasing exterior basis. Identify the two-form $J$ with its skew matrix and with a bivector, taking entries above the diagonal as coefficients. Denote the squared skew block parameters by $a\ge b\ge d\ge0$. Put
+\[
+ m=\|M\|_2^2,\quad P=ab+ad+bd,\quad
+ \Delta=(1-a)(1-b)(1-d).
+\]
+The map $M$ on bivectors is defined by $\langle M(y\wedge z),x\rangle=M(x,y,z)$. Its operator norm is at most $\sqrt m$ by considering its transpose, contraction by a unit vector. Let $W=|M(-J^3)|^2$, where the cube is matrix multiplication before the bivector identification.
+
+\begin{lemma}\label{cube}
+Suppose $0\le m<1/6$, $\|F\|_2^2=a+b+d+m\le7/6$ and $U\ge0$. Assume that whenever $a>1-m$ one has $b^3+d^3\le U(b+d)$. Then the condition
+\[
+                 (1-6m)\Delta\ge \tfrac76 W+7UmP
+\]
+implies comass at most one.
+\end{lemma}
+\begin{proof}
+The hypothesis gives $\Delta\ge0$, so $a\le1$ since $b,d\le7/12$. Suppose there is a violating three-plane. Take two orthonormal vectors in its intersection with $v^\perp$ and write $p$ for their unit exterior product. Then $J(p)^2+|M(p)|^2>1$ by maximizing over the third vector. Thus $a>1-m$ and $b+d<1/6$.
+
+Let $p_0$ be a leading skew block bivector with positive coefficient $\sqrt a$, $q=\langle p,p_0\rangle^2$ and $h=|M(p_0)|^2$. As in \cite{Second}, the determinant of the skew compression is
+\[
+ J(p)^2=\langle p,(\textstyle\bigwedge^2 J)p\rangle\le aq+(1-q)/2 .
+\]
+Indeed the leading eigenvalue is $a$ on $p_0$ and the complementary operator norm is at most $\sqrt{ab}<1/2$. Also
+\[
+ |M(p)|^2\le(\sqrt{qh}+\sqrt{m(1-q)})^2
+               \le qh/(1-2m)+(1-q)/2.
+\]
+The latter follows by Cauchy--Schwarz, with $m=0$ immediate. The violation forces $(1-a)(1-2m)<h$.
+
+The bivector $-J^3$ has coefficient $a^{3/2}$ on $p_0$ and squared remaining norm $b^3+d^3$. Consequently
+\[
+ a^3h\le\big(\sqrt W+\sqrt{m(b^3+d^3)}\big)^2
+       \le\tfrac76 W+7mU(b+d).
+\]
+Multiplication by $a\le1$ gives $a^4h\le\tfrac76 W+7mUP$. But $a^4(1-2m)\ge1-6m$ by $a>1-m$, and $(1-b)(1-d)\le1$. Hence $(1-6m)\Delta<a^4h$, a contradiction.
+\end{proof}
+\section{A polynomial sufficient condition}
+Use seven positive weights $w_i$ and their elementary symmetric functions. Write $w_I=\prod_{i\in I}w_i$ and
+\[
+ S=e_1,\quad E=e_3,\quad B=e_1e_5,\quad C=e_1^2e_7.
+\]
+By \cite{Arc} the squared comass $Y$ of the form with increasing coefficients $\sqrt{w_I}$ is the largest positive root of
+\[
+                   f(t)=t^3-Et^2+Bt-C.
+\]
+In particular $Y\le E$ by the coefficient norm. Newton's inequalities for the normalized elementary symmetric functions give $B/E^2\le3/25<6/49$, so $f(6E/7)<0$. Thus
+\[
+ Y>6E/7,\qquad 6E(E-Y)\le7B
+\]
+using $E-Y=B/Y-C/Y^2$.
+
+Take the unit vector $v_i=\sqrt{w_i/S}$ in index coordinates and the normalized form
+\[
+                F_{ijk}=c_{ijk}\sqrt{w_iw_jw_k/Y}.
+\]
+In all remaining cases the checker verifies $|c_{ijk}|\le1$. Let $R$ be the sum of $w_I$ over zero triples. For increasing quadruples $I$ put
+\[
+ r_I=\sum_{k=0}^3(-1)^kc_{I\setminus\{i_k\}},\qquad
+ n=\sum_{|I|=4}r_I^2 w_I,\qquad L=SR+n.
+\]
+We check $|r_I|\le1$ with at least one zero. Thus $n<e_4\le SE/7$ by Newton's inequalities. Taking the coefficient norm of $v^\flat\wedge F$ gives $m=n/(SY)<1/6$. Also $\|F\|_2^2=(E-R)/Y<7/6$. If $a>1-m$ then
+\[
+ b+d<E/Y-1\le B/Y^2\le 49B/(36E^2),\qquad b+d<1/6 .
+\]
+Thus $b^3+d^3\le U(b+d)$ for $U=49B/(216E^2)$.
+
+Let $K_{ij}=\sum_x w_x c_{xij}$, $D_w=\operatorname{diag}(w_i)$ and $K'=-K D_w K D_w K$. Define
+\begin{align*}
+ P_0&=\sum_{|I|=4} w_I\operatorname{pf}(K_I)^2,&
+ Q_0&=S^{-1}\sum_{|I|=6} w_I\operatorname{pf}(K_I)^2,\\
+ g_x&=\sum_{i<j} w_iw_j c_{xij} K'_{ij},&
+ W_0&=S\sum_x w_x g_x^2-\Big(\sum_x w_x g_x\Big)^2 .
+\end{align*}
+As $J=D_w^{1/2}KD_w^{1/2}/\sqrt{SY}$, the sums of principal minors of orders four and six in its characteristic polynomial give
+\[
+ P=P_0/(S^2Y^2),\qquad abd=Q_0/(S^2Y^3).
+\]
+The checker verifies polynomial divisibility in $Q_0$. The coordinates of the contraction of $F$ with $-J^3$ are $\sqrt{w_x}g_x/(S^{3/2}Y^2)$. Projecting off $v$ gives $M(-J^3)$, hence $W=W_0/(S^4Y^4)$.
+
+Set
+\[
+ A=SLE+P_0-S^2B,\qquad D=SLB+Q_0-S^2C,\qquad T=SE-7n .
+\]
+Since $a+b+d=E/Y-L/(SY)$, expanding $\Delta$ and twice using $f(Y)=0$ yields
+\[
+                   S^2Y^3\Delta=AY-D+SLC/Y .
+\]
+We test the degree-nineteen polynomial
+\[
+ H=36ST\big((6E^2-7B)A-6ED\big)-294EW_0-343SBnP_0 .
+\]
+\begin{lemma}
+If $A\ge0$ and $H\ge0$ then $\|F\|_*\le1$.
+\end{lemma}
+\begin{proof}
+Since $T>0$ and $6E^2-7B\le6EY$, we have
+\[
+ 216EST(AY-D)\ge294EW_0+343SBnP_0.
+\]
+Therefore $\Delta\ge0$. Using $1-6m\ge T/(SE)$ gives
+\begin{align*}
+ (1-6m)\Delta
+ &\ge \frac{T(AY-D)}{S^3EY^3}\\
+ &\ge \frac{49W_0}{36S^4EY^3}
+       +\frac{343BnP_0}{216S^3E^2Y^3}
+ \ge \tfrac76 W+7UmP.
+\end{align*}
+The last step uses $Y/E\ge6/7$. Apply Lemma~\ref{cube}.
+\end{proof}
+
+\section{Certificates and conclusion}
+For each of the 32 representatives the checker confirms that $A$ has nonnegative coefficients. For $6H$ write $a_u$ for positive coefficients and $-b_t$ for negative ones. We supply positive rational entries $q_{tu}$, with unlisted entries zero, such that
+\[
+ \sum_u q_{tu}=b_t,\quad \sum_u q_{tu}(u-t)=0,\quad
+                   \sum_t q_{tu}\le a_u .
+\]
+The weighted arithmetic--geometric mean inequality gives
+$\sum_u q_{tu} w^u\ge b_t w^t$ for each $t$, proving $H\ge0$ by summation. Across all inputs 22,799 entries cover 7,099 negative monomials.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+By the convex arc theorem of \cite{Arc}, the minimum of $\sqrt Y$ subject to $\sum_i l_i^2/w_i=3$ equals $6C(l)$. Choose a minimizing weight vector. Divide each of the seven step columns by $\sqrt{w_i}$. The squared row norms sum to three, so the row volume is at most one. For the last 32 representatives the absolute evaluation of $F$ on these rows is $6\vol K/\sqrt Y$ and is at most one by the preceding lemmas. Together with the boundary reduction this proves the upper bound.
+
+For equality take the maximizing arc of \cite{Arc} with strictly positive increasing step determinants. Every four increasing vertices have positive oriented determinant by consecutive block summation. In particular the endpoint chord and each successive pair lie on supporting triangles of the forms $(0,i,i+1)$ and $(i,i+1,7)$ with distinct indices. All eight sides are hull edges and form a simple cycle.
+\end{proof}
+
+\section{Verification and limitations}
+Run \texttt{python3 verify.py} with assertions enabled in the directories of Papers 108, 130, 131, 132, 133 and this paper in that order. Each checker uses the standard library. This paper's checker reconstructs the triangular disk forms, performs exact Pfaffian arithmetic, expands $K'$ by signed index paths and compares rational sums. In \texttt{cert.json.gz} each pair is followed by records $(t,u,a,b)$ for $q_{tu}=a/b$. The base-32 digits of $t,u$ give weight exponents starting with index zero at the units digit. All polynomial degrees are below 32. Search used numerical optimization followed by exact reconstruction.
+
+The Lean file \texttt{Item20CycleBound.lean} verifies scalar estimates for the cubic power, the determinant comparison and polynomial transfer. Earlier modules include the plane estimate and the weighted allocation theorem. The numerical data are checked in Python. The geometric reduction, matrix identities and dependence on the earlier written theorems still require independent review.
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Oct} P. Gaur, Seven spatial steps on a boundary cycle, Paper 108 (2026).
+\bibitem{Link} P. Gaur, Pfaffian link estimates for seven spatial steps, Paper 130 (2026).
+\bibitem{Rot} P. Gaur, Rotating a link in the seven-step volume comparison, Paper 131 (2026).
+\bibitem{Second} P. Gaur, A second compound estimate for weighted three-forms and seven spatial steps, Paper 132 (2026).
+\bibitem{Transport} P. Gaur, Exponent allocations and an obstruction for the second compound test, Paper 133 (2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull of connected systems of segments, \emph{J. Convex Anal.} \textbf{14} (2007), 49--68.
+\end{thebibliography}
+\end{document}

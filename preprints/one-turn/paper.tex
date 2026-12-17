@@ -1,0 +1,262 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[One turn and uniqueness]{One turn and uniqueness for maximum hulls\\ of many-sided odd polygon chains}
+\begin{abstract}
+For $n\ge3$ and odd $k\ge64n^{3/2}$ there is a unique
+edge-connected animal of $n$ regular $k$-gons of maximum
+convex hull area up to isometry. This removes the arithmetic
+restrictions from earlier uniqueness results in this range.
+We compare the force vectors of a maximizing list and a
+shifted copy. Along the overlap the nonzero offset changes
+can switch sign only once. A tie between inequivalent shapes
+would now give signed points on an open semicircle with at
+most two changes of sign and vanishing first and second
+moments. A quadratic separator excludes this pattern.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Consider congruent regular polygons with disjoint interiors
+whose graph of shared whole edges is connected. The objective
+is the area of the convex hull of their union \cite[II.9]{K}.
+\begin{theorem}\label{main}
+Let $n\ge3$ and $k\ge64n^{3/2}$ be integers with $k$ odd.
+Among animals of $n$ regular $k$-gons there is precisely one
+maximizer up to isometry.
+\end{theorem}
+
+The value and a minimum cut algorithm are given in \cite{Many}.
+The issue here is whether that optimization can produce two
+genuinely different shapes. Paper 036 \cite{Many} proves
+uniqueness for odd $n$ and for several common divisor regimes
+when $n$ is even. Paper 063 \cite{Round} gives a direct
+rounding rule under a discrepancy hypothesis. We do not
+require common rounding. We use the list reduction, rigidity,
+exceptional pair identity and field estimates of \cite{Many},
+but none of its finite enumeration of coefficient patterns.
+
+
+\section{Relative labels}
+Assume $n$ even and put $g=\gcd(n,k)$, $N=n/g$, $K=k/g$,
+$t=\pi/k$. By \cite[Corollary 10]{Many} we may suppose
+$2\varphi(g)\le g$, hence $g\ge105$ since $g$ is odd
+and has at least three distinct prime divisors.
+Then $N$ is even, $K$ odd, and $n\ge210$.
+Here are the inputs from \cite{Many} in relative coordinates.
+
+The last label is a half-integral multiple $(J+1/2)t$.
+Cycle it to position zero and take offsets relative to it.
+Write $x_0=0$ and index physical steps by $1\le i<n$.
+The grid and angles are
+\[
+ x_i\equiv i(1-K/N)-J-1/2\pmod 2,\qquad
+ \theta_i=i\pi/n+t x_i .
+\]
+The score for a fixed parity of $J$, up to an additive
+constant, is
+\[
+ F(x)=\sum_{0\le i<j<n} b_i b_j\sin(\theta_j-\theta_i),
+ \qquad b_0=\cos(t/2)/\cos t,\quad b_i=1\ (i>0).
+\]
+This uses supplementary angles at the cycled label.
+To undo the change of variables take step offsets $x_i-x_1$
+and last offset $-x_1$, in mesh units relative to the
+regular list. Their windows are respectively $6\sqrt n$
+and $7\sqrt n$ in absolute value.
+
+All maximizing lists have the same parity of $J$ and form
+a chain under coordinatewise comparison, with corresponding
+entries differing by zero or two in absolute value.
+Reflection $(Rx)_i=-x_{n-i}$ on physical labels reverses
+the chain and preserves the shape up to isometry.
+For $m(x)$ the mean including zero, the field lemma of
+\cite[Section 9]{Many} gives
+\begin{equation}\label{field}
+ |m(x)|<0.626,\qquad |x_i-m(x)|<1.123\quad(i>0).
+\end{equation}
+In particular every single change by $\pm2$ of a physical
+entry is feasible after restoring the anchor, even for
+$i=1$. The resulting offsets have absolute value below six.
+The angles of the original list and of these variants are
+strictly increasing in $[0,\pi)$ since $6t<\pi/n$.
+
+\section{A shift comparison}
+\begin{lemma}\label{turn}
+For any maximizing list $x$ and any positive multiple $p$
+of $2N$ smaller than $n$, the sequence
+\[
+                 x_{i+p}-x_i,\qquad 1\le i<n-p,
+\]
+after zeros are omitted, has at most one sign change.
+\end{lemma}
+\begin{proof}
+Write $e(a)=(\cos a,\sin a)$, $e^\perp(a)=(-\sin a,\cos a)$.
+Define a vector just before each physical index by
+\[
+ B_i=\sum_{j<i} b_j e(\theta_j)-\sum_{j\ge i}b_j e(\theta_j).
+\]
+Then $B_{i+1}=B_i+2e(\theta_i)$. With the self term
+excluded the vector is $A_i=B_i+e(\theta_i)$. For a
+candidate angle $\theta$ at $i$ the varying part of $F$
+is $\det(A_i,e(\theta))$. Its value at $\mu+t$ minus
+that at $\mu-t$ is $2\sin t\, A_i\cdot e(\mu)$.
+
+Let $Q$ rotate through $-p\pi/n$ and put
+$D_i=QB_{i+p}-B_i$. The aligned angles are
+$\theta'_i=i\pi/n+t x_{i+p}$ and $\theta_i$.
+Their difference is zero or $\pm2t$ by the grid and
+\eqref{field}. At a mismatch put
+$\epsilon_i=(x_{i+p}-x_i)/2$ and
+$\mu_i=(\theta'_i+\theta_i)/2$.
+The two single-coordinate comparisons at $i+p$ and $i$
+give
+\[
+ \epsilon_i(QA_{i+p}-A_i)\cdot e(\mu_i)\ge0.
+\]
+The removed self terms have equal projections. Thus
+\begin{equation}\label{step}
+ \epsilon_i D_i\cdot e(\mu_i)\ge0,\qquad
+ D_{i+1}=D_i+4\epsilon_i\sin t\,e^\perp(\mu_i).
+\end{equation}
+At a match the vector stays fixed. No periodicity of the
+special label or of the vector at the ends is assumed.
+
+Suppose there are consecutive runs of signs $+,-,+$.
+Let $a$ be the last midpoint angle in the first run,
+$b$ the first in the second, $c$ the first in the third.
+They satisfy $0<a<b<c<\pi$. Let $D$ be the vector after
+the update at $a$ and before the one at $b$. Then
+$D\cdot e(a)\ge0$ by perpendicularity and $D\cdot e(b)\le0$.
+The identity
+\[
+ \sin(b-a)e(c)=\sin(b-c)e(a)+\sin(c-a)e(b)
+\]
+gives $D\cdot e(c)\le0$. Every update in the second run
+strictly decreases this projection, since
+$e^\perp(\mu)\cdot e(c)=\sin(c-\mu)>0$. This contradicts
+\eqref{step} at $c$. Negating the vectors and signs excludes
+$-,+,-$ as well.
+\end{proof}
+
+\section{Two moments on a semicircle}
+\begin{lemma}\label{moments}
+Let $0<\lambda_1<\cdots<\lambda_l<\pi$ with $l>0$,
+and let $h_i$ be nonzero real numbers. If
+\[
+ \sum_i h_i e^{\mathrm i\lambda_i}=
+ \sum_i h_i e^{2\mathrm i\lambda_i}=0 ,
+\]
+then the signs change at least three times.
+\end{lemma}
+\begin{proof}
+If there are at most two changes, up to an overall sign
+the positive entries form a nonempty consecutive block.
+Enclose exactly this block in $(m-s,m+s)\subset(0,\pi)$
+with endpoints off the sample and $0<s<\pi/2$. Put
+$u=\cos m$, $v=\sin m$ and $d=\cos s$.
+For $x=\cos\lambda$, $y=\sin\lambda$ consider
+\begin{align*}
+ (ux+vy-d)(v+2dy)
+ &=vu x+(v^2-2d^2)y\\
+ &\quad +du(2xy)-dv(x^2-y^2).
+\end{align*}
+The second factor is positive and the first is positive
+exactly in the selected interval. The weighted sum is
+therefore strictly positive, whereas the expansion gives
+zero by both moment identities.
+\end{proof}
+
+\section{Excluding a third list}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose at least three lists maximize. Take the least $U$
+and an interior list $V\le RV$, possible by order reversal.
+Write $V-U=2\mathrm{1}_P$ on physical positions, $P\ne\varnothing$,
+and $P^*=\{n-i:i\in P\}$. Since
+$U_i+U_{n-i}\ge-2$ and $V_i+V_{n-i}\le0$, the sets
+$P,P^*$ are disjoint and the first inequality is an
+equality on their union. Write $z_i=U_i+1$ there.
+Then $z_{n-i}=-z_i$ and, on $P$,
+\[
+          -0.749<z_i=V_i-1<0.123
+\]
+by \eqref{field} and $m(V)\le0$.
+
+Fix $0\le a<N$ and write $i=a+jN$, $0\le j<g$,
+omitting $i=0$. The exceptional identity of
+\cite[proof of Corollary 10]{Many} reads, for
+$\rho=\exp(\mathrm i\pi/g)$,
+\[
+ \sum_j\rho^j\left(
+ e^{\mathrm i\pi V_i/2}-e^{\mathrm i\pi U_i/2}
+ +e^{-\mathrm i\pi V_{n-i}/2}-e^{-\mathrm i\pi U_{n-i}/2}
+ \right)=0 .
+\]
+Indeed the variable-mesh identity there separates gaps
+modulo $N$ by fractional frequency, divides out $\cos t$
+and specializes at $\pi/2$. The remaining pairs are
+precisely those at the extra label.
+
+After dividing by $-2$, the bracket contributes
+$e^{\mathrm i\pi(z_i-1)/2}$ on $P$ and
+$e^{\mathrm i\pi(z_i+1)/2}$ on $P^*$. By the grid, after
+removing a common phase these contributions are signed
+powers $\mathrm i^{j(N-K)}$.
+Even and odd $j$ separate because $\mathrm i\notin\mathbb Q(\rho)$,
+as adjoining it doubles the cyclotomic degree for odd $g$.
+Within each parity all occupied $z_i$ coincide, since they
+are congruent modulo two and lie in $(-0.749,0.749)$.
+Thus in each residue modulo $2N$, with
+$h_i=\mathrm{1}_P(i)-\mathrm{1}_{P^*}(i)$, we have
+\[
+                   \sum_i h_i e^{\mathrm i\pi i/n}=0 .
+\]
+Here multiplication by a common phase accounts for $a$.
+Writing $i=i_0+2Nq$ and removing the phase of $i_0$ gives
+an integer polynomial vanishing at a primitive $g$-th
+root. The square of that root is also a primitive root since $g$ is odd,
+so restoring the squared phase gives
+$\sum_i h_i e^{2\mathrm i\pi i/n}=0$.
+
+Take a residue meeting $P$. On the nonzero positions of
+$h$ the entries of $V$ equal $z+1$ on $P$ and $z-1$ on
+$P^*$ with the same $z$. By Lemma~\ref{turn} with $p=2N$
+the list of $V$ in this residue is first nondecreasing
+then nonincreasing, or the reverse, allowing empty parts.
+Every subsequence has that property. Hence $h$ has at
+most two changes of sign after zeros are removed.
+Lemma~\ref{moments} with $\lambda_i=\pi i/n$ contradicts
+the two identities. Thus there are at most two lists.
+If distinct they are exchanged by reflection, as required.
+\end{proof}
+
+The Lean file \texttt{Item21OneTurn.lean} checks the
+projection update, propagation along a run, the separator
+identity and cancellation of the four real moments.
+The reduction to these lemmas, including the earlier
+geometric and cyclotomic inputs, remains a written proof.
+
+\begin{thebibliography}{9}
+\bibitem{Many} P. Gaur, Maximum convex hulls of regular odd
+polygons with many sides, manuscript (2026), Paper 036.
+\bibitem{Round} P. Gaur, Common rounding for extremal chains
+of odd regular polygons, manuscript (2026), Paper 063.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

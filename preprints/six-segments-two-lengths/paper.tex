@@ -1,0 +1,464 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\title[Two lengths in space]{Six connected segments in space\\ with at most two distinct lengths}
+\begin{abstract}
+We prove that the largest convex hull volume of six connected
+segments of lengths $L,L,L,U,U,U$ in three-space is attained
+by a convex polygonal arc. Together with the cases of multiplicity
+one and two this settles the six-segment problem in space for
+every list with at most two distinct lengths. For unequal weights
+a spectral bound on the comass of the relevant three-forms can
+fail. We give a second bound in terms of the value and first
+derivative at a single three-plane. This leads to finite polynomial
+certificates for the full range of ratios.
+\end{abstract}
+\maketitle
+
+\section{The maximum}
+For six prescribed positive lengths $l_i$, denote by $M(l)$
+the maximum volume of the convex hull of a connected union of
+six segments in $\R^3$. Let $C(l)$ be the corresponding maximum
+for injective polygonal arcs with nonnegative increasing affine
+four-point determinants. We allow the segments to be reordered.
+The equality of these maxima is a case of Gori's conjecture
+\cite[Conjecture 1.9]{G}, discussed by \cite[II.4]{K}.
+
+In three dimensions, the result for five segments \cite{P}
+uses complementary pairs of indices. For six segments the
+complements are themselves triples. Previous work treats
+lengths near equality \cite{S}, a single exceptional length
+\cite{W}, and two lengths of multiplicities two and four
+\cite{T}. Here we complete the two-length case. The extra
+estimate comes from approximating a critical plane of an
+alternating form. The estimate holds globally even when
+the plane is only approximately critical.
+
+\begin{theorem}\label{main}
+Partition the six indices into two triples, and let $L,U$ be
+the respective quadratic means of the lengths. Put
+\[
+ Y(t)=\frac{1+t}{2}\left(1+8t+t^2+
+                    (1+t)\sqrt{1+14t+t^2}\right).
+\]
+Then
+\[
+ 6M(l)\le\min_{t>0}(L^2+U^2/t)^{3/2}\sqrt{Y(t)}
+        =6C(L,L,L,U,U,U).
+\]
+In particular there is equality for lengths constant on each
+triple.
+\end{theorem}
+\begin{corollary}
+For six segments in three-space with at most two distinct
+lengths, $M(l)=C(l)$.
+\end{corollary}
+\begin{proof}
+The smaller multiplicity is one, two or three when both
+lengths occur. Apply \cite{W}, \cite{T} and Theorem~\ref{main},
+respectively. The theorem includes equal lengths.
+\end{proof}
+
+For example $Y(1)=18$, giving a maximum of $2$ for six unit
+segments by symmetry of the optimal scaling below. For six
+arbitrary lengths the theorem gives ten bounds, one for each
+unordered partition. Their minimum still bounds the volume.
+
+\section{The comparison form}
+Use weights $w_i=1$ on a triple $H$ and $w_i=t$ on its
+complement. Write $r_i=\sqrt{w_i}$. By the convex arc
+theorem of \cite{A}, the three-form with increasing
+coefficients $r_i r_j r_k$ has comass $\|r\|\mu$, where
+comass is the maximum absolute evaluation on an orthonormal
+triple and
+\[
+             \sum_i\arctan(w_i/\mu)=\pi .
+\]
+The minimum comass over positive scalings with
+$\sum_i l_i^2/w_i=3$ equals $6C(l)$. The minimizing scaling
+is unique, hence constant on each class of equal lengths.
+The imaginary part of $(\mu+\mathrm i)^3(\mu+\mathrm i t)^3$
+gives the equation for the squared comass $y=3(1+t)\mu^2$,
+\begin{equation}\label{poly}
+ P_t(y)=y^2-e y+h=0,\qquad
+ e=(1+t)(1+8t+t^2),\quad h=9t^2(1+t)^2 .
+\end{equation}
+The larger root is $Y(t)$, since the other positive phase
+is $2\pi$ and the phase decreases with $\mu$. Restoring
+the common scale gives the equality in Theorem~\ref{main}.
+
+For a matrix $D$ with the six oriented edges as columns,
+let $D_I$ be its increasing triple determinants. Given
+$c_I\in\{0,1,-1\}$, let $F$ have increasing coefficients
+$c_I\prod_{i\in I}r_i$. Divide column $i$ by $r_i$, then
+orthogonalize the rows. The arithmetic-geometric mean
+inequality on the squared singular values gives
+\begin{equation}\label{trace}
+ \left|\sum_I c_I D_I\right|\le
+ (L^2+U^2/t)^{3/2}\|F\|_* .
+\end{equation}
+The left side is zero for dependent rows. We will bound
+six times volume by such a sum with $\|F\|_*^2\le Y(t)$.
+Interchanging groups and dividing the weights by $t$
+reduces us to $0<t\le1$, since $Y(t)=t^3Y(1/t)$.
+
+\section{A comass estimate at one plane}
+The squared Euclidean norm of $F$ is at most $e$, the sum of
+all twenty squared coefficients before any deletions. We have
+$9e\le10Y(t)$, as will also follow from \eqref{param} below.
+
+\begin{lemma}\label{plane}
+At an oriented three-plane let $a$ be the absolute value of
+$F$ on a unit volume element. Complete an orthonormal basis
+of this plane to one of $\R^6$ and let $u^2$ be the sum of
+squares of the nine coefficients with exactly one index
+outside the plane. If
+\[
+             3Y(t)/4\le a^2,\qquad a^2+4u^2\le Y(t),
+\]
+then $\|F\|_*^2\le Y(t)$.
+\end{lemma}
+\begin{proof}
+Divide the form, $a$ and $u$ by $\sqrt{Y(t)}$, so the
+target is one. On another unit simple trivector let $p$
+be the absolute value of its component along the given
+plane and $s$ the norm of the components with one outside
+index. For the principal angle cosines $x_i$ we have
+$p=x_1x_2x_3$ and $s^2=\sum_i(1-x_i^2)\prod_{j\ne i}x_j^2$,
+by expanding in principal bases. Thus
+\[
+ 1-p^2-s^2\le1+2p^2-3p^{4/3}\le\tfrac43(1-p)^2 .
+\]
+The first inequality is arithmetic-geometric mean on the
+three pair products $x_i^2 x_j^2$. For the second, three
+times the difference on the right factors as
+$(1-q)^3(1+3q+6q^2+2q^3)$ with $q=p^{1/3}$.
+
+Cauchy--Schwarz bounds the evaluation by
+\[
+ ap+us+c(1-p),\qquad c=\sqrt{\tfrac43(10/9-a^2)} .
+\]
+Since $a\ge6/7$ and $c\le39/56$, we have $8c\le3(1+a)$.
+Consequently
+\[
+ (1-c)^2-(a-c)^2=(1-a)(1+a-2c)\ge(1-a^2)/4\ge u^2 .
+\]
+Apply Cauchy--Schwarz to $(a-c,u)$ and $(p,s)$.
+\end{proof}
+
+\subsection*{Computing the nine coefficients}
+Order the indices with $H$ first. We use this estimate only
+when the first triple survives. Adjust the overall sign so
+its coefficient is one. Consider the plane of rows of
+$Z=[I\mid\sqrt t R]$ with $R$ a real three-by-three matrix.
+Write $A:B=\operatorname{tr}(AB^T)$ and use the Frobenius
+norm for matrices. By expansion on these rows,
+\[
+ f=F(Z)=1+t B:R+t^2 C:\operatorname{cof}R+t^3d\det R .
+\]
+Here $B_{ij}$ is the adjusted alternating sign, possibly
+zero, on heavy indices $i+1,i+2$ and light index $j$,
+using cyclic subscripts within each class. Similarly $C_{ij}$
+uses heavy $i$ and light $j+1,j+2$ and $d$ uses all three
+light indices. Put
+\begin{align*}
+ M&=I+tRR^T,\qquad N=I+tR^TR,\\
+ D_0&=\det M=1+t\|R\|^2+t^2\|\operatorname{cof}R\|^2+t^3(\det R)^2,\\
+ G&=B+t(\operatorname{cof}(C+R)-\operatorname{cof}C-
+       \operatorname{cof}R)+t^2d\operatorname{cof}R .
+\end{align*}
+Thus $a^2=f^2/D_0$ and $\nabla f=tG$. A variation $X$
+of $R$ gives the tangent matrix
+$\sqrt t M^{-1/2} X N^{-1/2}$ between orthonormal frames
+$M^{-1/2}Z$ and $N^{-1/2}[-\sqrt t R^T\mid I]$. Indeed,
+differentiating the first frame and multiplying by the
+transpose of the second kills the derivative of $M^{-1/2}$.
+Rotations inside the first plane do not change the evaluation.
+By multilinearity the nine coefficients of the derivative
+in these tangent coordinates have squared norm $u^2$.
+On the other hand
+\[
+ \nabla(f/\sqrt{D_0})=\frac{t}{\sqrt{D_0}}(G-f M^{-1}R).
+\]
+Substitution of $X$ in terms of the tangent matrix gives
+\begin{equation}\label{res}
+ u^2=\frac{t}{D_0}\|M^{-1/2}(MG-fR)N^{1/2}\|^2
+ \le\frac{t}{D_0}(1+t\|R\|^2)\|MG-fR\|^2=:U_0 .
+\end{equation}
+
+\subsection*{Choosing the plane}
+Take $g=1+10t+20t^2$. Start with $A=gB$ and set $R=A/g$.
+For $j=1,2$ in succession, recompute $W=g^4(MG-fR)$ and
+add $t^j[t^j]W$ to $A$. Here $[t^j]$ extracts a coefficient.
+This cancels the corresponding order of the residual since
+its constant-order dependence on $R$ is $B-R$. The choice
+of denominator is merely a way of obtaining small residuals.
+The following checks certify the resulting plane directly.
+
+For each application the program verifies on $0\le t\le1/n$
+\begin{equation}\label{checks}
+ P_t(a^2+4U_0)\le0,\qquad 8a^2\ge3e,\qquad P_t(4a^2/3)\ge0 .
+\end{equation}
+The first argument lies between the roots, the second
+polynomial argument on or above the larger root. These
+are sufficient by Lemma~\ref{plane}. The program
+\texttt{cert.py} uses $g^3f$, $g^6D_0$ and $W$, all
+polynomial. For each cleared inequality $p(t)\ge0$ of degree
+at most $m$, it tests coefficient nonnegativity of
+$[n(1+z)]^m p(z/(n(1+z)))$. Endpoints follow by continuity.
+
+\section{Projection orders}
+We recall the geometric argument from \cite{S,W}. Choose a
+spanning tree in the intersection graph of a connected system,
+marking the two segment parameters at each chosen meeting.
+Changing one parameter translates one side of a cut rigidly.
+Hull volume is convex in this parameter. Project perpendicular
+to the translation. The admissible convex combinations of
+endpoints over each projected point are fixed, so upper and
+lower heights are respectively convex and concave as extrema
+of affine functions. Integrate their difference. Moving the
+marks to maximizing endpoints reduces the problem to an
+abstract tree of segments meeting at endpoints. Additional
+incidences are harmless. Perturb with fixed lengths and tree
+to make all triple determinants nonzero, and use continuity
+at the end.
+
+Removing a leaf $k$ and then adding it back increases volume
+by at most $l_k/3$ times the projected area of the remaining
+hull perpendicular to that edge. Indeed the visible facet
+pyramids have heights bounded by the positive components of
+the added step along the outward normals, and their projected
+bases have disjoint interiors. The analogous planar estimate
+has factor $1/2$ and uses projected width. Lower dimensional
+cases follow by continuity.
+
+Choose an order of spatial leaf removals. After each removal
+$k$, take a fresh planar leaf order on the remaining tree.
+When removing $j$ in this order let $R$ be the remaining
+edge set. The pairs $(k,j)$ give groups of triples
+$\{i,j,k\}$ for $i\in R$, partitioning the twenty triples
+according to the first removal in each order. The width is
+realized by the difference of two projected vertices, hence
+by a path $J$ in the remaining tree. The projection factors
+give the following upper bound on six times volume.
+\begin{equation}\label{groups}
+       \sum_{(k,j)}
+         \left|\sum_{i\in J}\epsilon_i\det(D_i,D_j,D_k)\right|.
+\end{equation}
+The signs orient the edges along $J$. In each group retain
+only the terms of the winning sign in the absolute sum.
+Every triple outside the path and every term of the opposite
+sign can be deleted from the sum of all absolute determinants.
+
+Call two indices $i,i'$ of one group incompatible if they
+cannot both occur with the same sign on any such path.
+At least one of the corresponding triples is then deleted.
+For a path tree with forward edges a group is read on an
+interval, and sorting the three determinant indices into
+path order has constant parity in the group. Thus opposite
+increasing signs in a group are incompatible.
+
+\section{Certifying up to three deletions}
+Let $S$ be the list of signs of the increasing $D_I$. The
+list $c$ in \eqref{trace} will be $S$ with up to three entries
+set to zero, or the full list if already equivalent to the
+positive pattern. We can permute and reverse the six columns,
+carrying the weight classes along. Number the triples from
+zero through nineteen in lexicographic order. Four
+representatives suffice, specified by the negative indices:
+\begin{equation}\label{reps}
+       \varnothing,\quad \{19\},\quad\{18,19\},
+                        \quad\{13,16,17\}.
+\end{equation}
+Indeed project along the first column and reverse and sort
+the other five projected vectors in an open half-plane to make
+the first ten signs positive. On the other ten signs use the
+following filter. For each $i$ write $S_{ijk}$ in alternating
+order. For $a<b<c<d$ distinct from $i$, the three signs
+\[
+         S_{iab}S_{icd},\quad -S_{iac}S_{ibd},
+                         \quad S_{iad}S_{ibc}
+\]
+cannot all agree by the planar minor relation. Of $1024$
+patterns, $62$ pass. The function \texttt{cover} in
+\texttt{verify.py} checks their inclusion in the signed
+permutation orbits of \eqref{reps}. For the first representative
+the absolute determinant sum is already bounded by
+\eqref{trace} with the arc comass. We treat the other three
+separately.
+
+\subsection*{The spectral test}
+For the scaled weights defined below, let $G$ be the Gram matrix of the six two-forms obtained by
+contracting $F$ with the coordinate vectors. Its third largest
+eigenvalue bounds $\|F\|_*^2$. In any three-space choose a
+unit vector perpendicular to the leading two eigenvectors,
+then pair its contraction with a unit simple bivector in
+that space. Diagonal similarity by $\operatorname{diag}(r_i)$
+gives the polynomial matrix
+\[
+              N_{ij}=w_i\sum_{p<q}w_pw_q c_{ipq}c_{jpq},
+\]
+using alternating subscripts. The characteristic test is on
+the polynomial
+\[
+                \det(XI+Y_0I-N).
+\]
+If its coefficients in descending powers of $X$ have at most
+two sign changes after ignoring zeros, Descartes' rule shows
+that at most two eigenvalues exceed $Y_0$.
+
+\subsection*{Rational parameters}
+A single substitution removes the radical from the spectral
+comparison. For $v\ge0$ set
+\begin{equation}\label{param}
+ A=(1+3v)(1+2v),\qquad B=1+v,\qquad t=B/A .
+\end{equation}
+The ratio decreases continuously from one to zero. Multiplying
+all weights by $A$ changes the squared target to
+\[
+ Y_0=A^3Y(t)=(A+B)(A^2+5AB+B^2+(1+3v)(A+B)).
+\]
+Indeed $Y_0$ satisfies the scaled quadratic \eqref{poly} and
+\[
+ 10Y_0-9A^3e=36(A+B)v^2(1+3v+v^2)\ge0,
+\]
+so it is the larger root. This proves the norm bound used
+in Lemma~\ref{plane}.
+
+Use $w_i=A$ on $H$ and $w_i=B$ elsewhere in the contraction
+matrix. The entries of $Y_0I-N$ have degree at most six and
+sum of absolute coefficients at most $50000$. Indeed
+$A(1)=12$, $B(1)=2$, $Y_0(1)\le18\cdot12^3$, and each
+matrix entry uses at most ten products of three weights.
+The coefficient of $X^{6-j}$ in the determinant uses
+$\binom6j j!\le720$ products. All coefficients in $v$
+therefore have magnitude at most $720\cdot50000^6<2^{127}$
+and degree at most $36$. Evaluation at $2^{128}$ and
+balanced digit recovery give them exactly. Newton identities
+use exact division, and a second evaluation checks the sums
+at $v=1$.
+
+The program bounds the number of sign changes by allowing
+each nonzero coefficient polynomial either sign occurring
+among its coefficients. Starting with the leading positive
+sign, keep the largest number of changes ending with each
+sign. Ignoring zeros cannot increase this bound. If necessary
+split the positive axis at one, applying
+$(1+z)^{36}p(z/(1+z))$ and $p(1+z)$ to each polynomial $p$.
+Repeat on the transformed arrays, abandoning a test at depth
+seventeen or when evaluation at one gives too many changes.
+All endpoints are covered by continuity of the comass.
+
+\section{Forcing a certified deletion}
+For each of the last three patterns in \eqref{reps} and
+each of the twenty choices of $H$, try each single deletion.
+Try a pair only if both single deletions are unused. Try a
+triple of deletions only if every constituent pair is unused.
+The first test is always the spectral test on the full axis.
+For one or two deletions we also allow the spectral test on
+$[0,1]$, $[1,2]$ and $[2,3]$ followed by \eqref{checks} with $n=17$,
+since $t(3)=2/35<1/17$. For three deletions we use
+$[0,1]$ followed by $n=6$, since $t(1)=1/6$. The program
+checks that the heavy triple survives whenever
+Lemma~\ref{plane} is applied. The counts are
+\[
+\begin{array}{c|rrr}
+ \text{deletions}&\text{spectral alone}&\text{combined}&\text{unused}\\\hline
+ 1&820&38&342\\
+ 2&972&345&215\\
+ 3&0&74&0
+\end{array}
+\]
+Thus any three distinct losses suffice. On a tree with a
+branch point keep three incident edges intact and prune
+the other three first in space. In each planar order likewise
+keep the incident edges while removing outside edges. Each
+pair of outside edges gives a group with all three incident
+edges present. A path misses at least one of these three.
+The three outside pairs therefore force three distinct losses.
+
+For a path tree, form the collection of sets $K$ consisting
+of every unused pair and each unused singleton belonging
+to no such pair. Use the empty set when there are no unused
+singletons. It is enough to force a loss outside each $K$
+by a common choice of orders. Indeed a deleted set containing
+no certified subset has at most two members and must be
+contained in some $K$.
+
+The function \texttt{probe} takes all $6!$ path orders and
+$2^5$ directions, fixing the first sign by simultaneous reversal.
+A first test takes two triples with opposite path signs sharing
+two indices, with both single deletions certified. If neither
+shared index lies between the two differing positions we can
+place them in a common group. Indeed peel to a shared index
+from the exterior, remove it in space, then peel to the
+other shared index in the plane without removing either
+differing position. At least one of the two triples is lost.
+
+For the other cases consider each sequence of end removals
+in space. For each spatial removal compute the subcollections
+of sets $K$ witnessed by one complete end-removal order in the
+plane. A set $K$ is witnessed if some group contains opposite
+signs outside it. Take unions over successive spatial removals,
+choosing just one planar option at each step. Accept if the
+full collection occurs. Singleton groups cannot witness
+anything and may be skipped. Of the $20\cdot720\cdot32$ cases per
+representative, the numbers reaching the second test were
+$0$, $2688$ and $43200$, respectively. All passed.
+
+This proves that the losses contain a certified set of
+one, two or three triples. Restoring all other terms to
+the absolute determinant sum preserves the upper bound on
+volume. For the resulting form \eqref{trace} gives the
+claimed estimate. Taking the minimum in $t$ completes the
+proof of Theorem~\ref{main}.
+
+\section{Verification and scope}
+The finite checks in \texttt{verify.py} and \texttt{cert.py}
+use only integer arithmetic and the Python standard library.
+The Lean file \texttt{Item20ThreeSix.lean} checks the
+parameter identities and monotonicity, the scalar inequalities
+of Lemma~\ref{plane}, the quadratic root comparisons and
+the digit bound. The geometry and finite enumeration are
+outside that formalization.
+
+For three or more distinct lengths the bound using quadratic
+means remains valid. The comparison with the convex arc at
+the original lengths would require controlling forms with
+more independent weights. Lemma~\ref{plane} still applies
+whenever the squared Euclidean norm is at most $10/9$ times
+the squared target, but the one-variable certificates here
+do not treat that problem.
+
+\begin{thebibliography}{9}
+\bibitem{P} P. Gaur, The largest convex hull of a connected
+system of $d+2$ segments, manuscript (2026), Paper 026.
+\bibitem{S} P. Gaur, The convex hull of six connected segments
+in space, manuscript (2026), Paper 027.
+\bibitem{A} P. Gaur, Convex polygonal arcs with prescribed step
+lengths in arbitrary dimension, manuscript (2026), Paper 029.
+\bibitem{W} P. Gaur, Six connected segments in space with one
+unrestricted length, manuscript (2026), Paper 037.
+\bibitem{T} P. Gaur, Six connected segments in space with two
+distinguished lengths, manuscript (2026), Paper 038.
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, J. Convex Anal. \textbf{14}
+(2007), 49--68.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

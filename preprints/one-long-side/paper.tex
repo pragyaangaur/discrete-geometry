@@ -1,0 +1,316 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[One long side]{One long side and the path property\\ for maximum hulls of polygon animals}
+\begin{abstract}
+We prove that for odd $k\ge1025$, every animal of regular
+$k$-gons maximizing convex hull area has a path as its graph
+of shared whole sides, for every number of cells. For $n\ge17$
+the end centres span a hull side of length at least
+$0.35(n-1)$ in units of the centre spacing. Every other side
+has length at most $0.106(n-1)$. The proof penalizes high
+multiplicity in a diagram of tree cuts, estimates the
+contribution at a single gap by a signed area form, and
+compares a leaf away from the long side with an extension
+at its endpoint.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let an animal consist of $n$ congruent regular polygons with
+disjoint interiors and connected graph of shared whole sides.
+The objective is the area of the convex hull of their union
+\cite[II.9]{K}. Take apothem $1/2$. Put $N=n-1$.
+\begin{theorem}\label{main}
+For every odd $k\ge1025$ and every $n\ge2$, each maximizing
+animal of regular $k$-gons has a path as its graph of
+whole-side adjacencies. If $N\ge16$, the segment between
+its end centres is a side of the centre hull of length
+at least $0.35N$. All its other sides have length at most
+$0.106N$.
+\end{theorem}
+For $n\le16$ this follows from \cite{Linear} and its
+separation estimate, with the two-cell case immediate.
+Assume $N\ge16$ below. The assertion holds uniformly
+even when there are many more steps than directions.
+It does not say that all centres lie on the hull or
+give the value for all $n$. Earlier results give exact
+optimization for $k\ge64n$ in \cite{Linear} and for
+$n\ge(100k)^{120}+1$ in \cite{Large}.
+
+\section{A perimeter and area budget}
+Write $A$ for twice the centre hull area, $p$ for its
+perimeter and $J=A+p$. Put
+\[
+ t=\pi/k<0.00307,\qquad F_l=\tfrac l2\cot(\pi/(2l))
+                    \quad(l\ge1).
+\]
+We use $l^2/\pi-0.28\le F_l\le l^2/\pi$ for $l\ge2$,
+as in \cite{Linear}. Twice the cell hull area lies between
+$J+\pi/2$ and $J+\pi/2+\eta$ for
+$\eta=(1.02n+1.6)t^2$, by the disk comparison there,
+which uses only $t\le1/60$ and $p\le2N$.
+
+We need a trial chain allowing turns of both signs.
+Take the directions $i\pi/n$, $1\le i\le N$, rounding
+each to the nearest multiple of $t$ with index congruent
+to $i-1$ modulo two. The errors are at most $t$, and all
+directions stay in $[0,\pi]$ since a point outside at
+distance at least $t$ from that interval cannot be nearest.
+The alternating parity fits the cells. Every subchain
+of length $l\ge2$ has displacement at least
+$l(2/\pi-t)>\sec t$ by summing the unrounded geometric
+progression and bounding the error by $lt$. This ensures
+separation of nonconsecutive cells. The chain is simple
+by height monotonicity, since horizontal steps at the same
+height cannot reverse (the unrounded directions increase
+in increments at most $\pi/17$ and two consecutive steps
+cannot both have the same horizontal direction).
+
+For a split into prefix and suffix of lengths $l,N-l$,
+the determinant of their displacements before rounding
+is at least
+\[
+            (2/\pi)^2 l(N-l)\sin(N\pi/(2n)).
+\]
+Indeed the two ideal average directions differ by
+$N\pi/(2n)$. Rounding changes this by at most
+$2t l(N-l)$. Thus all intermediate centres are strictly
+on one side of the closing chord. The signed doubled
+area of the chain closed by its chord is a lower bound
+for $A$. The perimeter of the convex hull need not include
+all steps. We account for this explicitly.
+
+\begin{lemma}\label{perim}
+For the rounded chain the perimeter is at least the
+closing length plus $N\cos t$.
+\end{lemma}
+\begin{proof}
+Let $P_i$ be the successive centres and $u_i$ the unit
+vectors in the ideal directions, $1\le i\le N$.
+Give the closing chord its actual unit direction $u_{N+1}$.
+The directions are cyclically ordered, since the closing
+direction lies strictly between $\pi$ and $2\pi$. For
+each $i$ integrate the hull support function between the
+right normals of $u_i$ and $u_{i+1}$, using the vertex
+$P_i$ to bound it below (cyclic indices, $P_{N+1}=P_0$).
+The integral of the unit normal on this interval is
+$u_i-u_{i+1}$. Hence by the perimeter formula the sum
+is at least
+$\sum_i u_i\cdot(P_i-P_{i-1})$, which proves the assertion.
+\end{proof}
+
+Append angle $\pi$ to the rounded list. Its determinants
+against the steps give a projection at most the closing
+length. The signed sum of pair determinants before rounding
+is $F_n$ with zero gradient, so Taylor comparison costs at
+most $n^2t^2$ as in \cite{Linear}. At a maximizing animal
+the disk comparison now gives
+\begin{equation}\label{budget}
+ E=N+F_n-J\le n^2t^2+Nt^2/2+\eta
+             \le3n^2t^2\le0.000029n^2 .
+\end{equation}
+Since $p\le2N$, this implies $A\ge0.294N^2$ for $N\ge16$.
+
+\section{The degree of a gap}
+Take any spanning tree on the centres. It is plane since
+each edge passes through the midpoint of a shared side.
+Use the gaps of \cite{Even,Linear}, namely the directed
+sides of the centre hull in counterclockwise order. Each
+gap vector $g_i$ is a sum along the tree path joining its
+ends. Each edge occurs either nowhere or in two opposite
+orientations. Represent the latter by a chord joining
+the two gap indices. As in \cite{Even}, the boundary
+intervals of the two parts of a tree cut cannot alternate
+by planar separation, and nesting of cuts gives noncrossing
+chords. We have
+\[
+       A=\sum_{i<j}\det(g_i,g_j),\qquad p=\sum_i |g_i|.
+\]
+Let $d_i$ be chord degree counting multiplicity and $d$
+its maximum. Let $m$ be the maximum multiplicity of one
+pair of indices.
+
+\begin{lemma}\label{degree}
+One has $A\le\sum_{i:d_i>0} F_{d_i}\le2dN/\pi$
+and $d\ge0.45N$.
+\end{lemma}
+\begin{proof}
+Expand the determinant sum in chord pairs. Disjoint
+and coincident chords have zero interaction. Two chords
+meeting at $i$ contribute the determinant of their vectors
+at $i$ in the cyclic order of their other endpoints starting
+after $i$. This follows by putting $i$ first in the sum,
+whose value is invariant under cyclic shift by closure.
+For a group with identical other endpoint replace each
+vector at $i$ by their average, of norm at most one.
+This preserves every cross-group total and makes within-group
+determinants zero. The contribution is now a signed sum
+on $d_i$ vectors of length at most one. Its maximum is
+attained for unit vectors by separate linearity, so is
+at most $F_{d_i}$ by the Hermitian calculation in
+\cite{Linear}. Sum using $\sum d_i\le2N$ and the area
+lower bound.
+\end{proof}
+
+\section{A penalty for multiplicity}
+\begin{lemma}\label{mult}
+One has $E\ge0.04m(m^2-1)/n$ and $m\le0.106N$.
+\end{lemma}
+\begin{proof}
+Select a pair of multiplicity $m$. Give each chord its
+initial weight one and add $0.04w(w^2-1)/n$ to $J$, where
+$w$ is the total weight on this selected pair. Concentrate
+between disjoint or coincident chords as in \cite{Even}.
+The determinant term is affine in each transfer, perimeter
+is convex and so is the added term on $w\ge0$. Thus some
+endpoint does not decrease the augmented score. The final
+diagram is a simple star or a triangle with integer
+weights of total $l\le N$.
+
+In a star, expand the weights as unit copies in the
+noncentral gaps and append one direction supplying the
+central length. The determinant sum on these $l+1$ lines,
+taken in absolute value term by term, plus $l$, bounds
+the original unaugmented score of that star.
+If $w\ge2$, there is a run of at least $w$ identical
+lines after sorting modulo $\pi$. By the line deficit
+lemma in \cite[Section 2]{Many}, the loss from $F_{l+1}$
+is at least
+\[
+      \frac{l+1}{6}\cdot
+         \frac{\pi^2 w(w^2-1)}{12(l+1)^2}.
+\]
+Indeed the offsets from equal spacing in this run are
+an arithmetic progression, and their squared deviations
+are smallest about their own mean. This pays the penalty,
+also trivial for $w\le1$.
+
+For a triangle with $w\le0.8N$ use the three-arm estimate
+of \cite{Even}. The augmented score is at most
+\[
+ 0.28868N^2+1.7321N+0.04(0.8N)^3/(N+1)
+                  \le N+0.318(N+1)^2-0.28 .
+\]
+For $w>0.8N$, bound pair determinants directly and
+perimeter by $2N$. The result is at most
+\[
+ w(N-w)+(N-w)^2/4+2N+0.04N^2
+                  \le N+0.318(N+1)^2-0.28 .
+\]
+Both comparisons hold for $N\ge16$. Thus the original
+augmented score was at most $N+F_n$. For $m\ge2$ use
+$m^2-1\ge3m^2/4$ and \eqref{budget} to get
+$m<0.099n\le0.106N$. For $m=1$ the bound is immediate.
+\end{proof}
+
+\section{Only a short remainder}
+Choose a gap of degree $d$. Put $r=N-d$, including in
+the remainder the edges not represented in the diagram.
+The $d$ incident chords alone have score at most
+$d+F_{d+1}$ by the star estimate. The remaining chords
+alone contribute at most $r^2/\pi$ to doubled area.
+Indeed concentrate with only the determinant term as
+objective. In a star use the signed sum bound on the
+noncentral increments alone, and in a triangle use
+$r^2/(2\sqrt3)$ by \cite{Even}. The perimeter contribution
+is at most $2r$. A remaining chord interacts with at most
+$2m$ of the selected chords, since they can meet only
+at its two endpoints. Thus
+\[
+ J\le d+F_{d+1}+r^2/\pi+2r+2mr .
+\]
+Using the bounds on $F$ gives
+\[
+ E\ge0.318(2dr+2r)-0.28-r-2mr .
+\]
+For $r\ge1$ Lemmas~\ref{degree} and \ref{mult} make this
+at least $0.033Nr$. Thus $r\le0.002N$ by \eqref{budget},
+also valid if $r=0$.
+
+Let $L$ be the length of the chosen side. The remaining
+sides have total length at most $d+2r=N+r$ by path lengths.
+Each individually has length at most $m+r$. By the
+isoperimetric inequality
+\[
+       (L+1.002N)^2\ge p^2\ge2\pi A\ge 2\pi(0.294N^2).
+\]
+In particular $L\ge0.35N$.
+
+\section{Exchanging a leaf}
+Suppose $r>0$. The path between the endpoints of the
+chosen side omits a leaf of the tree. Delete its cell.
+The doubled centre area decreases by at most $2(m+r)$.
+Indeed a nonextreme centre costs nothing. At an extreme
+centre $x$ with neighbouring extremes $a,b$, join the
+neighbours to the parent $y$ of $x$. The area lost is
+bounded by the sum of the two triangles with common base
+$xy$, since the remaining hull contains $a,b,y$. Equivalently
+the lost region lies in the fan from $y$ to the two incident
+sides, by convexity. The doubled areas are at most
+$|a-x|+|b-x|$ since $|x-y|=1$. Neither side is the chosen
+one. Perimeter falls by at most two by the triangle
+inequality, or by integrating the increase of support
+on adjoining $x$ to a hull containing $y$.
+
+Attach one cell at a chosen side endpoint, along a cell
+normal within $t$ of its outward direction perpendicular
+to the long side. This is possible without overlap.
+For every other retained centre at distance $D\ge1$
+from this endpoint the squared distance to the new centre
+is at least
+\[
+                1+D^2-2D\sin t>1.01>\sec^2t,
+\]
+since all retained centres are in the inner half-plane.
+The new cell shares a side with the chosen endpoint.
+The doubled centre area increases by at least $L\cos t$
+by the exterior triangle on the long side. Perimeter
+cannot decrease. Since $1\le r\le0.002N$, we have
+\[
+     2(m+r)+2+\eta\le2(m+r)+2+0.001N<0.99L .
+\]
+Even allowing the entire disk comparison error the
+cell hull has improved. This contradiction proves $r=0$.
+
+The chosen path therefore contains every tree edge,
+and every other hull side has length at most $m$.
+Any edge of the adjacency graph outside the path would
+have to join its endpoints. Otherwise one can extend a
+three-edge star to a spanning tree, whereas the proof
+works for every spanning tree. The endpoints are at distance
+at least $0.35N>1$. This finishes Theorem~\ref{main}.
+
+The Lean file \texttt{Item21LongSide.lean} verifies the
+numerical degree, triangle, multiplicity, remainder, base
+and extension estimates. The diagram argument, perimeter
+comparison and geometry remain written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Even} P. Gaur, Maximum convex hulls of animals of even
+regular polygons, manuscript (2026), Paper 035.
+\bibitem{Many} P. Gaur, Maximum convex hulls of regular odd
+polygons with many sides, manuscript (2026), Paper 036.
+\bibitem{Large} P. Gaur, An effective bound and a counting theorem
+for maximum hulls of odd polygon animals, manuscript (2026), Paper 051.
+\bibitem{Linear} P. Gaur, Maximum hulls of odd polygon animals
+with at least $64n$ sides per cell, manuscript (2026), Paper 073.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

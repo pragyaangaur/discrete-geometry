@@ -1,0 +1,111 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Short blocks of bends]{Short blocks of bends on a polygonal tree of maximum hull volume}
+\begin{abstract}
+Suppose a polygonal tree attains the maximum convex hull volume among spatial continua of length one. Choose such a tree with the fewest segments. We show that every three consecutive directions of its connecting chain are linearly independent. Every four consecutive bends contain a pair joined by a polytope edge. For three consecutive bends we obtain the same assertion under an angle condition on two bisectors. If that condition holds throughout, the bends alternate between two specified triangular regions on the hull. The proof uses length variations with fixed ends and an estimate for their second moments.
+\end{abstract}
+\maketitle
+
+\section{The conditional classification}
+Put $W=6\vol_3(\conv E)$ and let $M$ be its maximum for compact connected sets $E$ of one-dimensional Hausdorff measure one in space. Set $k=3M$. The one-turn helix gives $k\ge1/(\sqrt3\pi)$, so $k^2>1/30$. We address the finite attainment question in Papers 084 and 085 \cite{Strain,Ends}.
+
+Under the finite attainment hypothesis, choose a maximizing polygonal tree with the fewest segments. By \cite{Ends} there are four leaves. Two straight arms run from each of two balanced junctions, and a chain of at least five segments joins the junctions. No two segments are parallel even with opposite orientations. The four leaves span a tetrahedron whose six edges are polytope edges. Each straight segment has its relative interior inside the hull, since a boundary segment could be bent to improve volume. The junctions too are interior by balance. Every bend is an extreme point since otherwise shortcutting between its neighbours would save length without losing any extreme point.
+
+On the boundary sphere of the hull the six leaf edges form a drawing of the complete graph on four vertices. Call the four complementary open discs the regions. Each has a triangular boundary, as follows either by radial projection from inside the tetrahedron or by the planar face count. We denote a region by its bounding leaves.
+
+\begin{theorem}
+Write $P_1,\ldots,P_N$ for the successive bends of the chain between junctions. Then $N\ge4$ and the following assertions hold.
+\begin{enumerate}
+\item Any three consecutive chain directions are linearly independent. Among any four consecutive bends some two are joined by a polytope edge.
+\item For three consecutive bends take the four successive forward unit directions $u_1,\ldots,u_4$ through them. Let $n$ and $p$ be the unit vectors along $u_1+u_2$ and $u_3+u_4$. If $n\cdot p\ge1/4$, the first and third bends are joined by a polytope edge.
+\item Suppose $n\cdot p\ge1/4$ in every such block. Name the leaves at the first junction $A,B$ and at the other $C,D$, interchanging names within either pair if necessary. The regions $ABC,ACD$ are empty. The bends alternate between $ABD$ and $BCD$.
+\end{enumerate}
+\end{theorem}
+The final hypothesis holds, for example, if every turn on the chain is at most $30^\circ$. Indeed the angle between the bisectors is at most half the first turn plus the middle turn plus half the last. In general Paper 085 only gives the individual upper bound $60^\circ$.
+\section{Local changes of length}
+Choose any triangulation of the boundary using extreme vertices. Let $F$ be the oriented sum of determinants of its triangles, as a polynomial of the segment lengths with fixed unit directions $u_j$. Anchor one end of the tree. At the optimum $F=M$, and locally $F$ is a lower bound on hull volume in the same normalization by coning to an interior point \cite{Strain}. We use the following estimate from that paper, with $H$ the length Hessian of $F$:
+\[
+       -b^t H b\ \ge\ \frac{9M}{2}
+           \left\|\sum_j b_j u_j u_j^t\right\|_F^2
+            \qquad\left(\sum_j b_j=0\right).
+\]
+It applies since the unrestricted optimum also maximizes among trees of this finite size. A local change retaining length here is feasible as a connected image, even if overlaps reduce the measure, by scaling up if necessary.
+
+Take a block of consecutive edges in the connecting chain and orient them along it. A vector $b$ of changes supported on this block fixes both ends if
+\[
+                       \sum_j b_j u_j=0 .
+\]
+If no triangle contains two internal vertices of the block, the determinant sum is affine under the variation $l_j+t b_j$. Indeed every triangle has at most one moving vertex, and that vertex moves affinely. The lengths stay positive for small parameters of either sign. Stationarity of $F-M(\sum l_j)^3$ gives $F'=k\sum b_j$.
+
+\begin{lemma}
+Consider a block of at most five edges such that no two internal vertices are joined by a polytope edge. If a nonzero end-fixing change exists, its sum is nonzero. Normalize this sum to one. Then
+\[
+ S=\sum b_j u_j u_j^t,\qquad
+ \|S-I/3\|_F^2\le4/3 .
+\]
+\end{lemma}
+\begin{proof}
+All facets are triangles. Indeed any coplanar four extreme vertices of a facet allow a first-order volume gain in the symmetric second difference by moving one vertex normally. To see this, take the intersection of the diagonals of their quadrilateral. It has two barycentric representations assigning different weights to the moved vertex. Mix both representations in a fixed ratio with points of a small triangle in the facet. Over a set of positive projected area, the upper height in normal projection is a maximum of affine functions of the displacement with two distinct active slopes uniformly separated. Lower heights are concave, so the volume second difference is at least a positive constant times the absolute displacement. The length cubed is smooth under this motion since all incident lengths are positive. This contradicts maximality after normalization. The moved vertex has only one tree label by embeddedness.
+
+Consequently $b^t H b=0$ by affineness. If $\sum b_j=0$, strain gives $\sum b_j u_j u_j^t=0$. The signed weights now annihilate every polynomial of degree at most two on the directions, using also the fixed-end equation. For each chosen direction split the other directions of the block into two sets of at most two. An affine form can vanish on each set while missing the chosen point, since a line meets the sphere in at most two points. Use the constant one for an empty set. Multiplying the forms isolates the chosen weight, which must vanish. This contradicts the choice of $b$.
+
+Normalize to sum one and write $l$ for the entire length vector. Homogeneity of the cubic and stationarity give $Hl=2k{\bf1}$. Hence
+\[
+ -(b-l)^t H (b-l)=2k.
+\]
+The variation $b-l$ has zero sum. By the isotropy identity $\sum l_j u_j u_j^t=I/3$ of \cite{Strain}, the stated inequality follows from strain since $2k=6M$.
+\end{proof}
+
+\section{A test using two planes}
+Suppose every direction in such a block lies on the union of two planes
+\[
+                      n\cdot u=a,\qquad p\cdot u=d
+\]
+with unit normals and positive offsets. Set $c=n\cdot p$. For a normalized end-fixing change, summing the product of the two affine equations gives $n^t S p=-ad$. The matrix $S-I/3$ is symmetric and trace free. Its pairing with $np^t$ is unchanged on replacing that matrix by $(np^t+pn^t)/2-cI/3$, whose squared norm is $1/2+c^2/6$. The lemma and Cauchy--Schwarz give
+\[
+                   (ad+c/3)^2\le \tfrac43(1/2+c^2/6).             \tag{1}
+\]
+
+A block of five edges always has a nonzero end-fixing change of zero sum by the four homogeneous linear constraints. This proves the four-bend assertion. For three edges the two internal bends cannot be adjacent on the hull since their connecting segment is interior apart from its ends. If the three directions are dependent, take $n$ along the sum of the first two and $p$ the last direction. Then $a\ge\sqrt3/2$, $d=1$ and $c\ge0$, since the angles of the last direction to the first and second are at most $120^\circ$ and $60^\circ$. The left side of (1) minus the right side is
+\[
+                 a^2-2/3+c(6a-c)/9>0 .
+\]
+This proves independence.
+
+For four edges there is always a nonzero end-fixing change. Unless the first and third bends are joined by a hull edge, the lemma applies. Use the bisectors from the theorem, giving $ad\ge3/4$. For $1/4\le c\le1$ the difference in (1) is at least
+\[
+                 -5/48+c/2-c^2/9>0,
+\]
+as is seen at both endpoints by concavity. This proves the second assertion.
+
+\section{Which regions can be empty?}
+Under the bisector hypothesis each pair of bends two places apart belongs to the same region, since their edge cannot cross the drawing of the leaf tetrahedron. Thus the odd labels lie in one region and the even labels in one region. At least two regions are empty. An empty region is a single facet.
+
+Two empty regions cannot share an edge joining sibling leaves. Indeed if they do, their opposite vertices are the other sibling pair. Denote the distance of that pair by $D$. For sibling leaves the mixed derivative of $F$ in their two terminal lengths has magnitude at most $(\sqrt3/2)D$, by the two incident triangles and the $120^\circ$ angle. The pair bound of \cite{Strain} gives a lower bound $(9M/2)(3/4)$. Hence $16D^2\ge27k^2$. On the other hand each terminal length is bounded by $1-\sqrt3/2<27/200$ by the direction mass estimate of \cite{Strain}. The cosine law gives
+\[
+                 16D^2\le48(27/200)^2<27/30<27k^2.
+\]
+Any three regions include two sharing a sibling edge, since the four regions partition into two such pairs. Exactly two are therefore empty and their shared edge joins different junctions. Naming this edge $AC$ proves the final assertion.
+
+The Lean file \texttt{Item20Parity.lean} checks the moment isolation algebra, the numerical strain tests and the parity propagation. The geometric reduction is a written argument. For large bisector angles the four-bend conclusion remains available, and the above proof does not force alternation.
+
+\begin{thebibliography}{9}
+\bibitem{Strain} P. Gaur, Length transfers and tangent directions at a spatial convex hull volume maximum, Paper 084 (2026).
+\bibitem{Ends} P. Gaur, Boundary segments and flat ends of spatial convex hull volume maximizers, Paper 085 (2026).
+\end{thebibliography}
+\end{document}

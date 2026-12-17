@@ -1,0 +1,259 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[A short arc separation lemma]{A short arc separation lemma for integer\\ optimization with sine interactions}
+\begin{abstract}
+Consider integer variables in intervals of bounded width
+with a negative quadratic term at each site, a reward
+for downward jumps and weak pair interactions proportional
+to the sine of the angular separation. We give an exact
+polynomial algorithm on a regular angular grid of bounded
+total length. A separation lemma bounds the number of
+locally competitive strings by comparing two strings and
+swapping intervals. The proof uses alternating runs,
+summation by parts and determinants of partial sums.
+The application motivating the lemma is the optimization
+of convex hulls of regular polygon chains.
+\end{abstract}
+\maketitle
+
+\section{Problem}
+Let $k\ge10^4$, $t=\pi/k$, and let $1\le m\le2k$.
+At $1\le i\le m$ choose an integer $P_i$ in a prescribed
+nonempty integer interval of diameter at most $500$,
+with $|P_i|\le k^2$. Put $u_i=(\cos(it),\sin(it))$,
+$V(P)=\sum_i P_i u_i$ and $x_+=\max(x,0)$. Maximize
+\begin{equation}\label{energy}
+ \begin{split}
+ Q(P)={}&\sum_i(-P_i^2+a_iP_i)
+       +\beta\sum_{i<m}(P_i-P_{i+1})_+\\
+   &+\kappa\sum_{i<j}\det(u_i,u_j)P_iP_j,
+ \end{split}
+\end{equation}
+where $0\le\beta\le0.30$, $1/k\le\kappa\le4/k$
+and the $a_i$ are arbitrary real numbers.
+\begin{theorem}\label{main}
+The maximum and all maximizing strings of \eqref{energy}
+can be found in polynomially many real arithmetic
+operations and comparisons in $k$, given the grid vectors.
+The number of maximizing strings is polynomially bounded.
+\end{theorem}
+The exponent obtained here is large. The point is exact
+separation even in the presence of ties. Only the auxiliary
+fields are discretized. Objective comparisons use the
+original coefficients. The term for downward jumps arises
+when a pair of consecutive directions can be skipped in
+a chain of the type studied in \cite{Tiles}. In prefix
+coordinates the sine interaction is weak and positive
+on short intervals. The reward for downward jumps has
+mixed differences of the opposite sign.
+
+\section{Two competing strings}
+Restrict to any contiguous interval $I$ of at most
+$\lfloor k/1000\rfloor$ positions. Use the same functional
+with only internal terms, and optionally fix the two end
+values. Any external linear field can be absorbed into
+the $a_i$. Put $\epsilon=k^{-12}$.
+Call a string competitive if its score is within $\epsilon$
+of the optimum for this fixed problem.
+
+\begin{lemma}\label{separate}
+Two different competitive strings with the same end
+values satisfy $|V(P)-V(P')|>k^{-10}$, using only the
+positions in $I$.
+\end{lemma}
+\begin{proof}
+Write $\Delta_i=P_i-P'_i$. First, $|\Delta_i|\le1$.
+With other positions held fixed, the smooth part at $i$
+is a constant minus $(P_i-M_i)^2$ where
+\[
+ 2M_i=a_i+\kappa\sum_{j\ne i}\sin(|j-i|t)P_j.
+\]
+The two centres $M_i,M'_i$ differ by at most
+$(2/k)(k/1000)(\pi/1000)500<0.01$.
+Changing a single coordinate by one costs at most
+$\beta$ in the jump terms, since one can only increase
+while the other can only decrease. If $\Delta_i\ge2$,
+decreasing $P_i$ and increasing $P'_i$ are feasible
+in their respective strings. Hence
+\[
+   2(P_i-M_i)-1\le\beta+\epsilon,\qquad
+   2(M'_i-P'_i)-1\le\beta+\epsilon ,
+\]
+an impossibility. The reversed comparison is identical.
+
+\medskip\noindent\textit{Swapping an interval.}
+Take cuts between successive entries wherever
+$\Delta_i\Delta_{i+1}\ge0$, including also the two outer
+cuts. Let $R_p$ denote the sum of $\Delta_i u_i$ before
+cut $p$, and $T$ the full sum. Suppose $|T|\le k^{-10}$.
+For two cuts $p<q$, exchange the part between them in
+the two strings. The end values remain fixed.
+The sum of unary terms is unchanged. The sum of jump
+terms cannot decrease, since for $x\le y$ and $u\le v$
+\[
+          (x-u)_++(y-v)_+\le(x-v)_++(y-u)_+ .
+\]
+This follows by monotonicity of $(z-u)_+-(z-v)_+$.
+At a cut with a zero difference the jump sum is unchanged.
+The old sum of pair terms minus the new one, divided by
+$\kappa$, is
+\begin{align*}
+ &\det(R_p,R_q-R_p)+\det(R_q-R_p,T-R_q)\\
+ &\qquad=2\det(R_p,R_q)+\det(R_q-R_p,T).
+\end{align*}
+Both strings were competitive. Therefore, using
+$|R_q-R_p|\le k$,
+\begin{equation}\label{orient}
+           \det(R_p,R_q)\ge-\epsilon/\kappa-k^{-9}/2
+                                    \ge-k^{-8}.
+\end{equation}
+
+\medskip\noindent\textit{Alternating runs.}
+Rotate so that the directions on $I$ are in $[0,\pi/1000]$.
+Exchange the names of the strings if needed so the first
+nonzero difference is positive. Consecutive nonzero entries
+between cuts alternate. Call each such block a run, ignoring
+zero entries. A run of even length starting positive has
+vector equal to a sum of
+\[
+                  d_i=u_i-u_{i+1}
+\]
+at alternate indices. Each $d_i$ has length $2\sin(t/2)$
+and angle $it+t/2-\pi/2$ in the original coordinates.
+In the rotated coordinates these vectors point within
+$0.004$ of vertically down, and later ones have strictly
+larger angles. An odd run starting positive has vector
+equal to such a sum plus the final unit vector. Starting
+negative negates the formula. Across all runs, the sum
+of the lengths of all paired differences is below $0.004$.
+
+Let $s_i$ be the cumulative sum of the integer differences
+through index $i$. If at some cut the cumulative sum is
+zero, all earlier cumulative sums are nonnegative, and
+some are positive, summation by parts gives
+\begin{equation}\label{down}
+               R_p=\sum_{i\text{ before }p}s_i d_i .
+\end{equation}
+The last coefficient is zero. Thus $R_p$ points down
+within $0.004$ and has magnitude at least $1/k$.
+
+Suppose the cumulative sum ever becomes negative.
+The first time must be at the start of a negative-first
+run with zero cumulative sum immediately before it.
+Call this cut $p$. Formula \eqref{down} applies since
+the first difference was positive.
+If an odd run occurred earlier, the first such run started
+positive, as all preceding runs were even. At its end
+the vector has horizontal component at least $0.99$
+and vertical component of magnitude below $0.01$.
+Its determinant with $R_p$ is below $-0.9/k$,
+contradicting \eqref{orient}.
+
+Otherwise all preceding runs were positive-first even
+runs. If the new run is odd, its vector is within $0.01$
+of $(-1,0)$, giving determinant below $-0.9/k$ with
+$R_p$ in that order ($R_p$ first).
+If it is even, its vector is a negative sum of later
+$d_j$. Every pair across the two sums gives
+\[
+          \det(d_i,-d_j)=-2(1-\cos t)\sin((j-i)t)
+                                      \le-1/k^3 .
+\]
+There is at least one pair. In both cases the cut at
+the end of the new run contradicts \eqref{orient}.
+
+Thus all $s_i\ge0$. At the last index $l$ summation by
+parts gives
+\[
+               T=s_lu_l+\sum_{i<l}s_i d_i .
+\]
+If some earlier $s_i>0$, project on the right normal to
+$u_l$ to get $|T|\ge1/k$. Otherwise the only difference
+is the final one. This contradicts the assumed small
+total in all cases.
+\end{proof}
+
+\section{An exact algorithm}
+Split the string into consecutive blocks of at most
+$\lfloor k/1000\rfloor$ positions, using fewer than $2300$
+blocks by filling each before starting the next.
+Inside each block use a binary interval tree. For an
+interval $I$ write $Q_I$ for the internal score. We build
+a polynomial list containing every optimum for
+\begin{equation}\label{field}
+               Q_I(P)+E\cdot V(P)
+\end{equation}
+for every fixed pair of admissible end entries and every
+external vector with coordinates bounded in magnitude by
+\[
+                R_I=1+10k(m-|I|).
+\]
+We also allow an extra unit of field on the grid for
+rounding in the construction below.
+
+For a singleton store all choices. At a parent take all
+concatenations of child lists. For fixed outside end values
+and field $E$ in the stated box, every maximizing string
+occurs among the concatenations. Indeed fixing the other
+child gives an additional field from the determinant with
+that child's vector sum, of norm at most
+$\kappa k^2$ times its length in positions. The jump
+across the split is fixed once the child endpoints are
+fixed. Thus the required field magnitude is within the
+child bound, even for a parent grid point up to one unit
+outside the box. This proves the coverage assertion before
+pruning, using the induction hypothesis.
+
+For each pair of end values and each grid point of mesh
+$k^{-18}$ in the box enlarged by one, retain every
+concatenation within $\epsilon$ of the largest score at
+that grid point for those ends. Take the union.
+The maximum used is exact by the preceding argument.
+Rounding a field changes any score by at most
+$2k^{-18}k^3$, since a short interval has at most $k$
+entries. Twice this error is below $\epsilon$, so no
+required maximizer is lost. At each grid point and pair
+of end values the retained vectors have mutual distances
+above $k^{-10}$ by Lemma~\ref{separate}. All are in the
+disk of radius $k^3$, so packing disjoint disks of radius
+$k^{-10}/2$ gives a polynomial bound on their number.
+The number of grid points is polynomial as well. This
+completes the induction.
+
+Finally enumerate the Cartesian product of the block
+lists and compare full scores exactly. It has polynomial
+size because the block count is absolutely bounded.
+Every global optimum occurs by fixing the other blocks
+and applying the same external field bound, including
+the fixed end values for all jump terms across cuts.
+This proves Theorem~\ref{main}.
+
+The file \texttt{Item21ArcDP.lean} checks the exchange
+identity, the inequality for the positive part, coordinate
+and determinant bounds, summation by parts and the
+determinant of two successive-vector differences.
+The separation and algorithmic arguments remain written
+proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Tiles} P. Gaur, Consecutive pair directions and maximum
+hulls of odd polygon animals with $n\ge4k$, manuscript (2026),
+Paper 076.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,505 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{36pt}
+\raggedbottom
+\begin{document}
+\title[A second-order term for odd polygon animals]{Minimum hulls of odd polygon animals\\ to second order}
+\newcommand{\area}{\operatorname{area}}
+\begin{abstract}
+We determine the coefficient of $n/k^2$ in the minimum
+hull area of $n$ connected regular $k$-gons as $k$ tends
+to infinity through odd multiples of three. With apothem
+one half the answer is
+$\frac{\sqrt3}2 n(1+\pi^2/k^2)+O(\sqrt n+n/k^3)$,
+even for paths with no extra contacts. Half the correction
+comes from the two orientations of the cells. To obtain
+the other half we count pairs of incident tree edges, using
+the leaves to account for exceptions. A pair of almost
+opposite walks permits fine adjustment of the separation
+between consecutive rows.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $H_k(n)$ be the least convex hull area of $n$ regular
+$k$-gons of apothem $1/2$ with disjoint interiors, connected
+through whole sides. Use $H_k^p(n)$ if the cells must form
+a path with no contacts between nonconsecutive cells.
+The question of determining the minimum and its minimizers
+is posed by \cite[II.10 and II.11(6)]{K}. For the
+connectivity convention see also the authors of the enumeration study \cite{KK}.
+Put
+\[
+        D=\sqrt3/2,\qquad t=\pi/k.
+\]
+A companion paper \cite{O} gives the order of the excess over
+$Dn$ for odd $k$. The term proportional to $n$ is of order
+$n/k$ if $3\nmid k$ and $n/k^2$ otherwise. Here we identify
+the coefficient in the latter case.
+
+\begin{theorem}\label{main}
+For odd multiples $k$ of three tending to infinity, uniformly
+in $n\ge1$, there is an absolute constant $C$ such that
+\begin{align*}
+ Dn(1+t^2)-C(1+nt^3)&\le H_k(n)\le H_k^p(n)\\
+                    &\le Dn(1+t^2)+C(\sqrt n+nt^3).
+\end{align*}
+In particular, for either minimum, if $n/k^4\to\infty$ then
+\[
+           k^2\left(\frac{H_k(n)}{Dn}-1\right)\longrightarrow\pi^2 .
+\]
+\end{theorem}
+
+The lower bound can be understood by starting at a nearly
+regular triangular packing of the centres. Each centre has
+three directions in which a neighbour cannot share a side.
+Counting those directions supplies only half the desired
+correction. The missing contribution is forced by the way
+the whole-side edges fit together, even though their spanning
+tree may branch. We keep the argument local, since a perimeter
+error in the lower bound could change the coefficient for long,
+thin animals.
+
+\section{Truncating the cells at the boundary}
+We first record the local area estimates and explain the
+boundary issue. Suppose $n\ge2$ and let $P$ be the hull of
+the centres, which have mutual distances at least one.
+Write $B$ for the closed unit disk. The hull of the polygons
+contains $P+\tfrac12 B$. Cut the Voronoi cell of each centre
+$z$ by $z+RB$, where $R=1/\sqrt3$. Denote its area by
+$D+\delta_z$ and its area inside $P+\tfrac12 B$ by $D+e_z$.
+
+\begin{lemma}\label{cap}
+One has $\delta_z\ge0$ and, with at most $O(1)$ exceptional centres, $e_z\ge\min(\delta_z,c_0)$
+for an absolute $c_0>0$. When $\delta_z$ is sufficiently
+small, $e_z=\delta_z$ and six neighbours at distances
+$l_i=1+O(\delta_z)$ have directions within $O(\delta_z)$
+of a rotated regular hexagon. They include every unit neighbour.
+In this case
+\begin{equation}\label{derivative}
+ \delta_z\ge\frac{1}{2\sqrt3}\sum_{i=1}^6(l_i-1)-O(\delta_z^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Recall the cap argument of \cite{O}. A neighbour at distance
+$l<2R$ removes a cap of angular half-width
+$a=\arccos(l/(2R))\le T=\pi/6$. Two open caps cannot overlap
+even on the bounding circle. Otherwise three centres within
+distance $R$ of a common point, at least two strictly closer,
+would include a pair at distance less than one by considering
+an angle at most $2\pi/3$. Put $g(a)=a-\sin a\cos a$,
+$h=g(T)/T$. Direct subtraction using $R^2(\pi-6g(T))=D$
+gives
+\[
+ \delta_z/R^2=h\left(\pi-\sum a\right)+\sum(ha-g(a)).
+\]
+Strict convexity and the endpoint derivatives of $g$ give
+$ha-g(a)\gg\min(a,T-a)$. The total uncovered angle and the
+sum of errors in rounding the half-widths to $0,T$ are
+$O(\delta_z)$. Thus for small deficit six round to $T$,
+giving the claimed positions. No seventh neighbour within
+$2R$ is possible then. Indeed it would be within angle
+$\pi/6+O(\delta_z)$ of one of the six, at distance from
+that neighbour less than one by the cosine law, uniformly
+for radial distances in $[1,2R]$. Differentiation of
+$-R^2g(\arccos(l/(2R)))$ at one gives $1/(2\sqrt3)$,
+proving \eqref{derivative}.
+
+We must also control the caps lost on intersecting with
+$P+\tfrac12B$. Let $U$ be the closed set of unit normals
+$u$ for which $\max_{x\in P}\langle u,x-z\rangle\le R-1/2$.
+Only these normals can cut the disk. Each makes an angle
+greater than $80^\circ$ with every neighbour direction,
+since centre distances are at least one. In particular if
+$U$ is nonempty a sector of angle $90^\circ$ is uncovered
+by neighbour caps, so $\delta_z$ is bounded away from zero.
+
+There are only $O(1)$ centres where $U$ contains two normals
+making an angle in $[1^\circ,179^\circ]$. To prove this,
+assign the two normals to bins of angular diameter
+$\eta=10^{-4}$ radians. For centres $z,z'$ assigned to the
+same pair of bins, let $u,v$ be the chosen normals at $z$.
+Then for $w=u,v$,
+\[
+ |\langle w,z'-z\rangle|\le R-1/2+\eta|z'-z|.
+\]
+One side follows from the support condition at $z$, the other
+from that at $z'$. Inverting the two by two system gives
+$|z'-z|\le2(R-1/2+\eta|z'-z|)/\sin(1^\circ)$.
+Thus the diameter in each class is bounded, and so is its
+size by unit separation. There are only a fixed number of bins.
+
+At all remaining centres with $U$ nonempty, its normals lie
+within $1^\circ$ of one direction or its opposite. For each
+occupied cluster choose a representative in $U$. The sectors
+of radius $45^\circ$ about the representatives are disjoint
+and uncovered by neighbour caps. Each contributes at least
+$R^2 h\pi/4$ to $\delta_z$ by the first term of the cap formula.
+Within a cluster the removed area is at most
+\[
+ R^2g(T)+\tfrac12 R^2(2\pi/180)<R^2h\pi/4 .
+\]
+Indeed enlarge all cuts to those at distance $1/2$ and
+sweep the cap through an interval of length at most $2^\circ$.
+On each concentric circle the angular length increases by
+at most that interval length. This leaves a fixed positive
+surplus. When $U$ is empty there is no loss at all.
+\end{proof}
+
+\section{Forced separations}
+Choose a spanning tree of whole-side contacts. Cells have
+two types, interchanged across every tree edge, since a
+neighbour is a translate of the negative polygon. Fix a
+large absolute constant $K$ and call a centre good when
+$\delta_z\le Kt^2$. All constants below may depend on this
+fixed $K$. Write $b$ for the number of other centres, called bad. We
+take $t$ sufficiently small throughout.
+
+Each good centre has a unit tree neighbour. Anchor the
+regular hexagon of Lemma~\ref{cap} at that direction.
+The six rays are then exact multiples of $t$ from a fixed
+side normal, since $3\mid k$. They alternate between side
+normals and their negatives since $k/3$ is odd. Call the
+latter three \emph{forbidden} at this centre. The actual
+neighbours deviate by $O(t^2)$, whereas different grid
+directions are at least $t$ apart. Thus a whole-side contact
+must be exactly on an allowed ray. Across a pair of good
+neighbours the assigned rays are opposite, by the same
+spacing argument. Neighbourhood is reciprocal for such
+pairs, since a distance $1+O(t^2)$ puts the other centre
+among the six.
+
+Let $\mathcal E$ consist of these unordered good pairs and
+$f_e$ count the forbidden ends of $e$. Write $l_e$ for
+the distance. We claim
+\begin{equation}\label{basic}
+                  l_e-1\ge f_e t^2/4-O(t^3).
+\end{equation}
+For like types exactly one end is forbidden. The difference
+body has apothem $(1+\sec t)/2$, since the support values
+add on the two sets of side normals, giving the claim.
+For unlike types both ends are allowed or both forbidden.
+In the second case the difference body is twice the first
+polygon and the direction misses its nearest side normal by
+$t-O(t^2)$. Thus the radial distance to the boundary is
+at least $\sec(t-O(t^2))=1+t^2/2-O(t^3)$.
+The allowed case uses only $l_e\ge1$.
+
+\begin{lemma}\label{wedge}
+For each pair of tree edges incident at a good centre $A$,
+let $X$ be the neighbour in the intervening sector of angle
+$120^\circ$. Suppose $X$ is good. Then either
+\begin{enumerate}
+\item $X$ has the type of $A$ and $|X-A|\ge1+t^2-O(t^3)$, or
+\item $X$ is a leaf of the tree.
+\end{enumerate}
+No edge $AX$ is counted twice in the first alternative,
+and no leaf is used twice in the second.
+\end{lemma}
+\begin{proof}
+Translate $A$ to zero and rotate so that the two tree
+neighbours are $B_\pm=(\pm D,-1/2)$. Then
+$X=(a,-1-u)$ with $a,u=O(t^2)$. All directions in this
+picture within $O(t^2)$ of a hexagon ray use that ray.
+In particular $X$ sees $A,B_+,B_-$ among its six neighbours.
+
+If $X$ has the type of $A$, its two directions towards
+$B_\pm$ are forbidden, since the rays $(\pm D,1/2)$
+are opposite the allowed rays at $A$. Both pairs have
+unlike types. Therefore
+\[
+            (D\pm a)^2+(1/2+u)^2\ge1+t^2-O(t^3).
+\]
+Averaging gives $u\ge t^2-O(t^3)$, as desired. The edge
+$AX$ is forbidden at $A$ and allowed at $X$, so it can
+only arise from $A$, where the sector is unique.
+
+If $X$ has the other type, its allowed rays point towards
+$B_\pm$ and vertically down. The first two cannot give
+whole-side contacts, since $B_\pm$ have the same type
+as $X$. Thus its only tree edge points down. This determines
+the opposite ray towards $A$ and hence the unique neighbour
+on it. The pair of tree edges at $A$ is then determined.
+\end{proof}
+
+\begin{figure}
+\centering
+\begin{tikzpicture}[scale=2.05]
+\foreach \x/\y/\lab in {0/1/A,-.866/.5/B_-,.866/.5/B_+,0/0/X}{
+ \draw[gray!65] (\x,\y) circle (.48);
+ \node[fill=white,inner sep=1pt] at (\x,\y) {$\lab$};
+}
+\draw[very thick,blue!65!black] (-.76,.56)--(0,1)--(.76,.56);
+\draw[dashed] (-.76,.44)--(0,0)--(.76,.44);
+\draw[red!70!black,thick] (0,.12)--(0,.91);
+\node[fill=white,inner sep=1pt] at (0,1) {$A$};
+\node[fill=white,inner sep=1pt] at (0,0) {$X$};
+\draw[->] (0,-.15)--(0,-.71);
+\end{tikzpicture}
+\caption{The limiting positions in Lemma~\ref{wedge}. If $X$
+has the type of $A$, both dashed distances force $AX$ to
+increase. Otherwise the arrow gives the only possible tree
+direction at $X$.}
+\end{figure}
+
+\section{Counting the extra contribution}
+Every centre has at most six neighbours at distance
+$1+O(t^2)$ or less, with a fixed constant in the error,
+by angular separation. Hence $\sum_{e\in\mathcal E}f_e
+\ge3(n-b)-6b$. Let $L$ be the number of leaves. At a
+vertex of degree $j\ge1$,
+\[
+               \binom j2\ge 2j-3+\mathbf1_{\{j=1\}}.
+\]
+Summing gives at least $n-4+L$ pairs of incident tree edges.
+Discard at most $15b$ pairs centred at bad vertices and
+at most $6b$ with bad intervening neighbour. By
+Lemma~\ref{wedge} at least $n-4-21b$ distinct edges
+therefore improve on \eqref{basic} by $3t^2/4-O(t^3)$.
+In particular
+\begin{align*}
+ \sum_{e\in\mathcal E}(l_e-1)
+ &\ge \tfrac14 t^2(3n-9b+3(n-4-21b))-O(nt^3)\\
+ &=\tfrac32 t^2(n-2-12b)-O(nt^3).
+\end{align*}
+In summing \eqref{derivative} at good vertices each such
+edge occurs twice. At the other vertices Lemma~\ref{cap}
+gives $e_z\ge Kt^2$ except for a bounded number, where
+$e_z\ge-D$ suffices. Thus
+\[
+ H_k(n)\ge Dn+D t^2(n-2-12b)+Kbt^2-O(1+nt^3)
+\]
+when the animal is minimizing. Choosing $K=20$ proves the
+lower bound. The case $n=1$ is absorbed in the constant.
+
+\begin{corollary}
+Suppose $k\to\infty$ through odd multiples of three,
+$n/k^4\to\infty$, and the hull area is
+$Dn(1+t^2)+o(nt^2)$. For any choice of spanning trees,
+all but $o(n)$ centres are good with $K=20$. All but
+$o(n)$ leaves are the intervening neighbours in the second
+alternative of Lemma~\ref{wedge}. For each fixed $\epsilon>0$,
+all but $o(n)$ good pairs satisfy
+\[
+ \left|l_e-1-\tfrac14(f_e+3w_e)t^2\right|\le\epsilon t^2,
+\]
+where $w_e=1$ for the edges counted in the first alternative
+and zero otherwise.
+\end{corollary}
+\begin{proof}
+The positive coefficient $K-12D$ of $bt^2$ gives the first
+assertion. Each unused leaf improves the count of improved
+edges by one, since only the leaves used in the second
+alternative need to be subtracted. Thus their number times
+$t^2$ is $o(nt^2)$. Finally the individual errors inside the
+absolute value are bounded below by $-O(t^3)$. Their sum
+is at most $o(nt^2)$, by the same area estimate with the
+actual edge lengths. This proves the last assertion.
+\end{proof}
+
+\section{Adjusting a connection between rows}
+Use type $A$ with side normals $-\pi/6+2t\mathbb Z$ and
+type $B$ with the opposite normals. Consecutive steps at
+angles $-\pi/6,\pi/6$ from type $A$ translate it by $(2D,0)$.
+We will use long rows of these pairs. The following refinement
+of the connecting walk in \cite{O} is needed because an
+error of order $t^2$ in its horizontal displacement would
+affect the coefficient.
+
+\begin{lemma}\label{walk}
+There is a walk of $46$ allowed unit steps from type $A$
+to type $A$ with displacement $V=(28D+x,y)$ satisfying
+\[
+ |x|\le100t^3,\qquad
+          1+t^2+300t^3\le y\le1+t^2+500t^3 .
+\]
+It consists of eight descending steps, a central walk of
+thirty steps and eight ascending steps. The first and last
+groups have limiting angles within $20^\circ$ of the downward
+and upward vertical respectively.
+\end{lemma}
+\begin{proof}
+We recall the central walk from \cite{O}. Number the steps
+from zero. Start with directions $-\pi/6$ through index $12$,
+except at $3,9$ where the direction is $-\pi/2$. All later
+directions are $\pi/6$. Add the following multiples of $t$
+to the first thirteen angles:
+\[
+          0,1,0,8,0,1,0,-1,0,-8,0,-1,0 .
+\]
+For indices $13$ through $29$ add zero at odd indices and
+$t$ at the first four even indices, $-t$ at the last four.
+All directions are allowed, by oddness of $k/3$. Pairing
+opposite offsets gives the sum
+\begin{align*}
+ V_0&=(D(16+12\cos t),1+2\cos t-2\cos(8t))\\
+    &=(28D,1)+t^2(-6D,63)+O(t^4).
+\end{align*}
+
+Choose two unit vectors $u,v$ satisfying
+\[
+                 32(u+v)=(-6D,62-400t).
+\]
+The right side has limiting norm $\sqrt{3871}<64$.
+Take the two vectors symmetrically about its direction.
+Their limiting deviations from vertical are bounded by
+$\arctan(6D/62)+\arccos(\sqrt{3871}/64)<20^\circ$.
+
+First plan the eight ascending steps, four near $u$ and
+four near $v$. Round each independently to the nearest
+direction allowed by its position, breaking ties consistently.
+Within each group of four, positions one and three agree,
+as do two and four. Use the negatives of this rounded list
+in reverse order for the eight descending steps before the
+central walk. This is legal since the reverse positions have
+opposite parity. Finally rotate the first two ascending
+steps of each group by $4t$ and the last two by $-4t$.
+This preserves legality. For a pair with rounded direction
+$w$ the net change is $-2(1-\cos(4t))w$. There are four
+pairs and each rounded vector differs from its target by
+at most $t$. Thus
+\[
+           |V-V_0+32t^2(u+v)|\le64t^3+O(t^4).
+\]
+The estimates follow, including the positive margin in height.
+\end{proof}
+
+\section{A path attaining the coefficient}
+Choose $J=\lceil\sqrt n\rceil$ and
+$L=\max(5000,\lceil n/(2J)\rceil)$. At each $P_j=jV$,
+$0\le j<J$, start a row going left with centres
+\[
+ P_j+(-2iD,0),\qquad P_j+(-(2i+1)D,-1/2),\qquad 0\le i\le L.
+\]
+The first is of type $A$, the second of type $B$. For
+each pair of rows $j,j+1$ with $j$ even, extend the two
+right ends by identical links, first at $-\pi/6$ and then
+with thirty-nine directions nearest to the downward vertical
+on the available grids. The resulting ends have type $A$
+and differ by $V$. Join them by the walk of Lemma~\ref{walk}.
+For odd $j$ connect the left ends instead by the same rule
+after a half-turn, as detailed below.
+
+\begin{lemma}
+All nonconsecutive centres have distance greater than $\sec t$
+for sufficiently small $t$, uniformly in $J,L$.
+\end{lemma}
+\begin{proof}
+First include the initial step of each right link in its
+row. Nonconsecutive horizontal separations within a row
+are at least $2D$. Rows at least two apart have vertical
+separation at least $2y-1/2$. In adjacent rows like types
+have separation at least $y>\sec t$. Unlike types have
+vertical separation $y+1/2$ or $y-1/2$ and horizontal
+separation at least $D-|x|$. In the latter case the squared
+distance is at least
+\[
+ (D-|x|)^2+(y-1/2)^2\ge1+t^2+90t^3>\sec^2 t
+\]
+for small $t$, by Lemma~\ref{walk}.
+
+We give the remaining checks in the limiting geometry. Every
+comparison below has a fixed strict margin. Each extended
+row ends at $(D,-1/2)$ relative to its right endpoint $P_j$,
+and the link descends vertically to $(D,-39.5)$. From the
+second link step onward the link is separated from earlier
+rows horizontally by at least $28D$, and from later rows
+vertically by at least two. In its own row the next point
+after the extension has distance $\sqrt3$ from $P_j$,
+and subsequent points are farther away.
+
+Consider a right connection relative to $P_j$. Below the
+links come the two nearly vertical groups of eight steps.
+Each stays within three horizontal units of its link line,
+since $8\sin20^\circ<3$. Each advances vertically by more
+than $0.9$ per step in absolute value. They cannot meet the
+rows, and their two strips are disjoint. The central walk
+runs between the bottoms of these groups. Its horizontal
+coordinate is nondecreasing. It first descends by steps
+of $1/2$ or one, then ascends by steps of $1/2$ to a point
+one unit above its beginning. Its first and last oblique
+steps separate the adjacent groups from its interior:
+on the descending part every vertex after the first step
+is at least $1/2$ below the initial vertex, so is vertically
+more than $1.4$ from every strictly higher point of the
+initial group. The corresponding assertion holds on the
+ascending part for the final group. The ascending part
+is horizontally at least $11D-3$ from the initial group
+and the descending part at least $17D-3$ from the final
+group. Within the central walk two oblique steps advance
+by $2D$ horizontally, and a consecutive vertical and oblique
+step have resultant length $\sqrt3$. Any three successive
+steps advance by at least $2D$ horizontally. This checks
+all nonconsecutive pairs within the connection.
+
+Different right connections begin at indices separated by
+at least two. Their horizontal spans, including links, stay
+within four units of the interval from $P_j$ to $P_{j+1}$
+in horizontal projection. Thus they are separated by at
+least $28D-8$ horizontally. The parts below the links also
+stay well to the right of all earlier rows, and far below
+the remaining rows. These bounds are uniform under small
+perturbation: each connection has fixed size, the horizontal
+increment between rows stays above $23$, the vertical
+increment above one, and the rows extend only to the left
+of their extended ends.
+
+Finally put $U=(-(2L+1)D,-1/2)$. The half-turn
+$z\mapsto(J-1)V+U-z$ preserves the original rows as a family
+and interchanges types, reversing the row indices. For the
+left connections take images of right connections of the
+corresponding reversed pairs. Their initial indices before
+reflection need only have spacing at least two, as in the
+preceding checks. Each connection lies within distance $86$
+of one of the two row ends on its side, by the link and walk
+lengths. The lines through the right and left ends parallel
+to $V$ are separated by
+\[
+       |\det(V,U)|/|V|\ge ((2L+1)D-26)/26>174
+\]
+since $|V|<26$ and $y\ge1$. Thus opposite connections
+cannot interfere.
+\end{proof}
+
+A whole-side step gives a valid contact and the clearance
+in the lemma exceeds twice the circumradius. The alternating
+connections therefore give a path with no other contacts.
+The cells lie in a fixed-radius enlargement of the
+parallelogram spanned by $(-2LD,0)$ and $(J-1)V$.
+The perimeter is $O(\sqrt n)$ and the area is
+\[
+         2LD(J-1)y\le Dn(1+t^2)+O(\sqrt n+nt^3).
+\]
+Truncate the path to $n$ cells, possible since the rows alone
+provide at least $n$. This proves Theorem~\ref{main}.
+
+\medskip
+The supporting file \texttt{Item21OddSharp.lean} checks the
+tree count, the arithmetic of the forbidden ends and improved
+edges, the height implication from the two squared distances,
+the absorption of bad centres and the final row clearance
+inequality. The Voronoi estimates, geometric counting,
+walk construction and asymptotic estimates are hand proofs.
+
+\begin{thebibliography}{9}
+\bibitem{O} P. Gaur, The cost of whole-side connectivity for
+odd regular polygons near the disk limit, companion manuscript
+(2026), Paper 045.
+\bibitem{KK} Enumeration of generalized
+polyominoes, \href{https://arxiv.org/abs/math/0605144}{arXiv:math/0605144} (2006).
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

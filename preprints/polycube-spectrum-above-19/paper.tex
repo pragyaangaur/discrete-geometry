@@ -1,0 +1,171 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\begin{document}
+\title[The polycube spectrum above nineteen]{Every normalized convex hull excess above nineteen occurs up to the maximum for polycubes}
+\begin{abstract}
+For a face-connected polycube with $n$ cells, subtract $n$ from its convex hull volume and multiply by six. We show that for $n\ge12$ every integer from twenty to the maximum is attained. For large sizes a square column with four adjustable heights fills all the outstanding values above nineteen in the long interval of the monograph. For the remaining sizes we give a finite certificate combining capped boxes, paths with a movable branch and explicit sets of lattice points. The three values $16,17,19$ remain separate questions.
+\end{abstract}
+\maketitle
+
+\section{The spectrum question}
+Let $C$ be a set of $n$ points in $\mathbb Z^3$ connected by unit coordinate steps. Write $K=\conv C$, $P=C+[0,1]^3$ and
+\[
+ V=6\vol(\conv P),\qquad m=V-6n,\qquad M(n)=\max_{|C|=n}m.
+\]
+For $n-1=3q+r$ with $0\le r\le2$, the maximum theorem of the monograph gives
+\[
+ W(n):=6n+M(n)=(q+3)^{3-r}(q+4)^r-3(n-1)-21.
+\]
+\cite[II.6, Conjecture 3]{source} asks for the occurrence of every integer up to $M(n)$ outside a specified set of eleven small values when $n\ge12$. Our result reduces the existence question to three values.
+
+\begin{theorem}\label{main}
+For $n\ge12$ and $20\le m\le M(n)$, there exists a polycube of $n$ cells with normalized excess $m$.
+\end{theorem}
+
+Below twenty the requested values are $0,6,9,12,15,16,17,18,19$. A box gives zero. Planar polyominoes give all multiples of three in
+$[6,3\lfloor(n-1)/2\rfloor\lfloor n/2\rfloor]$ by~\cite[II.6, p.~64]{source}. This leaves $16,17,19$. We give additional constructions for them in Section~\ref{small}. The theorem uses the upper interval proved in~\cite{bridge}, including its finite verification.
+
+We repeatedly use the identity
+\begin{equation}\label{hull}
+ V=6\vol K+3\sum_{i<j} A_{ij}+6\sum_i w_i+6,
+\end{equation}
+where $A_{ij}$ is twice the projected area of $K$ and $w_i$ its width on axis $i$. This follows by adding the unit coordinate segments successively and integrating along the direction of each segment.
+
+\section{A column with four heights}
+Start with a full $2\times2\times H$ column of cells. Above its four stacks add $a,b,c,d$ cells respectively, in the array
+$\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$, and put $p=a+b+c+d$.
+\begin{lemma}
+The excess is
+\begin{align*}
+ f(a,b,c,d)={}&6\max(a,b,c,d)+\max(a+d,b+c)-5p\\
+ &+3\big(\max(a,b)+\max(c,d)+\max(a,c)+\max(b,d)\big).
+\end{align*}
+For $H\ge2$, one can realize $n=4H+p-j$ and $m=f+6j$ whenever $0\le j\le3(H-2)$.
+\end{lemma}
+\begin{proof}
+The upper boundary over the unit square is obtained by cutting along the diagonal with larger sum of endpoint heights. In case of a tie the four points are coplanar. The integral of an affine function over either triangle is one sixth the sum of its three vertex values. Thus the increase in six times corner hull volume is $p+\max(a+d,b+c)$. The two vertical doubled projection areas increase by the sums of maxima along the corresponding pairs of parallel sides. The vertical width increases by the greatest height. Equation~\eqref{hull} gives the formula after subtracting $6p$.
+
+Keep the top and bottom layers and one vertical stack joining them. In each intermediate layer keep a connected initial segment of a path around its four sites starting at that stack. We may delete any number up to three per layer. The original hull vertices remain, so $V$ is unchanged.
+\end{proof}
+
+\begin{lemma}\label{table}
+For every $n\ge144$, each of $20+6k,23+6k,25+6k$ occurs for $0\le k\le7$.
+\end{lemma}
+\begin{proof}
+Choose the row by the desired starting value $s$ and the column by $n+k$ modulo four. The entries give the four digits $abcd$ and an integer $j_0$.
+\[
+\begin{array}{ccccc}
+\toprule
+s&0&1&2&3\\
+\midrule
+20&(2002,0)&(0023,0)&(0012,1)&(0001,2)\\
+23&(1011,3)&(1044,0)&(2013,0)&(1022,2)\\
+25&(1034,0)&(1023,1)&(1012,2)&(3013,0)\\
+\bottomrule
+\end{array}
+\]
+Substitution gives $f+6j_0=s$ and $p-j_0$ congruent to the column number. Thus $j=j_0+k$ and $H=(n+j-p)/4$ are integral. Since $p\le10$, $H\ge33$ and $j\le10$, the preceding lemma applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} for $n\ge144$]
+Put $s=\lfloor n/12\rfloor$, $U(n)=6(s+1)^2(n-8s-10)-6n$. The long range theorem of \cite[pp.~64--65]{source}, with the extension to $144$ in the remarks there, covers $20$ through $U(n)$ except possibly
+\[
+ 20,23,25,29,31,35,37,41,43,49,55,61,67.
+\]
+Every entry belongs to one of the three progressions in Lemma~\ref{table}. The interval from $U(n)$ to $M(n)$ is covered by~\cite[Theorem~1]{bridge}.
+\end{proof}
+
+\section{Capped boxes for the finite range}
+The remaining calculation requires constructions whose sizes and volumes can be varied independently. We describe the data used by the verifier.
+
+\subsection{Trapezoidal caps}
+Take an $a\times b\times H$ box of cells with $N=ab$, $A=a-1$ and $B=b-1$. On the next layer use the vertices of the lattice trapezoid
+\[
+ (0,0),\quad(i,0),\quad(l,j),\quad(0,j)
+\]
+with $0\le i\le A$, $0\le j\le B$, $0\le l\le i$, requiring $l=i$ for $j=0$. We allow segments and points. The increment in $V$ is
+\begin{equation}\label{cap}
+ D=6+3(A+B+i+j)+2AB+Aj+Bi+(i+l)j.
+\end{equation}
+Indeed at relative height $\lambda$ the section is the sum of the rectangle scaled by $1-\lambda$ and the trapezoid scaled by $\lambda$. Its area is
+\[
+ (1-\lambda)^2AB+\lambda(1-\lambda)(Aj+Bi)+
+ \tfrac12\lambda^2(i+l)j.
+\]
+This follows by adding the two perpendicular segments to the scaled trapezoid. Integration and~\eqref{hull} give~\eqref{cap}. An empty cap contributes zero. A cap on the opposite end adds independently since every segment between the caps crosses both end planes within the full rectangle.
+
+For two caps let $i_0$ be the total number of distinct vertices counted separately in each cap, and $x$ the total number of lattice points in them. For $H\ge2$ every size in
+\[
+ 2N+H-2+i_0\le n\le NH+x
+\]
+is attainable with $V=6NH+D_1+D_2$. Start with both full end layers, a single joining stack and the cap vertices. Add the other points one at a time by adjacency, since the full set is connected. For $H=1$ the lower bound is $N+i_0$ instead. For fixed $D_1+D_2$ and $i_0$ only the largest $x$ is needed.
+
+\subsection{Other column heights}
+We use 48 records in \texttt{roofs.json} of the form $(m,a,b,u,v,j)$, with digit strings $u,v$ specifying stack lengths below and above a full $a\times b$ layer, in order of increasing $x+ay$. To check a record the program forms all points at heights $-u_i$ through $v_i$ at each site and verifies~\eqref{hull} at $H=1$, adding $6j$ to the excess. Inserting further full base layers translates the upper part and inserts a prism. This increases $V$ by $6ab$ per layer, leaving the excess unchanged. For $j>0$ take $H\ge2+\lceil j/(ab-1)\rceil$. Deleting $j$ points in intermediate layers works as before, using a path that traverses each rectangle row by row in alternating directions. Hence each record applies in an arithmetic progression of sizes with difference $ab$.
+
+\section{Completing the finite verification}
+\subsection{Paths and intervals}
+Use the path construction of~\cite[Lemma~2]{bridge} on $k=1+a+b+c$ cells. Here $a,c\ge2$, $b\ge1$, $1\le u\le h<a$, $0\le t\le b$, $z=(a-h)(c-1)\ge h$. With $F=(a+3)(b+3)(c+3)-3(k-1)-21$ its formula is
+\[
+ V=F-3h-\min\{tz,(h-u)b+ut\}.
+\]
+We may add up to $\lfloor(b-t)/2\rfloor\lfloor(c-1)/2\rfloor$ cells without changing $V$. To reuse a computation for different sizes let $p$ be zero if $n=k$, and otherwise the least power of two at least $n-k$. Require $b-t\ge B_0$ with
+\[
+ B_0=2\left\lceil p/\lfloor(c-1)/2\rfloor\right\rceil
+\]
+when $p>0$, omitting $c=2$ in this case. Use $B_0=0$ when $p=0$. For $u=1$ the second term realizes the minimum once $t\ge t_0=\lceil(h-1)b/(z-1)\rceil$, taking $t_0=0$ for $z=1$ since then $h=1$. The resulting interval, when nonempty, is
+\[
+ F-h(b+3)+[B_0,b-t_0].
+\]
+
+\begin{proof}[Proof of Theorem~\ref{main} for $12\le n\le143$]
+For the finite calculation we provide a Python verifier. For each $n$ form the union of the following integer intervals, treating single values as singleton intervals and subtracting $6n$ whenever a construction returns $V$.
+\begin{enumerate}
+\item Include the planar values of Section 1, the column records and the trapezoidal caps with $2\le a\le4$ and $2\le b\le\min(\lfloor n/a\rfloor,10)$.
+\item Include the upper interval of~\cite[Theorem~1]{top} and, when $n=3q+1$ with $q\ge8$, the additional deficit $2q+8$ from~\cite[Lemma~5]{bridge}.
+\item For $6\le k\le n$ use the path intervals above for every admissible $a,b,c,h$. For $k<35$ include also the individual values for all $u,t$ satisfying the bounds above. To shorten the run we skip $k$ when $n\ge35$ and $W(k)-6n<17n$. This only discards possible witnesses.
+\item Include the 526 lists of points in \texttt{witnesses.txt} at their indicated sizes. The program checks distinctness, adjacency to an earlier point after the first, and the claimed volume. The first two fields on each line give $n,m$. The remaining fields give triples of integer coordinates.
+\end{enumerate}
+For the explicit points and roof records, the routine \texttt{mvalue} uses~\eqref{hull}. It enumerates supporting planes through triples of noncollinear points, removing duplicate planes by primitive integer normalization. For each face the doubled projected area times the absolute displacement along the projection axis to the plane from a fixed hull point gives the normalized pyramid volume. The coordinate is chosen with nonzero normal component. All operations use integers or exact quotients.
+
+Sort the intervals by left endpoint and set $p=20$. For each $[x,y]$ verify $x\le p$ and update $p$ to $\max(p,y+1)$. At every stage all integers from $20$ through $p-1$ are accounted for. For all 132 sizes the final value equals $M(n)+1$.
+\end{proof}
+
+\section{The smaller excesses}\label{small}
+Applying just the box and column constructions for $12\le n\le143$, the sizes left uncovered by the verifier for the three outstanding values are
+\[
+\begin{array}{cl}
+\toprule
+m& n\\
+\midrule
+16&71,119,143\\
+17&70,82,118,142\\
+19&69,81,117,141\\
+\bottomrule
+\end{array}
+\]
+Two entries in the first row admit another construction. If $n+4=abc$ with $a,b,c\ge3$, delete the corner at zero and its three neighbors from the $a\times b\times c$ box. The remaining lattice points form an upper set, hence are connected. Their hull is exactly the original corner box intersected with $x+y+z\ge2$, since the new vertices are the three axis intercepts at distance two. The projected rectangles are unchanged. The normalized volume removed is eight, giving $m=24-8=16$. This works for $75=3\cdot5^2$ and $147=3\cdot7^2$.
+
+For larger sizes the same column records alone cover respectively $352$ of $360$, $348$ of $360$ and $174$ of $180$ residue classes for $16,17,19$. These counts follow by taking the union of the progressions modulo the least common multiple of their base sizes. All starting sizes are below $144$. Failure of a construction gives no exclusion.
+
+\section{Scope of verification}
+The Lean theorem \texttt{DiscreteGeometry.Roofs.roof\_classes} verifies the arithmetic of Lemma~\ref{table}, including the deletion budget and integrality of the height. The geometric interpretation, the interval union and the dependencies on the companion papers have separate written and computational proofs.
+
+\begin{thebibliography}{9}
+\bibitem{top} P. Gaur, \emph{Consecutive convex hull volumes near the maximum for three-dimensional polycubes}, accompanying manuscript, 2026.
+\bibitem{bridge} P. Gaur, \emph{Filling the interval between capped boxes and maximum-volume polycubes}, accompanying manuscript, 2026.
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\end{thebibliography}
+\end{document}

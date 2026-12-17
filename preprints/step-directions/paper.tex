@@ -1,0 +1,372 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Step directions in optimal chains]{Step directions in optimal chains\\ of odd regular polygons}
+\begin{abstract}
+For odd $k\ge1025$ we show that the steps of every
+maximum hull animal, read in the positive direction,
+stay within $24\pi/k$ of a rotated regular list.
+In units of $\pi/k$ the directions are integers.
+No later entry lies more than one below any earlier
+entry. Thus between records the list can only alternate
+between the current record and its predecessor.
+The first estimate uses a signed area optimization in
+which the path is partitioned into groups. The second
+uses translations of a suffix of the actual animal.
+Together they give an exact search polynomial in the
+number of cells for each fixed side count in this range.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+We maximize the convex hull area of $n$ congruent regular
+$k$-gons with disjoint interiors and connected graph of
+shared whole sides \cite[II.9]{K}. Put $N=n-1$, $t=\pi/k$
+and take apothem $1/2$. Assume $n\ge17$ and odd $k\ge1025$.
+By \cite{Side} the centres of a maximizer form a path and
+the segment between its ends is a side of their hull.
+Take the traversal for which this side closes the path
+counterclockwise. Write $P_0,\dots,P_N$ for the centres,
+with steps numbered from zero. Rotate so that the first
+step has angle zero.
+
+\begin{theorem}\label{main}
+The step angles have lifts $h_i t$, with $h_0=0$,
+$h_i\in i+2\mathbb Z$, for which there exists a real
+$\phi$ satisfying
+\[
+   |h_i t-\phi-i\pi/n|\le24t\quad(0\le i<N),
+       \qquad h_i\le h_j+1\quad(0\le i<j<N).
+\]
+\end{theorem}
+Here a lift is a choice of real angle modulo $2\pi$.
+There is no restriction on $n$ relative to $k$. In
+particular the estimates apply between the exact regimes
+in \cite{Linear,Large}. The proof uses the long-side
+result of \cite{Side} for the true maximizer only.
+
+\section{A relaxation by groups}
+Let $z_i$ be unit complex vectors for the steps on their
+alternating grids, with no anchor, and add a free unit
+vector $z_N$. Partition the physical steps into consecutive
+nonempty groups, retaining the last vector as a separate
+singleton. Let $H$ be the sum of $\det(z_i,z_j)$ over
+$i<j$ in different groups. Set $H_*$ to be the maximum
+over both vectors and partitions. Write
+$F_n=(n/2)\cot(\pi/(2n))$. Singletons and independent
+nearest grid rounding give $H_*\ge F_n-n^2t^2$ by
+\cite[Section 2]{Linear}. We first study all lists with
+\begin{equation}\label{near}
+                  H\ge H_*-1.75nt^2 .
+\end{equation}
+
+\begin{lemma}\label{size}
+Each nonsingleton group has size $m<6nt$.
+\end{lemma}
+\begin{proof}
+Only the external terms involving this group matter.
+Each of its vectors is paired by scalar product with
+the same vector of length at most $n$, of direction
+$\psi$ chosen arbitrarily if zero. Replace the group by
+singletons at grid roundings of the angles
+\[
+              \psi+(j-(m-1)/2)/n,\qquad 0\le j<m .
+\]
+Round independently to the two bracketing points, with
+probabilities preserving the mean angle. Each error has
+variance at most $t^2$ since the spacing is $2t$.
+The expected external loss is at most
+\[
+                m(m^2-1)/(24n)+mnt^2/2
+\]
+by $1-\cos x\le x^2/2$. The new internal pairs give at
+least $0.84m(m^2-1)/(6n)-m(m-1)t^2/2$ in expectation.
+Indeed $\sin x\ge0.84x$ for $0\le x\le1$, the errors
+of a difference have variance at most $2t^2$, and the
+second derivative of sine has magnitude at most one.
+Thus the expected gain is at least
+\[
+                 0.098m(m^2-1)/n-mnt^2 .
+\]
+If $m\ge6nt$ then $m^2-1\ge27n^2t^2$ since $m\ge2$.
+This contradicts \eqref{near}.
+\end{proof}
+
+\begin{lemma}\label{regular}
+For a list satisfying \eqref{near}, the $z_i$ are within
+angular distance $24t$ of $e^{\mathrm i(\phi+i\pi/n)}$
+for some common $\phi$.
+\end{lemma}
+\begin{proof}
+Replace each group by copies of its complex average, giving
+a vector $y$. Let $B$ be the Hermitian matrix with entries
+$-\mathrm i$ above the diagonal, $\mathrm i$ below and
+zero on it. The external sums are unchanged and the internal
+ones vanish, so $2H=y^*By$. As in \cite{Linear} the top
+eigenvalue is $S=\cot(\pi/(2n))\ge0.63n$, with eigenvector
+$w_i=e^{\mathrm i i\pi/n}$ and gap $D\ge2S/3$.
+Writing $b$ for squared distance from $y$ to $\mathbb C w$,
+\[
+ S\|z-y\|^2+D b\le 2(F_n-H)\le2.21n^2t^2 ,
+\]
+since $\|z-y\|^2=n-\|y\|^2$. For a unit scalar $\lambda$
+chosen by projection we have
+$\|y-\lambda w\|^2\le2b+\|z-y\|^2$ by expanding the
+square. Hence
+\[
+             \|z-\lambda w\|\le
+  \left(\sqrt{2.21/0.63}+\sqrt{4.42/0.42+2.21/0.63}\right)
+      \sqrt n\,t<6\sqrt n\,t .
+\]
+
+Holding the other steps fixed, the varying part of $H$
+is the scalar product with the $i$-th entry of $Bz$ after
+omitting same-group terms. This vector differs from
+$S\lambda w_i$ by at most $6nt+6nt$ by Cauchy--Schwarz
+and Lemma~\ref{size}. Its length is at least $0.59n$ and
+its angular error is at most $\arcsin(12t/0.63)<20t$.
+An available grid point costs at most $nt^2/2$ from the
+continuous optimum. By \eqref{near} the current cost is at
+most $2.25nt^2$, forcing angular distance below $3t$
+from the optimum since $0.59(1-\cos(3t))>2.25t^2$.
+Take $\phi=\arg\lambda$.
+\end{proof}
+
+\section{Transferring the estimate to animals}
+Put $J$ equal to twice the centre hull area plus its
+perimeter. Recall from \cite{Side} that twice the cell hull
+area lies between $J+\pi/2$ and $J+\pi/2+\eta$,
+$\eta=(1.02n+1.6)t^2$.
+
+An exact maximizer of the relaxation gives an animal.
+Indeed every physical subchain of length $l\ge2$ has
+displacement at least $l(2/\pi-24t)>\sec t$, by summing
+the regular progression and bounding errors. Consecutive
+cells fit by parity. The same argument works for errors
+up to $26t$, as needed later.
+
+In this relaxed maximizer each physical vector is within
+$t$ of its external vector's direction by exact individual
+maximization. Thus each group displacement has length at
+least its size times $\cos t$. Adjacent physical group
+displacements have nonnegative determinant since merging
+them cannot improve $H$. Their directions increase weakly
+on a common lift. To see this, a group direction is within
+$0.12$ radians of the middle ideal angle of the group by
+Lemmas~\ref{size} and \ref{regular}, since its internal
+ideal span is below $6\pi t$. Two consecutive such middle
+angles differ by at most $\pi/n+6\pi t$. The determinant
+sign therefore determines their order. The total physical
+displacement is within angular distance
+$\arcsin(24t/(2/\pi))<0.12$ of the middle ideal angle
+of the entire path. Thus the two closing turns lie
+strictly between zero and $\pi$ and the direction makes
+one circuit. The group polygon closed by its chord is
+convex, allowing collinear subdivisions. Its doubled area
+plus perimeter equals $H$ plus the sum of physical group
+lengths, since the free vector realizes the closing length.
+By inclusion and perimeter monotonicity we obtain
+\[
+                         J\ge H_*+N\cos t .
+\]
+
+Conversely take an actual maximizing animal. By \cite{Side}
+the path runs from one end of a hull side to the other.
+The opposite boundary visits its extreme centres in path
+order by planar separation. Group the steps between those
+successive extremes and add a free vector realizing the
+closing length. Thus $J\le H+N$. The two comparisons give
+\[
+              H\ge H_*-\eta-N(1-\cos t)\ge H_*-1.75nt^2.
+\]
+Lemma~\ref{regular} proves the first assertion after
+normalization. A change of one physical step by $\pm2t$,
+translating the rest of the path, preserves admissibility
+by the $26t$ separation estimate. It is harmless to let
+the initial direction vary on its even grid.
+
+\section{The order of cell contacts}
+Take the extreme vertices of the full cell hull in positive
+order. Each belongs to a unique cell. Nonconsecutive cells
+are separated, and a shared side endpoint cannot be extreme
+because the two interior angles sum to more than $\pi$.
+Call an edge between vertices of distinct cells a bridge.
+
+\begin{lemma}\label{order}
+There is one backward bridge, from cell $N$ to cell zero.
+Every other bridge goes to a larger index.
+\end{lemma}
+\begin{proof}
+For $i<j$ write $q=P_j-P_i$, $l=j-i$. The direction of
+$q$ is within $0.12$ of the middle ideal angle on this
+subchain. The following argument uses determinants to
+exclude a bridge going from $j$ to $i$.
+
+If $i>0$ and $j\ge n/2$, then
+\[
+             \det(q,P_0-P_i)>0.12\,l i .
+\]
+For the ideal list the determinant divided by $li$ is
+at least $(2/\pi)^2\sin(j\pi/(2n))$ by geometric summation.
+The change is at most $48t$ by the pairwise determinant
+expansion. If $j<N$ and $N-i\ge n/2$ the same reasoning
+gives $\det(q,P_N-P_j)>0.12\,l(N-j)$, using the ideal
+angle difference $(N-i)\pi/(2n)$. These cases cover every
+pair except $0,N$.
+
+At a backward bridge the outward unit normal must be
+within $0.01$ in Euclidean distance of the left normal
+of $q$. Indeed the two contact radii lie within angle
+$t$ of the outward normal and differ by at most
+$\sec t\sin t$, whereas $|q|\ge1$. The preceding determinant
+bounds therefore put some centre ahead of an incident centre
+by more than $0.10$ in outward projection. This is impossible
+since centred supports range from $1/2$ to $\sec t/2$.
+Some backward bridge is necessary by cyclic order and the
+hull contains more than one cell among its extreme vertices.
+After the transition from $N$ to zero there cannot be
+another such transition without revisiting an extreme
+arc of an end cell. More explicitly, its normal must
+be the unique zero near the left normal of $P_N-P_0$
+of the translated support difference. The derivative of
+the centre term there has magnitude at least
+$0.99|P_N-P_0|$, and the two centred support derivatives
+together have magnitude at most $\tan t$ almost everywhere.
+This proves uniqueness.
+\end{proof}
+
+\section{A monotone sequence of directions}
+Write $b$ for the midpoint of the backward bridge.
+For each cut between cells $i$ and $i+1$ there is one
+forward bridge crossing the cut, with midpoint $c_i$.
+By convexity the rays from $b$ through $c_i$ turn
+counterclockwise through less than $\pi$ in total.
+They are distinct for distinct bridges since $b$ is in the
+relative interior of a side and each ray into the interior
+has just one further boundary intersection. Let $\alpha_i$
+be the angle of $c_i-b$ plus $\pi/2$, lifted in this order.
+
+\begin{lemma}\label{nearest}
+The physical angle $h_i t$ is a nearest allowed angle to
+$\alpha_i$ modulo $2\pi$.
+\end{lemma}
+\begin{proof}
+Translate the suffix of cells with indices above $i$ by
+a vector $v$. Twice the area of the resulting convex hull
+is convex as a function of the translation parameter along
+this line. Indeed on every line parallel to $v$ the extreme
+longitudinal coordinates are a maximum and a minimum of
+affine functions, by taking convex combinations of vertices
+with the transverse coordinate fixed. Integrate their
+difference over the unchanged projection.
+
+For small translations the old extreme vertices in the
+same order still give a convex polygon contained in the
+new hull. The shoelace sum on them changes by
+$2\det(v,b-c_i)$, since the suffix vertices are consecutive
+and their internal terms telescope. Thus this linear
+change is a global lower bound on the change of doubled
+area by convexity along the line. Its coefficient vector
+has angle $\alpha_i$. The changes to either neighbouring
+grid point are feasible. Neither can improve this linear
+form, so the chosen direction is nearest on its grid.
+\end{proof}
+
+Choose a common multiple of $2\pi$ to add to the $\alpha_i$.
+We may then suppose $|h_i t-\alpha_i|\le t$ for all $i$.
+Indeed the two spans are less than $\pi+48t$ and $\pi$,
+respectively. To exclude a wrap, observe also that an
+earlier step exceeds any later step by at most $48t$ by
+regularity. A jump of the lift difference by $2\pi$ in
+either direction would require a forward step difference
+at least $2\pi-2t$ or a backward one at least $\pi-2t$.
+This gives $h_i-h_j\le2$ for $i<j$.
+
+\section{Excluding a drop of two}
+Equality would require $\alpha_i=\alpha_j=\alpha$,
+$h_i t=\alpha+t$ and $h_j t=\alpha-t$. Consider the entire
+group of cuts sharing this forward bridge, from cell $a$
+to cell $b'$ say. The steps numbered $a$ through $b'-1$
+have directions $\alpha$ on one parity and $\alpha\pm t$
+on the other. Both signs occur. Permute the latter to put
+all minus signs first. The group displacement is unchanged.
+The modified path is admissible since individual directions
+change by at most $2t$ and the separation estimate used
+only the uniform bound. All old extreme cell vertices
+are retained by Lemma~\ref{order}, as the intermediate
+cells contributed none.
+
+Write $\beta$ for the directed bridge angle. It is within
+$0.02$ of $\alpha$ modulo $2\pi$, by the group directions
+and the radius difference bound of Lemma~\ref{order}.
+If $\beta\ge\alpha$ on this lift, the prefix through the
+first minus step projects on the outward bridge normal
+by at least $\sin t$, since it has at most one preceding
+step at $\alpha$. If $\beta\le\alpha$, the suffix from
+the last plus step has outward projection at most
+$-\sin t$, so its starting centre is ahead of the final
+centre by at least $\sin t$. Either way a retained support
+line is exceeded by an intermediate cell since
+$\sin t>(\sec t-1)/2$. This strictly increases the area,
+a contradiction. Theorem~\ref{main} follows.
+
+\section{A finite search}
+After each strict record $h$ and before the next one,
+the only possible values are $h$ and $h-1$. Parity
+forces alternation, starting at $h$. Since $|\phi|\le24t$,
+all records after zero are in $\{1,\ldots,k+48\}$.
+Consequently it suffices to choose $r$ of these integers
+in increasing order and a composition of $N$ into $r+1$
+positive lengths, for $0\le r\le\min(N-1,k+48)$.
+The number of words tested is at most
+\[
+    \sum_r\binom{k+48}{r}\binom{N-1}{r}
+                      =\binom{N+k+47}{k+48}.
+\]
+Discard words failing the common phase test, by intersecting
+the intervals for $\phi$. Each remaining word is feasible
+by separation. Compute its hull area and retain all words
+with maximum value, identifying reversal and reflection
+if desired. For fixed $k$ this uses polynomially many bit
+operations in $n$. Coordinates lie in a fixed real
+cyclotomic extension with coefficients of bit size
+$O_k(\log n)$ in a fixed basis. Orientation and area
+comparisons have the same bit bound on their operands
+by summing at most $nk$ terms of bounded algebraic degree.
+One may determine signs by rational isolation in the fixed
+field, since a nonzero norm after clearing fixed denominators
+is an integer and the remaining conjugates grow polynomially.
+For $n<17$ use \cite{Linear}. The search can still be large
+and gives no polynomial bound in both parameters together.
+
+The file \texttt{Item21Steering.lean} checks the group
+opening budget, spectral inequalities and scalar direction
+and record implications. The geometric and optimization
+arguments remain written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Large} P. Gaur, An effective bound and a counting theorem
+for maximum hulls of odd polygon animals, manuscript (2026), Paper 051.
+\bibitem{Linear} P. Gaur, Maximum hulls of odd polygon animals
+with at least $64n$ sides per cell, manuscript (2026), Paper 073.
+\bibitem{Side} P. Gaur, One long side and the path property for
+maximum hulls of polygon animals, manuscript (2026), Paper 074.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,235 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Supporting chords of spatial maximizers]{The endpoint chord of a spatial hull volume maximizing path lies on the hull boundary}
+\begin{abstract}
+For a spatial path of prescribed length maximizing convex
+hull volume, the two endpoints lie on a common supporting
+plane. Neither end can have a straight initial interval.
+The proof uses separate homotheties of two terminal pieces.
+In the absence of a common supporting plane, the changes
+of volume add and the one-variable volumes are convex.
+A length transfer would then preserve the maximum, forcing
+equal normalized tangent second moments on arbitrarily
+short terminal intervals. We also give a version for
+rectifiable trees.
+\end{abstract}
+\maketitle
+
+\section{The supporting chord}
+Let $W(E)=6\vol_3(\conv E)$ in $\R^3$.
+Consider first the maximum over rectifiable paths of
+traversal length one, as in Zalgaller's problem
+\cite[II.4]{K}. By the height theorem of \cite{Height}
+each maximizing path, parametrized by arclength,
+is a Lipschitz graph over its endpoint chord, with
+height strictly increasing from one endpoint to the other.
+
+\begin{theorem}\label{path}
+For every maximizing path the endpoint chord lies on
+the boundary of the convex hull. Neither end has a
+positive straight initial interval. In particular no
+finite polygonal path attains the unrestricted maximum.
+\end{theorem}
+
+Thus in coordinates $(X(h),h)$ with the chord on the
+height axis we may take $X$ in a closed half-plane
+through zero. The path need not be assumed to have
+nonnegative increasing determinants. The argument does
+not establish that property or the sharp volume.
+
+We will also consider the maximum over compact connected
+sets of Hausdorff length one, with the two problems
+treated separately. An embedded finite tree below has
+rectifiable arcs. On both types of maximizers one has
+\begin{equation}\label{iso}
+                   \int U U^t\,ds=I/3
+\end{equation}
+for the unit tangents $U$, by differentiating the
+volume divided by cubed length under linear maps as in
+\cite{Strain}. In the tree problem this applies even
+to an abstract realization of total length one with
+maximal volume. Indeed its image has length at most the
+sum of the arc lengths after every linear map, which
+suffices for stationarity of that quotient.
+
+\section{Straight terminal intervals}
+Suppose a maximizing path starts with a maximal positive
+straight interval from $p$ to $q$. The path has positive
+hull volume, so it continues. Height is strictly increasing
+and the lowest point $p$ is exposed. There must be
+extreme points at $q$ or arbitrarily soon after it.
+Otherwise replacing a small interval around $q$ by its
+chord would preserve the hull and strictly shorten the
+path. Here every extreme point belongs to the compact
+path image.
+
+Sample the path at $p,q$ and at an extreme point $z_j$
+at or just above $q$, chosen to converge to $q$, as
+well as on a mesh tending to zero. In the sample hull
+all vertices no higher than $z_j$ induce a connected
+graph, since every vertex other than the lowest has
+an edge going down by the polytope tangent cone.
+All vertices in this graph except $p$ lie on the path
+between $q$ and $z_j$, as the segment interior is not
+extreme. Hence there is a hull edge from $p$ to a point
+tending to $q$. Taking limits of its supporting planes
+gives a supporting plane through $p,q$. This contradicts
+the boundary bending lemma of \cite{Ends}, which applies
+to paths. Reverse the traversal for the other end.
+
+\section{Two local facts about volume}
+For a finite or compact set $A$ and a point $a\in A$
+write $A_\lambda=a+\lambda(A-a)$.
+
+\begin{lemma}\label{convex}
+For a compact fixed set $C$ containing $a$,
+$W(A_\lambda\cup C)$ is convex in $\lambda>0$.
+\end{lemma}
+\begin{proof}
+First use finite sets. Translate $a$ to zero and fix a
+positive reference scale. Cone each boundary triangle
+to zero at that scale. Discard zero-volume tetrahedra.
+The remaining tetrahedra have disjoint open direction
+cones, since an interior ray exits the hull at a unique
+point. This works also when zero is on the boundary.
+On changing the scale, the vertex rays do not change,
+and each tetrahedron still lies in the new hull.
+If a vertex occurs with both labels choose either at
+the reference scale. The new sum of six times volumes is
+a polynomial with nonnegative coefficients in the scale
+ratio, of degree at most three. It bounds the desired
+function from below with equality at the reference
+scale. The zero polynomial works at a degenerate
+reference hull. The supremum of these convex lower
+bounds proves convexity. Take finite nets including
+the centre and pass to the pointwise limit.
+\end{proof}
+
+\begin{lemma}\label{add}
+Let $A,B,C$ be compact with full-dimensional hull of
+their union. Suppose no supporting plane of this hull
+meets both $A$ and $B$. For $a\in A\cap C$, $b\in B\cap C$
+put $F(\lambda,\eta)=W(A_\lambda\cup B_\eta\cup C)$,
+scaling $B$ about $b$. In a neighbourhood of $(1,1)$,
+\[
+ F(\lambda,\eta)+F(1,1)=F(\lambda,1)+F(1,\eta).
+\]
+\end{lemma}
+\begin{proof}
+By compactness, absence of a common supporting plane
+persists on a small closed rectangle of positive scales,
+including for all sufficiently close approximations of
+the three labelled sets in Hausdorff distance. Otherwise
+take converging normals, contact points and scales
+tending to one. The same argument keeps the hull
+full-dimensional.
+
+Approximate by finite sets with labels perturbed into
+general position at $(1,1)$, allowing even duplicated
+sites to be separated, with the centres of the two
+homotheties fixed. The approximating sets need not
+contain the centres for this argument. No four-site
+determinant polynomial is identically zero. For a generic
+fixed $\lambda$, all quadruples using only $A,C$
+are noncoplanar. At this $\lambda$ any triangle of the
+hull incident with $A$ has vertices only in $A,C$.
+Its status as a supporting triangle is independent of
+$\eta$ on the rectangle. Indeed if it supports the
+$A,C$ sites, the other sites must all be strictly inside
+its half-space when it is a facet. To change status
+some $B$ site would first reach this supporting plane,
+which is excluded.
+
+The partial derivative in $\lambda$ is consequently
+independent of $\eta$ at generic pairs of scales. Only
+triangles incident with $A$ can contribute to the
+derivative of the oriented determinant sum. For each
+generic fixed $\eta$ the function in $\lambda$ is
+continuous piecewise polynomial with finitely many
+breaks, by signs of the four-site determinants.
+Integration and continuity, comparing first generic
+values of $\eta$, give the identity throughout the
+rectangle. Pass to the limit to prove the lemma.
+\end{proof}
+
+\section{Transfer and rigidity}
+Let $A,B$ be the two closed terminal pieces of a
+maximizing path, or any two terminal pieces of a
+maximizing tree before their first junctions, with
+respective lengths $r,s>0$. Use their attachments
+to the remaining compact piece $C$ as centres.
+Suppose their supporting planes are disjoint in the
+sense of Lemma~\ref{add}. For sufficiently small signed
+$t$ scale by $1+t/r,1-t/s$ respectively. Total length
+remains one. By Lemmas~\ref{add} and \ref{convex},
+the volume is convex in $t$ near zero. It attains a
+maximum there, so it is constant for small $|t|$.
+
+Apply \eqref{iso} to these scaled configurations. A
+homothety multiplies the tangent second moment integral
+by its ratio. Subtracting the equation at zero gives
+\begin{equation}\label{transfer}
+       \frac1r\int_A UU^t\,ds=\frac1s\int_B UU^t\,ds .
+\end{equation}
+If two terminal points have no common supporting plane,
+compactness gives the same absence for all sufficiently
+short choices of the two pieces. Thus each average is
+a common constant matrix for all small lengths.
+Differentiation of the integral shows that $UU^t$
+equals this matrix almost everywhere on both ends.
+Each end therefore lies on a line, with the two lines
+parallel. On a path strict height increase fixes the
+orientation, and on an embedded tree injectivity does.
+For the path this contradicts Section 2, proving
+Theorem~\ref{path}.
+
+\begin{corollary}
+On a maximizing embedded finite tree in the connected-set
+problem any two leaves either share a supporting plane
+or have parallel straight initial segments. If the
+arc tangents have bounded variation, the latter
+segments continue all the way to the first junctions.
+\end{corollary}
+\begin{proof}
+The first assertion is \eqref{transfer} with the
+preceding differentiation. The last is the straight-end
+result of \cite{Ends}.
+\end{proof}
+For comparison, \cite{Leaves} gives a choice of tree
+with pairwise supporting planes. The transfer applies
+to any maximizing embedded finite tree.
+
+The file \texttt{Item20EndLink.lean} checks the cone
+polynomial inequalities, simultaneous transfer algebra,
+moment equality and supporting scalar identities.
+The geometric arguments and theorems are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Height} P. Gaur, Strict increase of height along every
+spatial convex hull volume maximizing path, manuscript (2026), Paper 088.
+\bibitem{Leaves} P. Gaur, At most four leaves for a spatial hull
+volume maximizer, manuscript (2026), Paper 071.
+\bibitem{Ends} P. Gaur, Boundary segments and flat ends of spatial
+convex hull volume maximizers, manuscript (2026), Paper 085.
+\bibitem{Strain} P. Gaur, Length transfers and tangent directions
+at a spatial convex hull volume maximum, manuscript (2026), Paper 084.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

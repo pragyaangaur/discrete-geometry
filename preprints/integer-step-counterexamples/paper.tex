@@ -1,0 +1,102 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Seven integer lengths]{Seven integer lengths in dimension four beyond the convex arc bound}
+\begin{abstract}
+We give rational polygonal paths of seven steps in four dimensions whose convex hulls have greater volume than any convex polygonal arc with the same prescribed lengths in any order. The lengths can all be integers, with largest to smallest ratio $36$. Another example uses only the three lengths $1,19,1100$. We give four certificates with a common list of nine supporting tetrahedra. A cubic polynomial isolates the required spectral bound entirely by integer comparisons.
+\end{abstract}
+\maketitle
+\section{Examples}
+Normalize four-dimensional volume by $W=24\vol_4$ of the convex hull. For positive lengths $l$, let $C(l)$ be the largest $W$ of an injective polygonal arc of these lengths with nonnegative ordered affine determinants and at least one positive, allowing any order. The question of Gori \cite[Conjecture 1.9]{G} concerns comparison with arbitrary connected systems. Paper 061 \cite{First} gives a counterexample with seven steps and a large length parameter.
+\begin{theorem}
+For each row there is a rational polygonal path in $\R^4$ with the indicated step lengths in the stated order and
+\[
+                  W^2>(1+g/10^9) C(l)^2 .
+\]
+\[
+\begin{array}{c|rrrrrrr|r}
+  &l_1&l_2&l_3&l_4&l_5&l_6&l_7&g\\ \hline
+ A&17&23&6&23&216&19&71&8090\\
+ B&3&4&1&4&37&3&12&17839\\
+ C&4&4&1&4&39&4&14&17383\\
+ D&1&19&1&19&1100&1&19&415
+\end{array}
+\]
+\end{theorem}
+Row A bounds the necessary length ratio for some counterexample from above by $36$. Rows B, C, D use five, four and three distinct values respectively. No sharp threshold or two-length conclusion is claimed. In particular these examples do not address the equal-length theorem in \cite{Equal}.
+
+\section{Upper bound for all orders}
+For positive integer weights $w_i$ put $a=e_2(w),b=e_4(w),c=e_6(w)$, where $e_j$ is the elementary symmetric polynomial, and put
+\[
+ E=\tfrac14\sum_i l_i^2/w_i,\qquad
+                     P(t)=t^3-at^2+bt-c.
+\]
+For an integer $q$ satisfying
+\begin{equation}\label{test}
+          0<3q<a,\qquad 2aq<3q^2+b,\qquad P(q)<0,
+\end{equation}
+we claim $C(l)^2<E^4c/q$.
+
+Indeed the skew matrix $K$ with entries $\sqrt{w_i w_j}$ above the diagonal has three positive frequencies with squares $x\ge y\ge z>0$. Its characteristic polynomial is
+\[
+        t^7+a t^5+b t^3+c t .
+\]
+Expand in principal minors. Odd skew minors vanish and for even subsets the principal determinant is the product of the weights, as the skew matrix with entries one above the diagonal has Pfaffian one by alternating expansion in its first row. Thus $x,y,z$ are the roots of $P$. For $u\ge0$,
+\[
+        P(q-u)=P(q)-u P'(q)+(3q-a)u^2-u^3<0 ,
+\]
+so $q<z$ and $xy<c/q$.
+
+By the weighted comparison of \cite{Arc}, $C(l)\le E^2\sqrt{xy}$. To recall the bound, a nonnegative convex arc has normalized hull volume equal to the signed sum of increasing step determinants, by the convex arc volume formula of \cite{Arc}. On the four coordinate rows with columns divided by $\sqrt{w_i}$ this sum is evaluation of $K\wedge K/2$ in two-form notation. On an orthonormal four-frame its magnitude is the absolute Pfaffian of the restriction. The two frequencies of the restriction are at most $\sqrt x,\sqrt y$ by interlacing for the Hermitian matrix $\mathrm i K$. The four-row volume is at most $E^2$ by the arithmetic-geometric mean applied to the Gram eigenvalues. This proves the bound. Permuting weights with their lengths leaves every scalar in this argument unchanged.
+
+\section{Rational certificates}
+The files \texttt{integer36.json}, \texttt{integer37.json}, \texttt{integer39.json} and \texttt{three1100.json} in row order specify eight integer points $p_i$ beginning with zero, a positive denominator $D$, the seven lengths, weights and $q$. Use vertices $p_i/D$. To make the spectral part easy to check separately, the weights in each row have last entry $10^6$ and first six entries
+\[
+\begin{array}{c|rrrrrr}
+ A&124418&176928&41765&176928&8475623&141118\\
+ B&131171&183915&41393&183915&8694906&131171\\
+ C&150520&150520&34722&150520&7142136&150520\\
+ D&32984&1000000&32984&1000000&3092222018&32984
+\end{array}
+\]
+The values of $q$ are respectively
+\[
+        6558805635,\quad6666392154,\quad6017087347,\quad2596115355 .
+\]
+The large denominators arise by rational parametrization of unit directions. After placing the largest absolute coordinate last and choosing its sign, use $(2v,1-|v|^2)/(1+|v|^2)$ with $v$ a rational triple, undo the signed permutation, multiply by length and sum. Approximate optimization was used to find directions and weights. The checks below depend only on the integer data.
+
+For each increasing quadruple $I$ of positive vertex indices let $s_I(j)$ be the determinant of the four rows $(p_i,1)$ in order followed by $(p_j,1)$. Use
+\[
+ 1236,\ 1267,\ 1345,\ 1356,\ 2347,\ 2367,\ 3456,\ 3467,\ 4567 .
+\]
+For each listed quadruple the four values at omitted indices are strictly of one sign. Thus these tetrahedra are distinct facets. Cones to zero have disjoint interiors by taking the last point on each ray from zero through a facet interior. Hence with $N=\sum_I |s_I(0)|$ we have $W\ge N/D^4$.
+
+The following checks finish the proof for each row. Put $R=\prod_i w_i$ and $U=\sum_i l_i^2 R/w_i$. Check
+\begin{align*}
+ |p_i-p_{i-1}|^2&=(Dl_i)^2,\qquad 1\le i\le7,\\
+ (10^9+g)U^4 c D^8 &< 10^9 N^2 q (4R)^4 .
+\end{align*}
+These hold together with the support signs and \eqref{test}. Since $E=U/(4R)$, the second comparison is exactly the required separation from the squared upper bound. The results are reproducible by running \texttt{python3 verify.py} with assertions enabled. It enumerates all positive quadruples and uses the rational field for the last comparison. The integer vertices are also recorded directly in \texttt{Item20IntegerFour.lean}. The Lean file checks the lengths, support tests, sums, cubic conditions, final integer inequalities and scalar root argument. The geometric and spectral reductions remain written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Convex polygonal arcs with prescribed step lengths in arbitrary dimension, Paper 029 (2026).
+\bibitem{Equal} P. Gaur, The convex hull of seven connected segments in four dimensions, Paper 030 (2026).
+\bibitem{First} P. Gaur, A counterexample to Gori's conjecture on the convex hull of connected segments, Paper 061 (2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull of connected systems of segments, \emph{J. Convex Anal.} \textbf{14} (2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\end{thebibliography}
+\end{document}

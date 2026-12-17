@@ -1,0 +1,322 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Height along a maximizing space curve]{Strict increase of height along every spatial convex hull volume maximizing path}
+\begin{abstract}
+Let a rectifiable path maximize the volume of its convex
+hull among paths of length one in three dimensions. We
+prove that the path is a Lipschitz graph over its endpoint
+chord. In arclength the unit tangent has bounded variation
+and its projection on the chord direction is bounded away
+from zero. The distances from the initial point and to
+the final point are respectively nondecreasing and
+nonincreasing. The proof uses reattachment at cuts and
+a comparison between endpoint pressure and the vector
+areas of facets containing both ends. The graph reduction
+does not assume convexity in the sense of ordered
+determinants or proximity to the helix.
+\end{abstract}
+\maketitle
+
+\section{The spatial path problem}
+Let $W(\gamma)=6\vol_3(\conv\gamma([0,1]))$ and let
+$M$ be its maximum over paths of traversal length at most
+one. This is the path problem of Zalgaller discussed in
+\cite[II.4]{K}. Compactness after translation and constant
+speed parametrization gives existence. The helix
+$(\cos t,\sin t,t/\sqrt2)$, $0\le t\le2\pi$, rescaled
+to length one gives $M\ge1/(3\sqrt3\pi)$ as in \cite{V}.
+
+
+\begin{theorem}\label{main}
+Let $\gamma$ be any maximizer, parametrized by arclength,
+with $\gamma(0)=0$, $\gamma(1)=D$. Then $1/3\le|D|\le1/\sqrt3$.
+The unit tangent $\tau$ has bounded variation and there is
+$c=c(\gamma)>0$ such that
+\[
+        D\cdot(\gamma(t)-\gamma(s))\ge c(t-s)
+                          \qquad (0\le s<t\le1).
+\]
+In particular the path is injective and is a Lipschitz
+graph over its chord. Moreover $|\gamma(t)|$ is
+nondecreasing and $|D-\gamma(t)|$ is nonincreasing.
+\end{theorem}
+The conclusion is for paths, with no changes to the
+admissible traversal length. A tree with a junction
+cannot in general be traversed at its Hausdorff length.
+The theorem is stronger than monotonicity in the chord
+direction and does not give a uniform graph constant.
+
+\section{A measure of supporting triangles}
+Write $K$ for the hull. We use the pressure argument
+of \cite{Leaves,Haus} in a form allowing arbitrary
+supporting faces. Take finite samples along the curve
+including the endpoints with mesh tending to zero.
+Triangulate the boundary of each sample hull with its
+extreme points and choose one parameter label per vertex.
+For a triangle of area $A$ with outer unit normal $n$,
+give each of its three labels mass $2A$ at $n$.
+The resulting measures on $[0,1]\times S^2$ have bounded
+mass since all hulls lie in a fixed ball and surface
+area is bounded, for instance by the projection formula.
+Take a weak limit $\mu$. At every point $(s,n)$ of
+its support the plane normal to $n$ at $\gamma(s)$
+supports $K$, with $n$ outward.
+Set $\sigma(ds)=\int n\,\mu(ds,dn)$.
+
+For a continuously differentiable vector field $f$
+along the parameter interval one has
+\begin{equation}\label{pressure}
+         \int f\cdot d\sigma=3M\int_0^1\tau\cdot f'\,ds .
+\end{equation}
+To verify this, take $f(s)=a(s)v$ with $v$ fixed.
+Moving the samples by $t f$ makes hull volume convex
+in $t$. In projection along $v$ each fibre has upper
+endpoint the maximum of affine functions on fixed
+barycentric representations, and lower endpoint a
+minimum. At zero the oriented determinant sum over the
+chosen triangles is a local lower bound, exact at zero.
+Indeed cone to a fixed interior point, as in \cite{Leaves}.
+The resulting piecewise affine deformation of the solid
+is injective for small enough $|t|$ since its displacement
+has Lipschitz constant less than one. Differentiation
+gives $2A n$ per vertex per incident triangle after
+cancellation around the vertex. Convexity extends this
+affine lower bound to every real $t$. Passing to the
+limit for fixed $t$ gives
+\[
+      M+t\int f\cdot d\sigma\le W(\gamma+tf)
+                              \le M L(\gamma+tf)^3 ,
+\]
+where $L$ denotes length. The length derivative is the
+integral in \eqref{pressure}, by dominated convergence.
+Both signs of $t$ give equality of the derivatives.
+Linearity gives \eqref{pressure} for general $f$.
+
+Thus the tangent has distributional derivative a finite
+measure on the interior and has a bounded variation
+representative with one-sided unit limits. Integration
+by parts gives
+\begin{equation}\label{ends}
+       \sigma(\{0\})=-3M\tau(0+),\qquad
+       \sigma(\{1\})= 3M\tau(1-).
+\end{equation}
+We will also use
+\begin{equation}\label{iso}
+                 \int_0^1\tau\tau^t\,ds=I/3.
+\end{equation}
+Indeed apply $I+tA$ to the whole path. The derivative
+of the volume factor is $\operatorname{tr}A$ and that
+of length is $\int\tau^t A\tau$. Stationarity after
+normalization for every $A$ gives \eqref{iso}.
+
+\section{Cutting and reversing}
+At a differentiability point $s$ with unit tangent $u$
+put $p=\gamma(s)$. Write $G(v)$ for six times the hull
+volume after translation of the part from $s$ to $1$
+by $v$, retaining both copies of $p$. The translation
+estimate of \cite[Section 4]{Strain} gives
+\[
+                      G(v)\ge M+3M u\cdot v .
+\]
+For clarity, $G$ is convex on lines by the fibre argument,
+and $G(v)\le M(1+|v|)^3$ by joining the two pieces.
+For $v=-tu$ delete the first length $t$ of the translated
+piece and join the new ends at cost $o(t)$. The removed
+interval is within $o(t)$ of the preceding length $t$ by
+differentiability. Thus $G(-tu)\le M-3Mt+o(t)$ as
+$t\downarrow0$, using a fixed interior ball to compare
+volumes by dilation. A supporting affine function of
+$G$ at zero must therefore have slope $3M u$, proving
+the estimate. By taking nearby differentiability points
+and using Hausdorff continuity of both parts it holds
+for either one-sided tangent at every interior cut.
+
+Three translations give paths of the original length.
+For $v=-p$ reverse the first piece and attach the second
+at zero. For $v=p-D$ reverse the second piece to start
+at $p$. For $v=-D$ follow the translated second piece
+to zero and then the first. Consequently
+\begin{equation}\label{switch}
+        u\cdot p\ge0,\qquad u\cdot(D-p)\ge0,\qquad
+        G(-D)=M\ \text{ if }\ u\cdot D=0.
+\end{equation}
+Differentiating squared distances gives their asserted
+monotonicity. In particular $D\ne0$, since otherwise
+$|\gamma(s)|$ would vanish everywhere. For $z=D/|D|$
+we have $0\le z\cdot\tau\le1$ almost everywhere. Its
+mean is $|D|$ and its mean square is $1/3$ by
+\eqref{iso}. This proves the bounds on $|D|$.
+
+\section{Faces and the endpoint mass}
+We show first that a supporting plane containing a
+two-dimensional face of $K$ contains exactly three
+curve labels, with noncollinear images. Suppose there
+were more. Four distinct labels on the plane give
+affinely dependent images, so some point has two
+convex representations with distinct weights on these
+labels. The point need not be interior to the face.
+Choose a smooth scalar function on the parameter interval
+whose averages on the two representations differ.
+By mixing both with the same representations of a small
+triangle in the face at fixed fraction, the discrepancy
+persists on a set of positive planar area.
+
+Move the curve parallel to the outer normal with that
+scalar velocity. On each of the indicated fibres the
+upper endpoint at zero has two maximizing representations
+of different slopes. The sum of the upper heights at
+$t$ and $-t$ exceeds twice the original height by at
+least a fixed positive multiple of $|t|$ there. On all
+other fibres convexity gives a nonnegative second
+difference, as it also does for the negative lower
+height. Integration contradicts the differentiability
+at zero proved with \eqref{pressure}. A planar face
+is the hull of the contacts, proving the assertion.
+
+\begin{lemma}\label{endpoint}
+One has $\tau(1-)\cdot D>0$ and $\tau(0+)\cdot D>0$.
+\end{lemma}
+\begin{proof}
+Suppose the first scalar product is zero. By
+\eqref{ends}, almost every normal in the terminal mass
+of $\mu$ is perpendicular to $D$, since it has nonnegative
+scalar product with $D$ by support at the terminal point.
+Thus these planes contain the whole endpoint chord.
+
+We justify that only planar facets containing the chord
+contribute to this mass, each with vector contribution
+twice its area times the outward normal. Use radial
+projection from a fixed interior point of $K$. For
+each sample triangle, interpolate its three label masses
+at its surface points with barycentric weights, against
+six times surface area. Integration recovers the measure
+used above. Over solid angle the area factor is squared
+radial distance divided by the cosine with the outward
+normal, uniformly bounded using a common interior ball.
+Radial points converge by hull convergence.
+
+One may pass jointly to a weak limit recording the ray,
+the three labels, their weights and the normal with
+this bounded density. In the limit the labels with
+positive weights are contacts of the supporting plane
+and represent the radial point by those weights. This
+follows by the closed barycentric and support conditions.
+For terminal weight at a normal perpendicular to $D$,
+a face of dimension at most one places that radial point
+on the line of the chord. Those rays have zero solid
+angle. There are at most two planar facets containing
+the chord, since projection along the chord gives a
+planar convex set with at most two boundary segments
+through the projected point, counting maximal segments.
+Equivalently, their normals are the two possible extreme
+rays of the planar normal cone there.
+
+Over the relative interior of each such triangular
+facet the supporting normal is unique. Thus the area
+factor converges there to the one for that facet and
+the three barycentric weights are unique by the preceding
+contact result. The facet boundary again has zero solid
+angle. Integrating the terminal coordinate gives exactly
+twice the facet area. This establishes the claimed mass
+formula, also when one or both possible facets are absent.
+
+In particular the terminal vector has norm of the form
+\[
+                       |D\times(\gamma(b)-\gamma(a))|
+\]
+for $0\le a\le b\le1$. With two facets their orientations
+on the common edge are opposite, with one use the
+initial point as the missing third vertex, and with
+none the vector is zero.
+
+Put $l=b-a$. The linear map
+$Tf=\int_0^1 f\tau\,ds$ from $L^2[0,1]$ to $\R^3$ has
+norm $1/\sqrt3$ by \eqref{iso}, since $TT^*=I/3$.
+We have $D=T1$ and
+\[
+  \gamma(b)-\gamma(a)-lD=T(\mathbf{1}_{[a,b]}-l).
+\]
+The function on the right has squared norm $l(1-l)$.
+Thus the terminal vector has norm at most
+$\sqrt{l(1-l)}/3\le1/6$. But \eqref{ends} requires
+\[
+                    3M\ge1/(\sqrt3\pi)>1/6 .
+\]
+This contradiction gives strict positivity, since
+nonnegativity follows by support. Reverse the traversal
+for the initial endpoint.
+\end{proof}
+
+\section{Cyclic rearrangement}
+If either tangent limit at an interior cut is
+perpendicular to $D$, the third rearrangement in
+\eqref{switch} gives a maximizing path going from
+$p-D$ to $p$. Its chord vector is again $D$. Its
+initial tangent is the old right limit at the cut,
+and its terminal tangent is the old left limit.
+Lemma~\ref{endpoint} contradicts perpendicularity of
+either one.
+
+It follows that both one-sided limits have positive
+scalar product with $D$ everywhere they exist, including
+the appropriate endpoints. Their infimum on this path
+is positive. Otherwise take a sequence of parameters
+approaching some point from one side and use the
+corresponding one-sided limit, which also controls
+nearby one-sided limits by bounded variation. Integration
+proves Theorem~\ref{main}.
+
+\begin{corollary}
+After an isometry the unrestricted maximum is attained
+by a graph $(X(h),h)$, $0\le h\le H$, with
+$X(0)=X(H)=0$, $1/3\le H\le1/\sqrt3$, and
+$X'\in BV$. In these coordinates almost everywhere
+\[
+                 -h\le X\cdot X'\le H-h .
+\]
+\end{corollary}
+\begin{proof}
+Take the third axis along the chord. Its height
+coordinate is bi-Lipschitz in arclength by the theorem.
+The ratio of the horizontal velocity to the vertical
+one has bounded variation since the denominator is
+bounded below, and monotone reparametrization preserves
+that property. The two inequalities are the derivatives
+of the squared-distance tests.
+\end{proof}
+
+The file \texttt{Item20Height.lean} checks the supporting
+cut inequalities, centred determinant and area estimates,
+strict numerical gap and scalar inverse estimate.
+The measure argument, facet rigidity, rearrangements
+and graph theorem are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Leaves} P. Gaur, At most four leaves for a spatial hull
+volume maximizer, manuscript (2026), Paper 071.
+\bibitem{Haus} P. Gaur, Hausdorff stability of the helix among
+connected sets of fixed length, manuscript (2026), Paper 070.
+\bibitem{Strain} P. Gaur, Length transfers and tangent directions
+at a spatial convex hull volume maximum, manuscript (2026), Paper 084.
+\bibitem{V} P. Gaur, First variations of convex hull volume at the
+helix with cuts and branches, manuscript (2026), Paper 064.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

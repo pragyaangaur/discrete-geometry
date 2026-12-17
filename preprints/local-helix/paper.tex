@@ -1,0 +1,269 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[A local volume maximum at the helix]{A quantitative local maximum at the helix\\ for the volume of a convex hull}
+\begin{abstract}
+The one-turn helix is a strict local maximizer, modulo
+isometries, for hull volume among unit-speed space curves
+in the $C^{1,1}$ topology. We bound the volume deficit below
+by a constant times the squared $L^2$ distance of the tangent
+from the helical tangent after alignment. We make no convexity
+assumption on the competing curve. In fact the same estimate
+holds for the absolute determinant integral. The main step
+is to show that triples of tangents with the wrong sign
+cost less than the spectral gap in the signed integral.
+\end{abstract}
+\maketitle
+
+\section{Result}
+Set $a=\sqrt{2/3}$, $b=1/\sqrt3$ and
+\[
+  h(t)=(a\cos 2\pi t,a\sin 2\pi t,b),\qquad
+  H(t)=\int_0^t h(s)\,ds,\qquad 0\le t\le1.
+\]
+The question of the largest convex hull volume for a space
+curve of length one is discussed by \cite[II.4]{K}.
+The helical value for convex curves comes from the classical
+isoperimetric problem \cite{N}. We address a neighborhood
+of the helix allowing competitors with determinants of
+either sign. The first-variation test in \cite{V} allows
+shrinking branches but gives zero derivative on smooth
+variations. Here the loss is quadratic.
+
+Write $u$ for the unit tangent of an arclength parametrized
+curve $\gamma$ of length one. To align it, put its mean
+along the positive third axis and rotate in the other two
+coordinates to make the first positive Fourier coefficient
+of $u_1+\mathrm i u_2$ positive real. Choose handedness
+so that we are near $h$. Write
+\[
+     e=u-h,\qquad E=\int_0^1 |e|^2,\qquad
+     \eta=\max|e|,\qquad \epsilon=10^{-21}.
+\]
+
+\begin{theorem}\label{main}
+If $\eta\le\epsilon$ and $\operatorname{Lip}(e)\le\epsilon$
+in aligned coordinates on the interval, then
+\[
+  6\,\vol_3(\conv\gamma)+E/500
+       \le \frac{1}{3\sqrt3\pi}.
+\]
+In particular $H$ is a strict local maximum up to isometry
+among unit-speed $C^{1,1}$ curves, with value
+$1/(18\sqrt3\pi)$.
+\end{theorem}
+The mean and first Fourier coefficient at $h$ are nonzero.
+Thus the required rotations can be chosen continuously
+near $h$, first aligning the mean by the small rotation
+and then choosing the phase. This gives an actual neighborhood
+in the norm controlling the suprema of position and tangent
+and the Lipschitz seminorm of the tangent. The endpoints
+of the perturbed tangent need not coincide.
+The value for $H$ follows also by scaling the ruled surface
+calculation of \cite{V}. We do not claim a global maximum.
+
+\section{The signed gap}
+Write $\Delta=\{0<t_1<t_2<t_3<1\}$ and put
+\[
+ D_u=\det(u(t_1),u(t_2),u(t_3)),\quad
+ J=\int_\Delta D_u,\quad A=\int_\Delta(-D_u)_+ .
+\]
+We use the absolute determinant inequality \cite{T}
+\begin{equation}\label{absolute}
+        6\,\vol_3(\conv\gamma)\le\int_\Delta |D_u|=J+2A .
+\end{equation}
+For completeness, add segments of an inscribed polygonal
+path one by one. Adding the last step increases hull volume
+by at most one third its length times the area of the
+previous projection perpendicular to it. Indeed the cones
+to the new endpoint over visible faces have heights at most
+the corresponding normal components of the step. Their
+projected bases have disjoint interiors since the visible
+faces are on the upper graph in the step direction.
+In the plane the same argument gives half the projected
+length times transverse width, bounded using the sum of
+the remaining absolute transverse increments. This proves
+the finite determinant bound by summing over triples, with
+degenerate hulls covered by approximation. Integrating
+each increment and using the triangle inequality gives
+\eqref{absolute} on passage to the limit.
+
+Let $m=\int u_3\ge1/2$, $z=u_1+\mathrm i u_2$, and
+$z_k=\int_0^1 z(t)e^{-2\pi\mathrm i kt}\,dt$. Then $z_0=0$,
+$z_1=\rho>0$. Put
+\[
+    \sigma^2=\int(u_3-m)^2,\quad R=\sum_{k\ne0,1}|z_k|^2,
+    \quad U=\sigma^2+R .
+\]
+By Parseval $m^2+\rho^2+U=1$. We have
+\[
+ J=\left(\int u\right)\cdot\int_{s<t} u(s)\times u(t)\,ds\,dt
+   = \frac{m}{2\pi}\sum_{k\ne0}\frac{|z_k|^2}{k}.
+\]
+Indeed the three placements of the singleton time have signs
+$+,-,+$. The planar integral is the imaginary part of
+$\int\overline{Z}z$ for $Z(t)=\int_0^t z$. This primitive
+is periodic, so its nonconstant coefficients are
+$z_k/(2\pi\mathrm i k)$ by integration by parts.
+Thus for $J_*=b(1-b^2)/(2\pi)$,
+\begin{align*}
+ 2\pi(J_*-J)&\ge (m-b)^2(m+2b)+m(\sigma^2+R/2)\\
+             &\ge ((m-b)^2+U)/4 .
+\end{align*}
+Here $1/k\le1/2$ off modes zero and one, and
+$3b^2=1$. Moreover
+\[
+ (a-\rho)^2
+ =\frac{((m-b)(m+b)+U)^2}{(a+\rho)^2}
+ \le13((m-b)^2+U)
+\]
+by $a>0.8$, $m+b\le2$ and $0\le U\le1$. Since
+$E=(m-b)^2+U+(a-\rho)^2$, we get
+\begin{equation}\label{signed}
+                         J_*-J\ge E/400.
+\end{equation}
+
+\section{Where the sign can change}
+The three cyclic gaps are $t_2-t_1,t_3-t_2,1-t_3+t_1$.
+Call the last one the end gap. Sort the three sizes as
+$r\le d\le1-r-d$, ignoring ties of measure zero. Put
+$M=\max_i|e(t_i)|$. The reference determinant is
+\[
+ D_h=4a^2b\sin(\pi r)\sin(\pi d)\sin(\pi(r+d))
+                      \ge10rd^2 .
+\]
+This follows from the circle chord formula and
+$\sin(\pi x)\ge2\min(x,1-x)$, since $1-r-d\ge d$.
+
+Use the common vertex of gaps $r,d$ as base, and subtract
+its tangent from the other two columns. The corresponding
+reference differences have lengths at most $6r,6d$ by
+periodicity. At least one of these gaps is internal.
+For an internal gap $q$, the perturbed difference has length
+at most $7q$ and the error in that difference is bounded by
+both $\epsilon q$ and $2M$. For the end gap we use only
+$2M$ for the error.
+
+Replace the base column first, then the difference along
+an internal gap, then the other difference. By multilinearity
+and Hadamard's inequality,
+\[
+             |D_u-D_h|\le36Mrd+12Md+14Md\le100dM .
+\]
+If $r$ is internal, replace its difference second and use
+the Lipschitz bound there. This gives
+\[
+             |D_u-D_h|\le36\epsilon rd+6\epsilon rd+
+                               14r\epsilon\le56r\epsilon .
+\]
+Consequently on $D_u<0$ we have
+\begin{equation}\label{bad}
+   -D_u\le100dM,\qquad rd<10M,\qquad
+   d^2<6\epsilon\quad\text{if $r$ is internal}.
+\end{equation}
+The distinction matters since the Lipschitz bound does
+not pass across the ends.
+
+\section{Integrating the error}
+Put $\delta=10^{-9}$. First consider $d\le\delta$.
+Split according to the six assignments of gap sizes and
+the index $i$ realizing $M$. On each piece use
+$t_i,r,d$ as coordinates. The Jacobian has absolute value
+one, since two cyclic gaps determine the two successive
+ordinary gaps by a translation and a unimodular linear map.
+For fixed $t_i,d$, \eqref{bad} restricts $r$ to an interval
+of length at most $10|e(t_i)|/d$. The resulting contribution
+is at most
+\[
+     18\int_0^1\int_0^\delta
+         100d|e(t)|\,\frac{10|e(t)|}{d}\,dd\,dt
+                   =18000\delta E .
+\]
+
+For $d>\delta$ the shortest gap must be the end gap since
+$6\epsilon<\delta^2$. Use $t_1,r,d$ and the two orders
+for the internal gaps. Here $0<t_1<r$, gaining an extra
+factor of $r$. Bounding $M$ by $\eta$ gives at most
+\[
+ 2\int_\delta^1 100d\eta\int_0^{10\eta/d} r\,dr\,dd
+          =10000\eta^3\log(1/\delta)\le300000\eta^3 .
+\]
+At a maximum of $|e|$, one side has available length
+at least $1/2$. On that side $|e|\ge\eta/2$ over length
+$\eta/(2\epsilon)$, so $\eta^3\le8\epsilon E$. Combining,
+\[
+      A\le(18000\delta+2400000\epsilon)E .
+\]
+Equations \eqref{absolute} and \eqref{signed} now give
+$6\,\vol_3(\conv\gamma)+E/500\le J_*$, as claimed.
+Indeed the same conclusion holds with $\int_\Delta|D_u|$
+in place of six times volume.
+
+\section{A consequence for connected sets}
+\begin{corollary}
+Let $F$ be a compact connected set of length one in space.
+Suppose the distribution of unoriented tangent lines under
+length measure equals the distribution of $\mathbb R u(t)$
+under uniform time for a unit field $u$ satisfying the
+aligned bounds in Theorem~\ref{main}. Then
+\[
+              6\,\vol_3(\conv F)+E/500\le J_*.
+\]
+Equality in the helical volume bound requires a congruent
+copy of the helix.
+\end{corollary}
+\begin{proof}
+Use the absolute determinant inequality for connected sets
+as in \cite{O}. Its right hand side for six times volume
+is one sixth the expected absolute determinant of three
+independent unit representatives. This equals
+$\int_\Delta|D_u|$ by symmetry, regardless of signs
+and traversal order. The bound follows from Section 4,
+which applies to the primitive of $u$. At the helical
+value $E=0$, so the tangent law is exactly the helical
+one. It gives zero mass to each plane and samples are
+orderable almost surely by the circle formula. Thus the
+equality assertion of \cite{O} applies.
+\end{proof}
+This is a condition on a parametrization of the law.
+No claim of local optimality in Hausdorff distance among
+connected sets is made.
+
+The file \texttt{Item20LocalHelix.lean} checks the scalar
+spectral estimates, implications for the two smallest gaps,
+the peak estimate from its interval bound and the final
+constants. The determinant, Fourier and integration arguments
+are written proofs. The small numerical neighborhood was
+chosen for simplicity.
+
+\begin{thebibliography}{9}
+\bibitem{O} P. Gaur, Ordering tangent lines and the volume
+of a convex hull, manuscript (2026), Paper 044.
+\bibitem{V} P. Gaur, First variations of convex hull volume at
+the helix with cuts and branches, manuscript (2026), Paper 064.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond,
+\href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\bibitem{N} A. A. Nudel'man, Isoperimetric problems for the convex hulls
+of polygonal lines and curves in multidimensional spaces,
+Math. USSR-Sb. \textbf{25} (1975), 276--294.
+\bibitem{T} P. Tilli, Isoperimetric inequalities for convex
+hulls and related questions, Trans. Amer. Math. Soc.
+\textbf{362} (2010), 4497--4509.
+\end{thebibliography}
+\end{document}

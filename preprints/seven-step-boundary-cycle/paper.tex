@@ -1,0 +1,78 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Seven spatial steps]{Seven spatial steps on a boundary cycle}
+\begin{abstract}
+We study seven spatial steps which close by their endpoint chord to a Hamiltonian cycle of a simplicial hull. Among the 2,436 unordered pairs of octagon triangulations with no common diagonal, we give integer certificates proving the convex arc bound for 2,175 pairs, for arbitrary prescribed positive lengths. The remaining pairs have 133 representatives up to reversal. The certificates use signed permutations of binary subdivisions and, in 28 cases, linear inequalities from convexity.
+\end{abstract}
+\maketitle
+\section{The restricted problem}
+Write $C(l)$ for the maximal hull volume of a convex polygonal arc with seven positive step lengths $l$, in the ordered determinant sense of \cite{Arc}. Its value does not depend on their order. Gori \cite{G} asks whether a connected union of segments can have larger hull volume. We consider dimension three with seven steps, where the comparison is known in some length regimes, including equal lengths \cite{Arc}.
+
+\begin{theorem}
+Let $P_0,\ldots,P_7$ be the successive vertices of a spatial path whose steps and closing chord form an edge cycle through eight distinct vertices of a three-dimensional simplicial hull. If the volume exceeds $C(l)$, then the two sides of the cycle give one of the 133 pairs in \textnormal{\texttt{classes.json}}, up to path reversal and exchange of sides.
+\end{theorem}
+This is a sufficient reduction. The list need not be minimal. We do not assert any violations. The theorem does not cover arbitrary orders through a vertex set, interior steps, missing closing edges or branching systems.
+
+\section{Numbering and orientation}
+Put $P_0=0$, $v_i=P_{i+1}-P_i$ for $0\le i<7$ and $D_{ijk}=\det(v_i,v_j,v_k)$ for increasing triples. In either disk the triangle on a root side $[a,b]$ has third vertex $k$ strictly between its labels. Starting with $[0,7]$, enumerate in increasing $k$, then in order of the left triangulation and finally the right triangulation, stopping at a single step. This decomposition is unique by separation along the triangle sides. It gives 132 disks numbered from zero. Two sides cannot share an internal diagonal since each hull edge occupies a single segment. Testing the five diagonals of each disk gives 2,436 unordered disjoint pairs.
+
+For a disk $T$ set
+\[
+ A_T=\sum_{(a,b,c)\in T}\det(P_a,P_b,P_c)
+ =\sum_{(a,b,c)\in T}\ \sum_{i<a\le j<b\le k<c}D_{ijk}
+\]
+in increasing triangle order. Indeed the three arguments can be replaced by the three consecutive block sums by column subtraction. In a pair $i>j$ take the increasing triangles of disk $i$ inward. We may reflect the path to ensure this convention. Increasing labels induce the cycle orientation consistently on either disk, so those of disk $j$ are outward. By oriented pyramid summation the functional $c\cdot D=A_j-A_i$ gives six times volume.
+
+\section{The certificates}
+An allowed template reorders the seven vectors, negates any subset and takes a binary subdivision. At each split into left and right lists $L,R$ let $p$ be the sum of increasing step determinants with two members in $L$ and one in $R$, and $q$ the sum with one in $L$ and two in $R$. Select one of
+\[
+                     p+q,\quad -p-q,\quad p,\quad -p,\quad q,\quad -q,\quad 0 .
+\]
+The sum over all splits is bounded above by $6C(l)$ by the variation theorem of \cite{Tree}, since the new lengths are just a permutation. This does not require the reordered steps to be a hull path.
+
+We use extra nonnegative functionals $r\cdot D$ of two kinds. For an inward triangle $(a,b,c)$ and other vertex $d$, the determinant on $(P_b-P_a,P_c-P_a,P_d-P_a)$ is nonnegative. At a vertex $a$, order its neighbors by following the arrows $b\to c$ for inward triangles $(a,b,c)$ after cyclic rotation. For any three neighbors $b,c,d$ in this cyclic order, the same determinant is nonnegative. Indeed intersect the tangent cone with a plane strictly cutting its generating rays. The intersections form a convex polygon in that order. The determinant sign is consistent on ordered triples, by positive radial rescaling and planar convexity, and the consecutive case fixes the sign by the face inequality. For either kind, on sorting the four labels into $a'<b'<c'<d'$ the row is the permutation sign times the indicator of
+\[
+                        a'\le i<b'\le j<c'\le k<d'.
+\]
+This follows again by consecutive column subtraction.
+
+For each certified pair we give positive integers $w_s$ and template arrays $t_s$, and possibly positive integers $v_h$ for selected nonnegative rows $r_h$, satisfying
+\[
+              \Big(\sum_s w_s\Big)c
+                 =\sum_s w_s t_s-\sum_h v_h r_h .
+\]
+Evaluation at $D$ and division by the positive weight sum proves the required bound.
+
+\section{Reproduction}
+Run \texttt{python3 verify.py} with assertions enabled in the paper directory. The checker uses the Python standard library and exact integers throughout. Each entry starts with the two disk numbers followed by the list of weighted templates. A template has seven integers $2i+b$, meaning step $i$ negated for $b=1$, followed by six integers in preorder. Each of the latter is ten times the left child size plus a digit from zero to six indexing the displayed choices. The checker follows each triple to its first separating split and accounts for its permutation and the three step signs.
+
+The file \texttt{cert.json} certifies 2,147 distinct pairs by coefficient identities alone. The file \texttt{ext.json} adds 28 and includes a fourth field giving weighted support row indices. For these, list the inward faces of disk $i$ in root-first order followed by the reversed triangles of disk $j$ in root-first order. For each face take the other labels in increasing order. Append the distinct neighbor rows sorted lexicographically by coefficient array, with triples in lexicographic order throughout. Row numbers start at zero.
+
+The checker removes each verified pair exactly once. The remaining 261 are closed under label reversal $a\mapsto7-a$ followed by sorting the two disk numbers in decreasing order. Five are fixed. Keeping the lexicographically smaller pair in each orbit gives exactly the supplied 133 rows. Floating point optimization was used in discovery. Only the integer identities are needed for verification.
+
+The file \texttt{Item20Octagon.lean} checks the abstract weighted certificate implication and the scalar split bounds. The enumeration and validation of the data are in Python, and the geometric arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Tree} P. Gaur, Sharp variation over arbitrary binary subdivisions of spatial paths, Paper 107 (2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, \emph{J. Convex Anal.} \textbf{14}
+(2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\end{thebibliography}
+\end{document}

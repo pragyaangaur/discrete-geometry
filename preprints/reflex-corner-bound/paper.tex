@@ -1,0 +1,108 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,tikz,hyperref}
+\emergencystretch=2em
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\title{A reflex-corner lower bound for square-cell convex hulls}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\begin{document}
+
+\begin{abstract}
+Let $P$ be a finite union of $n$ lattice unit squares whose complement is connected. If $r$ lattice vertices are incident with exactly three occupied cells, then $\area(\conv P)\ge n+r/2$. Connectivity of $P$ itself is unnecessary. We give a local missing-cell proof and identify the complete Lean theorem. The coefficient can be replaced by $1/4$ for arbitrary finite cell unions, and both constants are sharp.
+\end{abstract}
+\maketitle
+\section{Introduction}
+The convex hull of a union of lattice squares fills some of its concavities. A local inward corner suggests a contribution of half a square to the added area, but different corners can point into the same missing cell. The purpose of this paper is to make that counting argument precise and to determine how holes affect the bound.
+
+We count a lattice vertex as reflex when exactly three of its four incident cells are occupied. This definition makes sense even if the occupied set is disconnected or its boundary is not a simple polygon. With connected complement, the added hull area is at least half the number of reflex vertices. With no topological assumption, a quarter of their number is always a valid lower bound. An L-shaped triomino and the eight-cell ring show that the two coefficients cannot be increased.
+
+Both arguments use the same allocation: assign each reflex vertex to its unique missing incident cell, then estimate the area of the hull in that cell. This avoids assigning overlapping triangles to individual vertices. It also isolates the role of the complement hypothesis in a single local configuration.
+
+\section{Definitions and the hole-free bound}
+A cell is a translate of $[0,1]^2$ by a vector in $\Z^2$. A reflex point is a lattice vertex incident with exactly three cells of the finite set $P$.
+\begin{theorem}
+If $\R^2\setminus P$ is connected, then
+\[\area(\conv P)-n\ge r/2.\]
+\end{theorem}
+\begin{proof}
+For each missing cell $c$, let $r_c$ count its corners whose other three incident cells are occupied. Each reflex point has exactly one missing incident cell, so $r=\sum_c r_c$.
+A missing cell cannot have all four edge neighbors occupied. Otherwise its open interior would be a bounded component of the complement: its entire boundary belongs to $P$, and the complement also has an unbounded part. Consequently two opposite corners of a missing cell cannot both be counted, so $r_c\le2$, with adjacent corners when equality holds.
+Translate $c$ to $[0,1]^2$. If only the lower-left corner is counted, the left and bottom cells are occupied. Hence $(0,0),(0,1),(1,0)$ lie in $P$, and the triangle they span lies in $c\cap\conv P$ with area $1/2$. If both lower corners are counted, the left, bottom and right cells are occupied. All four vertices of $c$ then belong to $P$, and $c\subset\conv P$ has area one. The other cases follow by square symmetries. Thus $\area(c\cap\conv P)\ge r_c/2$ for every missing cell.
+The intersections of distinct grid cells have area zero. Add the area $n$ of the occupied cells and the contributions from the finitely many missing cells with $r_c>0$. All these pieces lie in $\conv P$. This gives the required inequality.
+\end{proof}
+\section{A bound allowing holes}
+\begin{lemma}\label{localall}
+Let $c$ be a missing cell and let $r_c$ be the number of its corners at which the other three incident cells are occupied. Then
+\[
+\area(c\cap\conv P)\ge \min(r_c/2,1)\ge r_c/4.
+\]
+\end{lemma}
+\begin{proof}
+There are only five possible values of $r_c$. For $r_c=0$ there is nothing to prove, and for $r_c=1$ the triangle in the preceding proof has area $1/2$.
+
+Suppose $r_c\ge2$. If two counted corners are adjacent, the three edge-neighbor cells along their sides contain all four vertices of $c$. If they are opposite, their adjacent edge neighbors again contain all four vertices. In either case convexity gives $c\subset\conv P$, so the contribution is exactly one. Since $r_c\le4$, this proves both inequalities.
+\end{proof}
+
+\begin{theorem}\label{holes}
+For every finite union $P$ of $n$ lattice squares, with no connectivity or complement hypothesis,
+\[
+\area(\conv P)\ge n+r/4.
+\]
+The coefficient $1/4$ is best possible.
+\end{theorem}
+\begin{proof}
+Each reflex vertex is assigned to exactly one missing cell, so $r=\sum_c r_c$. By Lemma~\ref{localall}, the total contribution of those missing cells is at least $r/4$. Distinct cell interiors are disjoint, and grid boundaries have area zero. Adding the $n$ occupied cells proves the inequality.
+
+For sharpness take the eight cells of a $3\times3$ square with its centre cell removed. Its hull has area nine and it has four reflex vertices. The excess area is one, exactly $r/4$.
+\end{proof}
+
+The local estimate also gives a more precise correction to the hole-free bound. Let $b_j$ count missing cells with exactly $j$ counted corners. Then
+\[
+\area(\conv P)-n\ge \frac r2-\frac{b_3}{2}-b_4.
+\]
+Each cell counted by $b_3$ or $b_4$ is enclosed by its four occupied edge neighbors and constitutes a separate bounded component of the complement. If the complement has $h$ bounded components, $b_3+b_4\le h$, and therefore
+\[
+\area(\conv P)\ge n+r/2-h.
+\]
+This last bound can be weaker than the universal $n+r/4$ bound when many holes have few reflex vertices; the two estimates can be used together.
+
+\section{Sharp examples and the role of topology}
+The three cells with lower-left corners $(0,0),(1,0),(0,1)$ form an L. They have one reflex vertex, and their convex hull is the $2\times2$ square with one corner triangle of area $1/2$ removed. Its area is $7/2=3+1/2$. Thus the coefficient $1/2$ in the connected-complement theorem is also sharp.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.75]
+\foreach \x/\y in {0/0,1/0,0/1}{\filldraw[fill=blue!15] (\x,\y) rectangle +(1,1);}
+\draw[dashed,thick] (2,1)--(1,2);
+\fill (1,1) circle (2.5pt);
+\node at (1,-.5) {$n=3,\ r=1$};
+\begin{scope}[xshift=5cm]
+\foreach \x/\y in {0/0,1/0,2/0,0/1,2/1,0/2,1/2,2/2}{\filldraw[fill=blue!15] (\x,\y) rectangle +(1,1);}
+\foreach \x/\y in {1/1,1/2,2/1,2/2}{\fill (\x,\y) circle (2.5pt);}
+\node at (1.5,-.5) {$n=8,\ r=4$};
+\end{scope}
+\end{tikzpicture}
+\caption{Sharp examples for the coefficients $1/2$ and $1/4$. Dots mark reflex vertices.}
+\end{figure}
+
+The proofs require neither an edge-connected occupied set nor a polygonal boundary without self-contacts. The connected-complement hypothesis rules out enclosed missing cells, precisely the configurations that can receive more than two corner assignments. For configurations with holes, the local contribution saturates at the area of one cell.
+
+\section{Formal verification}
+In Lean, cells are indexed by $S:\mathrm{Finset}(\Z\times\Z)$, \texttt{region S} is their union, and \texttt{reflexPts S} is exactly the finite set of reflex points, by \texttt{mem\_reflexPts}. The theorem \texttt{DiscreteGeometry.reflex\_bound} in \texttt{Item11Hull.lean} assumes preconnectedness of the complement and concludes
+\[\operatorname{ofReal}(|S|+|\texttt{reflexPts}(S)|/2)\le\operatorname{volume}(\conv(\texttt{region}(S))).\]
+Its dependencies use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The library proves the cell-area and null-intersection facts and the local missing-cell analysis. The local argument also explains precisely where the topological hypothesis improves the constant.
+The unconditional theorem is \texttt{reflex\_bound\_with\_holes} in \texttt{Item11Holes.lean}. Its statement uses the same geometric cell union and reflex-vertex definition, and has no hypotheses on connectivity. It is checked with the same standard axioms. The correction involving the number of complementary components and the sharpness examples above are written arguments; they are not included in this declaration.
+\begin{thebibliography}{9}
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,114 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{70pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Prescribed lengths at corners]{Passing through corners with prescribed step lengths}
+\begin{abstract}
+We give a criterion for realizing the hull volume of a polygonal path with another prescribed list of steps. The length allowance at a corner depends quadratically on the turning angle as the angle tends to zero. A segment crossing the corner follows the bisector of its two forward directions. Applied to integer witnesses, the criterion gives failure of the convex arc comparison for every list in dimension seven whose largest step is at most $1/400$ of the total, with explicit bounds also in dimensions six and eight through eleven.
+\end{abstract}
+\maketitle
+
+\section{The step comparison}
+A target polygonal path has successive positive lengths $L_i$ and unit directions $u_i$, $1\le i\le N$. Its turns are less than $\pi$. At the corner between steps $i,i+1$, set
+\[
+       w_i=\frac{u_i+u_{i+1}}{|u_i+u_{i+1}|},\qquad
+       c_i=1-u_i\cdot w_i=1-\sqrt{(1+u_i\cdot u_{i+1})/2}.
+\]
+At a turn of angle $\theta$, the cost $c_i$ is $1-\cos(\theta/2)$. Set $c_0=c_N=0$ and $w_0=u_1,w_N=u_N$.
+
+\begin{theorem}\label{bridge}
+Let the prescribed list have total length $T$ and maximum at most $h$. Suppose $L_*=\min_i L_i>2h$ and
+\[
+ f\ge L_* /(L_*-2h),\qquad f\max_i c_i<1,\qquad
+                \sum_i L_i+fh\sum_i c_i\le T.
+\]
+Then a path with the prescribed lengths in their given order has hull volume at least that of the target.
+\end{theorem}
+
+First allow each prescribed step to be shortened, including to zero. We will place every target vertex on the resulting path. To restore lengths afterwards, vary the signed length of a single step along a fixed direction, choosing any direction for a zero step. This translates all subsequent vertices. For fibers parallel to the motion, the upper endpoint is a supremum of affine functions of the parameter, over convex combinations with fixed perpendicular projection. Similarly the lower endpoint is an infimum, and the projected domain is fixed. Integrating gives convexity of volume. One endpoint of the permitted signed interval therefore restores the full length without decreasing volume. The target containment is needed only before restoration.
+
+\section{Placing the corners}
+Put $\lambda_i=1-f c_i\in(0,1]$. A step that crosses corner $i$ runs along $w_i$. If it uses length $a$ before and $b$ after the vertex, count $\lambda_i a$ toward the preceding side and $\lambda_i b$ toward the following side. All other steps are counted at their full bound except for possible discarded length specified below.
+
+To see the local feasibility, consider a side of length $L=L_i$ with incoming remainder $b$ from the previous crossing and outgoing portion $a$ at the next one. These two portions are at most $h$ each, and either may be absent. Between the crossings the required displacement is
+\[
+             L u_i-b w_{i-1}-a w_i .
+\]
+Writing $C=b c_{i-1}+a c_i$, its squared norm is
+\begin{align*}
+ (L-a-b)^2+2LC-2ab(1-w_{i-1}\cdot w_i)
+ &\le (L-a-b+fC)^2.
+\end{align*}
+Indeed $f(L-a-b)\ge L$ by the lower bound on $f$. Thus it suffices for the intervening whole steps to have total bound at least $L-\lambda_{i-1} b-\lambda_i a$. They realize the displacement by pointing in its direction and shortening proportionally.
+
+\begin{proof}[Proof of Theorem~\ref{bridge}]
+Temporarily append an unlimited supply of steps of length $h$. Process each side starting with the incoming amount $\lambda_{i-1} b$, initially zero. This is smaller than $L_i$ since $b\le h$. Deduct whole steps at full bound from the remaining requirement until the next step, of length $l$, would meet or exceed it. Denote the amount still needed by $z$, so $0<z\le l$.
+\begin{enumerate}
+\item If $z\le\lambda_i l$, use $a=z/\lambda_i$ of that step before the corner, leaving $l-a$ after it. Its total uncounted length over both sides is $(1-\lambda_i)l\le f c_i h$.
+\item If $z>\lambda_i l$, end at the vertex, treating the step as a whole intervening step with bound $z$ and no outgoing crossing. The amount discarded is $l-z<f c_i h$.
+\end{enumerate}
+In both cases the local estimate applies. At the very end $\lambda_N=1$, so only the portion $z$ is needed from the last step, using direction $u_N$. There is no charge for unused length after the path ends.
+
+Measure consumption on the concatenated list of length intervals, stopping partway through the final interval if necessary. The sum of counted lengths is exactly $\sum L_i$. Each interior corner costs at most $f c_i h$ once, including the portion assigned to the next side. Thus consumption is at most $T$ and no appended step was needed. Put all unused steps at zero length, then restore the lengths by convexity as above.
+\end{proof}
+
+\section{Fine lists in dimensions six through eleven}
+Write $W_d=d!\vol_d$ of the hull. Let $B_d$ denote the open convex curve bound for unit length as in \cite{Path,Higher}. Thus an injective nonnegative convex polygonal arc supported by segments of total length one has $W_d\le B_d$, since its own length is at most one.
+
+\begin{corollary}
+For each row below, every positive list in dimension $d$ of maximum length at most $1/M$ of the total admits a polygonal path exceeding the hull volume of all such convex arcs on that list, even allowing arbitrary order for the competing arcs.
+\[
+ \begin{array}{c|rrrrrr}
+      d&6&7&8&9&10&11\\\hline
+      M&1400&400&800&1100&825&60000
+ \end{array}
+\]
+\end{corollary}
+
+\begin{proof}
+Normalize to total one. For dimensions six through ten take the open witnesses of \cite{Path,Higher}, scaled by dividing the integer displacements by $10^6 N$ for $N$ steps. In dimension eleven use the unit-speed lift in \cite{Higher} of the 44-edge closed ten-dimensional polygon. The following table gives lower bounds $g$ for $W_d/B_d$ before further shrinking, lower bounds $b/10^5$ for the minimum step length and upper bounds $C/10^6,t/10^6$ for the sum and maximum of corner costs. The last two columns are parameters.
+\[
+\begin{array}{c|rrrrrr}
+d&g&b&C&t&f&A\\\hline
+6 &1.001 &1063&198563 &7021 &1.160&0.231\\
+7 &1.011 &1666&425625 &13347&1.440&0.615\\
+8 &1.009 &2083&776450 &26545&1.140&0.886\\
+9 &1.010 &2222&1084351&33681&1.100&1.200\\
+10&1.018 &2272&1284863&35024&1.125&1.450\\
+11&1.0003&2000&1596027&42300&1.010&1.620
+\end{array}
+\]
+Here all relevant successive dot products are positive. For consecutive integer directions $v,w$ in the open files use $v\cdot w/10^{12}$ as a lower bound for the unit dot product since each norm is at most $10^6$. Each norm is at least $999990$. In the closed file bound the product of norms above by the product of their integer floors plus one in each factor. Use only consecutive pairs in the linear order, omitting the closing turn. The lift changes a unit dot product $x$ to $(10x+1)/11\ge x$ and preserves the normalized step lengths. Each of the latter is at least $1/50$ using the closed length bound $1000000025$ of \cite{Higher}. For each dot product lower bound $y$ use the integer
+\[
+            10^6-\left\lfloor 10^6\sqrt{(1+y)/2}\right\rfloor
+\]
+as the cost bound in millionths.
+
+Shrink the witness by $\rho=1-A/M$. With $h=1/M$ and $l=\rho b/10^5$, direct rational arithmetic gives
+\[
+      l>2h,\quad f(l-2h)\ge l,\quad ft<10^6,\quad f C\le10^6 A.
+\]
+Thus Theorem~\ref{bridge} applies since the scaled path length is at most $\rho$. Each row satisfies $g\rho^d>1$, giving the strict comparison.
+\end{proof}
+
+The file \texttt{verify.py} checks the table against the integer data of \cite{Path,Higher}. The Lean file \texttt{Item20Bridges.lean} checks the displacement and length accounting inequalities and the six scalar tests conditional on the table inputs. The geometric and constructive arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Path} P. Gaur, Rectifiable paths beyond the convex curve bound in dimensions six and seven, Paper 122 (2026).
+\bibitem{Higher} P. Gaur, Open and closed hull volume comparisons in dimensions eight through eleven, Paper 124 (2026).
+\end{thebibliography}
+\end{document}

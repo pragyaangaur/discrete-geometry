@@ -1,0 +1,425 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{65pt}
+\raggedbottom
+\emergencystretch=2em
+\begin{document}
+\title[Equality for six segments]{Equality for six spatial segments
+and insertion of a seventh}
+\begin{abstract}
+We show that every maximizing connected system of six segments of
+prescribed positive lengths in space is a path with strictly
+sign-regular forward steps. The same holds after adjoining a
+sufficiently short seventh segment, uniformly for the initial
+six lengths on compact subsets of the positive orthant.
+In particular Gori's conjecture holds in this seven-segment
+regime. The proof uses strictness in the six-segment
+certificates and recovers the maximizing plane by differentiating
+a quartic invariant.
+\end{abstract}
+\maketitle
+
+\section{Results}
+Let $M(l)$ be the largest hull volume for a connected union
+of segments of prescribed positive lengths in $\R^3$. Write
+$C(l)$ for the maximum over injective polygonal arcs with
+nonnegative increasing affine four-point determinants and
+at least one positive determinant, allowing any order.
+An endpoint tree is an abstract tree realized by placing its
+vertices in space and using the prescribed segments for its
+edges. A maximizing endpoint tree has hull volume $M(l)$.
+As recalled in \cite{Cuts}, such a tree always exists by
+moving contact marks to endpoints.
+
+Call a path strict if all increasing triples of its forward
+steps have nonzero determinants of one sign. Such a path
+is injective and has one strict affine sign, by expanding on
+successive blocks as in \cite{Arc}. Reflection can make this
+sign positive.
+
+\begin{theorem}\label{six}
+For six arbitrary positive lengths, every maximizing endpoint
+tree is a strict path.
+\end{theorem}
+\begin{theorem}\label{seven}
+For every compact $K\subset(0,\infty)^6$ there exists
+$\eta>0$ such that for $l\in K$ and $0<t<\eta$ every
+maximizing endpoint tree of lengths $(l,t)$ is a strict path.
+In particular $M(l,t)=C(l,t)$.
+\end{theorem}
+This last equality is the assertion of Gori's Conjecture 1.9
+\cite{G} in this range. See also \cite[II.4]{K}.
+No quantitative threshold is claimed. The following argument
+removes the endpoint qualification from both results.
+
+\begin{corollary}\label{all}
+In both theorems every maximizing connected system of the
+prescribed segments is itself a strict path, allowing a
+reflection for the choice of sign. Up to Euclidean congruence,
+the maximizers correspond bijectively to the distinct orders
+of the length multiset modulo reversal.
+\end{corollary}
+\begin{proof}
+Choose a spanning tree of the intersection graph on segments
+and one witnessing point for each chosen contact. Each contact
+has two marks, one on each participating segment. Suppose
+some chosen mark is interior to its segment $e$. Leave this
+mark for last and slide every other mark to an endpoint.
+Each slide moves a component of the contact tree, preserving
+all other chosen marks in segment coordinates. Every slide
+can retain the maximum by convexity. In fact from a maximizing
+interior mark both endpoints must give the maximum, by the
+convex upper bound from the endpoint values.
+
+Apply this to the last mark. The two resulting abstract
+endpoint trees are paths by the applicable theorem. On
+deleting the chosen contact from the contact tree, the
+component containing $e$ consists only of $e$. Otherwise
+a further chosen contact on $e$ now lies at one endpoint,
+and attaching the other component at that same endpoint
+gives a vertex of degree at least three. The abstract tree
+here identifies just the prescribed endpoint pairs. Adding
+each new segment along the contact tree glues a single new
+edge, so no unprescribed coincidences are required.
+
+Thus both endpoint paths can be traversed from the far end
+of the other component, with the same first steps and
+opposite final steps. The unchanged steps include a triple
+of nonzero determinant. The common strict sign is therefore
+the same for the two paths, yet a triple containing the last
+step reverses sign. This contradiction rules out any interior
+chosen mark. Hence the original system is already an endpoint
+tree and the theorem applies. Injectivity excludes additional
+contacts between nonconsecutive segments.
+
+For each ordered list the signed optimum exists with that
+order and has the same value by \cite{Arc}. Fix minimizing
+weights for the order. Equality in the row-volume bound makes
+the scaled steps an orthonormal row frame, and \cite{Arc}
+gives a unique maximizing row space. Two such frames differ
+only by an orthogonal transformation, proving uniqueness up
+to congruence. Conversely, consecutive steps are never
+collinear since they extend to a triple of nonzero determinant.
+The corners and endpoints are therefore intrinsic to the
+support, and an isometry preserves their order up to reversal.
+\end{proof}
+
+
+Write $S(v)=\sum_{i<j<k}\det(v_i,v_j,v_k)$ for a list of
+steps $v$ of lengths $l$. We use $6C(l)=\max S(v)$ and
+the strict positivity of increasing minors at every positive
+signed maximum, from \cite{Arc}. Continuity of the maximum
+extends to a zero length by using unit directions. For an
+array $c$ on pairs put $H_c=\sum_{i<j}c_{ij}v_i\times v_j$,
+and write $H$ for all coefficients one. Appending a step
+of length $t$ gives
+\begin{equation}\label{end}
+                  S(v)+t\|H\|\le6C(l,t).
+\end{equation}
+At a signed maximum $v_0\cdot H>0$ since the increasing
+minors are strictly positive.
+
+\section{Strictness for six segments}
+\begin{proof}[Proof of Theorem~\ref{six}]
+By \cite{Six} we have $M=C$. Apply the argument of
+\cite[Section 2]{Cuts} at a maximizing tree, taking a
+fixed face list along a generic approximation. The only
+place there using strict violation is to exclude a zero
+edge gradient. This exclusion still holds. Otherwise the
+maximum would persist on contracting that edge, by the
+tangent inequality and convexity on the step ball.
+But the five-segment maximum is its arc value \cite{Gale},
+strictly smaller by \eqref{end} applied at a maximizing
+five-step list. Thus the cut and link inequalities apply.
+
+Let $c\cdot D$ denote the face polynomial for six times
+volume in the notation of \cite{Cuts}. If some coefficient
+has absolute value greater than one, the integer combinations
+of \cite[Lemma 3]{Cuts} show that some signed permutation
+of the path sum is at least $c\cdot D$. Indeed choose the
+branch consistent with the limiting inner products. All
+geometric rows are nonnegative there. If every signed sum
+were smaller, the combination would be strictly positive.
+Hence some signed path sum attains $6C$.
+
+For ternary coefficients use the larger list in
+\cite[Section 5]{Six}. The only full signed path class
+is row 1368 in zero-based order. For every other row the
+polynomial certificate is strict for positive weights.
+The file \texttt{verify.py} repeats the subtraction check
+and verifies that the coefficient sum is positive. Subtracted
+squares vanish at the all-ones point, so the nonnegative
+remainder has at least one positive coefficient.
+
+In detail, use the notation $U,N,Y,D,T$ of \cite{Six}
+for the squared comass, squared coefficient norm, comparison
+value and two invariants. Strictness gives
+$2|T|<Y(D-Y(N-Y))$. Equality $U=Y$ is impossible since
+$Y\ge9E/10>N/2$ and Lemma 3 of \cite{Six} gives the
+opposite weak inequality. Thus every other row has $U<Y$.
+At minimizing weights the row-volume comparison of
+\cite{Cuts} would give a hull value strictly below $C$.
+Consequently here too some signed permutation attains $6C$.
+
+In either case the equality statement for the signed
+maximum makes every original step minor nonzero, and their
+absolute sum equals six times volume. The projection
+argument of \cite[Lemma 2]{Short} now applies with six
+edges. We recall why. Peel any spatial leaf $k$ and bound
+its volume contribution by one third its length times
+the remaining projected area. In that plane remove leaves
+$j$ using one half the projected length times the remaining
+transverse width. Each width comes from a path between
+two vertices. Iteration bounds six times volume by the
+absolute determinant sum. Each triple is charged once,
+by its first spatial removal and first subsequent planar
+removal, and equality is necessary at every stage.
+
+For a branch retain three incident edges. The outside
+edges can be peeled in leaf order toward this subtree.
+Peel two outside edges in space and the third in the
+corresponding projected four-edge tree. The three incident
+edges left cannot lie on one path. A nonzero determinant
+is lost, impossible. On a path compare triples differing
+by moving one index by one position without crossing another.
+A shared extreme can be peeled in space, after clearing
+earlier edges from that end. The other shared index can
+then be peeled from an end in projection, leaving both
+varying indices. Equality in the width estimate forces
+the two determinants to agree in sign in forward order.
+Such changes connect all increasing triples. This proves
+strictness.
+\end{proof}
+
+\section{The maximizing plane}
+Number the old steps from zero through five. Choose the
+positive orientation and minimizing weights $w_i>0$ from
+\cite{Arc}, with $\sum l_i^2/w_i=3$. Write
+$E=e_3(w)$, $B=e_1(w)e_5(w)$ and let $Y>Z$ be the roots
+of $y^2-Ey+B=0$. Put
+\[
+ F=\sum_{i<j<k}\sqrt{w_iw_jw_k}\,e^{ijk}.
+\]
+At the maximizing path $v_i=\sqrt{w_i}q_i$ where the
+$q_i$ are columns of an orthonormal row frame by equality
+in the trace and comass bounds. Write $p$ for the exterior
+product of its rows.
+
+For an arbitrary three-form $G$ let $K(G)$ be the matrix
+of $u\mapsto (\iota_uG)\wedge G$ in the convention of
+\cite{Six}. Define $D_0(G)=\|K(G)\|_{\mathrm F}^2/4$.
+\begin{lemma}\label{der}
+With the Euclidean gradient on three-forms,
+\[
+             \sqrt Y(Y-Z)p=YF-\tfrac12\nabla D_0(F).
+\]
+\end{lemma}
+\begin{proof}
+Write $r_i=\sqrt{w_i}$. The identity
+$F=r\wedge\sum_{i<j}r_ir_j e^{ij}$ follows by expansion.
+Restrict the two-form to $r^\perp$ and put it in skew
+normal form. In an orthonormal basis we have
+$F=x e^{123}+y e^{156}$, with $x\ge y\ge0$. Its squared
+comass is $x^2=Y$ by \cite{Arc} and $x^2+y^2=E$, so
+$y^2=Z$. Indeed the projection of a unit three-plane
+onto the first axis has length at most one, and evaluation
+on the remaining two directions is bounded by the top skew
+frequency. Equality forces the first axis into the plane
+and then the unique top frequency plane, since $x>y$.
+Thus $p=e^{123}$.
+
+The gradient lies in the span of the two displayed basis
+forms. The squared matrix norm is orthogonally invariant,
+including under reflections, and $F$ is fixed by rotations
+in planes 23 and 56 and reflection in coordinate four. Here
+the normal coordinates run from one to six.
+Only the two indicated three-form directions are fixed by
+all these symmetries. On their span $D_0=x^2y^2$ by the
+matrix in \cite[Lemma 3]{Six}. Differentiating gives the
+formula.
+\end{proof}
+
+For a triple $I$ let $K^0$ be the matrix for all twenty
+coefficients one, and $K^{(I)}$ the matrix after setting
+coefficient $I$ to zero. Put
+\[
+ L_I=\tfrac14\sum_{a,b}K^0_{ab}(K^0_{ab}-K^{(I)}_{ab})
+                 w_a\prod_{j\ne b}w_j.
+\]
+A single coefficient enters $K$ affinely since the contraction
+of a coordinate three-form wedges to zero with that form.
+By diagonal scaling as in \cite[Section 4]{Six},
+$L_I=\sqrt{w_I}\,\partial_I D_0(F)/2$, where
+$w_I=\prod_{i\in I}w_i$. In each contributing term all
+indices of $I$ occur, so $w_I$ divides the monomial.
+
+For an array $c$ indexed by increasing pairs define
+\[
+ A_i=\sum_{j<k}\epsilon_{ijk}c_{jk}w_jw_k,\qquad
+ J_i=\sum_{j<k}\epsilon_{ijk}c_{jk}L_{\{i,j,k\}},
+\]
+omitting $i$ from the pairs, with $\epsilon$ the sorting sign.
+Lemma~\ref{der} gives
+\[
+ \sqrt Y(Y-Z)\ q_i\cdot H_c
+      =\sqrt{w_i}Y A_i-J_i/\sqrt{w_i}.
+\]
+Since $\sum_i q_iq_i^t=I$, this yields
+\begin{align*}
+ Y(Y-Z)^2\|H_c\|^2&=Y^2P_c-2YQ_c+R_c,\\
+ P_c&=\sum_i w_i A_i^2,\quad Q_c=\sum_i A_iJ_i,
+ \quad R_c=\sum_i J_i^2/w_i.
+\end{align*}
+
+\section{Insertion data}
+Let $p_j$ be the prefix positions of the six steps, starting
+at $p_0=0$. At a strict path the outward faces are
+\[
+ (0,i+1,i),\quad(i-1,i,6)\qquad(1\le i\le5).
+\]
+For each site $s$ consider adding a leaf there, or splitting
+the vertex between its two incident edges at an internal
+site. If $u$ is the displacement of the new copy, also
+move every vertex after $s$ by $u$ in the split case.
+For each face $F=(i,j,k)$ set $m_F$ equal to the number of
+moving old vertices other than $s$ on that face. Independently
+add zero or one for each face containing $s$. Expand
+\[
+ \sum_{F=(i,j,k)}m_F(p_j-p_i)\times(p_k-p_i)=H_c.
+\]
+
+\begin{lemma}\label{gap}
+At the limiting maximizing path every such choice except
+seven gives $\|H_c\|<\|H\|$. The exceptions give the
+signed path sum $S(v)+u\cdot H_c$ for an insertion at $s$,
+with step $-u$ at the initial endpoint and $u$ elsewhere.
+\end{lemma}
+\begin{proof}
+The degrees are $6,3,4,4,4,3,6$, giving 256 choices.
+An internal forward insertion has pair signs negative
+precisely on $i<s\le j$. Use the negative of the all-positive
+array at zero and the all-positive array at six. The verifier
+finds one such assignment per site with a split at each
+internal site.
+
+For reducing the tests we may rotate or reverse the old
+list cyclically and change the overall sign of $c$.
+Indeed cyclic rotation preserves the signed sum and reversal
+negates it, in which case reflect space as well.
+The reference norm $\|H\|$ is unchanged at the optimum.
+For rotation by one place write $T=\sum v_i$. The new
+vector is $H-2v_0\times T$, while $H-v_0\times T$ is the
+linear coefficient of $v_0$ in $S$. This coefficient is
+parallel to $v_0$ by maximality. The norms are therefore
+equal. Reversal simply negates $H$ before reflection.
+
+Extend each array antisymmetrically and take the
+lexicographically largest tuple under these operations.
+Number the resulting 87 arrays from zero in order of first
+occurrence, taking sites in order, leaves before splits,
+faces in the two displayed groups in increasing $i$, and
+incident bits in lexicographic order. The seven insertions
+form class 60. For each other class form $P,Q,R$ by taking
+the all-positive quantities minus those for the given array.
+As $Y^2=EY-B$ and $9E/10\le Y\le E$, it suffices to
+check strict positivity of
+\[
+             kE(EP-2Q)+10(R-BP),\qquad k=9,10.
+\]
+This is a linear interpolation in $Y$ after the reduction.
+
+For 243 assignments the coefficients are nonnegative with
+one or more positive. For four assignments in classes
+65 and 79 use $I=\{2,3,4\}$ and $I=\{2,3\}$ respectively.
+Write $s_j$ for the elementary symmetric functions on $I$
+and $b=\sum_{i>\max I}w_i$. Subtract
+\[
+           k w_0^3w_1^2\big(s_1(s_2-w_1 b)-s_3\big)^2.
+\]
+For the other two assignments in classes 82 and 86 subtract
+the squares in \texttt{squares.json}. Each entry $(a,b,r,s)$
+means $(r/s)(w^{a/2}-w^{b/2})^2$ with the exponent vectors
+of the same parity, as in \cite{Six}. Both types of remainder
+pass the same strict test. All calculations use integer
+polynomials or rational coefficients.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{seven}]
+Suppose there are maximizing endpoint trees failing strict
+path structure for $l\in K$ and $t\to0$. Pass to a fixed
+labelled tree, convergent lengths and convergent directions.
+Contract the last edge. By continuity of hull volume the
+limiting tree has volume at least the limiting six-step arc
+maximum, by \eqref{end}. It therefore maximizes by
+\cite{Six}. By Theorem~\ref{six} orient and reflect the
+old tree to give a strict positive path in the limit.
+
+For all sufficiently late terms the exact volume, multiplied
+by six, is $S(v)+u\cdot H_c$ for an assignment above.
+This is the splitting argument of \cite[Lemma 3]{Short}
+with one more old step. For generic positions each old
+triangle persists with one choice of copy, since the other
+vertices stay strictly on the inner side. New triangles
+containing both copies collapse to edges. The determinant
+sum on the fixed face list is affine in the common
+displacement. Its constant is the old path sum. Its derivative
+at a vertex is the sum of incident area vectors by cancellation
+around the oriented link. At coincidence the collapsed
+triangles contribute zero to the derivative. Counting moving
+vertices gives exactly the multipliers above. The same
+formula holds for nongeneric positions by approximation,
+choosing a constant assignment along a subsequence.
+This passage only computes volume and does not require the
+approximations to maximize.
+
+Pass again to a fixed assignment. A strict norm gap in
+Lemma~\ref{gap} persists by continuity. It would give volume
+strictly below the available value in \eqref{end}. In a
+remaining case the tree is a path and the volume equals its
+signed sum divided by six. Maximality forces equality in
+the signed path bound, so its forward steps have strictly
+positive increasing minors by \cite{Arc}. This too is a
+contradiction.
+\end{proof}
+
+\section{Verification}
+Run the checks of \cite{Cuts,Six}, including the direct
+route of \cite{Six}, then \texttt{python3 verify.py} here.
+The Lean module \texttt{Item20Seventh.lean} checks scalar
+strictness, the derivative identity in normal coordinates,
+the norm preservation at adjacent sites and the root
+interpolation. The geometric and computational steps remain
+outside Lean.
+
+\begin{thebibliography}{9}
+\bibitem{Six} P. Gaur, The convex hull of six connected
+segments of arbitrary prescribed lengths in space,
+manuscript (2026), Paper 059.
+\bibitem{Cuts} P. Gaur, Cut inequalities and a finite list of
+three-forms for six connected segments, manuscript (2026),
+Paper 058.
+\bibitem{Short} P. Gaur, Adding a short sixth segment to a
+spatial tree, manuscript (2026), Paper 055.
+\bibitem{Gale} P. Gaur, The largest convex hull of a connected
+system of $d+2$ segments, manuscript (2026), Paper 026.
+\bibitem{Arc} P. Gaur, Convex polygonal arcs with prescribed
+step lengths in arbitrary dimension, manuscript (2026), Paper 029.
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, J. Convex Anal. \textbf{14}
+(2007), 49--68.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

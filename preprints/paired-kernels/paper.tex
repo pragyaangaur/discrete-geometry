@@ -1,0 +1,144 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Paired kernels and equal lengths]{Paired kernels and equal lengths beyond the convex arc bound}
+\begin{abstract}
+Write $k=n-d$ for the segment excess. For all sufficiently large $k$ and all $n\ge4k$, we propose an equal-step path in dimension $d$ with strictly greater volume than every convex polygonal arc on the list. For bounded $n/k$ in this range the improvement is exponential in $k$. The proof estimates the expected hull volume of paths whose kernel has paired opposite rows. Short runs of adjacent differences give an explicit generating function. A change of metric on the symmetric part of each pair restores unit lengths.
+\end{abstract}
+\maketitle
+
+\section{Statement and strategy}
+Let $P$ be the supremum of $W_d=d!\vol_d$ of the convex hull of a path of $n$ unit segments in $\R^d$. Let $C$ be the corresponding maximum for supports of injective nonnegative convex polygonal arcs as in Gori \cite[Conjecture 1.9]{G}, with increasing affine determinants of one weak sign and some nonzero. Put $k=n-d$.
+\begin{theorem}\label{main}
+There is an absolute $k_0$ such that $P>C$ whenever $k\ge k_0$ and $n\ge4k$. For each fixed $B\ge4$ there is $\delta>0$ such that $P/C\ge e^{\delta k}$ for sufficiently large $k$ and $4k\le n\le Bk$.
+\end{theorem}
+
+Paper 119 \cite{Fixed} gives the comparison for $n\ge50k$ and $k\ge2048$. Thus it suffices to prove the exponential estimate on each compact interval of ratios. Take $n=2q$ and $q/k\to a$ with $2\le a<\infty$. We first consider paths of steps given by an orthonormal row frame and compare their volumes to the signed comass $H_{n,k}$ of \cite{Fixed}. The corresponding convex bound is $(n/d)^{d/2}H_{n,k}$. We will recover the factor $(n/d)^{d/2}$ up to subexponential loss.
+
+\section{The paired frame}
+Let $X$ be a uniform $q$ by $k$ orthonormal column frame. Form a $2q$ by $k$ frame by replacing each row $x_i$ by $(x_i,-x_i)$ in consecutive positions and dividing by $\sqrt2$. Use any orthonormal row basis of its orthogonal complement as the step matrix. Denote its path volume by $W(X)$, always normalized.
+
+Temporarily use instead a $q$ by $k$ matrix $G$ of independent standard normal entries, and denote the paired matrix by $B$ with the same division by $\sqrt2$. In the polar decomposition $G=X(G^tG)^{1/2}$ the frame is independent of the positive factor by orthogonal invariance. Thus $B$ spans the same kernel. By the kernel volume lemma of \cite{Equal}, $W(X)\sqrt{\det(G^tG)}$ is the sum of absolute determinants over sets of $k$ successive-difference rows of $B$ whose positive cones contain a fixed generic vector. Here we take differences between each row and the next, including zero rows at the two ends, and choose any $k$ of these differences. Right multiplication by an invertible matrix changes the test vector by the same map and multiplies the determinant sum by the absolute determinant of that map. A fixed nonzero test vector is generic almost surely by rotational invariance.
+
+Discard the two end differences. Before division by $\sqrt2$ the eligible rows are $2g_i$ and $-g_i-g_{i+1}$ with $g_i$ the rows of $G$. Write a selection as $JG$ for a fixed $k$ by $q$ coefficient matrix $J$ of full row rank. Its expected contribution before division is
+\begin{equation}\label{angle}
+  \mathbb E|\det Z|\sqrt{\det(JJ^t)}
+       \Pr\{N(0,(JJ^t)^{-1})>0\},
+\end{equation}
+where $Z$ is a standard Gaussian square matrix of order $k$ and positivity is coordinatewise. Indeed $JG$ has the law of $(JJ^t)^{1/2}Z$. Under weighting by $|\det Z|$, the direction of $Z^{-t}y$ for a fixed nonzero $y$ remains uniform by left invariance. Multiplication by $(JJ^t)^{-1/2}$ then gives exactly the displayed orthant test.
+
+\section{Components with at most three vertices}
+Mark the edges $(i,i+1)$ for the selected adjacent sums and call a selected $2g_i$ an anchor. The marked edges decompose the ordered $q$ vertices into interval components, including isolated vertices. On $m$ vertices the $m-1$ edge rows are independent and span the perpendicular to an alternating vector. An anchor completes the rank, so we allow at most one. Since $k$ rows are selected, precisely $q-k$ components are unanchored. Both the square root determinant and the probability in \eqref{angle} factor across components.
+
+For the lower bound retain only $m\le3$. The product of these two factors, summing the possible positions of an anchor in the second row, is
+\[
+\begin{array}{c|ccc}
+ m&1&2&3\\\hline
+ \text{unanchored}&1&1/\sqrt2&1/\sqrt{12}\\
+ \text{anchored}&1&3/2&1-\arcsin(1/\sqrt3)/\pi
+\end{array}
+\]
+For the first row the Gram determinants are $1,2,3$ and the probabilities $1,1/2,1/6$. The last uses correlation $-1/2$ in the inverse Gram matrix. For the second row the absolute determinant is always two. Solve the transpose system for coefficients with independent standard normal right side. At size two the correlation is $1/\sqrt2$, so each of the two possible anchors contributes probability $3/8$.
+
+At size three, with right side $(u,v,w)$ and the first vertex anchored, the coefficients are $(u-v+w)/2,w-v,-w$. Write $\theta=\arcsin(1/\sqrt3)$. The three pairwise arcsines of correlations are $\pi/2-\theta,-\theta,-\pi/4$. For a middle anchor the coefficients are $(v-u-w)/2,-u,-w$, with arcsines $\theta,\theta,0$. The orthant probability in three dimensions is $1/8$ plus the sum of these arcsines divided by $4\pi$. Indeed expand the product of three positive indicators using signs. Odd products average to zero, and each pair has mean sign product $2\arcsin(\rho)/\pi$ by the planar angle of the two half spaces. Thus the endpoint and middle probabilities are $3/16-\theta/(2\pi)$ and $1/8+\theta/(2\pi)$. This proves the table. Since $\cos^2(\pi/5)=(3+\sqrt5)/8<2/3$, we have $\theta<\pi/5$.
+
+Use the lower polynomials
+\[
+ U(z)=1+0.707z+0.288z^2,\quad
+ V(z)=z+1.5z^2+0.8z^3,\quad F(z)=\frac{U(z)}{1-V(z)}.
+\]
+Record one power per selected row. A sequence of anchored components followed by one unanchored component gives $F$, omitting any final anchored components after the last unanchored one. Since the number of vertices equals the number of selected rows plus the number of unanchored components, this proves
+\begin{equation}\label{exp}
+ \mathbb E W(X)\ge
+ 2^{-k/2}\frac{\Gamma((k+1)/2)\Gamma((q-k+1)/2)}
+ {\sqrt\pi\,\Gamma((q+1)/2)}
+ [z^k]F(z)^{q-k}.
+\end{equation}
+Here the gamma ratio is $\mathbb E|\det Z|/\mathbb E\sqrt{\det(G^tG)}$. It follows by orthogonalizing columns: successive lengths have chi laws in descending dimensions, with mean $\sqrt2\,\Gamma((j+1)/2)/\Gamma(j/2)$ in dimension $j$.
+
+\section{Exponential margin}
+Let $z$ solve $m(z)=zF'(z)/F(z)=1/(a-1)$ before the first positive pole. The mean $m$ increases from zero to infinity since $zm'$ is the variance of the distribution with probabilities $[t^j]F(t)\,z^j/F(z)$. We have
+\[
+ \lim\frac1k\log [t^k]F(t)^{q-k}
+         =(a-1)\log F(z)-\log z.
+\]
+For detail choose the tilting parameter $z_k$ with mean $k/(q-k)$, so $z_k\to z$. The remaining factor after removing $F(z_k)^{q-k}z_k^{-k}$ is the probability that $q-k$ independent copies sum to their mean. Fourier inversion gives order $(q-k)^{-1/2}$: near zero the centered characteristic function has expansion $1-\sigma_k^2 t^2/2+O(|t|^3)$ uniformly, with variance tending to a positive limit. After rescaling by $\sqrt{q-k}$ the integrand tends to a Gaussian and is bounded by $e^{-c t^2}$ in rescaled coordinates. Away from zero in $[-\pi,\pi]$ its unscaled modulus stays below one uniformly because zero and one both have positive limiting mass. The moment bounds follow from staying strictly inside the convergence interval.
+
+By \cite{Fixed}, $H_{n,k}$ equals $n^{k/2}\pi^{(1-k)/2}/\Gamma((k+1)/2)$ times the product of $t\cot t$ over $1\le j\le\lfloor k/2\rfloor$ with $t=(j-1/2)\pi/n$ for even $k$, $t=j\pi/n$ for odd $k$. Using $t\cot t\le1-t^2/3\le e^{-t^2/3}$ (differentiate $(1-t^2/3)\sin t-t\cos t$), the product contributes at most $-\pi^2/(144a^2)$ to the limit superior of $2\log H_{n,k}/k$. Thus Stirling's formula and \eqref{exp} give
+\begin{align*}
+ \liminf\frac2k\log\frac{\mathbb E W(X)}{H_{n,k}}
+ &\ge T(a)=2(a-1)\log F(z)-2\log z\\
+ &{}-a\log a+(a-1)\log(a-1)-\log(8ea/\pi)+.068/a^2.
+\end{align*}
+
+We verify $T(a)>0$ on $[2,\infty)$. The terms containing $dz/da$ cancel, leaving
+\[
+ T'(a)=2\log F-\log(1+m)-1/a-0.136/a^3 .
+\]
+View this right side as a function of $z$ with $a=1+1/m$. It tends to zero at zero. Set
+\[
+ L=10^6 U(1-V),\quad N=10^6z(U'(1-V)+UV'),\]\[
+ K=L+N,\quad J=N'L-NL'.
+\]
+Then $m=N/L$. Differentiating the right side in $z$ and multiplying by $1000LK^4$ gives
+\[
+ 2000(N/z)K^4-J\{1000(K+L)K^2+408LN^2\}.
+\]
+The coefficients in degrees one through 23 are strictly positive, and all others vanish by expansion. The accompanying exact script and Lean calculation check the signs. Thus $T$ increases. At $a=2$ substitution brackets $z$ between $0.2607$ and $0.2608$, so $F(z)/z>7.4$ by using the lower endpoint in the numerator and the upper in the denominator. Finally
+\[
+      e^{T(2)}>\frac{7.4^2\cdot3.14\cdot1.017}{64\cdot2.719}>1.
+\]
+
+\section{Finding a balanced frame}
+Write $\tau_i=|x_i|^2$ and $p=k/q$. We need a realization with large $W(X)$ and $\sum_i(\tau_i-p)^2\le\epsilon k$ for an arbitrarily small fixed $\epsilon>0$. We show the probability of violating this condition is at most $\exp(-c_\epsilon k^2)$ along our sequence.
+
+Since $|\tau_i-p|\le1$ and the deviations sum to zero, a violation implies that some subset $I$ has $\sum_{i\in I}(\tau_i-p)>\epsilon k/2$. Fix $I$ and expose the orthonormal columns of $X$ successively. The quantity $Y=\sum_{i\in I}\tau_i$ is the sum of the squared projections of these columns onto the coordinate subspace on $I$. With $j$ columns exposed and partial sum $Y_j$, its conditional expectation is
+\[
+                Y_j+\frac{k-j}{q-j}(|I|-Y_j).
+\]
+Hence its $j$th martingale difference is the deviation of the next squared projection (column $j$ given the preceding $j-1$) from its conditional mean, multiplied by $(q-k)/(q-j)\le1$.
+
+For any fixed $\eta>0$ the chance this difference exceeds $\eta$, conditional on the past, is at most $e^{-c_\eta k}$ for large $k$. Indeed the new column is uniform in dimension $l=q-j+1\ge k$, and the squared projection has law $\sum\lambda_i g_i^2/\sum g_i^2$ for independent standard normals and $0\le\lambda_i\le1$. Its mean is $\bar\lambda$. An upper deviation of $\eta$ requires
+\[
+      \sum_i(\lambda_i-\bar\lambda-\eta)(g_i^2-1)\ge l\eta .
+\]
+For bounded coefficients the logarithm of the moment generating function is $O(lt^2)$ uniformly for small $t$, by the formula $-u-\tfrac12\log(1-2u)$ for one centered square. Taking a sufficiently small fixed positive $t$ proves the estimate.
+
+If the total deviation exceeds $\epsilon k/2$, at least $\epsilon k/4$ differences must exceed $\epsilon/4$, since each is at most one. Iterated conditioning for any specified set of such times followed by a union bound over at most $2^{q+k}$ choices proves the claim. On the exceptional set $W(X)\le\sqrt{\binom{2q}k}$ by the absolute minor bound \cite[Theorem 1.4]{G} and Cauchy--Binet. This is at most exponential in $k$, whereas the exceptional probability is superexponentially small. Since $H_{n,k}$ has logarithm $O(k)$, there exists a balanced realization with
+\[
+           W(X)\ge e^{T(2)k/4} H_{n,k}
+\]
+for all sufficiently large $k$ along the sequence.
+
+\section{Restoring unit steps}
+The orthogonal complement defining the step frame splits into the $q$ symmetric pair directions $(e_{2i-1}+e_{2i})/\sqrt2$ and the antisymmetric copy of the orthogonal complement of $X$. Use this choice of row basis. Multiply symmetric row $i$ by $\sqrt{1+\tau_i-p}$. The squared norm in either column of pair $i$ becomes
+\[
+        \tfrac12(1+\tau_i-p)+\tfrac12(1-\tau_i)=1-p/2=d/n .
+\]
+The logarithm of the volume multiplier is at least $-\epsilon k$, since $\log(1+t)\ge t-2t^2$ for $t\ge-1/2$, and $\sum(\tau_i-p)=0$. Finally scale all steps by $\sqrt{n/d}$. Taking $\epsilon<T(2)/8$ proves a strictly positive exponential rate over $C$.
+
+For odd $n$ apply the construction to $n-1,d-1$ and append one orthogonal unit step. The normalized volume is unchanged by this pyramid operation. The log of the comparison bound changes by $o(k)$: the dimension factor has the same limit after division of its logarithm by $k$, and the logarithmic product for $H_{n,k}$ has the same Riemann sum limit since $\log(t\cot t)$ extends continuously to zero. The even argument applies because $n-1\ge4k$. Compactness now proves the uniform statement on any bounded closed ratio interval, by taking a convergent subsequence of any hypothetical failures. This proves Theorem~\ref{main}.
+
+The companion \texttt{Item20GaussGale.lean} checks the coefficient signs from explicit integer polynomials and supporting scalar comparisons. The file \texttt{verify.py} derives the polynomials symbolically. The expectation formula, limit analysis, concentration and geometry are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Fixed} P. Gaur, The asymptotic hull volume of equal connected segments at fixed excess, Paper 119 (2026).
+\bibitem{Equal} P. Gaur, Equal steps beyond the convex arc bound in codimension three, Paper 118 (2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull of connected systems of segments, \emph{J. Convex Anal.} \textbf{14} (2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\end{thebibliography}
+\end{document}

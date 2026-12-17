@@ -1,0 +1,417 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HH}{\mathcal H}
+\title[Hexagons and binary forms]{Lattice hexagons and marked binary quadratic forms}
+\begin{abstract}
+We give mutually inverse algorithms for the class number
+identity in the monograph's enumeration of lattice hexagons. To a
+triple we associate the norm on an oriented plane of integral
+intertwiners with a fixed primitive triple. In the reverse
+direction a Euclidean algorithm on pairs of Eisenstein
+integers supplies a frame. The twelve choices of frame
+give six, three or two distinct triples according to the
+proper symmetries of the binary form. The construction treats
+imprimitive forms without separating their contents.
+It uses Dickson's representation theorem for existence of
+a starting point and requires no embedding counts.
+\end{abstract}
+\maketitle
+
+\section{Which objects correspond?}
+Put
+\[
+ Q(t,a,b)=3t^2+4(a^2+ab+b^2),\qquad
+ r(D)=\#\{(t,a,b)\in\Z^3:Q(t,a,b)=D\}.
+\]
+Throughout,
+\[
+ D>0,\qquad D\equiv0,3\pmod4,\qquad 9\nmid D,\qquad
+ D\not\equiv2\pmod3 .
+\]
+Fix a root $\lambda^2=D$ in $\F_3$ and write
+\[
+ S_\lambda=\{(t,a,b):Q(t,a,b)=D,\ a-b\equiv\lambda\pmod3\}.
+\]
+When $3\mid D$ there is just one root. Otherwise the two
+parts are interchanged by negating $a,b$. Thus
+$|S_\lambda|=\omega(D)r(D)$ with $\omega(D)=1$ or $1/2$,
+respectively.
+
+The target consists of proper classes of positive integral
+binary quadratic forms $F=[A,B,C]$, written $Ax^2+Bxy+Cy^2$,
+with $4AC-B^2=D$. We allow arbitrary content. Put
+$w(F)=|\Aut^+(F)|$ for the order of the group of integral
+automorphisms of determinant one. The Hurwitz number is
+$H(D)=\sum_{[F]}2/w(F)$. The usual proper reduction convention
+is $|B|\le A\le C$, with $B\ge0$ on either boundary.
+The weights $2/w(F)$ are one except on multiples of
+$[1,0,1]$ and $[1,1,1]$, where they are $1/2$ and $1/3$.
+Indeed the proper symmetries are rotations of a plane
+lattice. Besides the half-turn, the only possibilities by
+integrality of the trace are rotations of order three, four
+or six. A shortest vector and its quarter-turn or sixth-turn
+then generate the lattice, since the square or triangular
+lattice they span has covering radius smaller than that
+shortest length.
+
+\newpage
+\begin{theorem}\label{main}
+After fixing a primitive member of $S_\lambda$, there is
+an explicit map from $S_\lambda$ to the proper classes above.
+Each fibre is in bijection with the orbits of a free action
+of $\Aut^+(F)$ on a set of twelve frames constructed from $F$.
+In particular
+\[
+                 \omega(D)r(D)=6H(D).
+\]
+\end{theorem}
+
+ \cite[II.10]{K} proves the identity by the trace formula
+for optimal embeddings and asks in II.11(5) for a bijective
+proof. Our proof is arithmetic. It uses the same quaternion
+multiplication, written on two triangular grids, but computes
+the maps in both directions by lattice operations. In
+particular it does not infer a bijection from equality of two
+counts. Dickson's theorem, also used in \cite[Lemma 10.2]{K},
+supplies existence of a representation. We explain how to
+make it primitive in Section~\ref{seed}.
+
+Here is the geometric convention. For $n$ lattice points
+and half-perimeter $h$ of the polyhex take
+$D=h^2-12n+3$ and $\lambda=-h\bmod 3$. The inverse of
+The monograph's parameter substitution is
+\[
+ \sigma=(h-3-3t)/2,\quad z=(\sigma-a-2b)/3,\quad
+ y=z+b,\quad x=y+a,\quad s=t+\sigma .
+\]
+The parity of $t$ and the choice of $\lambda$ give integral
+coordinates. The side lengths of the lattice hexagon are
+$x,y,z,t+x,t+y,t+z$ in the two corresponding triples.
+Nonnegativity is automatic at the minimum lattice perimeter
+in \cite[Lemma 10.5(i)]{K}. More generally, for any fixed
+admissible $D$ one can choose $h$ sufficiently large with
+$h^2\equiv D-3\bmod 12$ and $-h\equiv\lambda\bmod3$,
+then $n=(h^2+3-D)/12$ and all lengths are nonnegative.
+Thus the triples really do describe hexagons up to translation.
+Quotienting by reflections and rotations would change the
+question.
+
+\section{Arithmetic on two triangular grids}
+Write $e=(1+\sqrt{-3})/2$, $E=\Z[e]$, $\pi=2e-1$,
+and $\OO=E+E i$ with $i^2=-1$ and $i z=\bar z i$ for $z\in E$.
+Explicitly,
+\[
+ (z,w)(v,u)=(zv-w\bar u,zu+w\bar v),\quad
+ (z,w)^*=(\bar z,-w),\quad N(z,w)=z\bar z+w\bar w .
+\]
+Multiplication is associative and the operations
+satisfy $(xy)^*=y^*x^*$, $xx^*=N(x)$, and $N(xy)=N(x)N(y)$
+by expansion. The trace is $\Tr x=x+x^*$. The units are
+the twelve pairs of norm one. Every nonzero rational pair
+has inverse $x^*/N(x)$.
+
+Every nonzero right ideal (an additive subgroup closed under
+right multiplication) is $g\OO$ for an element of least
+positive norm. Indeed round the two coordinates of $g^{-1}x$
+to nearest grid points. Each squared distance is at most
+$1/3$ by the equilateral triangles of side one. Thus the
+remainder $x-gk$ has norm at most $2N(g)/3$. For two
+generators this division gives a terminating Euclidean
+algorithm. Multiplication by $g$ scales lengths by
+$\sqrt{N(g)}$ in dimension four, so
+\begin{equation}\label{index}
+                [\OO:g\OO]=N(g)^2 .
+\end{equation}
+All generators differ by right multiplication by a unit.
+
+Let $\epsilon$ be zero for even $D$ and one otherwise. Encode
+a triple by
+\[
+ T=(\epsilon+t\pi)/2+(a+be)i,\quad
+ Y=2T-\epsilon,\qquad Y^2=-D .
+\]
+Equivalently $T$ has trace $\epsilon$ and norm
+$(D+\epsilon^2)/4$. These conditions recover exactly the
+triples, since in the basis $1,e,i,ei$ the last three
+coordinates are $t,a,b$. We call $T$ primitive if their
+gcd is one. Equivalently $T$ is nonscalar modulo every prime.
+For primitive $T$,
+\begin{equation}\label{central}
+   \{x\in\OO:xT=Tx\}=\Z+\Z T .
+\end{equation}
+Indeed in the rational basis $\pi,i,\pi i$ the three
+trace-zero basis elements anticommute in pairs, with their
+pair products independent. A vanishing commutator forces the
+two trace-zero parts to be proportional. Integrality of the
+coefficient of $T$ follows from the gcd condition.
+
+Reduction modulo $\pi\OO=\OO\pi$ gives $\F_3[i]=\F_9$,
+since $e$ reduces to $-1$. The image of $T$ is
+$\epsilon/2+\lambda i$. In particular conjugation by an
+element of norm prime to three preserves this residue,
+using division by its norm modulo three.
+
+\subsection*{Matrices away from three}
+For $m$ prime to three we use
+\begin{equation}\label{matrix}
+ \OO/m\OO\simeq M_2(\Z/m\Z),\qquad N=\det .
+\end{equation}
+Here are details including the prime two. Work first modulo
+$p^j$. On the free module $E/p^j E$ let $z$ act by
+multiplication and $i$ by $x\mapsto u\bar x$ where
+$u\bar u=-1$. Modulo $p$ such a $u$ exists since the
+quadratic algebra is a product of fields or the field
+$\F_{p^2}$, with surjective norm in either case (use cyclicity
+in the field). To lift from $p^l$ to $p^{l+1}$ multiply
+by $1+p^l v$. Its norm is $1+p^l\Tr v$ modulo $p^{l+1}$,
+and $\Tr e=1$. An operator $x\mapsto zx+wu\bar x$
+determines $z,w$ by its values at $1,e$, since
+$e-\bar e=\pi$ is invertible. This proves the isomorphism.
+The determinant in that basis is $z\bar z+w\bar w$ by
+expansion. Combine the factors by the Chinese remainder theorem.
+
+\section{Obtaining a primitive reference triple}\label{seed}
+Dickson \cite[Theorem IV]{D} gives $D=u^2+3v^2+3w^2$
+because $D$ is not of the form $9^j(3m+2)$. Modulo four,
+one of $v,w$ has the parity of $u$. Call it $v$, and take
+$(t,a,b)=(w,(u-v)/2,v)$. This produces a triple without
+using a class number identity.
+
+Divide out its common factor to obtain a primitive triple
+for a smaller discriminant. It suffices to lift any primitive
+triple for $d$ to one for $p^2 d$, where $p\ne3$ is prime,
+since the common factor is prime to three. Use $T$ for the
+element of discriminant $-d$ in this step. The nonscalar
+matrix of $T$ modulo $p$ has a line $L$ that it does not
+preserve. The preimage of the matrices with columns in $L$
+is a right ideal of index $p^2$. By \eqref{index} it is
+$g\OO$ with $N(g)=p$. The image of $g$ modulo $p$ is
+exactly $L$ and the kernel of $g^*$ is $L$, since
+$g^*g=p$ and both have rank one. Hence $g^*Tg$ modulo $p$
+is nonzero of rank one, thus nonscalar. Modulo any other
+prime it is nonscalar by invertible conjugation and scaling.
+Its trace is $p\Tr T$ and its discriminant
+$(\Tr x)^2-4N(x)$ is $-p^2 d$. Subtract an integer to
+normalize the trace to zero or one. This preserves all
+nonscalarity conditions. At the end negate $a,b$ if needed
+to obtain the prescribed residue. This proves existence.
+One can simply use the first primitive solution in a finite
+search, as in the accompanying program.
+
+\section{From a triple to a form}
+Fix this primitive $T$. For any triple of $S_\lambda$ let
+$U$ be its element. Consider the lattice
+\[
+             \HH_U=\{q\in\OO: Uq=qT\}.
+\]
+The input $U$ need not be primitive. Put $X=2U-\epsilon$.
+
+\begin{lemma}\label{q}
+There exists $q\in\HH_U$ with coprime four coordinates and
+$3\nmid N(q)$.
+\end{lemma}
+\begin{proof}
+Any $Xv+vY$ intertwines since $X^2=Y^2=-D$.
+If $3\nmid D$, take $v=1$, as $X$ and $Y$ have the same
+nonzero image modulo $\pi$.
+
+If $3\mid D$, write $X=x\pi$, $Y=\pi y$ with integral
+$x,y$. Their norms are $D/3$, prime to three. For
+$v=\pi^{-1}u$ the sum becomes
+$x u+(\pi^{-1}u\pi)y$. Conjugation by $\pi$ negates the
+$i$ component and induces $u\mapsto u^3$ in $\F_9$.
+The two choices $u=1,i$ cannot both give zero modulo
+$\pi$, since that would force $x+y=x-y=0$ there.
+A nonzero residue is equivalent to norm prime to three.
+In either case divide out the gcd of the four coordinates.
+\end{proof}
+
+Take such a $q$ and put $A=N(q)$. There is a unique
+$s\bmod A$ for which
+\begin{equation}\label{s}
+                   qT\equiv s q\pmod {A\OO}.
+\end{equation}
+For $A=1$ this is vacuous. For each exact prime power
+$p^j\mid A$, the matrix of $q$ has a unit entry and zero
+determinant over $\Z/p^j\Z$. By invertible row and column
+operations it becomes $\operatorname{diag}(1,0)$. Its image
+is therefore free of rank one. The equality $Uq=qT$
+makes that image invariant under $U$, which acts there by
+a scalar. Combine the scalars. Uniqueness also follows by
+applying a Bezout combination of the coordinates of $q$.
+
+Choose a lift $s$ and set
+\[
+ z=T-s,\qquad r=qz/A,\qquad
+ B=\epsilon-2s,\qquad C=N(r).
+\]
+Thus $q^*r=z$ and $N(z)=AC$. In particular
+\begin{equation}\label{form}
+ N(xq+yr)=Ax^2+Bxy+Cy^2,\qquad 4AC-B^2=D.
+\end{equation}
+The pair $q,r$ is a basis of $\HH_U$. Both members
+intertwine, and for every $h\in\HH_U$ the product $q^*h$
+commutes with $T$. By \eqref{central} write $q^*h=m+nz$
+with integers $m,n$. Then $h=(m/A)q+nr$ and primitivity
+of the coordinates of $q$ gives $A\mid m$.
+
+Orient the lattice by requiring the coefficient of $T$ in
+$q^*r$ to be positive. For a basis change this coefficient
+is multiplied by its determinant, since $r^*q=B-z$.
+Thus every positive basis has coefficient one, and
+\eqref{form} gives a well-defined proper class independently
+of all choices after fixing $T$.
+
+\section{From a form to twelve frames}
+Choose a representative $F=[A,B,C]$ with $3\nmid A$.
+This is always possible. The three values at $(1,0)$,
+$(0,1)$ and $(1,1)$ cannot all vanish modulo three, since
+then $9\mid D$. Complete the first suitable vector to a
+positive integral basis. Define
+\[
+ s=(\epsilon-B)/2,\qquad z=T-s,\qquad
+                 J=A\OO+z\OO .
+\]
+Parity makes $s$ integral and $N(z)=AC$.
+
+\begin{lemma}
+The right ideal $J$ has index $A^2$.
+\end{lemma}
+\begin{proof}
+Modulo each prime power exactly dividing $A$, the matrix of
+$z$ has determinant zero and has a unit entry because $T$ is
+primitive. As before it is equivalent to
+$\operatorname{diag}(1,0)$. Thus the image of left
+multiplication by $z$ on matrices modulo $p^j$ has
+$p^{2j}$ elements. Consequently $J/A\OO$ has size $A^2$
+inside a group of size $A^4$.
+\end{proof}
+
+For each generator $g$ of $J$ take
+\begin{equation}\label{reverse}
+       q=g^*,\qquad r=g^{-1}z,\qquad U=s+r q^* .
+\end{equation}
+All entries are integral, $N(q)=A$, $N(r)=C$ and
+$q^*r=z$. In particular $Uq=qT$ and $Ur=rT$.
+Conjugation by $q$ preserves trace and norm, and it
+preserves the prescribed residue since $3\nmid A$.
+Thus $U$ gives a member of $S_\lambda$. The four
+coordinates of $q$ are coprime, as a common prime would
+divide all coordinates of $z=q^*r$, contrary to primitivity
+of $T$. The basis argument of the preceding section
+therefore applies. This is a positive basis of $\HH_U$
+giving precisely $F$.
+
+Conversely suppose a positive basis $q,r$ of $\HH_U$
+has form $F$. The coefficient of $T$ in $q^*r$ is one,
+and its trace is $B$, so $q^*r=z$. Since also $q^*q=A$,
+\[
+                  J\subset q^*\OO .
+\]
+Both indices are $A^2$. Hence $q^*$ generates $J$, and
+\eqref{reverse} recovers the given basis and triple.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The twelve generators of $J$ give distinct ordered
+frames. Two frames give the same
+triple precisely when they differ by a positive basis
+change preserving $F$. Indeed each is a positive basis of
+$\HH_U$ if their triples agree.
+Conversely a change of basis preserves the intertwining
+equations, and any nonzero first vector determines $U$ by
+conjugation. These basis changes act freely on frames.
+Every triple mapping to the proper class of $F$ admits a
+positive basis with that representative, so no triples are
+omitted. The fibre has $12/w(F)$ elements. Summing over the classes
+gives the desired formula for the cardinality of $S_\lambda$.
+\end{proof}
+
+This also specifies the markings without referring to the
+input triples. For each reduced form make the leading
+coefficient choice above by a fixed rule. Form the twelve
+pairs \eqref{reverse} from the Euclidean algorithm and
+units. Take the least pair in each orbit in lexicographic
+order of its eight integer coordinates. The output of the
+forward algorithm is the reduced form marked by the
+representative of its basis orbit. To find that orbit, carry
+the two basis vectors along in proper reduction and the
+leading coefficient choice. The inverse reads $U$ directly
+from the marked pair. This description applies unchanged
+when a nontrivial common divisor occurs in $A,B,C$.
+
+\section{Examples and checks}
+At $D=31$ take $\lambda=1$ and the reference triple
+$(3,-1,1)$. The three reduced forms are
+$[1,1,8]$, $[2,-1,4]$ and $[2,1,4]$. The first has
+$J=\OO$, so its six triples are precisely the distinct
+unit conjugates of $T$. For the other two, the right
+ideals are $2\OO+(T-1)\OO$ and $2\OO+T\OO$. They
+give six triples each, accounting for half of $r(31)=36$.
+
+For instance take $[2,1,4]$. In the coordinate order
+$1,e,i,ei$ we have $T=(-1,3,-1,1)$ and $s=0$.
+One can take
+\[
+  g=(0,-1,1,0),\quad q=(-1,1,-1,0),\quad r=(-1,-1,-1,1).
+\]
+Indeed $gr=T$, $gq=2$, and $N(g)=2$. Hence
+$U=rg=(0,1,-1,-2)$, giving $(t,a,b)=(1,-1,-2)$.
+The six markings are obtained by simultaneous left
+multiplication of $q,r$ by the units modulo overall sign.
+
+At $D=76$, with $\lambda=1$, take $(4,-3,2)$. The four
+reduced forms are $[1,0,19]$, $[4,\pm2,5]$ and $[2,2,10]$.
+The last has content two and gives six triples just as
+the first three do. For the exceptional weights take
+$D=3$ and $4$. In the former case the two triples are
+$(\pm1,0,0)$, and in the latter the six solutions of
+$a^2+ab+b^2=1$ split into two sets of three. These sizes
+agree with the six and four proper symmetries of the
+corresponding lattices.
+
+The program \texttt{verify.py} constructs the twelve frames
+for each reduced form and computes the forward form afresh
+from every resulting triple. It also enumerates the triples
+independently and compares the sets, testing multiplicities
+before taking the union. For $D\le10000$ with the stated
+congruences it checks $2779$ discriminants, $73367$ forms
+and $439948$ selected triples. These checks illustrate the
+maps and are not needed for the proof.
+
+The file \texttt{Item13Frames.lean} verifies the
+multiplication and norm identities, the discriminant
+calculation, the quadratic form on a frame, arithmetic
+of the reverse map and inequalities used for division.
+The integral lattice and orbit arguments are given by hand.
+The proof uses a primitive reference triple and gives no
+canonical identification independent of that choice.
+
+\begin{thebibliography}{9}
+\bibitem{D} L. E. Dickson,
+Integers represented by positive ternary quadratic forms,
+Bull. Amer. Math. Soc. \textbf{33} (1927), 63--70.
+\bibitem{K}
+Polyominoes with maximum convex hull: a diploma thesis and beyond,
+\href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

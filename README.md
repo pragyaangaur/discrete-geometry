@@ -1,0 +1,62 @@
+<h1 align="center">Discrete Geometry</h1>
+
+<p align="center">How much space can a handful of tiles, cubes or line segments enclose?</p>
+
+<p align="center">
+  <a href="PAPERS.md"><img src="https://img.shields.io/badge/manuscripts-137-1554a3?style=for-the-badge" alt="137 manuscripts"></a>
+  <a href="PAPERS.md"><img src="https://img.shields.io/badge/pages-794-157f79?style=for-the-badge" alt="794 pages"></a>
+  <a href="lean/theorems.json"><img src="https://img.shields.io/badge/Lean-4.36.0-553f91?style=for-the-badge" alt="Lean 4.36.0"></a>
+</p>
+
+<p align="center"><a href="PAPERS.md"><b>Browse all papers</b></a> · <a href="lean/theorems.json">Lean index</a> · <a href="#verification">Verification</a></p>
+
+![Eight constructions from the papers](figures/discrete-geometry.png)
+
+Take 100 unit squares. Let them touch at edges or corners, keep the whole thing connected, and stretch a rubber band around it. How much area can you trap inside?
+
+**2,600 square units.** The squares themselves occupy just 100. [Paper 001](preprints/polyplet-maximum/paper.pdf) gives the sharp formula for any number of squares and a construction that reaches it.
+
+I’m Pragyaan Gaur. This collection began when a mathematician shared a [monograph on convex hulls of polyominoes](https://arxiv.org/abs/2612.18485) with me. The papers grew out of questions about arranging simple objects to make their convex hulls as large or as small as possible. I used AI to help develop the arguments, write code and formalize proofs in Lean.
+
+## Selected results
+
+| Objects | Result | Paper |
+|---|---|---|
+| Squares | For $n$ unit squares connected through edges or corners, the largest hull area is $n+\\lfloor n^2/4\\rfloor$. | [001](preprints/polyplet-maximum/paper.pdf) |
+| Equilateral triangles | With $n$ edge-connected triangles, every whole number of cell areas from $n$ to $\\lfloor(n^2+10n+4)/12\\rfloor$ occurs. | [007](preprints/polyiamond-area-spectrum/paper.pdf) |
+| Regular hexagons | The triangle result has a surprising contrast. No connected arrangement of 85 hexagons has a hull of exactly 90 hexagon areas. This is the first example in an infinite family of gaps near the minimum. | [018](preprints/polyhex-area-spectrum/paper.pdf) |
+| Cubes | A test on an edge-coloured tree characterizes the polycubes of maximum hull volume and gives a counting formula up to symmetry. | [008](preprints/perfect-polycubes/paper.pdf) |
+| Segments | Seven segments in four dimensions give a counterexample to Gori’s convex arc conjecture. The construction extends to every dimension $d\\geq4$ and every $n\\geq d+3$. | [061](preprints/gori-counterexample/paper.pdf) |
+| Paths | An explicit path in seven dimensions beats the convex-curve volume benchmark by more than 1.1% at the same length. | [122](preprints/paths-beyond-convex-curves/paper.pdf) |
+
+## Verification
+
+These are research manuscripts awaiting independent review. Several develop parts of the same argument. The count of papers does not measure the number of independent discoveries.
+
+| Coverage | Papers | What Lean checks |
+|---|---:|---|
+| Principal statements | 001–007 | The main statements within each paper’s specified mathematical model |
+| Supporting results | 008–137 | Individual lemmas, estimates and finite calculations identified in the papers |
+
+The [catalogue](PAPERS.md) links each PDF to its source directory. Each directory includes a BibTeX entry. The [Lean index](lean/theorems.json) maps paper numbers to declarations. The term “Source” in the Lean comments refers to the [monograph](https://arxiv.org/abs/2612.18485).
+
+With Lean installed through elan, Python 3 and ripgrep available, run the following from the repository root.
+
+```sh
+(cd lean/DiscreteGeometry && lake exe cache get)
+bash scripts/check_lean.sh
+```
+
+The script builds the main Lean library, checks for proof placeholders and reports the axioms used by the indexed declarations. The accepted axioms are `propext`, `Classical.choice` and `Quot.sound`. The standalone files `CurveSupplement.lean` and `OutlierSupplement.lean` sit outside that build.
+
+To try a computational proof, run the integer checker for [Paper 137](preprints/strict-spatial-cuts/paper.pdf). It verifies 9,634 linear and 499 quadratic exclusions using the Python standard library. The geometric reduction is a written argument.
+
+```sh
+python3 preprints/strict-spatial-cuts/verify.py
+```
+
+To typeset a manuscript, run `tectonic paper.tex` in its directory.
+
+## Citation
+
+Please cite the individual manuscript using its `CITATION.bib` and include the commit hash for computations. Corrections are welcome through GitHub issues.

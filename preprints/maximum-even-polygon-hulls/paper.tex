@@ -1,0 +1,473 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\title[Maximum hulls of even polygon animals]{Maximum convex hulls of animals\\ of even regular polygons}
+\begin{abstract}
+We give an exact formula and all equality cases for the largest
+convex hull of $n$ edge-connected regular $k$-gons for every
+even $k\ge8$. The maximizers are convex chains of centres, with
+one additional tripod for four octagons. A cyclic integer
+quadratic problem in $k/2$ counts gives the area and all the
+chains. For fixed $k$ this gives an eventual quadratic
+quasipolynomial, including its linear coefficient. The proof
+uses the paths between successive extreme vertices of a plane
+tree. Concentrating lengths on intersecting pairs of these
+paths reduces the problem to a chain and a three-arm comparison.
+A small finite part of the comparison is checked by rational
+arithmetic. We also give a sharp area-plus-perimeter inequality
+for plane trees of unit segments.
+\end{abstract}
+\maketitle
+
+\section{The formula}
+Let $k=2m\ge8$ and $s=n-1$. The cells are closed regular
+$k$-gons with disjoint interiors, connected by whole sides as
+in the authors of the enumeration study \cite{KK}. The question is to maximize the
+area of their convex hull. \cite[II.9]{K} determines the
+leading quadratic term and gives numerical values for small
+animals. The square and hexagon exhibit families of branched
+maximizers. In contrast, among the even polygons considered
+here there is just one branched exception.
+
+Use apothem $1/2$ and put
+\[
+ \theta=\pi/k,\quad A=\tfrac k4\tan\theta,\quad R=\sec\theta,
+ \qquad B=\begin{cases}1&m\text{ even},\\R&m\text{ odd}.\end{cases}
+\]
+Thus $A$ is the area of a cell and $R$ is its diameter. For
+$a=(a_0,\ldots,a_{m-1})$ of nonnegative integers summing to $s$ put
+\begin{align}
+ Q(a)={}&sB+\sum_{i<j} a_i a_j\sin(2(j-i)\theta)\notag\\
+        &+R\sum_{i=0}^{m-1}a_i\sin((2i+1)\theta),\qquad
+ Q_s=\max_a Q(a). \label{Q}
+\end{align}
+
+\begin{theorem}\label{main}
+The maximum in cell areas is
+\[
+                     M_k(n)=1+Q_s/(2A).
+\]
+For each maximizing vector, start with a cell having a vertex
+on the positive horizontal ray from its centre. Take $a_i$
+successive steps of length one in direction $(2i+1)\theta$,
+in increasing order of $i$, placing a cell at each new centre.
+These give all maximizers up to isometry, with possible
+repetitions. When $(k,n)=(8,4)$ there is also a central cell
+with three neighbours at angular gaps $90^\circ,135^\circ,135^\circ$.
+\end{theorem}
+
+This reduces the search from embedded animals to compositions
+of $s$. Section~\ref{period} gives a finite search independent
+of $s$ for fixed $k$. In particular, if $c=\cot\theta$ then
+\[
+ M_k(n)=1+\frac{1}{2A}\left[
+ \frac{c}{2m}(s+R^2)^2+sB+O_k(1)\right],
+\]
+with an eventually periodic bounded term. For example, for
+four octagons the chain with three consecutive directions has
+$Q=5+2\sqrt2$, which the tripod matches.
+
+\section{Paths between extreme vertices}
+Every cell is a translate of a common polygon $K$ centred at
+zero, because opposite sides are parallel. Join the centres
+across shared sides along a spanning tree $T$. Its straight
+edges form a plane tree since each half-edge lies in the
+interior of its cell except at the shared midpoint. Let $P$
+be the hull of the centres. Define the norm
+\[
+ H(v)=\max_{u\in 2K}\det(u,v).
+\]
+It satisfies $H(v)\le R|v|$ and $H(v)=B$ for unit side normals.
+The hull of the cells is $P+K$. By the polygon mixed area
+formula, twice its excess over $A$ is
+\begin{equation}\label{score}
+ 2|P|+\sum_i H(g_i),
+\end{equation}
+where $g_i$ are the directed sides of $P$ in positive cyclic
+order. For a segment use both directions. This follows also
+by moving each side out by the support distance of $K$ and
+collecting the corner contributions, which sum to $A$.
+
+The following reduction is useful more generally. Use an
+arbitrary plane tree with unit edges, and any even norm $H$.
+For each consecutive pair of extreme vertices, call the tree
+path joining them a gap path. The sum of its oriented edge
+vectors is $g_i$. Keep only the minimal subtree joining the
+extreme vertices. Each retained edge separates these vertices
+into two nonempty circular intervals. Otherwise disjoint
+paths in the two components would join alternating boundary
+points of a convex disk, impossible by the Jordan curve theorem.
+One may perturb path interiors into the disk to avoid boundary
+coincidences. Consequently each edge occurs in two gap paths,
+with opposite signs.
+
+Form a multigraph on the gap indices by joining the two indices
+for each retained edge. Draw the indices on a circle. No two
+chords with four distinct endpoints interlace. Indeed rooting
+the original tree at an extreme vertex gives descendant sets
+which are nested or disjoint, and the chord ends mark the two
+boundaries of the corresponding interval.
+
+\begin{lemma}\label{reduce}
+For an upper bound on \eqref{score} it suffices to consider
+stars and triangles in the graph of gaps, allowing integral
+weights on the edges. A star here means that all edges meet
+one index. In the triangle case one may take a single weighted
+edge on each of its three sides.
+\end{lemma}
+\begin{proof}
+Give each tree edge a variable nonnegative weight and multiply
+its step vector by that weight in each of its two occurrences.
+Denote the resulting gap sums by $g_i$ as before. Use the
+formal score
+\begin{equation}\label{formal}
+ \Phi=\sum_{i<j}\det(g_i,g_j)+\sum_i H(g_i).
+\end{equation}
+The first sum is twice the signed polygon area by telescoping
+the shoelace formula. The weighted gaps always close. We never
+require the intermediate polygons to be convex or embedded.
+
+The determinant sum is affine in each weight. Its mixed
+coefficient for disjoint chords vanishes. In a cyclic order
+starting just before one of them the corresponding increments
+have the order $x,-x,y,-y$, up to signs, so the four terms
+cancel. Cyclic shifts do not affect the sum by closure.
+Parallel chords with the same two endpoints also have zero
+mixed coefficient, since the two gap sums receive opposite
+copies of the same combined vector. Thus when the total weight
+of either such pair is fixed, $\Phi$ is convex in the split.
+Concentrate the total at either end of the interval. At least
+one choice does not decrease $\Phi$, and at a global maximum
+both choices must preserve equality when both weights were
+positive. The weights remain integers.
+
+Repeat until the positive chords are pairwise incident and
+there are no parallel copies. Two incident edges have a common
+endpoint. If an edge misses that endpoint it must close a
+triangle, and no fourth distinct edge can meet all three.
+\end{proof}
+
+\begin{lemma}\label{star}
+In the polygon problem a star of total weight $s$ has score
+at most $Q_s$. In the original unweighted tree a star means
+that the retained tree is a path. Equality requires the steps
+along that path to be ordered as in Theorem~\ref{main}, up to
+isometry.
+\end{lemma}
+\begin{proof}
+Start the cyclic list just after the common gap. The remaining
+gap sums consist of groups of unit steps, repeating weighted
+steps according to multiplicity, with opposite total in the
+common gap. By the triangle inequality their norms sum to at
+most $sB$. Choose a vertex $u$ of $2K$ realizing the norm of
+the total. Bound the resulting determinants with $u$ and all
+pair determinants by absolute values, including the previously
+absent within-group pairs. Choose signs for the lines of the
+steps so that their angles from $u$ lie in $(0,\pi)$ and
+sort. This gives exactly \eqref{Q}, since the vertex directions
+bisect consecutive side normals.
+
+If equality holds, every step already has positive determinant
+with $u$ in the order $\det(u,v)$, since parallelism to $u$
+is impossible. Within a group the steps must be parallel, and
+between groups the signed determinants must be nonnegative.
+Thus the listed steps are in angular order. In the original
+tree the common gap path contains every retained edge. Reading
+the other gaps in succession traverses this path in reverse
+order, since each step is used just once there with the opposite
+sign.
+\end{proof}
+
+\section{The three-arm comparison}
+A simple triangle of gaps has three nonzero increments of
+the form $y-x,z-y,x-z$, after choices of signs. The three
+vectors $x,y,z$ have positive integer lengths adding to $s$.
+Write $T$ for twice the area of their endpoint triangle and
+$p$ for its perimeter. Its formal score is at most
+\[
+ T+H(y-x)+H(z-y)+H(x-z)\le T+Rp.
+\]
+The next elementary estimates also apply when the origin is
+outside the triangle.
+
+\begin{lemma}\label{three}
+For the triangle just described,
+\[
+ p^2+6\sqrt3 T\le6s^2,\qquad T\le s^2/(2\sqrt3).
+\]
+For $s\ge4$ one has $T+Rp\le s^2/(2\sqrt3)+\sqrt3 sR$.
+For $s=3$ one has $T+Rp\le 3\sqrt3+3\sqrt3 R^2/2$.
+\end{lemma}
+\begin{proof}
+For each pair,
+$\sqrt3|\det(x,y)|\le2|x|\,|y|+x\cdot y$
+by Cauchy--Schwarz on the unit circle. Sum cyclically and
+use $p^2\le3\sum_{\rm cyc}|x-y|^2$ to obtain the first bound.
+The triangle isoperimetric inequality $p^2\ge6\sqrt3 T$
+gives the second. Completing the square in $p$ proves the
+bound for three. For $s\ge4$ use the tangent inequality
+$p^2\ge2\sqrt3 sp-3s^2$ to deduce
+$3T+sp\le3s^2/(2\sqrt3)+\sqrt3 s^2$.
+Combine this with the second bound using $3R\le s$.
+\end{proof}
+
+\begin{lemma}\label{comparison}
+For $s\ge3$ the score of a simple triangle is strictly less
+than $Q_s$, except possibly when $k=8,s=3$ and the three rays
+have circular gaps $2,3,3$ in units of $2\theta$. In this case
+it is at most $Q_s$. Also no vector supported on at most two
+indices maximizes \eqref{Q} for $s\ge3$.
+\end{lemma}
+\begin{proof}
+We first give estimates that leave a small finite rectangle.
+Let
+\[
+ F_l=\frac l2\cot\frac{\pi}{2l}.
+\]
+This is the sum of the absolute pair determinants of $l$ unit
+vectors equally spaced modulo $\pi$, by summing the sines.
+We have the lower bound
+\begin{equation}\label{round}
+ Q_s\ge s+\cos^2\theta\, F_{s+1}.
+\end{equation}
+Indeed, keep the first of $s+1$ equally spaced lines as the
+vertex direction and independently round the other unit vectors
+to the two adjacent side normals. Choose probabilities so the
+expected vector is on the original ray, using its intersection
+with the chord. Its length is at least $\cos\theta$. Expected
+absolute determinants are at least the absolute determinants
+of the expectations. Sorting after changing signs recovers an
+admissible count vector and the vertex length $R$ only helps.
+
+For $k\ge128$, $R<1.001$ and $\cos^2\theta>0.999$.
+For $s=3$ use $F_4=2+2\sqrt2$. For $s\ge4$ use
+\[
+ F_{s+1}\ge (s+1)^2/\pi-0.28 .
+\]
+Indeed $\cot x\ge1/x-0.35x$ on $0<x\le\pi/8$, by using
+$\cos x\ge1-x^2/2$ and $\sin x\le x-x^3/6+x^5/120$.
+The resulting bound in \eqref{round} exceeds both the bound
+of Lemma~\ref{three} and the two-direction estimate below.
+For two groups of sizes $a,b$ and angle $\alpha$ the total
+step length after vector addition is at most
+$s-ab(1-\cos\alpha)/s$. Thus their score is at most
+\begin{equation}\label{two}
+ 2Rs+\lfloor s^2/4\rfloor
+ \left(\sqrt{1+(R/s)^2}-R/s\right).
+\end{equation}
+For clarity, for $s\ge4$ this is at most
+$2.002s+s^2/4-s/4+1/8$, using monotonicity in $R$ of the
+parenthesized term and $\sqrt{1+x}\le1+x/2$. The lower
+polynomial $s+0.999((s+1)^2/3.142-0.28)$ exceeds this and
+$0.289s^2+1.735s$ at four with larger derivative thereafter.
+
+Next let $s\ge30$. If $m>s+1$, we can use the same comparison
+with $\cos^2\theta>0.997$ and $R<1.002$, starting at $30$.
+Otherwise distribute the steps as equally as possible over
+the $m$ indices, giving the extra ones to a uniformly chosen
+subset. Each count has mean $s/m$ and variance at most $1/4$.
+Distinct counts have covariance equal to minus this variance
+divided by $m-1$, by the fixed total. Summing \eqref{Q} gives
+\begin{align*}
+ Q_s&\ge s+\frac{s}{m\sin\theta\cos\theta}
+ +\frac{\cot\theta}{2m}\left(s^2-\frac{m^2}{4(m-1)}\right)\\
+ &\ge 0.3017s^2+1.636s-0.107(s+1).
+\end{align*}
+Here $0.3017<\cot\theta/(2m)<1/\pi$ by monotonicity of
+$x\cot x$ and $m\ge4$. The last line exceeds both
+$0.289s^2+1.877s$ and $s^2/4+2.166s$ for $s\ge30$.
+
+For the remaining $1620$ pairs $8\le k<128$ even,
+$3\le s<30$, the accompanying program \texttt{verify.py}
+uses just one candidate. Its indices with repetitions are
+\[
+              \left\lfloor\frac{im}{s+1}\right\rfloor,
+                   \qquad 1\le i\le s .
+\]
+Compare its score first to $s(B+R)+\lfloor s^2/4\rfloor$ and
+to Lemma~\ref{three}. The first test leaves $125$ pairs where
+we compare every two-index vector directly. The second leaves
+$18$ pairs where we enumerate unordered positive arm lengths,
+fix the first ray at angle zero and vary the other two over
+the $k$ directions. We use the exact polygon norm, taking the
+maximum over its $k$ defining linear forms.
+
+Here are details of the error bounds. Multiply scores by
+$2S\cos\theta$ for $S=10^{10}$. Every trigonometric term then
+uses only $S\sin(j\theta)$, by the product-to-sum identity.
+For $0\le j<k$ use the sine polynomial through degree $31$,
+with $\pi$ replaced by twenty terms of each arctangent in
+Machin's formula. The argument error is below $10^{-24}$ and
+the Taylor remainder below $10^{-18}$. The floor after scaling
+minus one and that integer plus three enclose the answer.
+Negation handles the other half-circle. All arithmetic on these
+bounds is integral or rational. Six ordered ray choices survive,
+exactly the permutations of the octagon case in the statement
+with the first ray fixed. Here $T=1+\sqrt2$ and the norm sum
+is $4+\sqrt2$ by direct substitution, giving $5+2\sqrt2$,
+the score of the three consecutive directions in the example.
+\end{proof}
+
+\section{Attainment and all equality cases}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $s=0$ the result is immediate. Since $Q_s$ increases strictly
+with $s$ by adjoining one step, we lose strictly if any edges
+are discarded before the reduction. Lemmas~\ref{reduce},
+\ref{star} and \ref{comparison} now give the upper bound,
+including $s\le2$ where a triangle cannot occur.
+
+Put $\Delta=2\theta$. In a maximizing list consecutive occupied
+angles have gap at most $\pi/2$. A larger gap, being a grid
+multiple, is at least $(\pi+\Delta)/2$. Move one copy of its
+left endpoint one step to the right. On the circle of lines
+of circumference $\pi$ all other directions, including the
+extra vertex direction, have forward distance $d$ in
+$[(\pi+\Delta)/2,\pi]$ from that endpoint, counting a repeated
+point at distance $\pi$. Each change is a positive multiple of
+\[
+ \sin(d-\Delta)-\sin d=-2\sin(\Delta/2)\cos(d-\Delta/2)\ge0 .
+\]
+The vertex lies strictly beyond the gap and gives strict gain.
+
+Two successive steps have sum of length at least $\sqrt2$.
+For a subchain of at least three steps let $\beta$ be the angle
+between its first and last steps, so $\beta\le\pi-2\theta$.
+The sum of the intermediate steps has length at least one by
+induction and its direction lies between the two extremes.
+Project onto this direction. The first and last together
+contribute at least $2\cos^2(\beta/2)$, so the whole sum has
+length at least $1+2\sin^2\theta>\sec\theta$, since
+$2\cos\theta(1+\cos\theta)>1$. Thus nonconsecutive cells
+are disjoint even in their circumdisks. The sorted directions
+in an open semicircle give a convex chain closed by its chord.
+Twice its area is the sum of the pair determinants, and the
+norm of its chord is at least the last term of \eqref{Q} by
+the chosen vertex. This attains the upper bound.
+
+It remains to rule out branches hidden by the reduction.
+Suppose the gap graph of a maximizer has disjoint edges.
+Among maximizing configurations reachable by concentrations
+and still having a disjoint pair take one with the fewest
+positive edges. For a disjoint pair $e,f$, either concentration
+preserves equality and now leaves no disjoint pair.
+Each outcome must be a star. Indeed the only other possibility
+after coalescing parallel copies is a triangle, and an edge
+of weight at least two excludes the exceptional unit tripod.
+The common index in the first star must be an endpoint of $e$,
+and that in the second an endpoint of $f$. Every edge other
+than the pair must therefore join these same two indices.
+In the first outcome coalesce those parallel copies. The
+resulting star uses at most two step lines, impossible by
+Lemma~\ref{comparison} for $s\ge3$. For $s\le2$ the original
+tree is already a path with a common gap.
+
+Thus the original graph is pairwise incident. A star gives
+exactly the claimed order by Lemma~\ref{star}. A nonstar
+reduces to the triangle case, forcing three unit edges and
+the exceptional rays. The original tree must be a tripod:
+a three-edge path with three extreme vertices has a common
+gap if both endpoints are extreme, and they must be extreme
+since all edges were retained. In the tripod the three gap
+increments are differences of the actual arm vectors.
+The octagon tripod has pairwise leaf distances at least
+$\sqrt2$ and the score computed in Lemma~\ref{comparison}.
+For $m=4,s=3$ the four possible supports of size three give
+the same pair sum $1+\sqrt2$. Omitting one of the two outer
+indices maximizes the vertex term at $1+\sqrt2$. Smaller
+supports are excluded by the lemma.
+\end{proof}
+
+\section{A bounded search and the linear term}\label{period}
+Let $W_{ij}=\sin(2\theta|i-j|)$ for $0\le i,j<m$ and
+$u=(R^2/2)(e_0+e_{m-1})$ in the standard coordinate basis.
+The last term in \eqref{Q} is $a^tWu$ by the addition formula.
+The row sum of $W$ is $c=\cot\theta$. With $\mathbf1$ the
+all-ones vector put $v=a+u-(s+R^2)\mathbf1/m$. Then
+\begin{equation}
+ Q(a)=sB+\frac{c}{2m}(s+R^2)^2-\tfrac12u^tWu
+                    +\tfrac12v^tWv .
+\end{equation}
+The circulant matrix $W$ is strictly negative on the zero-sum
+space. Indeed applying the cyclic difference operator
+$w_{i+1}+w_{i-1}-2\cos(2\theta)w_i$ to its first column gives
+$2\sin(2\theta)e_0$. Hence for frequencies $1\le j<m$ the
+eigenvalues of $-W$ are
+\[
+ \frac{\sin(2\theta)}{\cos(2\theta)-\cos(2\pi j/m)}>0 .
+\]
+Call their minimum and maximum $\mu,\nu$.
+A balanced count vector gives $\|v\|_2\le\sqrt m+2R^2$,
+so every maximizer satisfies
+\[
+ \|v\|_2\le C_m=\sqrt{\nu/\mu}\,(\sqrt m+2R^2).
+\]
+Enumerating integers in these coordinate bounds and comparing
+\eqref{Q} in the real cyclotomic field suffices for every $s$.
+Once $(s+R^2)/m\ge C_m+R^2/2$, nonnegativity is automatic
+in the ball. Increasing $s$ by $m$ adds $\mathbf1$ to all
+maximizing vectors and leaves $v$ unchanged. This proves the
+periodic correction, and eventually every optimizer uses all
+$m$ directions.
+
+\section{A continuous consequence}
+The gap argument gives a variant of the classical Dido
+inequality for connected segments \cite{S}. The perimeter
+term matters even with fixed directions. A three-arm system
+can have larger perimeter than the sorted chain on its lines.
+
+\begin{corollary}
+Let $P$ be the hull of a plane tree of $s\ge1$ unit segments.
+Then
+\[
+      2|P|+p(P)\le s+\frac{s+1}{2}\cot\frac{\pi}{2(s+1)}.
+\]
+Equality holds precisely for a convex chain with successive
+turns $\pi/(s+1)$, up to isometry.
+\end{corollary}
+\begin{proof}
+Take $H$ Euclidean. For a star, augment the lines by one unit
+direction giving the chord projection. The absolute determinant
+sum on $l=s+1$ lines is at most $F_l$. Indeed in cyclic order
+modulo $\pi$ the forward separations by $j$ places sum to
+$j\pi$. Apply concavity of sine for each $j$ and divide the
+total by two. Equality forces equal gaps by taking $j=1$.
+The triangle and two-line estimates in Lemma~\ref{comparison}
+for $k\ge128$ hold with $R=1$ and with $F_{s+1}$ in place
+of the rounded lower estimate. They are strict for $s\ge3$.
+The same concentration and equality arguments apply. In a
+maximizing star the extra line is distinct from the others,
+so the ordering argument is unchanged. The chain with the
+specified turns realizes the bound since its chord is
+perpendicular to the missing direction.
+\end{proof}
+
+\medskip
+\noindent\textit{Verification.}
+The file \texttt{Item21Dido.lean} checks the convex endpoint
+argument, determinant cancellation and algebraic three-arm
+estimates. The finite comparisons in \texttt{verify.py} are
+separate computer-assisted steps. The geometric reduction,
+attainment and equality proofs are given above.
+\begin{thebibliography}{9}
+\bibitem{KK} Enumeration of generalized
+polyominoes, \href{https://arxiv.org/abs/math/0605144}{arXiv:math/0605144} (2006).
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\bibitem{S} A. Siegel, Some Dido-type inequalities,
+Elem. Math. \textbf{56} (2001), 17--20.
+\end{thebibliography}
+\end{document}

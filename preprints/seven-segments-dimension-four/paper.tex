@@ -1,0 +1,399 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{14pt}
+\raggedbottom
+\begin{document}
+\title[Seven segments in four dimensions]{The convex hull of seven connected segments\\ in four dimensions}
+\begin{abstract}
+For seven segments of fixed quadratic mean length in four-space
+we determine the sharp upper bound on the volume of the convex
+hull of a connected placement. Equal lengths attain the bound.
+For prescribed lengths in an explicit neighborhood of equality,
+an injective convex polygonal arc is optimal. The proof uses
+complementary three-forms, a bound on the distance of a signed
+array from the decomposable cone, and an exact finite check of
+end removals for paths.
+\end{abstract}
+\maketitle
+
+\section{The result}
+
+For positive lengths $l_0,\ldots,l_6$ let $M(l)$ be the largest
+four-dimensional volume of the convex hull of a connected union
+of seven segments of those lengths. The segments can meet at
+interior points. Write $C(l)$ for the corresponding maximum among
+injective nonnegative convex polygonal arcs, meaning that all
+increasing five-tuples of vertices have nonnegative affine
+determinant and some have positive determinant. We use
+\[
+ R^2=\frac17\sum_i l_i^2,\qquad P=\prod_i l_i,\qquad
+ B=7\cot^2(\pi/7),\qquad b=\frac{632}{21}.
+\]
+
+\begin{theorem}\label{main}
+For every positive list one has
+\begin{equation}\label{bound}
+ 24M(l)\le \max\left\{24C(l),\, (7R^2/4)^2\sqrt b\right\}
+ \le (7R^2/4)^2\sqrt B .
+\end{equation}
+The last bound is sharp for equal lengths. Moreover $M(l)=C(l)$
+whenever
+\begin{equation}\label{condition}
+ (P/R^7)^{8/7}\ge b/B .
+\end{equation}
+\end{theorem}
+
+This gives a case of Gori's Conjecture 1.9 \cite{G} in dimension
+four, beyond the range of the universal signing argument
+\cite{A}. See \cite[Section II.4]{K} for the setting.
+The value $C(l)$ is independent of the order of the lengths
+by \cite{C}. We use that formula only on the convex side of the
+comparison. A connected placement may branch, and even a path may
+have step determinants of both signs.
+
+The estimate for paths uses a finite computation. The estimate
+for branching trees below does not require enumeration. Both
+arguments use the fact that a four-form in seven variables can
+be treated as a three-form. The same number $B$ appears in the
+spatial seven-segment problem \cite{S}, but the projections
+here require a third level of end removals.
+
+\section{Complementary forms}
+
+Index coordinates from zero. Let $A$ be the matrix of seven edge
+vectors in $\mathbb R^4$, with columns in a fixed order. Given
+coefficients $c_I$ on the four-subsets, let $F$ be the three-form
+on $\mathbb R^7$ whose increasing coefficients are $f_J=c_{J^c}$.
+Write $\|F\|_*$ for the maximum of the absolute value on an
+orthonormal triple. Then
+\begin{equation}\label{complement}
+ \left|\sum_I c_I\det A_I\right|\le
+ \sqrt{\det(AA^t)}\,\|F\|_*
+ \le (7R^2/4)^2\|F\|_* .
+\end{equation}
+To see this, first orthogonalize the rows, the dependent case
+being trivial. Complete the orthonormal rows to an orthogonal
+matrix. The complementary three-row minors agree with the
+four-row minors up to a common sign and the factor
+$(-1)^{\sum_{j\in J}j}$. Changing the sign of every odd column
+of the three-row frame absorbs these factors. The trace bound
+gives the second inequality.
+
+A support of at most thirty coefficients of absolute value at
+most one gives $\|F\|_*^2\le30$ by Cauchy--Schwarz and
+Cauchy--Binet. We need to go one term further. Use the Euclidean
+norm on alternating forms for which the increasing coordinate
+forms are orthonormal.
+
+\begin{lemma}\label{slice}
+Let $T$ be a two-form in six variables with $h$ of its fifteen
+increasing coefficients zero and the others equal to $\pm1$.
+For every simple two-form $U$, including zero,
+\[
+ \|T-U\|^2\ge 1-\frac{5h}{14}.
+\]
+\end{lemma}
+\begin{proof}
+Write $x\ge y\ge z\ge0$ for the squared coefficients in an
+orthogonal skew normal form, so $x+y+z=15-h$.
+The largest absolute pairing with a simple unit two-form is
+$\sqrt{x}$ by the operator norm. Projection onto the line of
+$U$ therefore gives $\|T-U\|^2\ge y+z$.
+
+The squared norm of $T\wedge T/2$ is $xy+xz+yz$ in this normal
+form. In the original coordinates each four-set contributes
+the square of a Pfaffian
+\[
+ T_{ij}T_{kl}-T_{ik}T_{jl}+T_{il}T_{jk}.
+\]
+If all six pairs are present, this is the square of an odd
+integer. With no missing pair we have fifteen such four-sets.
+One missing pair belongs to six four-sets, leaving nine.
+Two missing pairs lie together in at least one four-set, so
+at most eleven four-sets are lost, leaving at least four.
+Consequently
+\[
+ (15-h)(y+z)\ge xy+xz+yz\ge
+ \begin{cases}15&h=0,\\9&h=1,\\4&h=2.\end{cases}
+\]
+These give the stated bound, which is automatic for $h\ge3$.
+\end{proof}
+
+\begin{lemma}\label{support}
+If $F$ has thirty-one increasing coefficients equal to signs
+and four zeros, then $\|F\|_*^2\le b$.
+\end{lemma}
+\begin{proof}
+Take a unit simple three-form $Z$ and set $a=\langle F,Z\rangle$.
+Contraction of $aZ$ by a coordinate vector is simple or zero.
+Indeed one may choose a basis for its supporting three-space
+with two vectors perpendicular to the contracting vector.
+In the slice at $i$, count missing pairs on the remaining six
+coordinates by $h_i$. Each missing triple contributes to three
+slices, so $\sum_i h_i=12$. Each squared error is likewise
+counted three times. Lemma~\ref{slice} gives
+\[
+ 3(31-a^2)=3\|F-aZ\|^2
+ \ge 7-\frac{5\cdot12}{14}=\frac{19}{7}.
+\]
+Rearranging and maximizing gives $a^2\le632/21$.
+\end{proof}
+
+\section{Three successive projections}
+
+We recall the geometric argument to specify precisely which
+coefficients the test must handle. First choose a spanning tree
+of the intersection graph of the seven segments. For each
+adjacency mark a meeting parameter on each of the two segments.
+For fixed directions the marks determine the placement up to
+translation. Changing one mark translates the segments on one
+side of the corresponding cut as a group. Hull volume is convex
+in this parameter. In fact, project perpendicular to the motion.
+The projection is constant, and at a fixed point of it the upper
+and lower heights are the maximum and minimum of affine functions
+over the fixed set of convex combinations of projected endpoints
+giving that point. Integrate their difference over the projection.
+Thus one may move each mark to a maximizing endpoint. The result
+is an abstract tree of seven edges attached by endpoints, allowing
+additional coincidences. It suffices to prove the upper bound for
+these trees.
+
+Suppose $K$ is a polytope in $m$ dimensions and $p\in K$.
+Adjoining $p+v$ increases its volume by at most
+$\|v\|/m$ times the volume of the projection onto $v^\perp$.
+Indeed each visible facet contributes a pyramid whose height
+is at most the positive part of the outward normal component
+of $v$. The facets facing $v$ have disjoint projected interiors.
+Approximation gives the degenerate case.
+
+Remove a leaf edge $h$ of the four-dimensional tree. The preceding
+inequality bounds its contribution to $24$ times volume by its
+length times $6$ times the projected three-dimensional hull
+volume of the remaining tree. In that projection successively
+remove leaves $k$. In each resulting planar projection remove
+leaves $j$. The final projected width is a difference of two
+vertex coordinates. It is the projection of the sum along a
+simple path $J$ between the vertices. Multiplying by the three
+successive projected lengths gives the group bound
+\begin{equation}\label{group}
+ \left|\sum_{i\in J}\epsilon_i\det(a_i,a_j,a_k,a_h)\right|,
+\end{equation}
+where $\epsilon_i$ orients the traversed edge along the path.
+This determinant identity is Gram--Schmidt in reverse removal
+order. We may work with generic steps first and pass to limits.
+Each lower-dimensional removal order starts afresh for each
+higher-dimensional removal. Before restricting to $J$, every
+four-subset occurs exactly once, since its first removed edge
+at each of the three levels specifies its group.
+
+If the original tree branches, fix a tripod of three incident
+edges. At every level prune leaves outside the tripod first.
+Consider each of the four triples among the other four edges.
+Its first removal in dimension four, next in dimension three,
+and last in dimension two leave the tripod intact. Some tripod
+edge is absent from the simple path in \eqref{group}. We lose
+one term for each of these four distinct triples, since the
+omitted four-set consists of that triple and one tripod edge.
+Taking the remaining terms in absolute value leaves at most
+thirty-one signed determinants. By \eqref{complement} and
+Lemma~\ref{support} this proves the stronger bound
+$24V\le(7R^2/4)^2\sqrt b$ for branching trees of hull volume $V$.
+
+For a path orient edges forward. End removals leave intervals
+throughout. For fixed $h,k,j$ the remaining indices $i$ lie on
+the same side of each removed index. Thus sorting the determinant
+in \eqref{group} has constant parity throughout the group, and
+the path $J$ is traversed in a single sense. Its absolute sum
+is bounded by the greater of the positive mass and absolute
+negative mass of the increasing determinants in that group.
+In each mixed group retain one sign class and discard the other.
+For an upper bound we must handle both possibilities, independently
+across groups. The retained determinants are taken with their
+own signs as coefficients, so the resulting sum is nonnegative.
+
+\section{The interval calculation}
+
+For a signed three-form as above let
+\[
+ G_{uv}=\sum_{s<t} f_{ust} f_{vst},
+\]
+using alternating extension and zero for repeated indices.
+If $G$ has at most two eigenvalues greater than $30$, then
+$\|F\|_*^2\le30$. Every three-space contains a unit vector $u$
+in the span of the eigenvectors with eigenvalues at most $30$.
+Complete $u$ to an orthonormal basis $u,v,w$ of the three-space.
+Pairing the contraction by $u$ with the unit bivector $v\wedge w$
+gives $|F(u,v,w)|^2\le u^tGu\le30$.
+
+\begin{lemma}\label{finite}
+For any nonconstant assignment of signs to the increasing
+four-subsets of seven ordered indices one can choose end
+removals so that every retained form either has support at
+most thirty-one or passes the preceding matrix test.
+\end{lemma}
+\begin{proof}[Computer-assisted proof]
+The search uses integer arithmetic. The source file is
+\texttt{item20\_four.cpp}. Bits index the complementary triples
+in lexicographic order. Simultaneous reversal of signs allows
+the last bit to be fixed positive. At a partial assignment
+the cost $m(I,j,k,h)$ is the smaller of the two known sign
+counts on the four-sets $\{i,j,k,h\}$ for $i\in I$.
+This is a lower bound on omissions for every completion.
+
+Writing $\partial I$ for the two ends, compute
+\begin{align*}
+ D_{kh}(I)&=\max_{j\in\partial I}
+  \{m(I-j,j,k,h)+D_{kh}(I-j)\},\\
+ S_h(I)&=\max_{k\in\partial I}\{D_{kh}(I-k)+S_h(I-k)\},\\
+ T(I)&=\max_{h\in\partial I}\{S_h(I-h)+T(I-h)\}.
+\end{align*}
+Here $I-j$ removes the indicated end. The recursions stop
+with zero at interval sizes two, three and four respectively,
+since groups of one term have zero cost. Induction shows
+that the computed cost is attainable by end removals.
+As soon as a cost of four is reached one may prune the branch.
+Otherwise branch on the highest unassigned bit, positive first.
+
+At a complete surviving word, reconstruct the maximizing choices.
+For each mixed group drop either all positives or all negatives.
+There are at most three such groups. For each resulting form
+with fewer than four omissions construct $H=G-30I_7$ and compute
+the descending coefficients of $\det(tI_7-H)$ by
+\[
+ c_0=1,\qquad
+ c_k=-\frac1k\sum_{j=1}^k c_{k-j}\operatorname{tr}(H^j).
+\]
+Accept if there are at most two changes of sign ignoring zeros,
+by Descartes' rule. The absolute row sums of $H$ are at most
+$30+6\cdot10=90$. Hence the powers through degree seven have
+absolute row sums at most $90^7$. Using
+$|c_i|\le\binom7i90^i$ from the eigenvalue bound, the absolute
+partial sums in the recursion are bounded by
+$7\cdot2^7\cdot90^7<2^{63}$. Divisibility is checked.
+
+First resolve every tie to the left. If a retained form fails,
+retry the word with all other combinations of tie rules,
+in increasing binary order with the low bit for the plane,
+the next for space, the high bit for dimension four, and a
+set bit choosing the right end. A rule is successful only if
+it passes every retention choice for the word. The counts include
+tests made in unsuccessful attempts.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Count\\
+\midrule
+Search nodes & $157\,587$\\
+Full words covered by pruning & $17\,179\,860\,702$\\
+Survivors at costs $0,1,2,3$ & $1,\ 35,\ 625,\ 7821$\\
+Words requiring a retry & $11$\\
+Support tests ending at size at most thirty-one & $29\,298$\\
+Matrix tests & $34\,609$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The pruned and surviving counts sum to $2^{34}$. The single
+cost-zero word is constant. Every other survivor passes with
+one of the eight rules.
+\end{proof}
+
+\section{Attainment}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By \eqref{complement} we obtain
+$24V\le (7R^2/4)^2\sqrt b$ for branching trees and paths with
+both signs. Continuity extends this to degenerate configurations
+of these types, since two strict opposite signs persist under
+perturbation. If all nonzero path determinants have one sign, the
+sum of their absolute values equals the absolute signed sum. The latter
+is at most $24C(l)$ by the signed-sum bound of \cite{C}, for
+any order. This proves the first inequality.
+
+For clarity, the convex comparison from \cite{C} gives
+\[
+ 24 C(l)\le (7R^2/4)^2\sqrt7\cot(\pi/7).
+\]
+Indeed evaluate the signed sum after dividing the step matrix
+by $\sqrt{7/4}\,R$. The normalized squared row norms sum to
+four. The comass for the all-ones four-form equals that of the
+all-ones three-form by complementary minors, and the latter
+equals $\sqrt7\cot(\pi/7)$ by the frequency formula in \cite{C}.
+To check the strict gap set $x=\cot^2(\pi/7)>1$. Expanding
+$\sin(7t)$ at $t=\pi/7$ gives $f(x)=7x^3-35x^2+21x-1=0$.
+But $f(43/10)<0$ and
+\[
+ f(x)-f(43/10)=(x-43/10)(7x^2-49x/10-7/100),
+\]
+so $B>301/10>b$.
+
+For an explicit attaining frame take the three orthonormal rows
+on $j=0,\ldots,6$ given by
+\[
+ 1/\sqrt7,\qquad\sqrt{2/7}\cos(2\pi j/7),\qquad
+ \sqrt{2/7}\sin(2\pi j/7).
+\]
+This is the maximizing three-frame of \cite{S}. Take orthonormal
+rows spanning its complement, multiply column $j$ by $(-1)^j$,
+and orient the rows to make every increasing four-minor positive.
+All column norms are $\sqrt{4/7}$ by orthogonality. Multiplying
+by $\sqrt{7/4}$ gives unit steps and attains the all-ones bound.
+Positive rescaling of the steps preserves positivity, hence gives
+an injective convex arc by the block determinant and interval
+argument in \cite{C}.
+
+The unit four-minors are cyclically invariant in absolute value
+by the complementary three-minors. Normalize these positive
+weights to sum to one. Each index has combined weight $4/7$.
+Thus rescaling to lengths $l_j$ and applying weighted
+arithmetic--geometric means gives
+\[
+ 24 C(l)\ge (7/4)^2\sqrt B\,P^{4/7}.
+\]
+Under \eqref{condition} this dominates the second term in the
+maximum in \eqref{bound}.
+\end{proof}
+
+The result concerns the existence of a maximizing convex arc.
+It does not classify all maximizing placements. For disparate
+lengths outside \eqref{condition}, the first inequality of
+\eqref{bound} still gives equality with $C(l)$ whenever the
+convex optimization in \cite{C} reaches the comparison threshold.
+
+\medskip
+\noindent\textit{Formal verification.}
+The Lean file \texttt{Item20Four.lean} verifies the signed
+matching inequality, the two-set coverage estimate, the local
+and summed loss calculations under the displayed numerical
+hypotheses, and the strict trigonometric comparison. The exterior
+algebra and geometry are written arguments. The interval
+certificate is a separate C++ calculation.
+
+\begin{thebibliography}{9}
+\bibitem{A} P. Gaur, The largest convex hull of a connected system
+of $d+2$ segments, companion manuscript (2026).
+\bibitem{S} P. Gaur, Seven connected segments in space and the
+optimal convex arc with prescribed steps, companion manuscript
+(2026).
+\bibitem{C} P. Gaur, Convex polygonal arcs with prescribed step
+lengths in arbitrary dimension, companion manuscript (2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, \emph{J. Convex Anal.} \textbf{14}
+(2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

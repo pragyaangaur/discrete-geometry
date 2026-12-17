@@ -1,0 +1,229 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\begin{document}
+\title[Missing polycube volumes]{Missing convex hull volumes for polycubes of small excess}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\Z}{\mathbb Z}
+\begin{abstract}
+We give a computer-assisted disproof of a spectrum conjecture for three-dimensional polycubes. In the normalization $m=6\vol(\co P)-6n$, the value nineteen is absent at $n=69$, seventeen is absent at $n=82,118$, and sixteen is absent at $n=119$. We also determine the occurrence of fourteen, sixteen and seventeen for $12\le n\le143$. The enumeration uses runs of equal lattice sections. We strengthen the layer bound by measuring the area between a broken line of support values and its least concave majorant.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $C\subset\Z^3$ be a finite set connected by unit coordinate steps. The polycube $P=C+[0,1]^3$ has $n=|C|$ cells. We write $V=6\vol(\co P)$ and call $m=V-6n$ its excess. Conjecture 3 of \cite[II.6, p.~66]{source} asserts that for $n\ge12$ every integer from zero to the maximum excess occurs, with possible exceptions
+\[
+ 1,2,3,4,5,7,8,10,11,13,14.
+\]
+The question arose after exact enumeration through thirteen cells and constructions yielding long intervals. In~\cite{above} we obtained the entire interval starting at twenty. This leaves sixteen, seventeen and nineteen among the values required by the conjecture.
+
+\begin{theorem}\label{main}
+No polycube has any of the following pairs $(n,m)$:
+\[
+ (69,19),\quad (82,17),\quad (118,17),\quad (119,16).
+\]
+\end{theorem}
+Each of these values lies below the maximum, for example by taking three orthogonal arms of nearly equal lengths. Thus even a single pair contradicts the general assertion in Conjecture 3. The separate question about the upper end of the spectrum is unaffected.
+
+\begin{theorem}\label{fourteen}
+For $12\le n\le143$ excess sixteen occurs except at $119$, and seventeen occurs except at $82$ and $118$. Excess fourteen occurs except precisely at
+\[
+ 18,25,30,34,54,70,73,82,90,118,138,142.
+\]
+\end{theorem}
+The existence half uses the explicit constructions and verifier of~\cite{above}. In both theorems the negative statements use the finite search described below. We search a larger class than the original connected sets, so a positive return from this search alone need not establish existence.
+
+\section{Filling the hull before slicing}
+Write $Q=\co C$ and $C^*=Q\cap\Z^3$. Filling in the missing lattice sites leaves $V$ unchanged. Since the interiors of the corresponding unit cubes are disjoint,
+\[
+ N=|C^*|=n+k,\qquad M=V-6N=m-6k\ge0.
+\]
+Here $M$ denotes the residual excess, not the maximum. In our applications $3\nmid m$, so $0\le k\le\lfloor m/6\rfloor$ and $M>0$. We run the search separately for every such $k$.
+
+Permute the axes so the longest box side in cells is vertical, of length $H$. A planar set has excess divisible by three by lattice area integrality, so all three sides are at least two. A spanning tree of $C$ has at least the coordinate span in edges of each direction. Consequently
+\begin{equation}\label{height}
+ H^3\ge N,\qquad 2\le H\le n-2.
+\end{equation}
+Every horizontal level is occupied. Moreover consecutive levels have a common site in projection by connectivity of $C$. These properties persist in $C^*$ even if no connectivity is imposed on the filled set in the program.
+
+At each level let $T$ be the convex hull of its sites in planar coordinates and put $K=T+[0,1]^2$. The sites are exactly $T\cap\Z^2$ by convexity. Use $a,b$ for the widths of $K$ and put
+\[
+ A=2|K|=2|T|+2(a+b-1),\qquad d=A-2|T\cap\Z^2|.
+\]
+Here vertical bars mean area or cardinality according to the argument. The identity follows by adding segments. Pick's formula as in~\cite[p.~58]{source} gives
+\begin{equation}\label{directions}
+ d=\sum_{(x,y)}(|x|+|y|-\gcd(|x|,|y|)),
+\end{equation}
+over directed edges of $T$. A segment is traversed in both directions, and a point has no edges.
+
+\section{A lower bound using repeated layers}
+Compress consecutive identical polygons, including their positions, into runs. Let $K_i$ have multiplicity $r_i$, and attach subscripts to $A,d$ accordingly. For adjacent runs set $U_i=\co(K_i\cup K_{i+1})$, taking the outside interfaces to be the corresponding end polygons. Write
+\[
+ l_i=2|U_{i-1}|-A_i,\quad t_i=2|U_i|-A_i,\quad
+ e(K,U)=2\big(V_2(K,U)-|K|\big),
+\]
+where $V_2$ denotes planar mixed area with $V_2(K,K)=|K|$.
+
+\begin{lemma}\label{runs}
+With $D=\sum_i r_i d_i$, we have
+\[
+ M\ge\sum_i r_i\big(3d_i+l_i+t_i+
+ \max\{e(K_i,U_{i-1}),e(K_i,U_i)\}\big).
+\]
+In particular $\sum_i |A_{i+1}-A_i|\le M-3D$ and $3D+2\le M$.
+\end{lemma}
+\begin{proof}
+At each interface the actual hull section contains $U_i$. Across a run the sections therefore contain the linear Minkowski interpolation between its two interfaces. Integrating its area over the run gives
+\[
+ \frac{r_i}3\big(|U_{i-1}|+|U_i|+V_2(U_{i-1},U_i)\big).
+\]
+Subtracting the cell volume and multiplying by six gives the claimed bound by monotonicity of mixed area. This is the argument of the monograph's Lemma L over the entire run. The two area gains at a change sum to at least the absolute difference of doubled areas. A strict enlargement contributes at least one in doubled area and at least one in mixed increment, by the lattice support formula below. There must be a change, since otherwise the hull is a prism and $M=3D$.
+\end{proof}
+
+For evaluation, write $U=S+[0,1]^2$ with $S$ the hull of the two corner polygons. If $\Delta$ is the increase in the sum of widths from $K$ to $U$, the edge support formula gives
+\begin{equation}\label{edge}
+ e(K,U)=\Delta+\sum_{p\to q\text{ in }T}
+ \max_{v\in S}\det(v-p,q-p).
+\end{equation}
+Indeed, each counterclockwise edge contributes its length times the increase of support in the outward normal direction. The edges of the added square account for $\Delta$. Equivalently this follows by bilinearity and segment addition, also for a point or segment. The maximum uses only the vertices of the two polygons.
+
+\section{The support correction}
+Local interpolation need not have concave support values across successive runs. We record a lower bound for the ensuing volume increase. In each of the four coordinate directions $\pm e_1,\pm e_2$ take the support of the interface at every run boundary, connected by straight segments in the height variable. Denote this function by $f$ and its least concave majorant by $\widehat f$.
+
+\begin{lemma}\label{correction}
+One may add
+\[
+ 6\sum_{\pm e_1,\pm e_2}\int(\widehat f-f)
+\]
+to the right hand side of Lemma~\ref{runs}. One may instead use only an initial segment of the interfaces, ending at any known boundary, with the majorants computed on that segment.
+\end{lemma}
+\begin{proof}
+The actual hull is $(Q+[0,e_3])+[0,1]^2$, interpreting the last square horizontally and $[0,e_3]$ as the vertical unit segment. At each height the actual section and local interpolant are both sums with this same square. Even before adding the square the former contains the latter, by convexity. For any nonempty planar convex set $S$,
+\[
+ |S+[0,1]^2|=|S|+w_x(S)+w_y(S)+1.
+\]
+Thus the area gain is at least the sum of the gains of the two widths, or equivalently the sum of the four support gains. The actual supports are concave functions of height by convexity. They therefore dominate the indicated majorants, also on a prefix. Integration proves the assertion.
+\end{proof}
+All boundary heights and support values are integers. The program computes twice the integral by summing the trapezoid terms $(z'-z)(f(z)+f(z'))$ along the upper chain and subtracting the same sum along the original line. The correction is three times this integer. It is recomputed for each prefix and never added a second time.
+
+\section{Exhaustive generation}
+We describe the recursion in \texttt{verify.cpp}. In particular, the pruning rules are necessary conditions. Failure to impose all conditions on a polycube only enlarges the set searched.
+
+\subsection{The catalogue of layers}
+Fix $N,M,H$ as above. With $A$ the doubled area of any one layer and $d$ its defect we have
+\[
+ |HA-(2N+D)|\le H(M-3D)
+\]
+by comparison with the mean and Lemma~\ref{runs}, where $D$ counts layers with multiplicity. Hence
+\begin{equation}\label{range}
+ |HA-2N|\le HM-(3H-1)d .
+\end{equation}
+In particular $2H(a+b-1)\le 2N+HM-(3H-1)d$, and $(A-d)/2\le N-H+1$ since all levels are nonempty.
+
+Expand the non-axis edges of $T$ into primitive vectors. A vector $(x,y)$ costs $|x|+|y|-1$ in~\eqref{directions}. Generate multisets of these vectors in nondecreasing index order up to cost $\lfloor(M-2)/3\rfloor$. For $M=1$ the program allows the empty multiset even though Lemma~\ref{runs} already excludes this case. For each choice and each pair of widths $a,b$ allowed by~\eqref{range} and bounded by $H$, complete the list by axis vectors. The sum of the positive horizontal components must be $a-1$ and the sum of the absolute negative horizontal components must also be $a-1$. The analogous vertical totals are $b-1$. This is just the monotonicity of each of the two boundary chains between parallel supporting lines. These four equations determine the missing axis lengths. Reject negative lengths. Sort the edges in cyclic order, take partial sums and translate the minimum coordinates to zero. Taking the planar hull discards any redundant points.
+
+Every possible layer occurs by its directed edge multiset and widths. This also generates segments, by using both directions with multiplicity, and points. The program uses the actual doubled area and~\eqref{range} for a final filter. The first layer may be assumed to have $a\le b$ and to have the lexicographically first vertex list under the two coordinate reflections. Subsequent layers are unrestricted by these symmetries.
+
+\subsection{Relative positions and changes}
+For a layer of widths $a,b$ and successor of widths $a',b'$, try all displacements of the second minimum corner for which both projected site intervals overlap and the common bounding widths $s,t$ are at most $H$. An identical positioned layer belongs to the same run. For each change, the sum of the two doubled area increases is at least
+\[
+ 2(2s-a-a'+2t-b-b').
+\]
+This follows by keeping just the width terms in the area formula. Before the shifts are known one may use $|a-a'|$ and $|b-b'|$ for the corresponding parenthesized differences. The program also tests the absolute difference of doubled areas. For the remaining positions compute the exact doubled area of the common hull and both increments~\eqref{edge}. Discard a change if its two area gains, both mixed increments and three times the two defects already exceed $M$, even with unit multiplicities.
+
+\subsection{Extending the stack}
+The recursive state records the current polygon and its position, the bounding box so far, the remaining number $h$ of layers and $R$ of sites, and the remaining allowance $B$ after the preceding runs have paid the local bound of Lemma~\ref{runs}. The current run is included in $h,R$. Its incoming area and mixed increments are known. Initially both are zero.
+
+The suffix alone has variation at most $B-3D'$ where $D'$ is its total defect. Applying the argument of~\eqref{range} to its first layer gives
+\[
+ h(A-B+2d)\le 2R\le h(A+B-3d).
+\]
+For the left inequality use $3h-1\ge2h$, and for the right use the sharper bound centered at $2R+D'$.
+
+Try each positive run length $r\le h$ leaving at least one site for every remaining layer. The least current charge is $r(3d+l+e_{\rm in})$, where $l$ is its incoming doubled area gain. A further change requires at least one additional unit. For each candidate successor, write $t,l'$ for the two doubled gains at the new boundary, $e_{\rm out},e'$ for the corresponding mixed increments and $d'$ for the next defect. The program orders successors by
+\[
+ t+l'+e'+3d'.
+\]
+This is a lower bound for the increase over the least current charge, since $r\ge1$. Hence once the allowance fails this test, all later successors may be skipped. Subtract the full current charge
+\[
+ r(3d+l+t+\max(e_{\rm in},e_{\rm out}))
+\]
+and require that the remainder cover at least $3d'+l'+e'$ and the support correction through the new boundary. Continue only if both overall horizontal widths remain at most $H$.
+
+At the end require exactly $N$ sites and $H$ layers and both horizontal widths at least two. All possible lengths, shapes and positions of a genuine filled set survive along one branch, by the bounds just proved.
+
+\section{Terminal calculation and results}
+The vertices of the corner hull are among the polygon vertices in the first and last copies of each run. For this list of points the program evaluates
+\begin{equation}\label{exact}
+ 6\vol Q+3\sum_{i<j}2|\pi_{ij}Q|+6\sum_i w_i(Q)+6,
+\end{equation}
+where the projections are onto coordinate planes and the widths refer to the corner hull. This equals $V$ by successive unit segment addition. The program compares it with $6N+M$. It need not check whether the candidate hull includes further lattice points beyond those counted because no candidate passes this comparison.
+
+For the first term in~\eqref{exact}, enumerate planes through noncollinear triples. Orient each normal so that a fixed reference vertex is on the inner side, skipping planes through that vertex since they contribute zero. Normalize by the greatest common divisor and retain each supporting plane once. If the plane is $\nu\cdot x=c$ and the reference point is $p$, its pyramid contributes
+\[
+ \frac{(c-\nu\cdot p)\,2|\pi F|}{|\nu_j|}
+\]
+where $F$ is the face and $\pi$ drops coordinate $j$ with $\nu_j\ne0$. This is the base area times height formula with the projection factor canceled. It is integral by triangulation into lattice tetrahedra. The program checks exact divisibility. All coordinates span at most 143 on each axis. Cross products have components bounded by $2\cdot143^2$ and the scalar triple products by $6\cdot143^3$. The pyramid numerator uses a signed 64-bit product.
+
+\begin{table}[ht]
+\centering
+\caption{Number of candidate stacks reaching the volume test, by number $k$ of added lattice sites. Blank entries are outside the allowed range.}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$&$m$&$k=0$&$k=1$&$k=2$&$k=3$\\
+\midrule
+18 & 14 & 306 & 21 & 1 &  \\
+25 & 14 & 498 & 15 & 1 &  \\
+30 & 14 & 748 & 46 & 2 &  \\
+34 & 14 & 1139 & 71 & 3 &  \\
+54 & 14 & 2107 & 82 & 2 &  \\
+70 & 14 & 5392 & 222 & 6 &  \\
+73 & 14 & 1406 & 23 & 1 &  \\
+82 & 14 & 5916 & 188 & 4 &  \\
+90 & 14 & 4545 & 93 & 1 &  \\
+118 & 14 & 15432 & 424 & 8 &  \\
+138 & 14 & 12730 & 256 & 4 &  \\
+142 & 14 & 23540 & 574 & 10 &  \\
+119 & 16 & 2611 & 8 & 0 &  \\
+82 & 17 & 13568 & 368 & 4 &  \\
+118 & 17 & 30136 & 668 & 8 &  \\
+69 & 19 & 90267 & 4969 & 218 & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorems~\ref{main} and~\ref{fourteen}]
+The table lists the 218,648 terminal tests. None gave the requested volume. The enumeration includes a representative of every putative example after filling, permuting axes, reflecting and translating, so these zero counts prove the exclusions. For fourteen the remaining sizes in Theorem~\ref{fourteen} are covered by the cap and roof records in~\cite{above}. For sixteen use the same records and the tetrahedral cuts in Section 5 of that paper. For seventeen the only additional witnesses needed are for $70$ and $142$, given below.
+\end{proof}
+
+\section{Reproduction and scope}
+Run \texttt{python3 check.py} with a C++17 compiler. The driver compiles the verifier, checks the output against \texttt{expected.txt} and checks that the search retains candidates for $(17,14)$ and $(70,17)$. The latter is a useful contrast with $(82,17)$. For example, take a $3\times5\times5$ box of sites with indices starting at zero. At height three delete $(2,0)$, and at height four delete the row $y=0$ and the point $(2,1)$. This leaves seventy connected sites. The successive nonconstant end sections have doubled areas $30,29,23$ and mixed increments one and three on the smaller sides. Their interpolants are exact, since the middle section contains the Minkowski average of its neighbors. The excess is $6+1+6+1+3=17$.
+
+More generally use a $3\times b\times h$ box with $b,h\ge3$, deleting the same five sites relative to the top. The two upper polygons at the integer interfaces are a rectangle with a unit corner cut and the corresponding cut after dropping the first row. More precisely, in coordinates on the end face the three polygons are
+\[
+\begin{aligned}
+ R&=[0,3]\times[0,b],\\
+ A&=R\cap\{x-y\le2\},\\
+ B&=R\cap\{y\ge1,\ x-y\le1\}.
+\end{aligned}
+\]
+Since $(R+B)/2\subseteq A$, the interpolants above the full prism are exact. In passing from $B$ to $A$ the support increases by one on the horizontal edge of length two and by $1/\sqrt2$ on the diagonal of length $\sqrt2$, giving mixed increment three. The area differences and defects are independent of $b,h$, so $m=17$ for $n=3bh-5$. Taking $b=h=7$ gives $142$. The script \texttt{positive.py} checks both examples separately.
+
+The Lean module \texttt{Item04Runs} proves the two mean bounds, the elementary area inequality in the support correction and the trapezoid comparison in the upper chain scan. The geometric reduction and the exhaustive C++ calculation remain outside Lean.
+
+\begin{thebibliography}{9}
+\bibitem{above} P. Gaur, \emph{Every normalized convex hull excess above nineteen occurs up to the maximum for polycubes}, accompanying manuscript, 2026.
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\end{thebibliography}
+\end{document}

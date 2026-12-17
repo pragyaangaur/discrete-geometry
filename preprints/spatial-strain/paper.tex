@@ -1,0 +1,313 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Length transfers and tangent directions]{Length transfers and tangent directions at a spatial convex hull volume maximum}
+\begin{abstract}
+We derive two necessary conditions for the maximization
+of spatial convex hull volume at unit length. At a finite
+optimum an affine strain strengthens the second variation
+for a transfer between two edge lengths. In every boundary
+triangulation, deleting any two nonparallel tree edges
+leaves three components represented together on a triangle.
+For the limiting problem the total length in any one
+unoriented tangent direction is at most $1-\sqrt3/2$.
+The results apply to paths and to connected sets, with
+the appropriate finite approximations.
+\end{abstract}
+\maketitle
+
+\section{Two problems}
+Write $W=6\vol_3(\conv E)$. With length at most one let
+$M$ denote the supremum of $W$, taken either over rectifiable
+paths with traversal length, or over compact connected sets
+with Hausdorff length. We keep the two choices separate.
+These are spatial problems in \cite[II.4]{K}. In each case
+the one-turn helix gives $M\ge1/(3\sqrt3\pi)$, by \cite{V}.
+Neither sharp constant is determined here.
+
+Take the finite problem with at most $n$ vertices, a
+polygonal path or a straight-edge tree respectively, with
+total edge length at most one. Write $m$ for its maximum
+of $W$, and take $n\ge4$. A maximum exists after anchoring
+one vertex by compactness over finitely many abstract
+graphs. It has positive volume and total length one.
+Contract zero edges. For each remaining edge $i$ write
+$l_i$ for its length, $u_i$ for its unit direction in
+any fixed orientation, and $P_i=u_i u_i^t$.
+
+Triangulate the hull boundary using only extreme points,
+choosing one vertex label at each. Write $F$ for the
+outward oriented sum of the determinants of the triangle
+vertices. It is translation invariant by edge cancellation.
+At the optimum $F=m$ and nearby it is a lower bound on
+$W$. Indeed cone to a fixed interior point. Small motions
+give a piecewise affine displacement of Lipschitz constant
+less than one on the finite triangulation, hence an
+injective orientation preserving deformation into the new
+hull, as in \cite{Leaves}. In particular we may work with
+any fixed triangulation even at a nonsimplicial polytope.
+
+\begin{theorem}\label{strain}
+View $F$ as a function of the lengths with directions
+fixed. Write $H$ for its Hessian. For $\sum_i b_i=0$,
+\[
+    -b^t H b\ \ge\ \frac{9m}{2}
+                    \left\|\sum_i b_i P_i\right\|_F^2 ,
+\]
+where the norm is Frobenius. In particular
+\[
+     H_{ij}\ge\frac{9m}{2}\big(1-(u_i\cdot u_j)^2\big)
+                              \qquad(i\ne j).
+\]
+Deleting any two nonparallel edges leaves three components
+such that a triangle of the chosen boundary triangulation
+has one label in each.
+\end{theorem}
+
+\begin{theorem}\label{direction}
+Let $\mu$ be the probability law of the unit tangent under
+length measure, taking directions modulo sign. For a finite
+optimum set $\mu=\sum_i l_i\delta_{[u_i]}$ and $B=m$.
+For an arbitrary maximizing path or maximizing embedded
+finite tree of rectifiable arcs set $B=M$ in its own
+problem. For every unit vector $z$,
+\[
+ 3B\max_{[u]\in\operatorname{supp}\mu}|u\cdot z|
+ \le\frac12\iint |\det(z,u,v)|d\mu(u)d\mu(v)
+ \le\frac1\pi\left(\int |z\times u|d\mu(u)\right)^2 .
+\]
+Consequently each atom has mass at most $1-9\pi B/2$,
+in particular at most $1-\sqrt3/2$ for the limiting
+problems.
+\end{theorem}
+The finite tree of arcs in the connected problem can
+be chosen with at most four leaves by \cite{Leaves}.
+The mass restriction counts all disjoint intervals of
+parallel motion together, including opposite traversals.
+
+\section{The strain calculation}
+Use independent edge vectors as variables, with one
+vertex fixed. Changing a single edge translates one
+component, hence $F$ is affine in that vector, since
+two occurrences of the translation vector in a
+determinant vanish. Thus $H_{ii}=0$. For total length
+$L$ we have $F\le mL^3$ locally with equality at the
+optimum. Differentiation gives the vector gradients
+$3m u_i$. Applying a common linear map $I+\epsilon A$
+to the configuration and differentiating the determinant
+and length gives
+\[
+              \sum_i l_i P_i=I/3 .
+\]
+This isotropy identity holds likewise for the limiting
+maximizers by applying the linear map directly, using
+the arclength formula on each arc or along the traversal.
+
+Set $S=\sum b_i P_i$, and let $A$ be any symmetric
+trace-free matrix. Consider first-order variations of the
+vectors $l_i u_i$ given by $X_i=b_i u_i$ and
+$Y_i=l_i A u_i$. Both have zero first length variation.
+Write $Q$ for the positive semidefinite second differential
+of $mL^3-F$. We have
+\begin{align*}
+ Q(X,X)&=-b^t H b,\\
+ Q(Y,Y)&=m\left(2\operatorname{tr}A^2
+                  -3\sum_i l_i(u_i^t A u_i)^2\right),\\
+ Q(X,Y)&=3m\operatorname{tr}(AS).
+\end{align*}
+Indeed the second length derivative along $Y$ sums
+$l_i(|A u_i|^2-(u_i^t A u_i)^2)$, and the second
+derivative of the determinant factor is
+$-\operatorname{tr} A^2$. The mixed length derivative
+vanishes as $X$ is radial on each edge. For the mixed
+derivative of $F$, apply $I+tA$ after the length
+variation $sX$. The mixed coefficient vanishes by
+$\operatorname{tr} A=0$, and includes the gradient
+paired with $(b_i A u_i)_i$. Moving this term to the
+other side gives the stated sign.
+
+Take $A=S$ and use $Q(X-3Y/2,X-3Y/2)\ge0$, dropping
+the nonpositive term from the sum of squares. This gives
+the first inequality. For $b_i=1,b_j=-1$ and all other
+entries zero use
+$\|P_i-P_j\|_F^2=2(1-(u_i\cdot u_j)^2)$ and the zero
+diagonal to obtain the second.
+
+\section{Three components on a triangle}
+Label the components $A,B,C$ after cutting $i,j$, with
+$C$ in the middle. Orient the cut edges towards $A,B$
+respectively, so increasing their lengths translates
+these components along $u_i,u_j$. For a vertex at $p$
+write $z_p=\det(u_i,u_j,p)$. Then
+\[
+ H_{ij}=\sum_{(a,b,c)}
+        \epsilon_{abc}(z_a+z_b+z_c),
+\]
+where only triangles with $a\in A,b\in B,c\in C$ are
+used and $\epsilon_{abc}$ is the sign of that order
+relative to the outward orientation.
+
+To verify the formula add a boundary sum to the mixed
+coefficient on each triangle. For a directed side $ab$
+from $A$ to $B$ add $z_a+z_b$, reversing the sign
+for the reverse direction and adding zero on all other
+sides. These changes sum to zero. A triangle ordered
+$A,A,B$ has mixed coefficient $z_1-z_2$, and one ordered
+$A,B,B$ has $z_3-z_2$. Both cancel with the addition.
+A triangle ordered $A,B,C$ contributes $z_3$ before
+the addition, giving the formula by alternation.
+The strict lower bound for nonparallel directions proves
+Theorem~\ref{strain}.
+
+For example if the cut edges terminate at leaves, only
+the two triangles on the edge between the leaves can
+contribute. For nonparallel directions that edge must
+exist. If $p,q$ are the opposite vertices, then
+\[
+ \left|\frac{u_i\times u_j}{|u_i\times u_j|}\cdot(p-q)\right|
+       \ge \frac{9m}{2}|u_i\times u_j|.
+\]
+For two leaves at a common balanced trivalent junction
+the right side is $9\sqrt3 m/4$. Leaf adjacency in
+\cite{Leaves} used a secondary maximization. The present
+estimate for nonparallel pairs needs no secondary choice.
+
+\section{Stretching across a cut}
+Take first a finite optimum. For a fixed unit vector
+$z$, translate one component across edge $i$ by $t z$.
+As a function of $t$, $W$ is convex. Indeed in projection
+perpendicular to $z$ each fibre has upper endpoint the
+maximum of affine functions of $t$ over fixed barycentric
+representations, and lower endpoint the minimum.
+Integration proves convexity. The local supporting
+polynomial and its derivative therefore give globally
+\[
+                    W(t)\ge m+3m t\, u_i\cdot z
+\]
+when the translated side is the head side.
+On the other hand for a polygonal tree with edge vectors
+$v_i$ one has
+\[
+                     W\le\sum_{i<j<k}|\det(v_i,v_j,v_k)|.
+\]
+For clarity, grow it from one root. Adding an edge $v$
+increases volume by at most $|v|/3$ times the old hull's
+projection area normal to $v$, by summing pyramids on
+visible facets. Their heights are bounded by the positive
+normal components of $v$ since the edge starts inside.
+In the planar projection the same argument bounds the
+area by half the sum of absolute pair determinants,
+using the projected width bound by total variation.
+Lower-dimensional hulls follow directly by the pyramid
+formula or the segment case. These arguments also allow
+intersecting tree images by using the abstract edges.
+
+Replace $v_i$ by $v_i+t z$, divide by $t>0$ and let
+$t\to\infty$. The surviving terms are at most the sum
+over all pairs of $l_j l_k|\det(z,u_j,u_k)|$. Reversing
+$z$ gives the absolute value on the left.
+
+For the limiting assertion split a maximizing arc at
+a parameter with unit tangent $u$ in the sense of
+one-sided differentiability on both sides. Translate
+the forward component by $t z$ and use the hull of
+the two parts, keeping both copies of the cut point.
+The volume is again convex in $t$ by the fibre argument,
+now using finite convex combinations of points of the
+two compact parts. We justify its lower slope without
+assuming smoothness of hull volume.
+
+Write $G(v)$ for six times the hull volume after a
+translation by $v$. Joining the cut ends gives
+$G(v)\le M(1+|v|)^3$. Translate by $-tu$,
+remove the first $t$ of the forward arc after the cut,
+and join to the next translated point. For $t\downarrow0$
+the length is at most $1-t+o(t)$, and the removed
+translated interval lies within $o(t)$ of the backward
+interval of length $t$, by differentiability. The hull volume error
+is $o(t)$, since both hulls approach the same body with
+interior and enlargement by an $o(t)$ ball is contained
+in a dilation of ratio $1+o(t)$ about a common interior
+point. Thus
+\[
+                G(-tu)\le M-3M t+o(t).
+\]
+Convexity along $u$ gives $G(tu)\ge M+3Mt$ for $t>0$.
+
+For fixed $a>1$, use convexity on the line from $tz$
+to $t(2au-z)$, with midpoint $atu$. This gives
+\[
+ G(tz)\ge 2G(atu)-G(t(2au-z))
+       \ge M+3Mt(2a-|2au-z|)-O_a(t^2).
+\]
+Let $t\downarrow0$ and then $a\to\infty$. The coefficient
+in parentheses tends to $u\cdot z$ by rationalization.
+Convexity on the line through zero and $z$ now gives
+$G(tz)\ge M+3Mt\,u\cdot z$ for every $t>0$.
+
+Approximate both parts by inscribed polygonal trees
+including the cut ends and all junctions, joining with
+the edge $tz$. For each fixed $t$ the hulls converge
+and the determinant sum is bounded by the integral
+over triples of the original length elements plus
+$t$ times the integral over pairs with $z$. Indeed
+each chord is the integral of the unit tangent on its
+interval, and the intervals are disjoint up to endpoints.
+Divide by $t$ and let it tend to infinity as before.
+The inequality holds for almost every tangent and hence
+on the support by continuity.
+
+\section{The size of a parallel family}
+Project unit directions onto $z^\perp$ and weight their
+projective angles by the projected lengths. Denote the
+resulting measure by $\nu$ and its mass by $S$.
+The pair integral with the factor $1/2$ becomes
+$\tfrac12\iint|\sin(x-y)|\,d\nu(x)d\nu(y)$.
+The absolutely convergent Fourier series
+\[
+        |\sin x|=\frac2\pi-\frac4\pi
+          \sum_{j\ge1}\frac{\cos(2jx)}{4j^2-1}
+\]
+follows by integration of the coefficients. All the
+subtracted integrals are nonnegative, being squared
+Fourier magnitudes. This gives the upper bound $S^2/\pi$.
+
+For an atom of mass $\alpha$ at $[z]$, Cauchy's
+inequality off that atom and isotropy give
+\[
+         3\pi B\le S^2\le(1-\alpha)
+               \int(1-(z\cdot u)^2)\,d\mu(u)
+                      =2(1-\alpha)/3 .
+\]
+This proves Theorem~\ref{direction}.
+
+The accompanying \texttt{Item20Strain.lean} checks
+supporting second variation algebra, the leaf estimate,
+directional identities and scalar slope and mass bounds.
+The geometric proofs and differentiations are written
+arguments.
+
+\begin{thebibliography}{9}
+\bibitem{Leaves} P. Gaur, At most four leaves for a spatial hull
+volume maximizer, manuscript (2026), Paper 071.
+\bibitem{V} P. Gaur, First variations of convex hull volume at the
+helix with cuts and branches, manuscript (2026), Paper 064.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,272 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Oscillating tangents]{Oscillating tangents and the absolute\\ determinant bound for convex hull volume}
+\begin{abstract}
+For every dimension $d\ge3$ we construct smooth unit-speed
+curves converging to the trigonometric moment arc in every
+$C^{1,\alpha}$ with $\alpha<1$. Their absolute determinant
+integrals strictly exceed the value at the arc, although
+their hull volumes are strictly smaller. For oscillation
+amplitude $\epsilon$, the relative changes are respectively
+$d\epsilon^2/2$ and $-d\epsilon^2/4$ to leading order.
+We evaluate the sign error at collisions of two parameters
+by two integration by parts identities for a circular density.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+For a curve with velocity $u:[0,1]\to\R^d$ write
+\[
+ D_u=\det(u(t_1),\ldots,u(t_d)),\qquad
+ I(u)=\int_\Delta|D_u|,\quad J(u)=\int_\Delta D_u,
+\]
+where $\Delta$ denotes the increasing simplex of times.
+Both integrals are invariant under increasing smooth
+reparametrization and scale to degree $d$. The absolute
+determinant inequality \cite{T} gives $d!$ times hull
+volume at most $I(u)$.
+
+For $d\ge3$ let $w$ have successive coordinate pairs
+$\sqrt{2/d}(\cos\omega_j t,\sin\omega_j t)$ for
+$1\le j\le\lfloor d/2\rfloor$, where $\omega_j=(2j-1)\pi$
+in even dimension and $\omega_j=2j\pi$ in odd dimension.
+In odd dimension add $1/\sqrt d$ as last coordinate.
+Choose orientation for $D_w>0$ on $\Delta$. Write
+$H(t)=\int_0^t w$ and $B=I(w)=J(w)$, which equals $d!$
+times the volume of its hull by the convex arc formula
+\cite{N,M}.
+
+\begin{theorem}\label{result}
+There are smooth arclength curves $\gamma_N$ on $[0,1]$
+converging to $H$ in $C^{1,\alpha}$ for every $0<\alpha<1$
+such that, with $\epsilon=(\log N)/N$,
+\begin{align*}
+ I(\gamma_N')/B &= 1+d\epsilon^2/2+o(\epsilon^2),\\
+ d!\,\vol_d(\conv\gamma_N)/B &= 1-d\epsilon^2/4+o(\epsilon^2).
+\end{align*}
+\end{theorem}
+
+Consequently the Lipschitz control in the absolute integral
+part of \cite{M} cannot simply be replaced by any smaller
+H\"older exponent. The example respects the proposed volume
+bound for the moment arc. The question of extending local
+volume maximality to these weaker topologies is separate.
+
+\section{The perturbation}
+The squared speed of the tangent and its normal acceleration
+satisfy
+\[
+ \mu=|w'|^2=\pi^2(d^2-1)/3,\qquad
+ \kappa^2=|w''+\mu w|^2=4\pi^4(d^2-1)(d^2-4)/45 .
+\]
+Indeed $\mu$ and $|w''|^2$ are the second and fourth moments
+of the uniform frequencies $\pi(1-d),\pi(3-d),\dots,\pi(d-1)$.
+The fourth moment is $\pi^4(d^2-1)(3d^2-7)/15$, and
+$w\cdot w''=-\mu$. Define
+\[
+ v=(w''+\mu w)/\kappa,\quad
+ s_N(t)=\sin(2\pi Nt),\quad u=w+\epsilon v s_N .
+\]
+Thus $v$ is unit and perpendicular to $w$. The primitive
+of $u$ has length
+$L=1+\epsilon^2/4+O(\epsilon^4)$ and differs from $H$
+uniformly by $O(\epsilon/N)=o(\epsilon^2)$ by integration
+by parts. The same displacement bound holds for the hulls
+in Hausdorff distance. Since the reference hull contains
+a ball, comparison with dilations about its center shows
+that volume changes by $o(\epsilon^2)$. Also
+$J(u)=B+o(\epsilon^2)$ by expanding in columns and
+integrating in one oscillating parameter per nonconstant
+term. With the other times frozen the integration is over
+one interval with uniformly bounded smooth coefficient
+and first derivative in that variable.
+
+Scale the primitive by $1/L$ and use arclength to get
+$\gamma_N$. This gives the asserted hull volume expansion.
+The change of parameter and its first derivative are
+$O(\epsilon^2)$ from identity in the uniform norm.
+The new tangent differs uniformly from $w$ by
+$O(\epsilon)$ and has Lipschitz constant $O(1+N\epsilon)$.
+Interpolation gives convergence of the tangents in each
+stated H\"older norm since $\epsilon N^\alpha\to0$.
+
+\section{A formula on the collision faces}
+Take $t$ twice and $m=d-2$ other ordered parameters
+$y_1<\dots<y_m$, all distinct from $t$. In the increasing
+column order let $C$ be the determinant using $w(t),w'(t)$
+at the repeated pair and $w$ elsewhere. Define $F$ the same
+way with $v(t)$ replacing $w'(t)$. Integrals in $t,y$ below
+are with ordinary product measure on this domain, denoted
+by $\mathcal D$. We claim
+\begin{equation}\label{collision}
+       \lim_{N\to\infty}\frac{I(u)-J(u)}{\epsilon^2}
+                    =\frac12\int_{\mathcal D} F^2/C .
+\end{equation}
+
+First stay a fixed distance from other collisions and
+from the endpoints. For a pair at $t,t+\epsilon x$ with
+bounded $x\ge0$ the determinant divided by $\epsilon$ is
+\[
+         xC+F(s_N(t+\epsilon x)-s_N(t))+O(\epsilon).
+\]
+This follows by subtracting the first column of the pair
+from the second, without differentiating the oscillation.
+Here $C>0$ by the Vandermonde formula below. The measure
+in the second time is $\epsilon\,dx$. The phases
+$Nt,N\epsilon x$ modulo one average independently in this
+integral as both frequencies tend to infinity. Indeed for
+any fixed bounded domain with null boundary and continuous
+amplitudes this follows by approximation in the two phase
+variables by trigonometric polynomials and integration of
+nonconstant modes by the Riemann--Lebesgue lemma. Thus the
+sine difference has limiting law $Z$ of the difference of
+two independent uniform-phase sines. It is symmetric with
+second moment one. Since $I-J=2\int_\Delta(-D_u)_+$,
+the limiting contribution at fixed $t,y$ after averaging is
+\[
+        \mathbb E\int_0^\infty 2(-Cx-FZ)_+\,dx
+                  =\mathbb E[(-FZ)_+^2]/C=F^2/(2C).
+\]
+There is one pair slot for each position of $t$ among
+the $y_j$, already accounted for in $\mathcal D$.
+
+\subsection*{Control of the discarded regions}
+Here are details justifying truncation in this calculation.
+Write $r_{ij}$ for circular distance and
+$V(S)=\prod_{i<j\text{ in }S}r_{ij}$. As in \cite{M},
+$D_w$ is comparable to $V$ on all columns and the exterior
+norm of any subset of the reference columns is at most a
+constant times the corresponding $V(S)$. Indeed the full
+determinant is a positive constant times
+\[
+                   \prod_{i<j}\sin(\pi(t_j-t_i)).
+\]
+After a complex basis change and removal of unit phases
+the coordinate rows are consecutive powers of
+$e^{2\pi\mathrm i t}$. Every minor on a subset is divisible
+by its Vandermonde. All implicit constants here depend
+only on $d$.
+
+On $D_u<0$ choose a largest term in absolute value in the
+multilinear expansion of $D_u-D_w$. It controls both $D_w$
+and $-D_u$ up to a constant. Terms of order at least two
+contribute $o(\epsilon^2)$ on this region since its measure
+tends to zero by pointwise convergence away from collisions.
+If the selected term is linear in column $i$, choose the
+nearest neighbor $j$ of $i$ and freeze all times except
+$t_j$. Put $P=\prod_{k\ne i,j}r_{ik}$. Then
+\[
+      r_{ij}P=O(\epsilon),\qquad -D_u=O(\epsilon P).
+\]
+The first estimate cancels the Vandermonde on columns other
+than $i$, and the second uses $r_{jk}\le2r_{ik}$. Integrating
+in $t_j$ therefore costs $O(\epsilon^2)$ uniformly.
+
+Discard frozen configurations where any two frozen times
+are within $4\delta$ in circular distance or any lies within
+$4\delta$ of an endpoint. This costs $O(\delta\epsilon^2)$.
+Otherwise the selected pair is at ordinary distance
+$O_\delta(\epsilon)$ and all other distances exceed
+$2\delta$ for large $N$. Thus it suffices to integrate
+over the disjoint pair regions where the earlier time $t$
+and remaining times $y$ are separated from one another and
+the ends by at least $2\delta$, and $0<x<R_\delta$.
+Choose $R_\delta$ sufficiently large to include the selected
+pairs above and exceed $2|F|/C$ on this compact domain.
+This justifies the bounded phase calculation. Letting
+$\delta\downarrow0$ gives \eqref{collision} by monotone
+convergence, with finite integral also following from the
+same uniform estimate.
+
+\section{Two circular moments}
+The integral of $C$ is determined without a normalization
+formula for the circular density. Apply the sum of the second
+time derivatives to $D_w$ and integrate over $\Delta$.
+Pointwise the result of differentiation is $-d\mu D_w$,
+since in the complex determinant expansion each frequency
+occurs once. The outer faces cancel because
+$w'(1)=(-1)^{d-1}w'(0)$ and cyclic reordering contributes
+the same sign. At each inner face the upper boundary for
+the earlier time contributes $-C$ and the lower boundary
+for the later time another $-C$. Hence
+\begin{equation}\label{mass}
+                         2\int_{\mathcal D} C=d\mu B .
+\end{equation}
+
+Put $x_j=\pi(t-y_j)$ modulo $\pi$, between zero and $\pi$.
+Differentiating the sine product twice at the second
+member of the repeated pair gives
+\[
+                 F/C=(2\pi/\kappa)\sum_{j=1}^m\cot x_j .
+\]
+Indeed the term $\mu w$ vanishes there and the pair factor
+is $\sin(\pi s)$ at separation $s$, with second derivative
+zero at zero. Under normalized measure proportional to $C$
+the expectation of a symmetric function of the $x_j$ uses
+density proportional to
+\[
+       R(x)=\prod_j\sin^2 x_j
+                    \prod_{i<j}|\sin(x_i-x_j)|
+                  \qquad (x\in(0,\pi)^m).
+\]
+One can first unsort the $y_j$ by symmetry, then translate
+all circular variables by $t$.
+
+Write $c_i=\cot x_i$, $S=\mathbb E(\sum_i c_i)^2$
+and $Q=\mathbb E\sum_i c_i^2$ for this density.
+Logarithmic differentiation gives
+$\partial_i\log R=2c_i+\sum_{j\ne i}\cot(x_i-x_j)$.
+Integrating the simultaneous derivative $\sum_i\partial_i$
+of $(\sum_i c_i)R$ gives $2S=m+Q$.
+Integrating $\sum_i\partial_i(c_i R)$ instead gives
+\[
+   0=-m+Q-\binom m2-(S-Q)/2 ,
+\]
+since $(c_i-c_j)\cot(x_i-x_j)=-1-c_ic_j$.
+These integrations hold on each ordered chamber, as the
+products with one cotangent extend continuously by zero
+on its boundary and are smooth up to that boundary after
+cancellation of one sine. Consequently
+\[
+            3Q-S=m(m+1),\qquad S=\frac{m(m+4)}5.
+\]
+In particular $\mu(2\pi)^2 S/\kappa^2=3$.
+Combining \eqref{collision} with \eqref{mass} now yields
+\[
+              I(u)-J(u)=(3dB/4)\epsilon^2+o(\epsilon^2).
+\]
+Dividing $I(u)$ by $L^d$ proves Theorem~\ref{result}.
+
+The module \texttt{Item20Oscillation.lean} checks the scalar
+moment, cotangent, averaging and gain identities. The file
+\texttt{verify.py} tests the frequency sums and ratio with
+rational arithmetic for $3\le d\le500$. The general limiting
+and geometric arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{M} P. Gaur, Local stability of the trigonometric
+moment arc for convex hull volume, manuscript (2026), Paper 066.
+\bibitem{N} A. A. Nudel'man, Isoperimetric problems for the convex hulls
+of polygonal lines and curves in multidimensional spaces,
+Math. USSR-Sb. \textbf{25} (1975), 276--294.
+\bibitem{T} P. Tilli, Isoperimetric inequalities for convex
+hulls and related questions, Trans. Amer. Math. Soc.
+\textbf{362} (2010), 4497--4509.
+\end{thebibliography}
+\end{document}

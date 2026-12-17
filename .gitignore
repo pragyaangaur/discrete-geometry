@@ -1,0 +1,15 @@
+.lake/
+__pycache__/
+*.pyc
+.DS_Store
+*.aux
+*.log
+*.out
+*.synctex.gz
+private/
+notes/
+scratch/
+STATUS.md
+history.md
+HANDOFF.md
+OPEN_PROBLEMS*.md

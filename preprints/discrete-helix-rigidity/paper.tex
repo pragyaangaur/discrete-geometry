@@ -1,0 +1,709 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Polygonal helices with prescribed lengths]{Local rigidity of the optimal polygonal helix on fine meshes of bounded length ratio}
+\begin{abstract}
+Consider polygonal paths in space with prescribed step
+lengths of bounded largest to smallest ratio. We prove
+a local sharp bound for actual hull volume, uniform as
+the number of steps grows. In a fixed neighborhood in
+step directions of the signed maximizing polygon, the
+only equality case is that polygon up to isometry.
+Consequently any sequence of optimal endpoint trees
+with such lengths converging to the one-turn helix
+consists eventually of strictly convex polygonal paths.
+The proof compares discrete projected envelopes with
+the inscribed polygon itself, including perturbations
+smaller than a mesh interval.
+\end{abstract}
+\maketitle
+
+\section{Statement and scope}
+Use $W$ for six times spatial hull volume. For ordered
+lengths $l_i>0$ of sum one let $H_l$ be the maximizing
+polygon for the signed sum of increasing step determinants
+in \cite{Arc}. Its increasing step determinants are
+strictly positive. Its $W$ is the signed maximum and
+is independent of the order of the lengths.
+\begin{theorem}\label{result}
+For each $B<\infty$ there are $\epsilon>0$ and $n_0$
+such that if $n\ge n_0$ and $\max l_i/\min l_i\le B$,
+every path of these ordered step lengths whose forward
+unit directions are within $\epsilon$ of the corresponding
+ones of $H_l$ after a common orthogonal map satisfies
+\[
+                       W\le W(H_l)
+\]
+with equality only for a congruent labelled path.
+\end{theorem}
+\begin{corollary}\label{limit}
+Let $n\to\infty$ with the same ratio bound. Suppose
+maximizing endpoint trees for the prescribed spatial
+segments converge in Hausdorff distance, after isometries,
+to the unit-length one-turn helix of pitch angle
+$\arcsin(1/\sqrt3)$. Then eventually every tree in the
+sequence is $H_l$ for the order along its path, up to
+isometry. The same holds for optimizers restricted to
+paths with arbitrary order.
+\end{corollary}
+This gives a conditional reduction for the spatial case
+of Gori's question in \cite{K}.  The continuous
+local bound in \cite{Local} alone has a discretization
+error even at $H_l$. We use its two ruling surfaces and
+mixed area argument with an exact discrete reference.
+
+\section{A clock on the polygon}
+Set $T=2\pi$, $P(t)=(\cos t-1,\sin t)$, $U=P'$,
+$W_0=P''$. Use partitions $0=t_0<\cdots<t_n=T$
+with lengths $d_i=t_{i+1}-t_i$, mesh $h\to0$ and
+$d_i\ge c h$ for some fixed $c>0$. Let $\lambda>0$
+satisfy $\sum 2\arctan(d_i/\lambda)=T$. Write
+\[
+ \theta_0=0,\quad \theta_{i+1}-\theta_i=2\arctan(d_i/\lambda),
+ \qquad P_h(t_i)=P(\theta_i)
+\]
+with linear interpolation. Then $\lambda=2+O(h^2)$
+by expansion on a fixed neighborhood of two and
+monotonicity. In particular the angular increments are
+$d_i(1+O(h^2))$. Define $b_h>0$ by
+$2Tb_h^2=\int|P_h'|^2$, so $b_h\to1/\sqrt2$.
+Use height coordinates $(X,z)$ with physical height
+$b_h z$. Put $r_h=(P_h,t)$ and
+\[
+ E(X,z)=\int_0^T(|X'|^2+b_h^2 z'^2),\quad
+ S(X)=T\int_0^T\det(X,X'),\quad {\mathcal V}=W/b_h.
+\]
+
+For the weights $r_i$ of \cite{Arc}, take
+$d_i=T r_i^2/\|r\|^2$. Indeed the recurrence there
+makes the planar steps proportional, up to rotation,
+to consecutive unit circle differences, with axial
+increments proportional to $r_i^2$. The equal row
+norms after dividing columns by $r_i$ give precisely
+$b_h$ after a similarity. Moreover $r_i^2/\|r\|\le l_i$
+from the axial row and $\|r\|\ge1/\sqrt3$ from
+$\sum l_i^2/r_i^2=3$. Thus $h\to0$ for fine length
+lists. The physical speeds of $r_h$ tend uniformly to
+$\sqrt{3/2}$, giving $d_i/l_i\to T$ uniformly after
+length normalization. This gives the asserted mesh
+comparability. It also shows that the directions of
+$H_l$ converge uniformly to the corresponding helix
+tangents in normalized arclength. Hence \cite{Fine}
+and Theorem~\ref{result} imply Corollary~\ref{limit},
+since $H_l$ is itself a competitor.
+
+For paths linear on these intervals with endpoints
+$(0,0),(0,T)$, $S$ is the signed determinant sum in
+height coordinates by telescoping. Write $E_0=3Tb_h^2$,
+$S_0=S(P_h)$, $\kappa=\lambda/2$. Elementary circle
+geometry gives
+\[
+ S_0=2T^2\kappa b_h^2,\qquad
+ S'(P_h)f=2T\kappa\int P_h'\cdot f'
+\]
+for polygonal $f$ vanishing at the ends. Indeed each
+unit circle chord has midpoint equal to the clockwise
+quarter turn of its velocity times $\kappa$. Integrate
+by parts in the signed area variation, using that $f'$
+is constant on each interval. The same identity without
+the factor two gives the value since the planar path
+closes.
+
+\section{Deficit and weak limits}
+We prove that for all sufficiently fine such meshes and
+all sufficiently small piecewise $W^{1,\infty}$ perturbations
+$(X,z)=r_h+(f,d)$ continuous and linear on the mesh,
+with the same endpoints,
+\begin{equation}\label{target}
+              {\mathcal V}(X,z)\le S_0(E(X,z)/E_0)^{3/2}
+\end{equation}
+with equality only up to axial rotation. Align the
+chord of a candidate in Theorem~\ref{result} by a
+similarity with that of $r_h$. Along any contradicting
+sequence with direction errors tending to zero this
+gives precisely such small perturbations, since the
+reference speeds are uniformly bounded and the reference
+chord has length bounded below. The ratio in
+\eqref{target} accounts for the similarity since
+the original ordered lengths fix the energy. A small
+axial rotation imposes $\int f\cdot JP_h=0$, where $J$
+is the positive quarter turn.
+
+Suppose then there are violations, including nontrivial
+equalities. Write $\eta^2=\int(|f'|^2+|d'|^2)>0$,
+$F_j=(f,d)/\eta$. Take uniform and weak $H^1$ limits
+$F_j\to F$ and a weak measure limit $\nu$ of $|F_j'|^2dt$.
+For $Z=(Y,w)$ put
+\[
+\begin{aligned} A(Z)&=\int (|Y'|^2+w'^2/2),\\
+ Q(Z)&=A(Z)-\int\det(Y,Y')+\frac{2}{3T}
+                          \left(\int U\cdot Y'\right)^2 .\end{aligned}
+\]
+Expansion using the two exact identities above gives
+\[
+ \frac{S_0(E/E_0)^{3/2}-S(X)}{T\eta^2}
+                =Q(F)+A(F_j-F)+o(1).
+\]
+Indeed the linear energy term is $2\int P_h'\cdot f'$,
+and the coefficient of its square after dividing by
+$T$ is $3S_0/(8TE_0^2)\to1/(6T)$. The area term passes
+by strong-weak convergence. By the periodic Wirtinger
+inequality after subtracting the planar mean and by
+Cauchy--Schwarz, $\int\det(Y,Y')\le\int|Y'|^2$.
+Equality requires a positively rotating first harmonic
+plus a constant, or a constant. Thus $Q(F)=0$ requires
+the axial part zero and the planar part a combination
+of $P,JP$, using zero endpoints. The square removes
+$P$ and the rotation condition removes $JP$.
+It suffices to prove
+\begin{equation}\label{goal}
+ \limsup_j\left(\frac{{\mathcal V}(X,z)-S(X)}{T\eta^2}
+                       -\tfrac34 A(F_j-F)\right)\le0 ,
+\end{equation}
+since then $F=0$ and $A(F_j)\to0$, impossible.
+
+\section{Reference fans and their projections}
+Fix $\sigma>0$ small and a smooth three-vector field
+$G$ compactly supported in $(0,T)$ with $\|G'\|_2\le2$.
+Let $I_h$ denote linear interpolation on the mesh and set
+\[
+ R=r_h+\eta I_hG,\qquad g=(X,z)-R,\qquad
+ \zeta=\|g\|_\infty,\qquad m(t)={\mathcal M}(|g'|)(t)
+\]
+using the uncentered interval maximal function.
+Then $\|m\|_2=O(\eta)$ by the maximal inequality,
+$\|m\|_\infty=o(1)$ and
+$|g(s)-g(t)|\le m(t)|s-t|$. We take limits first in
+$j$, then $G\to F$ in $H^1_0$, then $\sigma\downarrow0$.
+As in \cite{Local}, errors
+\begin{equation}\label{err}
+ O_\sigma(\zeta^2+\eta\zeta)+o_{\sigma,G}(\eta^2)
+\end{equation}
+are negligible after dividing by $\eta^2$ in these
+limits. Constants may depend on mesh comparability.
+Bounds independent of $G$ below are for all sufficiently
+large $j$ depending on $G$.
+
+The reference step velocities divided by their height
+components form a strictly convex cyclically ordered
+polygon in the horizontal plane. Before adding the field
+these points are rotated side midpoints of the inscribed
+circle polygon times $1/\kappa$. The edges between
+successive midpoints are half the chords skipping one
+vertex. Thus their lengths are comparable to $h$ and
+successive turning angles are half the sum of two angular
+increments, also comparable to $h$. Adding the field
+changes successive differences by $O_G(\eta h)$, but
+for control of turns one needs their directions more
+precisely. We detail this step.
+
+Write $v_i$ for the original planar velocities, $a_i$
+and $b_i^*$ for the planar and height averages of $G'$
+on an interval. The transformed points are
+$(v_i+\eta a_i)/(1+\eta b_i^*)$. At a common knot $t_i$
+the original difference divided by $(d_{i-1}+d_i)/2$
+is $P''(t_i)+O(h)$ by the angular estimates. The same
+divided difference for the field averages is
+$G''(t_i)+O_G(h)$ by Taylor expansion. Consequently the
+change of the direction angle of each edge is
+$\eta L_\eta(t_i)+O_G(\eta h)$ for a uniformly smooth
+function $L_\eta$: explicitly take the angle change
+from $P''$ to the derivative of
+$(P'+\eta G_{\rm hor}')/(1+\eta G_3')$.
+This follows by the difference quotient rule and smooth
+dependence of angle away from zero, subtracting its
+value at $\eta=0$. The same estimate holds cyclically
+since the field vanishes near the ends. Hence the change
+of each turn is $O_G(\eta h)$. The lifted edge angles
+still increase through exactly one turn, proving the
+claim by the supporting line test.
+
+All increasing step triples are therefore positive, and
+so are increasing affine four-vertex determinants by
+summing over disjoint consecutive blocks. The boundary
+triangles are precisely the two fans from the endpoints:
+the four-point test places all other vertices on one
+side of each fan triangle and these triangles exhaust
+the boundary by the polyhedral face count. The signed
+volume is $S(R_{\rm hor})$ by the fan sum. Use
+\[
+ Y=e+\alpha(R(t)-e),\quad 0<\alpha<1,\qquad
+ n_e=\pm(R(t)-e)\times R'(t),\quad N=n_e/|n_e|
+\]
+with the outward sign, $e$ either endpoint. Omit the
+interval adjacent to that apex, which gives zero area.
+Then $dA=\alpha|n_e|\,d\alpha\,dt$. Let $O$ be a fixed
+interior point of the limiting hull. The support distances
+$N\cdot(Y-O)$ are bounded below. On its ray write the
+actual boundary point as $Y+\rho(Y-O)$. A common
+interior ball gives $\rho=O(\zeta)$. Radial integration
+and the fan first variation give
+\begin{equation}\label{rad}
+ {\mathcal V}(X,z)-S(X)
+ =6\int \big(\rho N\cdot(Y-O)-\alpha N\cdot g(t)\big)\,dA
+                                      +O(\zeta^2+\eta\zeta).
+\end{equation}
+Indeed the radial Jacobian at displacement $\rho$ has
+factor $(1+\rho)^2$. The linear integral is the signed
+fan derivative since the displacement is barycentric
+on every triangle. The signed quadratic remainder is
+$O(\eta\zeta)$.
+
+\section{Control at the apex}
+Consider the lower fan near zero. The other follows
+by reversing height and reflecting the second coordinate.
+For a mesh interval $[a,b]$ with $a>0$, $a<\sigma$ and
+$t\in(a,b)$, $a,b,t$ are comparable. We need
+\begin{align}
+ |n_e|&\asymp t^2,\label{size}\\
+ N\cdot R(s)&\le -c_1 s(s-t)^2
+     \quad\text{at knots }0\le s\le s_0,\quad s\ne a,b .
+                                                        \label{sep}
+\end{align}
+Here $s_0$ is a fixed small constant. At knots $s\ge s_0$
+there is uniform strict separation for sufficiently small
+$\sigma$ by the limiting supporting plane at zero,
+using $\sin s<s$. The estimates are uniform even when
+$\eta$ is much smaller than $h$.
+
+For details project to $Q_i=R_{\rm hor}(t_i)/R_3(t_i)$
+for $i\ge1$. These are weighted prefix averages of the
+velocity points just considered, with weights the
+height increments comparable to $h$. On a fixed short
+initial interval the velocity polygon is a graph over
+the negative first axis with successive abscissa
+increments comparable to $h$ and successive slope
+increments of a fixed sign and magnitude comparable to
+$h$. Thus the abscissa increments of $Q_i$ are also
+comparable to $h$, by subtracting the preceding weighted
+mean from the new point. The distance in the horizontal
+plane from $Q_i$ to the next velocity point is comparable
+to $t_i$, giving \eqref{size} by the cross product.
+The absolute two-dimensional determinant of consecutive
+differences of $Q_{i-1},Q_i,Q_{i+1}$ is bounded below
+by a constant times $h^3$ for $i\ge2$. Indeed its
+numerator in homogeneous coordinates is the sum of
+determinants of the earlier steps with steps $i-1,i$.
+For step $j<i-1$ the velocity triangle has doubled area
+at least $c_2(i-1-j)^2h^3$, by summing the slope
+increments against the abscissa increments from $j$
+to $i-1$ and multiplying by the last abscissa step.
+Multiply by three height increments and sum, then
+divide by the product of the three prefix heights,
+comparable to $i^3 h^3$. Hence the prefix graph has
+successive slope changes at least a constant times $h$
+in absolute value and all of one sign. Summing those
+changes gives separation from an edge line at any
+other knot by at least a constant times the squared
+distance in time to $t$ (use mesh comparability at
+neighboring knots). The horizontal part of $N$ is
+bounded below since its plane contains a vector with
+bounded slope over height. Multiplication by the knot
+height proves \eqref{sep}.
+
+We now bound the integrand of \eqref{rad} above by
+\begin{equation}\label{apex}
+                  C\big(\eta^2/t^2+m(t)^2/t\big).
+\end{equation}
+First tilt the functional by a vertical component to
+make it vanish at $(R+g)(t)$, a change $O(m(t))$.
+For $s<t/2$ at knots outside the edge, the added error
+is $O(\eta\sqrt{s})$, using $|g(t)|\le3\eta\sqrt t$
+and $|g(s)|\le3\eta\sqrt s$. Against the loss $c s t^2$
+this costs at most $C\eta^2/t^2$. For $s\ge t/2$ up
+to $s_0$ the added error is at most $C m(t)|s-t|$
+by subtraction at $t$, costing $C m(t)^2/t$ by
+\eqref{sep}. The knots $a,b$ themselves have no loss.
+Their errors are at most $C m(t)t$, which suffices
+if $m(t)\ge c_3 t^2$ for any fixed small $c_3>0$.
+
+Otherwise, use the functional vanishing on the entire
+actual edge and the apex. Here is a direct estimate
+in the projected plane. Write $Q(s)=R_{\rm hor}(s)/R_3(s)$
+and let $\widetilde Q$ denote its perturbed version.
+On $[a,b]$ their difference has size $O(m(t))$ and
+Lipschitz constant $O(m(t)/t)$ by the quotient rule
+since $g'$ is constant there. Thus the unit edge normal
+in the projection changes by $O(m(t)/t)$ and we can
+lift it with the original horizontal norm to a
+functional $N_*$ differing from $N$ by $O(m(t)/t)$.
+For $s\ge t/2$ up to $s_0$, the difference
+$(\widetilde Q-Q)(s)-(\widetilde Q-Q)(t)$ is
+$O(m(t)|s-t|/t)$ by subtracting quotients, using
+$|g(s)-g(t)|\le m(t)|s-t|$ and the uniformly bounded
+Lipschitz constant of $Q$ on the short interval.
+The latter follows from the prefix graph estimates,
+with constant projection on the first interval.
+Subtracting the projected support value at $t$, the
+new error after lifting is at most $Cs m(t)|s-t|/t$.
+Against $c s(s-t)^2$ this costs at most $C m(t)^2/t$
+when $s\le2t$. For $s>2t$ it is absorbed by choosing
+$c_3$ small. For $0<s<t/2$ the projected change at $s$
+is $O(\eta/\sqrt s)$ and the tilt times
+$|Q(s)-Q(t)|$ is $O(m(t))$. After lifting, the latter
+is absorbed by the loss, and the former again costs
+$C\eta^2/t^2$. In both tilt cases the distant knots
+retain strict separation.
+
+Denote the chosen functional in either case by $N_*$.
+It vanishes at $(R+g)(t)$, so on the actual radial
+point its value is
+$\rho N_*\cdot(Y-O)-\alpha N_*\cdot g(t)$.
+Its maximum is bounded by \eqref{apex} since it
+suffices to test knots. Dividing by the positive
+$N_*\cdot(Y-O)$ and comparing with $N$ costs at most
+$C|g(t)|m(t)/t\le C m(t)^2$ in the linear term.
+This proves \eqref{apex}. With \eqref{size} the
+integrated cost at either apex is $O(\sigma\eta^2)$.
+
+\section{Changing rays away from the apex}
+On either fan with distance in time from its own apex
+at least $\sigma$, compare to the perturbed fan point
+\[
+ Y_* =Y+\rho_*(Y-O)
+      =e+\alpha_*\big((R+g)(t_*)-e\big)
+\]
+on the same ray, allowing $\alpha_*>1$. We record the
+piecewise linear details of the change of variables in
+\cite[Section 5]{Local}. Setting $\rho_*=\alpha z_*$,
+$\alpha_*=\alpha(1+l)$ and dividing by $\alpha$ gives
+a local system for $z_*,l,t_*-t$ with limiting columns
+$Y-O,-(R(t)-e),-R'(t)$ up to signs. Its determinant
+stays bounded away from zero in this range, uniformly
+down to $\alpha=0$. The limiting smooth fan has this
+property since the support distances stay positive and
+the cross product is nonzero. On a sufficiently small
+fixed ball the piecewise derivatives differ from the
+frozen smooth matrix by an arbitrarily small amount,
+since the polygonal derivatives converge uniformly off
+knots. Multiplication by the frozen inverse and contraction
+therefore give
+\[
+               |z_*|+|l|+|t_*-t|\le C_\sigma |g(t)|.
+\]
+One can extend the last edge for the local argument:
+the small Lipschitz norm and endpoint vanishing of $g$
+keep $t_*$ inside the interval. The equations after
+division contain $\alpha$ only in $Y-O$. Subtracting
+at nearby base parameters, or differentiating on the
+smooth pieces, shows the displacement map has Lipschitz
+constant $o(1)$: the two tangent matrices at $t,t_*$
+differ uniformly by $o(1)$, and the other residual
+terms contain $z_*$ or $l$. This estimate also holds
+across edges by integrating the piecewise derivatives
+or by Lipschitz subtraction against the smooth limiting
+map. Thus the parameter change is injective on the
+rectangle with Jacobian $1+o(1)$ almost everywhere.
+Surface areas change by $1+o(1)$ since
+$\alpha_*/\alpha=1+o(1)$.
+
+The integral of
+$\rho_* N\cdot(Y-O)-\alpha N\cdot g(t)$ is negligible
+in the sense of \eqref{err}. Indeed take the scalar
+product of the equation with $N$. The error is bounded
+by $C_\sigma\alpha$ times
+\[
+ |g(t)|^2+m(t)|g(t)|
+  +\zeta\, |D R'|([t-C_\sigma\zeta,t+C_\sigma\zeta]),
+\]
+where $|D R'|$ is the variation measure of the polygonal
+velocity. The last term bounds the remainder of the
+linear expansion across knots. Its integral is
+$O_\sigma(\zeta^2)$ by Fubini since the total variation
+is bounded. This leaves only the positive radial excess
+$\rho-\rho_*$ to estimate. A supporting inequality with
+normal $L$ at slack $D_*$ on $Y_*$ gives the bound
+\[
+  (\rho-\rho_*)_+ N\cdot(Y-O)
+           \le D_*\,\frac{N\cdot(Y-O)}{L\cdot(Y-O)}
+\]
+when the denominator is positive.
+
+\section{Discrete envelopes in the middle}
+Write $\ell=t$ or $T-t$ for the limiting height distance
+to the apex and $q=P/\ell$. On $\sigma\le t\le T-\sigma$
+the projections of the reference and actual fans are
+polygonal traces, obtained by dividing horizontal
+coordinates by actual height distances to the apex.
+On short charts over the limiting tangent direction
+they are graphs with inward vertical coordinate.
+The reference graph slopes have consecutive increases
+at least
+\[
+     (K-o(1))(\Delta x_{i-1}+\Delta x_i)/2,\qquad
+                K=\det(q',q'')/|q'|^3
+\]
+on a shrinking chart aligned with its initial tangent,
+where $K$ is evaluated there and $\Delta x_i$ are
+actual abscissa steps. To verify this, the reference
+projected knots differ from smooth samples of
+$(P+\eta G_{\rm hor})/(\ell\pm\eta G_3)$ by $O_\sigma(h^2)$
+with successive differences of these errors
+$O_{\sigma,G}(h^3)$ by the angular increments. Hence
+the secant slopes differ by $O_{\sigma,G}(h^2)$.
+Taylor expansion of the smooth samples gives the
+claim since abscissa steps are comparable to $h$
+and actual to reference step ratios tend uniformly to
+one. Here $\det(q',q'')=(\ell-\ell'\sin t)/\ell^3>0$.
+
+Take the lower convex envelope of the actual graph.
+Its supporting lines at the indicated parameters
+support the entire projected path. Indeed the limiting
+trace has a strictly supporting tangent there by
+\cite[Section 3]{Local}, and the projections converge
+uniformly including at the apex by derivative convergence.
+Local slopes tend uniformly to the limiting tangent
+slopes on smaller charts, since the graphs converge
+with their piecewise slopes and the limiting curvature
+is positive. Thus the local lines separate all portions
+outside a larger chart. A finite cover suffices.
+All gaps shrink uniformly and may be taken in full,
+between successive contact vertices of the projected
+hull, in $[\sigma/2,T-\sigma/2]$. Take the tangent
+at the start of each gap as abscissa direction.
+
+On that gap let $a$ be an auxiliary polygonal graph
+on the \emph{actual} abscissa partition with the
+\emph{reference} slopes on corresponding edges. If
+the actual graph is $L_0+D$ with $L_0$ the envelope
+chord and $D\ge0$, then
+\[
+ (K-o(1))\int D
+ \le\int D\,da'=-\int D'a'
+ \le\tfrac14\int|(L_0+D)'-a'|^2 .
+\]
+The first inequality is the exact trapezoid rule for
+$D$ against the lower bounds on the slope jumps.
+For the last subtract $\int D'L_0'=0$ and complete
+the square. The use of corresponding slopes removes
+any error depending on $h$ alone.
+
+For clarity put $g=(g_{\rm hor},g_3)$ and define
+$Z=g_{\rm hor}'-U g_3'$. Subtracting projected slopes
+on corresponding edges gives, up to the choice of sign,
+\[
+  (L_0+D)'-a'
+     =\frac{\det(q',Z)}{\ell |q'|^2}
+                +O_\sigma(|g|)+o_{\sigma,G}(1)|g'|.
+\]
+In fact the projection derivative changes to first
+order in velocities by
+$(g_{\rm hor}'-\ell' q g_3')/\ell$ up to position
+errors. Since $U-\ell'q=\ell q'$, its determinant
+against $q'$ has the asserted form. The abscissa
+derivative is $|q'|+o(1)$.
+
+Lift the supporting line at the projected point of
+$t_*$ to a plane through $e$. With horizontal normal
+of length one its slack at $Y_*$ is bounded by
+$\alpha_* (\ell(t_*)+o(1)) D$. The lifted normal tends
+to $N$ divided by the norm of its horizontal part.
+The horizontal component of the limiting cross product
+has norm $\ell^2|q'|$. Thus the radial bound after
+changing variables and integrating $6\alpha_*^2$ up
+to $1+o(1)$ is at most
+$(2+o(1))\int\ell^3|q'|D\,dt_*$ per fan. Freezing
+the continuous factors on each gap and using the
+trapezoid estimate gives, up to \eqref{err},
+\[
+  \frac12\int_{\sigma/2}^{T-\sigma/2}
+              \ell\,\frac{\det(q',Z)^2}{\det(q',q'')}\,dt .
+\]
+For $Z=uU+vW_0$, put $p=t-\sin t$, $q_*=T-p$ and
+$c=1-\cos t$. Summing the two integrands before the
+factor $1/2$ gives
+\[
+ \frac{(pv-cu)^2}{p}+\frac{(q_*v+cu)^2}{q_*}
+                 \le T(v^2+u^2/2),
+\]
+since $pq_*\ge2c^2$ by symmetry and differentiation
+on $[0,\pi]$ (the derivative of the difference is
+$c(T-2t-2\sin t)$). Hence the middle cost is bounded by
+\begin{equation}\label{middle}
+ \frac{3T}{4}\int_{\sigma/2}^{T-\sigma/2}
+                  (|g_{\rm hor}'|^2+g_3'^2/2)
+\end{equation}
+up to \eqref{err}, using
+$(U\cdot g_{\rm hor}'-g_3')^2/3
+ \le(U\cdot g_{\rm hor}')^2+g_3'^2/2$.
+
+\section{Profiles at the chord}
+It remains to treat the fan from the upper end at
+$t<\sigma$ and the fan from the lower end at $T-t<\sigma$.
+Write the actual curve as $(x,y,z)$, and put
+$\beta=z/T$, $\alpha_0=1-\beta$. Form two polygonal
+graphs from its ends,
+\[
+ A_0(y/\alpha_0)=x/\alpha_0,\qquad
+ A_1(-y/\beta)=x/\beta ,
+\]
+respectively. In time measured from the corresponding
+end the abscissa derivatives are $1+O(\sigma)+o(1)$.
+Use each graph from zero to the first knot at or beyond
+abscissa $8\sigma$. Write $C_i$ for their least concave
+majorants. At fixed height $z$ set
+\[
+ Z(y,z)=\max_{\alpha_0 s-\beta t=y}
+                     (\alpha_0 C_0(s)+\beta C_1(t)),
+ \qquad
+ Z_0(y,z)=
+ \begin{cases}
+ \alpha_0 A_0(y/\alpha_0)& y\ge0,\\
+ \beta A_1(-y/\beta)&y<0 .
+ \end{cases}
+\]
+The maximum uses the two graph domains and $0<z<T$.
+The two patches of $Y_*$ lie on $x=Z_0$ with the
+nonzero abscissa at most $(1+O(\sigma)+o(1))\sigma$.
+Indeed the change of parameters preserves distance
+to the nearer end up to a factor $1+o(1)$, by endpoint
+vanishing and small Lipschitz norm. The height stays
+inside since $|\rho_*|\le C_\sigma\alpha|g(t)|$
+and $|g(t)|=o(1)\min(t,T-t)$. Projection onto $(y,z)$
+is injective on each patch by the graph coordinates
+and the two images have disjoint interiors.
+
+As in \cite[Section 7]{Local}, a plane through
+$(Z(y,z),y,z)$ supports the upper bound for the actual
+hull in the $x$ direction at these base points.
+Here are details for the polygons. Starting with one
+abscissa zero, increase both weighted abscissae equally
+until marginal gain becomes nonpositive. Supporting
+slopes $p,-p$ then exist for the two majorants with
+$|p|\le2\sigma$. Indeed their slopes at abscissa $s$
+are $-s+O(\sigma^2)+o(1)$ on the open intervals with
+the same bound for adjacent edge slopes at knots.
+This follows from convergence of the piecewise slopes
+to those of the strictly concave limiting graphs and
+shrinking of majorant gaps. Thus if movement is needed
+it stops with both abscissae less than $2\sigma$.
+At the initial point one uses a one-sided support
+at zero. With $M_i=\max_s(A_i(s)-(-1)^i p s)\ge0$
+the inequality $x\le py+\alpha_0 M_0+\beta M_1$
+holds on both end arcs. On the intervening arc
+$x-py\le0$ since the limiting curve satisfies
+$1-\cos t>2\sigma|\sin t|$ for distances at least
+$6\sigma$ from both ends, for sufficiently small
+$\sigma$. The plane has the desired equality by
+the maximizing pair and concave duality for polygons.
+
+Both the plane normal with first component one and
+the fan unit normals are within $O(\sigma)+o(1)$ of
+the first axis. The radial comparison and projection
+onto $(y,z)$ therefore bound the cost by
+\[
+ (1+O(\sigma)+o(1))\,6\int_0^T\int (Z-Z_0)\,dy\,dz
+\]
+over the full feasible domains by nonnegativity.
+Writing $D_i=C_i-A_i$, the expression after the
+parenthesis equals
+\begin{equation}\label{mixed}
+ 2T\sum_i\int D_i+
+             T\iint(C_0'(s)+C_1'(t))_+\,ds\,dt .
+\end{equation}
+Indeed the first term uses $\int_0^T\alpha_0^2 dz
+=\int_0^T\beta^2 dz=T/3$. The gain from moving the
+weighted abscissae is the integral of the positive
+part of the sum of slopes by concavity. The Jacobian
+from $s,t$ to $y$ and the common increment is
+$\alpha_0\beta$ on both halves, giving the second term.
+
+Define $B_i$ on the actual abscissa knots using the
+reference profile slopes on corresponding edges and
+starting at zero. For $k=1-C\sigma>0$ its downward
+slope jumps dominate $k$ times half the sum of the
+adjacent abscissa lengths. Moreover on each interval
+of midpoint $\bar s$,
+\[
+                             B_i'\le-k\bar s .
+\]
+The jump assertion follows by exactly the secant
+calculation in the middle, since these smooth limiting
+profiles have second derivative $-1+O(\sigma)$ and
+the reference field vanishes near the ends. For the
+first edge the reference slope is
+$-\tan((\theta_1-\theta_0)/2)$ or its last-edge
+counterpart, whereas the actual first abscissa step
+is $(1+o(1))$ times that angular increment. This proves
+the initial bound and summation gives the rest.
+
+Put $a_i=A_i-B_i$, $b_i=C_i-B_i$. On each gap the
+trapezoid argument, now with signs reversed, gives
+$4k\int D_i\le\int(a_i')^2$. Also
+\[
+ \int(a_i')^2=\int(b_i')^2+\int(D_i')^2
+                        +2\int D_i\,d(-B_i')
+       \ge\int(b_i')^2+2k\int D_i ,
+\]
+since $C_i$ is affine on gaps. In the mixed integral
+use
+\[
+ (C_0'+C_1')_+
+   \le (b_0'(s)-k\bar t)_++(b_1'(t)-k\bar s)_+ .
+\]
+For each fixed first variable the integral of the
+first term does not increase when replacing the running
+variable $t$ by its interval midpoint in the integrand
+$(b_0'(s)-kt)_+$, by convexity. Hence it is at most
+$(b_0'(s))^2/(2k)$, and similarly for the other term.
+Together the bounds give at most
+$3T\sum_i\int(a_i')^2/(4k)$ in \eqref{mixed}.
+Subtracting the two corresponding profile slopes
+using the quotient rule gives
+\[
+ |a_i'|\le |g_1'|+O(\sigma)|g'|+O(|g|)+o(1)|g'|
+\]
+at the actual parameter, since $x,y=O(\sigma)$ there
+and the reference slope is $O(\sigma)$. Thus this
+cost is bounded by
+\[
+       \frac{3T}{4}\int_{\min(t,T-t)\le10\sigma}|g_1'|^2
+                         +O(\sigma\eta^2)
+\]
+up to \eqref{err}.
+
+\section{Conclusion}
+Add this estimate to \eqref{middle} and the two apex
+bounds. The overlap costs at most a constant times
+$\int_{\sigma/2\le\min(t,T-t)\le10\sigma}|g'|^2$.
+Divide by $T\eta^2$, take the upper limit and approximate
+$F$ by $G$ in $H^1_0$. Since $I_hG\to G$ in $H^1$,
+the overlap is bounded in these limits by a constant
+times the mass of that closed set under
+$\nu+|F'|^2dt$. This tends to zero with $\sigma$, even
+for endpoint atoms. The other errors vanish by
+\eqref{err} or the factor $\sigma$. This proves
+\eqref{goal}, hence Theorem~\ref{result}.
+
+The file \texttt{Item20MeshHelix.lean} checks scalar
+inequalities for velocity, discrete envelopes, the
+apex estimates and the final coercivity argument.
+The mesh geometry, limit passages and local rigidity
+theorem are written arguments.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and
+the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Fine} P. Gaur, Uniform edge pressure for fine lists
+of prescribed spatial lengths, Paper 093 (2026).
+\bibitem{Local} P. Gaur, A local isoperimetric inequality
+for spatial convex hull volume near the helix, Paper 069 (2026).
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

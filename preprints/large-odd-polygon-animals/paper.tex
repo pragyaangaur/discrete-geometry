@@ -1,0 +1,791 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dir}{\mathbf u}
+\newcommand{\Hull}{\mathcal H}
+\title[Large odd polygon animals]{Maximum convex hulls of large animals\\ of a fixed odd regular polygon}
+\begin{abstract}
+For each fixed odd $k\ge5$ and all sufficiently large $n$ we
+determine the largest convex hull area of $n$ edge-connected
+regular $k$-gons and describe all maximizing arrangements.
+They are paths obtained by inserting repeated pairs in a
+consecutive list of directions. The maximum is eventually a
+quadratic quasipolynomial of period dividing $2k$. We give
+the linear as well as the quadratic coefficient. The proof
+allows the cells to overlap at first. After concentrating
+repeated pairs of steps we can read the linear term from
+the corners of a half regular polygon. The resulting
+parity constraints rule out branching.
+\end{abstract}
+\maketitle
+
+\section{The lists of directions}
+ \cite[II.9 and II.11(3)]{K} asks for the largest convex
+hull of a whole-side connected arrangement of congruent
+regular polygons with disjoint interiors. We fix an odd
+integer $k\ge5$. Write $n=N+1$ for the cell count, and put
+\[
+ t=\pi/k,\quad s=\sin(t/2),\quad c=\cos(t/2),\quad
+ r=1/(2\cos t),\quad A=(k/4)\tan t .
+\]
+We use apothem $1/2$, so $r$ is the circumradius, $A$ the
+area and a step across a whole side has length one. Denote
+the maximum Euclidean area by $H_N$. In cell units the
+answer is $M_k(n)=H_N/A$.
+
+For nonnegative integers $a,b,p_0,\ldots,p_{k-1}$ form
+the word
+\begin{equation}\label{word}
+ (0,-1)^a\left(\prod_{j=0}^{k-1} j\,(j+1,j)^{p_j}\right)
+ \begin{cases}
+ k\,(k+1,k)^b & N\ {\rm even},\\
+ (k,k+1)^b & N\ {\rm odd}.
+ \end{cases}
+\end{equation}
+Keep only words of length $N$. A letter $i$ means the
+step $\dir_i=(\cos(it),\sin(it))$. Start with a cell having
+side normal $\dir_0$. Each next cell is obtained by
+reflection in the shared side. Call the word reduced when
+$a=0$ and $b\le N\bmod2$.
+
+Write $\Hull(a,p,b)$ for the area of the hull of the following
+small set of cells. At each single letter keep the
+cells immediately before and after the step. Keep also
+the first and last pair of every nonempty block, including
+their endpoints. Within a block the cells of each colour
+form an arithmetic progression of translates. Thus their
+hull is unchanged. The positions can be computed by using
+the pair displacement $2c\dir_{j+1/2}$, with the direction
+notation extended to real indices.
+
+\begin{theorem}\label{answer}
+For each fixed odd $k\ge5$ and all sufficiently large $N$,
+\[
+                    H_N=\max_{\text{reduced words}}\Hull(0,p,b).
+\]
+All maximizing arrangements, up to isometry, are obtained
+by keeping the words \eqref{word}, reduced or otherwise,
+with disjoint cell interiors and $\Hull(a,p,b)=H_N$.
+Reduced words always have disjoint cell interiors.
+The maximum is eventually a quadratic quasipolynomial on
+residues modulo $2k$.
+\end{theorem}
+
+Put
+\[
+ m=\frac{N}{2k},\qquad R=\frac{cm}{s},\qquad
+ h=\begin{cases}r&k\equiv1\pmod4,\\1/2&k\equiv3\pmod4,\end{cases}
+ \qquad \Delta=r-1/2 .
+\]
+\begin{theorem}\label{linear}
+For $e=N\bmod2$ define
+\[
+          B_e=(k+1)s^2+2ks h+2r-e(s^2+\Delta).
+\]
+Then
+\begin{equation}\label{expansion}
+              2H_N=2kc^2\cot(t/2)m^2+2R B_e+O_k(1).
+\end{equation}
+\end{theorem}
+
+The first term alone, with error $O_k(N)$, was proved in
+\cite{L} using the zigzag of \cite{K}. The proof here also
+uses a tree of two-step displacements. A separate argument
+for $k$ large compared to $n$ appears in \cite{P}. The
+threshold in Theorem~\ref{answer} is not explicit.
+
+\section{Relaxing the tree}
+Use two colours, the parity of the side normal indices of
+a cell. The vertex indices have the opposite parity.
+Adjacent cells change colour, as $k$ is odd. Allow an
+abstract tree of cells with no restrictions on overlaps,
+using any legal direction on each edge. Even coincident
+centres are allowed. Its hull is the hull of all cell
+vertices. We maximize that area. There are finitely many
+possibilities after fixing the first cell. All actual
+animals occur by choosing spanning trees.
+
+\begin{lemma}\label{separation}
+All reduced words give actual animals.
+\end{lemma}
+\begin{proof}
+The parity of each letter agrees with its position counted
+from zero. Consecutive indices differ by one. For any
+subword of length at least two with index range of width
+at most $k$, project on the direction at the midpoint of
+the range. All projections are nonnegative and two steps
+within one index of the midpoint contribute at least
+$2\cos t>\sec t$. If the width is $k+1$, project at the
+integer index $(k+1)/2$. Only the extreme letters $0,k+1$
+give negative projections, each $-s$. Their occurrences
+are separated by visits to $1,k$ respectively, with
+projection $s$, leaving at most two unmatched negatives.
+The three indices at the midpoint and its two neighbours
+are distinct from these four outside indices. They give at
+least $1+2\cos t-2s>\sec t$ after the loss. Thus
+nonconsecutive circumdisks are disjoint.
+\end{proof}
+
+\subsection*{The two-step estimate}
+For either colour connect its vertices through each vertex
+of the other colour, using a tree on the neighbours of that
+vertex. The result is a tree, since it is connected with the
+right edge count. Every edge is zero or lies on one of the
+$k$ lines $\dir_{j+1/2}$, $0\le j<k$, and has length at
+most $2c$. The longest arise from two consecutive direction
+indices modulo $2k$. Call all shorter edges defective.
+
+For a tree of vectors $v_i$ the doubled area of its centre
+hull is at most $\sum_{i<j}|\det(v_i,v_j)|$. Indeed
+adding a leaf increases doubled area by at most its length
+times the width perpendicular to it. This follows by summing
+the triangles on visible sides and projecting their bases,
+using that the starting point is in the old hull. The width
+is bounded by the sum of absolute projections of the edges
+on the path realizing that width. Induct on the edge count.
+All these estimates allow crossings and degeneracies.
+
+Let $x_j$ be the total length on line $j$ in units of $2c$,
+and $S_{ij}=\sin(|i-j|t)$. The preceding bound becomes
+$2c^2 x^T Sx$. We use
+\begin{equation}\label{spectral}
+ x^TSx\le \frac{\cot(t/2)}k\Big(\sum x_j\Big)^2
+             -\eta_k\sum_j(x_j-\bar x)^2,\qquad \eta_k>0 .
+\end{equation}
+Indeed the circulant matrix has row sum $\cot(t/2)$.
+Taking the cyclic second difference with middle coefficient
+$-2\cos t$ gives $2\sin t$ times the identity. Thus its
+other eigenvalues are $\sin t/(\cos(2jt)-\cos t)<0$.
+
+Every cell lies within $1+r$ of a centre of the chosen
+colour. Enlarging its centre hull by this radius costs
+$O_k(N)$ area by the parallel body formula, since the
+perimeter is at most twice the tree length. In the other
+direction the reduced word with the $k$ counts balanced
+and any remaining count zero gives doubled area at least
+\[
+               Q_0-O_k(N),\qquad Q_0=2kc^2\cot(t/2)m^2 .
+\]
+Indeed the block displacements differ by $O_k(1)$ from
+$2cm\dir_{j+1/2}$, and the single steps add bounded
+translations. The corresponding corners of a half regular
+$2k$-gon have doubled area $Q_0$ by triangulation about
+the circle centre.
+
+\begin{lemma}\label{bounded}
+In a maximizing relaxed tree the two colour counts are
+$N/2+O_k(1)$, there are $O_k(1)$ defective edges in
+\emph{any} two-step tree, and $x_j=m+O_k(\sqrt N)$.
+The sum of degrees at branch vertices is $O_k(1)$.
+\end{lemma}
+\begin{proof}
+Apply \eqref{spectral} first to the smaller colour. Its
+edge count is at most $N/2$, and the lower example forces
+$\sum x_j\ge N/2-O_k(1)$. Now the same argument applies
+to the larger colour. The positive gap in length between
+longest and defective edges gives the defect assertion,
+and \eqref{spectral} gives the deviations.
+
+At a vertex of degree $l\ge3$, make a graph on its
+neighbours by joining defective pairs. Any independent set
+has size at most two. Indeed three distinct unit rays cannot
+all make the angle $\pi-t$ pairwise, and identical rays
+give a defective pair. The graph therefore has at most two
+components. A spanning forest gives at least $l-2$ defective
+pairs which can be used simultaneously and completed to
+a tree. Sum over each colour and use $l\le3(l-2)$.
+\end{proof}
+
+\section{Concentrating repeated pairs}
+Mark any bounded number of individual edges to be
+preserved, possibly none. Cut the tree at branches and
+endpoints of marked edges into boundedly many chains.
+On each chain choose a traversal. At every unmarked
+degree-two junction the letters differ by one modulo $2k$
+except at a bounded number of junctions. Indeed a defective
+turn is a defective pair through that vertex in one of the
+two trees of Lemma~\ref{bounded}. Mark both incident edges
+at such exceptions. Work on the remaining chains, where
+each change is by one in either sense.
+\begin{lemma}\label{concentrate}
+There is a maximizing tree with the same branching structure
+and the same marked edges in order, described by a bounded
+number of single steps and runs of identical pairs.
+Moreover at most one run on each unoriented line need have
+multiplicity greater than one.
+\end{lemma}
+\begin{proof}
+The area of a convex hull whose generating points move
+affinely parallel to one fixed line is convex in the parameter.
+Indeed over each perpendicular coordinate the admissible
+convex combinations are fixed. The two extremal heights
+are the maximum and minimum of affine functions. Integrate
+their difference.
+
+The unit for transfer is a word
+\[
+                    (a,b)^l a,\qquad b=a\pm1,\quad l\ge0 .
+\]
+The last letter is essential. Even at $l=0$, both colours
+are present. In local coordinates the two progressions of
+centres start at zero and $\dir_a$, and each ends at its
+start plus $l(\dir_a+\dir_b)$. Thus for two edge-disjoint
+words with parallel displacements, varying their multiplicities
+with fixed sum is exactly a parallel motion of the generating
+points, including at zero. Indeed root the abstract tree,
+and the translations of any attached subtrees are sums
+of the same parallel changes. Reversing a traversal merely
+changes the sign of its displacement. At a maximum with
+both multiplicities positive, both extreme allocations
+must also be maxima.
+
+Start with no reserved words. Find any consecutive $a,b,a$
+among free letters. If that ordered type has not yet been
+reserved, reserve this word with multiplicity one. Otherwise
+transfer its pair to the reserved word of this type, leaving
+one free $a$. The turns at both ends are unchanged.
+Continue until no free triple of this kind remains.
+The number of free letters decreases each time. There are
+at most $4k$ reserved words, so the free intervals are
+bounded in number. On each such interval the letters move
+in just one sense around the circle.
+
+An interval of this last kind has bounded length. Indeed
+each complete circuit of $2k$ steps has zero displacement
+and preserves colour. Remove disjoint complete circuits
+from the interval. Every omitted cell lies within bounded
+distance of a retained centre, regardless of the number of
+circuits. If $a$ circuits were removed, the smaller colour
+estimate on the resulting tree bounds the original doubled
+area by
+\[
+       2kc^2\cot(t/2)\left(\frac{N-2ka}{2k}\right)^2+O_k(N),
+\]
+using the same parallel body argument. Thus $a=O_k(1)$.
+Finally transfer between reserved words on the same line,
+even of different ordered types, leaving just one positive
+multiplicity per line. No transfer changes a branch or
+removes a marked edge.
+\end{proof}
+
+\section{The limiting chain}
+All asymptotic arguments below can be read along an
+arbitrary sequence of maximizing relaxed trees with
+$N\to\infty$. Apply Lemma~\ref{concentrate}. Pass to a
+subsequence with fixed finite tree description, including
+the single steps, ordered types and colours. Each long run
+of $l$ pairs contributes $l+O(1)$ longest two-step edges
+on its line to either colour tree, by using its degree-two
+vertices. Consequently each of the $k$ lines has a run of
+multiplicity $m+O_k(\sqrt N)$. All other steps are bounded
+in number.
+
+Shrink by the factor $1/m$ and contract the bounded pieces.
+The limit is an abstract tree with $k$ edges of length $2c$
+on distinct lines. Its doubled hull area attains the pair
+determinant bound by the lower example and continuity.
+We record the rigidity of this equality.
+
+\begin{lemma}
+The limiting tree is a chain. In a suitable traversal and
+after an isometry its steps have directions
+$\dir_{1/2},\dir_{3/2},\ldots,\dir_{k-1/2}$ in that order.
+\end{lemma}
+\begin{proof}
+Remove any leaf first in the determinant proof. Every
+remaining edge has nonzero projection perpendicular to that
+leaf. Equality forces the width path to contain all these
+edges. Thus deleting any leaf gives a path. A tree with at
+least four edges with this property is a path. Indeed a
+vertex of degree at least four would survive with degree
+at least three, and at a trivalent vertex any arm of depth
+at least two gives a leaf whose deletion leaves the vertex
+trivalent.
+
+In path order all determinants of an earlier with a later
+step have the same sign. Deleting the first step shows its
+determinants against the remaining steps have one sign,
+and deleting the last gives the corresponding assertion
+at the other end. Apply the same argument on successive
+subpaths, which still attain equality. The signs agree
+by the common pairs. After reflection if necessary the
+directions are increasing in a semicircle, proving the claim.
+\end{proof}
+
+Use the lattice of direction indices given by this
+normalization. The two possible colours are again even
+and odd. Index the corners from $0$ through $k$. Leave
+one pair at either end of each long run as part of the
+bounded tree at the corresponding corner. Each long core
+between corners is now a displacement
+$2c l_j\dir_{j+1/2}$, $l_j=m+O_k(\sqrt N)$, between
+centres of the same colour. The cells in its interior
+can be ignored when computing the hull, by the two
+progressions used in the concentration proof. Write $a$
+for the total number of steps in the corner trees. Then
+$\sum l_j=(N-a)/2$. Up to a subsequence these trees
+are fixed.
+
+\section{Reading the linear term}
+Let $P_0,\ldots,P_k$ be the reference polygon obtained by
+adding just the core displacements, starting at zero and
+closing by a straight segment. For equal multiplicities
+$m$ its vertices are
+\[
+             P_j^0=R(\sin jt,1-\cos jt).
+\]
+In units of $2R$ the side lengths are $s$ on the arc and
+one on the closing side. The outward normals are
+\[
+ \nu_i=(\sin((i+1/2)t),-\cos((i+1/2)t)),\qquad
+ \nu_* =(-1,0).
+\]
+Each actual corner consists of a bounded cluster translated
+by $P_j$. Include in its offsets the accumulated bounded
+steps through all previous corners. For each incident
+reference side mark in the cluster a cell attaining the
+largest support in the indicated normal. Denote its height
+relative to $P_j$ by $h_{ji}$, including the support of
+the centred cell. Use the normal $\nu_*$ for both closing
+marks.
+
+\begin{lemma}\label{variation}
+If $V$ is the hull area, then
+\begin{align}
+ 2V&=2c^2 l^T S l+
+ 2R\left(\sum_{j,i}\lambda_i h_{ji}\right)
+ +O_k\left(1+\sum_i|l_i-m|\right),\label{first}\\
+ \lambda_i&=s\text{ on arc sides},\qquad\lambda_*=1.\notag
+\end{align}
+In particular
+\[
+ 2V\le Q_0+2R\left(\sum_{j,i}\lambda_i h_{ji}-a c^2\right)
+ -2c^2\eta_k\sum_j(l_j-\bar l)^2
+ +O_k\left(1+\sum_i|l_i-m|\right).
+\]
+\end{lemma}
+\begin{proof}
+The reference polygon stays strictly convex after scaling,
+with turns bounded away from zero and $\pi$. Its doubled
+area is the determinant sum $2c^2l^TSl$. Between each two
+successive corner clusters there is a hull bridge, with
+any collinear ties resolved by taking the extreme points
+of the exposed segment. Indeed in the limiting polygon
+only adjacent corners can maximize a common linear
+functional, and on the interior of each normal cone the
+corresponding corner wins strictly. Near a side normal,
+the projection difference between points of the two
+clusters changes strictly monotonically as the normal
+rotates, since their tangential separation is of order
+$N$. Thus each switch is unique. The bridge normal differs
+from the actual reference side normal by $O_k(1/N)$.
+Its two endpoint offsets therefore realize the two
+support heights in that reference normal up to $O_k(1/N)$.
+
+Expand the shoelace sum with vertices written as $P_j$
+plus bounded offsets. Terms quadratic in offsets are
+bounded. Terms linear in offsets on a corner chain
+telescope. For a side vector $g$ with departing and
+arriving offsets $x,y$, the resulting linear contribution
+is $\det(x+y,g)$, the side length times the sum of the
+two heights. Replacing each side vector by its equal-count
+version in these support terms costs
+$O_k(\sum|l_i-m|)$ by boundedness of the offsets. This
+proves \eqref{first}. Finally apply \eqref{spectral} and
+expand the square at $\bar l=m-a/(2k)$.
+\end{proof}
+
+\section{The corner inequality}
+We maximize the coefficient
+\[
+                  B=\sum_{j,i}\lambda_i h_{ji}-a c^2 .
+\]
+The path from the first closing mark to the last passes
+through every core. Call it the main path. Project each
+mark to the main path along the tree, meaning the first
+path vertex encountered, and evaluate the heights at
+these projected cells for now. At each corner call the
+incoming mark $L$ and the outgoing mark $U$, using the
+closing marks for $L$ at zero and $U$ at $k$.
+
+To calculate the part coming from the centre coordinates,
+each step on the main path in corner $j$ translates all
+later corners and the marks of this corner following the
+step. The vector to be dotted with the step is therefore
+\begin{equation}\label{force}
+ \dir_j+s\,{\bf1}_{\text{before }L}\nu_{j-1}
+         -s\,{\bf1}_{\text{after }U}\nu_j .
+\end{equation}
+Indeed counting the outgoing side at both ends, all
+subsequent arc sides twice and the closing side once gives
+$2s\sum_{i=j}^{k-1}\nu_i+\nu_*=\dir_j$ by telescoping
+the equal-count polygon. The two corrections account for
+the actual locations of the marks. At corner zero the first
+correction is absent and at $k$ the second is absent.
+Overall translation cancels by closure.
+
+Say $L$ is good at $j$ if its colour is $j\bmod2$, and
+$U$ is good if its colour is $(j+1)\bmod2$. Let their
+indicators be $g_L,g_U$.
+\begin{lemma}\label{local}
+After charging $c^2$ per step, the main path centre
+contribution at this corner is at most
+\[
+                     s^2(g_L+g_U-1).
+\]
+When both marks are good, equality requires $L$ before
+$U$. Before $L$ the steps then alternate between $j-1,j$,
+after $U$ between $j,j+1$. Between the marks every
+departure of parity $j$ uses $j$, and the others use
+$j-1$ or $j+1$.
+\end{lemma}
+\begin{proof}
+Before both marks the vector in \eqref{force} is
+$c\dir_{j-1/2}$, and after both it is $c\dir_{j+1/2}$.
+The best projection in either colour is $c^2$, with the
+indicated steps. Between the marks in their normal order
+the vector is $\dir_j$. The best projections are one and
+$\cos t$ for departures of parity $j$ and the other parity
+respectively. Their excesses are $s^2$ and $-s^2$.
+Summing this alternating sequence gives the stated formula,
+also when the marks coincide. In reverse order the vector
+is $\cos t\,\dir_j$, so each intervening step loses at
+least $s^2$ and equality is impossible with both marks
+good.
+\end{proof}
+
+At an arc side $i$ the good colour at either end is
+$i+1\bmod2$. Its centred support is $h$, since the
+normal index is $i-(k-1)/2$. The other colour changes
+the support by at most $\Delta$. Thus a bad arc mark
+loses at least $s^2-s\Delta>0$ including its cell term.
+Here $s<0.31$ and
+$\Delta=s^2/(1-2s^2)<s$, with $\Delta<0.12$.
+The good colour at both closing marks is even, with
+support $r$ in direction $\nu_*$ of odd index $k$.
+A bad closing mark therefore loses $s^2+\Delta$.
+If the main path has length $N'$ in original steps,
+its closing colours differ just when $N'$ is odd.
+Summing Lemma~\ref{local} gives an upper bound
+$B_{N'\bmod2}$ for the projected calculation, charging
+only the bounded steps on this path.
+
+\begin{lemma}\label{global}
+We have $B\le B_e$. Equality requires no steps off the
+main path, all arc marks good, exactly $e$ bad closing
+marks, and equality in the step estimates.
+\end{lemma}
+\begin{proof}
+An off-path step affects at most the two arc marks of
+one corner. Their weighted normals have sum of length
+$2sc$ if both are present, and one alone has length $s$.
+The total possible change in centred supports is at most
+$2s\Delta$ per off-path step, assigning each moved mark
+to one edge on its branch. The loss per such step is
+therefore at least $c^2-2sc-2s\Delta$. This exceeds
+$s^2+\Delta$, enough to cover either change of endpoint
+parity. Indeed $2sc<0.60$ since $t\le\pi/5$, and the
+claim follows using $s<0.31$, $\Delta<0.12$.
+\end{proof}
+
+The word with $a=b=0$ and counts differing by at most one gives
+\[
+                       2V\ge Q_0+2RB_e-O_k(1).
+\]
+To see this, use the repeated pairs as cores, leaving the
+first and last pairs at the corners as before. At each
+single letter $j$ take the marks just before and after
+it. On the last corner for odd $N$ take both marks
+at the final cell. The marks have precisely the good
+colours, except for that last closing mark in the odd
+case. The bounded steps belonging to a repeated run
+outside the marks have projection $c^2$ and each single
+letter between marks gives one. Formula \eqref{first}
+gives the lower estimate since the actual support heights
+are at least the chosen ones, and bounded deviations from
+the mean cost only a bounded quadratic error.
+
+Along our subsequence there are finitely many possible
+values of $B$. The errors in Lemma~\ref{variation} are
+$o(N)$ and $R$ is proportional to $N$. Thus equality in
+Lemma~\ref{global} is necessary for all sufficiently large
+members of the subsequence. In fact the core counts then
+satisfy
+\begin{equation}\label{boundedcounts}
+                         l_i=m+O_k(1).
+\end{equation}
+Indeed the negative quadratic term in Lemma~\ref{variation}
+dominates the error linear in the deviations, as $\bar l-m$
+is bounded. This also proves \eqref{expansion} for the
+relaxed maximum and hence, by the lower example, for
+actual animals.
+
+\section{The order of the steps}
+In the concentrated trees the path now contains every
+edge. Arrange that the first closing mark is good. If
+needed reverse traversal and reflect so that the index
+of a traversed step changes from $i$ to $k-i$. In these
+coordinates the even colour at the closing support is
+unchanged. At each corner $j<k$ the part between marks
+is therefore
+\[
+                   j,\ a_1,\ j,\ a_2,\ldots,a_q,\ j,
+           \qquad a_i\in\{j-1,j+1\}.
+\]
+At the initial corner $j=0$, the option $-1$ is
+algebraically possible. At $j=k$ with a good final mark
+the same description holds, while for a bad final mark
+the final $j$ is omitted (the interval may be empty).
+
+\subsection*{Sorting inside a corner}
+Put $\mu_j=(\sin jt,-\cos jt)$. Sorting the $a_i$
+in increasing order shifts some intermediate centres by
+positive multiples of $2\sin t\,\mu_j$ and fixes the
+others, as is seen by interchanging adjacent inverted
+choices. The order outside this interval is unchanged.
+If there is any inversion, the maximum projection on
+$\mu_j$ in this interval strictly increases. Indeed $j$
+has zero projection and the choices have projections
+$\sin t,-\sin t$. Only the sorted order reaches the sum
+of all positive projections. Before the interval the
+projections in the incoming run are nondecreasing and
+after it those in the outgoing run are nonincreasing.
+The other corners are lower by order $N$ in this
+direction, since $P_j^0$ uniquely maximizes it. The
+support correction cannot cancel the gain, as
+$\Delta<\sin t$.
+
+For interior corners the old hull is contained in the
+new one. In fact every direction supported by a moved
+cell must be arbitrarily close, for large $N$, to the
+normal cone of the limiting corner, by compactness after
+scaling. The unit normals of that cone lie within $t/2$
+of $\mu_j$. Hence the motion increases support in every
+such direction. At the two end corners the cone extends
+to the closing normal, perpendicular to $\mu_j$. But no
+moved cell can support near that normal. At zero the
+first cell stays fixed and all subsequent cells in the
+bounded corner move into the chain with horizontal
+separation at least $\cos t$ from the first, since
+their steps are $0,\pm1$. At $k$ the last cell stays
+fixed and the reverse argument applies. The separation
+exceeds $\Delta$, and the bounded offsets give the same
+strict inequality in a fixed neighbourhood of the normal.
+Thus sorting any inversion strictly increases hull area,
+which is impossible at the relaxed maximum.
+
+\subsection*{Returning to the original trees}
+We can now read the word of the concentrated path.
+The first corner can start with repetitions of $0,-1$
+before its last zero preceding the run towards corner one.
+At an interior corner $j$ the sorted intermediate letters
+$j-1$ continue the incoming alternating run, and the letters
+$j+1$ begin the outgoing one. The single $j$ between these
+two portions remains. The same description at the last
+corner gives $k(k+1,k)^b$ if its closing mark is good
+and $(k,k+1)^b$ otherwise, after completing the incoming
+alternation. Thus the word has the form \eqref{word}.
+
+The concentration argument proves this restriction for
+\emph{every} maximizing relaxed tree for large $N$.
+First, a sequence with branches would retain its branches
+under concentration, a contradiction. For paths we give
+the additional argument because the transfer operation
+can change the order of letters.
+
+Fix a choice of traversal, rotation of the grid and
+reflection, among finitely many possibilities. The following
+tests characterize \eqref{word} in that normalization.
+\begin{enumerate}
+\item The letters lift to $[-1,k+1]$, start at zero and
+change by one in absolute value. Lifts are unique since
+$k+2<2k$.
+\item The final letter is $k$ in the even case. In the
+odd case it is $k-1$ or $k+1$, and if it is $k-1$ the
+letter $k+1$ does not occur.
+\item No earlier letter exceeds a later letter by more than one.
+\end{enumerate}
+Indeed at the beginning all occurrences of $-1$ must
+precede the first $1$. After this initial alternation,
+each new maximum $j+1$ allows returns to $j$ only until
+$j+2$ is reached. This gives exactly the indicated repeated
+pairs and the possible final alternations. Conversely
+the word passes all three tests.
+
+If a path fails to have the stated form in any
+normalization, mark the first and last steps and witnesses
+to one failed test in each normalization. Each failure
+needs at most two further letters, adjacent if witnessing
+a failed unit change. Concentration preserves these letters
+in order and preserves adjacency of marked neighbours.
+Their directions relative to the original grid are unchanged.
+Thus a sequence of such paths would give a sequence of
+concentrated counterexamples with boundedly many marks,
+contradicting the preceding argument. All subsequence
+arguments have only used fixed $k$ and boundedly many
+marks, so they prove the eventual assertion.
+
+\section{Computing the value}
+For the value it suffices to take a concentrated maximum
+without marks. In the normalization just obtained, all
+$p_j=m+O_k(1)$ by \eqref{boundedcounts}, and $a,b$ are
+bounded. This holds because the $k$ long cores occupy the
+corresponding alternating portions of the sorted path, with
+only a bounded number of other letters.
+
+We transfer the $a$ pairs of $(0,-1)^a0$ into
+$(k-1)(k,k-1)^{p_{k-1}}$. These displacements have opposite
+senses on the same line, and the recipient count is positive.
+The convexity argument of Lemma~\ref{concentrate} therefore
+allows us to set $a=0$ at a maximum. For even $N$ transfer
+the $b$ pairs of $k(k+1,k)^b$ into $0(1,0)^{p_0}$.
+For odd $N$ and $b\ge2$ use the first $2b-1$ letters
+of $(k,k+1)^b$, leaving the final $k+1$ fixed, to transfer
+$b-1$ pairs to that same recipient. The resulting word is
+reduced. This proves existence of a reduced relaxed maximum
+for all sufficiently large $N$, again by contradiction
+along a subsequence. By Lemma~\ref{separation} it is an
+animal. The classification just proved for relaxed maxima
+therefore applies to every spanning tree of an actual
+maximizer. In particular the test of disjoint interiors
+in Theorem~\ref{answer} only involves explicit candidate
+words and can be made by separating axes of the cells.
+
+The reduced maximum just constructed has $p_j-m$ bounded
+in terms of $k$ alone. To make the uniformity clear, if
+the least possible maximum deviation among reduced
+maximizers were unbounded, choose a sequence along which
+it diverges. The concentrated subsequence and transfers
+give a bounded deviation on this subsequence, a contradiction.
+
+Fix a residue of $N$ modulo $2k$. There are only finitely
+many such bounded offset vectors since the fractional part
+of $m$ is fixed. For each vector and fixed end choice the
+generating points of the hull have coordinates affine in
+$m$ for large $m$. The signed area tests on triples are
+polynomials of degree at most two. Their signs stabilize,
+as do coordinate comparisons for collinear ties. Hence the
+cyclic list of hull vertices may be fixed eventually and the
+shoelace formula gives a polynomial of degree at most two.
+The largest of finitely many such polynomials is eventually
+one of them. This proves Theorem~\ref{answer}.
+
+\section{An example of the finite calculation}
+For $k=5$ and $N=16$ the maximum over the reduced lists
+is attained at $b=0$ with
+\[
+       p=(0,2,1,1,1),\ (1,1,1,1,1),\ (1,1,1,2,0).
+\]
+The first and third are reversals up to reflection. For
+any of the three, $8\cos^2(t)$ times the Euclidean area
+is $147\sin t+206\sin(2t)$. This example illustrates the
+reduced calculation only. We do not use the asymptotic
+theorem to assert that the threshold is reached at this size.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.56]
+\draw[thin,fill=white] (0.500000,0.363271)--(-0.190983,0.587785)--(-0.618034,0.000000)--(-0.190983,-0.587785)--(0.500000,-0.363271)--cycle;
+\draw[thin,fill=blue!9] (1.190983,0.587785)--(0.500000,0.363271)--(0.500000,-0.363271)--(1.190983,-0.587785)--(1.618034,-0.000000)--cycle;
+\draw[thin,fill=white] (1.618034,1.175571)--(1.190983,0.587785)--(1.618034,0.000000)--(2.309017,0.224514)--(2.309017,0.951057)--cycle;
+\draw[thin,fill=blue!9] (1.618034,1.902113)--(1.618034,1.175571)--(2.309017,0.951057)--(2.736068,1.538842)--(2.309017,2.126627)--cycle;
+\draw[thin,fill=white] (2.309017,2.126627)--(2.736068,1.538842)--(3.427051,1.763356)--(3.427051,2.489898)--(2.736068,2.714412)--cycle;
+\draw[thin,fill=blue!9] (2.736068,2.714412)--(3.427051,2.489898)--(3.854102,3.077684)--(3.427051,3.665469)--(2.736068,3.440955)--cycle;
+\draw[thin,fill=white] (3.854102,3.077684)--(4.545085,3.302198)--(4.545085,4.028740)--(3.854102,4.253254)--(3.427051,3.665469)--cycle;
+\draw[thin,fill=blue!9] (4.545085,4.028740)--(4.972136,4.616525)--(4.545085,5.204311)--(3.854102,4.979797)--(3.854102,4.253254)--cycle;
+\draw[thin,fill=white] (4.545085,5.204311)--(4.545085,5.930853)--(3.854102,6.155367)--(3.427051,5.567582)--(3.854102,4.979797)--cycle;
+\draw[thin,fill=blue!9] (4.972136,6.518638)--(4.545085,7.106424)--(3.854102,6.881910)--(3.854102,6.155367)--(4.545085,5.930853)--cycle;
+\draw[thin,fill=white] (4.545085,7.832966)--(3.854102,8.057480)--(3.427051,7.469695)--(3.854102,6.881910)--(4.545085,7.106424)--cycle;
+\draw[thin,fill=blue!9] (3.427051,8.645265)--(2.736068,8.420751)--(2.736068,7.694209)--(3.427051,7.469695)--(3.854102,8.057480)--cycle;
+\draw[thin,fill=white] (2.736068,9.596322)--(2.309017,9.008537)--(2.736068,8.420751)--(3.427051,8.645265)--(3.427051,9.371808)--cycle;
+\draw[thin,fill=blue!9] (1.618034,9.959593)--(1.618034,9.233051)--(2.309017,9.008537)--(2.736068,9.596322)--(2.309017,10.184107)--cycle;
+\draw[thin,fill=white] (0.500000,9.596322)--(0.927051,9.008537)--(1.618034,9.233051)--(1.618034,9.959593)--(0.927051,10.184107)--cycle;
+\draw[thin,fill=blue!9] (-0.190983,9.820836)--(0.500000,9.596322)--(0.927051,10.184107)--(0.500000,10.771892)--(-0.190983,10.547378)--cycle;
+\draw[thin,fill=white] (-0.881966,9.596322)--(-0.190983,9.820836)--(-0.190983,10.547378)--(-0.881966,10.771892)--(-1.309017,10.184107)--cycle;
+\draw[blue!60!black,thick](0.000000,0.000000)--(1.000000,0.000000)--(1.809017,0.587785)--(2.118034,1.538842)--(2.927051,2.126627)--(3.236068,3.077684)--(4.045085,3.665469)--(4.354102,4.616525)--(4.045085,5.567582)--(4.354102,6.518638)--(4.045085,7.469695)--(3.236068,8.057480)--(2.927051,9.008537)--(2.118034,9.596322)--(1.118034,9.596322)--(0.309017,10.184107)--(-0.690983,10.184107);
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[scale=.56]
+\draw[thin,fill=white] (0.500000,0.363271)--(-0.190983,0.587785)--(-0.618034,0.000000)--(-0.190983,-0.587785)--(0.500000,-0.363271)--cycle;
+\draw[thin,fill=blue!9] (1.190983,0.587785)--(0.500000,0.363271)--(0.500000,-0.363271)--(1.190983,-0.587785)--(1.618034,-0.000000)--cycle;
+\draw[thin,fill=white] (1.618034,1.175571)--(1.190983,0.587785)--(1.618034,0.000000)--(2.309017,0.224514)--(2.309017,0.951057)--cycle;
+\draw[thin,fill=blue!9] (2.309017,0.951057)--(2.309017,0.224514)--(3.000000,0.000000)--(3.427051,0.587785)--(3.000000,1.175571)--cycle;
+\draw[thin,fill=white] (3.000000,1.175571)--(3.427051,0.587785)--(4.118034,0.812299)--(4.118034,1.538842)--(3.427051,1.763356)--cycle;
+\draw[thin,fill=blue!9] (3.427051,1.763356)--(4.118034,1.538842)--(4.545085,2.126627)--(4.118034,2.714412)--(3.427051,2.489898)--cycle;
+\draw[thin,fill=white] (4.545085,2.126627)--(5.236068,2.351141)--(5.236068,3.077684)--(4.545085,3.302198)--(4.118034,2.714412)--cycle;
+\draw[thin,fill=blue!9] (5.236068,3.077684)--(5.663119,3.665469)--(5.236068,4.253254)--(4.545085,4.028740)--(4.545085,3.302198)--cycle;
+\draw[thin,fill=white] (5.236068,4.253254)--(5.236068,4.979797)--(4.545085,5.204311)--(4.118034,4.616525)--(4.545085,4.028740)--cycle;
+\draw[thin,fill=blue!9] (5.663119,5.567582)--(5.236068,6.155367)--(4.545085,5.930853)--(4.545085,5.204311)--(5.236068,4.979797)--cycle;
+\draw[thin,fill=white] (5.236068,6.881910)--(4.545085,7.106424)--(4.118034,6.518638)--(4.545085,5.930853)--(5.236068,6.155367)--cycle;
+\draw[thin,fill=blue!9] (4.118034,7.694209)--(3.427051,7.469695)--(3.427051,6.743152)--(4.118034,6.518638)--(4.545085,7.106424)--cycle;
+\draw[thin,fill=white] (3.427051,8.645265)--(3.000000,8.057480)--(3.427051,7.469695)--(4.118034,7.694209)--(4.118034,8.420751)--cycle;
+\draw[thin,fill=blue!9] (2.309017,9.008537)--(2.309017,8.281994)--(3.000000,8.057480)--(3.427051,8.645265)--(3.000000,9.233051)--cycle;
+\draw[thin,fill=white] (1.190983,8.645265)--(1.618034,8.057480)--(2.309017,8.281994)--(2.309017,9.008537)--(1.618034,9.233051)--cycle;
+\draw[thin,fill=blue!9] (0.500000,8.869779)--(1.190983,8.645265)--(1.618034,9.233051)--(1.190983,9.820836)--(0.500000,9.596322)--cycle;
+\draw[thin,fill=white] (-0.190983,8.645265)--(0.500000,8.869779)--(0.500000,9.596322)--(-0.190983,9.820836)--(-0.618034,9.233051)--cycle;
+\draw[blue!60!black,thick](0.000000,0.000000)--(1.000000,0.000000)--(1.809017,0.587785)--(2.809017,0.587785)--(3.618034,1.175571)--(3.927051,2.126627)--(4.736068,2.714412)--(5.045085,3.665469)--(4.736068,4.616525)--(5.045085,5.567582)--(4.736068,6.518638)--(3.927051,7.106424)--(3.618034,8.057480)--(2.809017,8.645265)--(1.809017,8.645265)--(1.000000,9.233051)--(0.000000,9.233051);
+\end{tikzpicture}
+\caption{Two maximizing reduced words for sixteen steps
+of pentagons. Shading distinguishes the two orientations.}
+\end{figure}
+
+The program \texttt{reduced.py} takes $k,N$ as arguments.
+It scales coordinates by $2\cos t$, so a step becomes
+$\zeta^{j-1}+\zeta^{j+1}$ and a radius becomes a power
+of $\zeta=\exp(it)$. A planar determinant is then the
+imaginary part of a product with one factor conjugated.
+The code uses the monotone chain hull algorithm, testing
+signs by rational bounds and equality by reduction modulo
+the cyclotomic polynomial of order $2k$. For the bounds
+it takes $l$ terms of the alternating series in Machin's
+formula for $\pi$ and $l$ terms of the sine or cosine
+series. On $[0,4]$ the combined error is at most
+$20\cdot5^{-2l-1}+4^{2l}/(2l)!$ by the alternating
+remainder and Taylor's theorem. Before rounding to
+multiples of $10^{-l/2}$ the program checks that this
+error is less than half a unit. It doubles $l$ if a
+nonzero sign remains unresolved.
+
+\section{Scope}
+The test in Theorem~\ref{answer} uses only $O_k(N^{k-1})$
+reduced lists for the value, with boundedly many generating
+points per list, and all comparisons can use real algebraic
+numbers. The stabilization proof does not provide a starting
+size for a residue class. It would be useful to bound that
+size and to remove the enumeration of counts. The finite
+table in \cite{C} concerns small sizes and is independent
+of the asymptotic argument.
+
+The file \texttt{Item21OddFixed.lean} verifies the
+trigonometric identities underlying \eqref{force}, the
+scalar margins in the parity and branching estimates, and
+the expansion of the balanced quadratic term. The tree
+reductions, support analysis and classification are given
+by hand.
+
+\begin{thebibliography}{9}
+\bibitem{L} P. Gaur, The leading convex-hull area coefficient for odd regular polygon
+cells, manuscript (2026), Paper 003.
+\bibitem{C} P. Gaur, Seven hendecagons and exact hull areas of regular polygon animals,
+manuscript (2026), Paper 032.
+\bibitem{P} P. Gaur, Maximum convex hulls of regular odd
+polygons with many sides, manuscript (2026), Paper 036.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

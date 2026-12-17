@@ -1,0 +1,121 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Seven steps without a closing edge]{Seven spatial steps on a hull boundary without a closing edge}
+\begin{abstract}
+For arbitrary prescribed lengths we bound the volume of the convex hull of a simple seven-step path lying on its boundary. We remove the closing-chord hypothesis of Paper 134 by cutting the hull along the open path. The additional 1,391 classes are checked by exact polynomials and rational allocations. We also show that a volume-maximizing seven-step path violating the convex arc bound would have eight distinct extreme points, a simplicial hull and at least one step through its interior.
+\end{abstract}
+\maketitle
+\section{The open path}
+For positive step lengths $l$ write $C(l)$ for the largest volume for a convex polygonal arc, with increasing step determinants of common weak sign. We use the formula of \cite{Arc} for this quantity.
+\begin{theorem}\label{open}
+Let $P_0,\ldots,P_7$ be a simple polygonal path in $\R^3$ of successive lengths $l_i=|P_{i+1}-P_i|$. If the entire path lies on the boundary of $K=\conv\{P_0,\ldots,P_7\}$, then $\vol K\le C(l)$. This bound is sharp for every $l$.
+\end{theorem}
+The endpoint chord may pass through the interior. The result still requires that the path itself lie on the boundary. We discuss the significance of this hypothesis in the last section.
+
+\section{Cutting the surface}
+Assume $K$ has positive volume. Subdivide its boundary into triangles on the eight labels, retaining the path as edges. Every hull vertex is marked, and every step is contained in a supporting facet. After subdividing the hull edges at marked points we have in each facet a plane straight-line graph with the perimeter included. We use the elementary fact that this graph extends to a triangulation on the same vertices. In applying this fact one takes a maximal collection of nonintersecting straight edges on the given point set containing all prescribed edges, with no edge passing through another mark. Collinear boundary points are retained as vertices. All boundary subdivisions agree.
+
+Cut the sphere along the simple path. A simple polygonal arc has a disk neighborhood and cutting along it gives a disk. Every vertex is now on the boundary, in the order
+\[
+                    0,1,2,3,4,5,6,7,6,5,4,3,2,1.
+\]
+Each internal diagonal must have distinct endpoint labels that are nonconsecutive on the original path. No two diagonals have the same unordered pair of labels, since their spatial segments would coincide. The chord $[0,7]$ is allowed. When present we are in Theorem 1 of \cite{Cycle}, because the path and this extra edge form a simple cycle.
+
+Number the positions on the displayed disk from zero. For an interval of positions $[a,b]$ split at every possible third position $j$ of the triangle on $[a,b]$, taking the two smaller intervals recursively. An interval of one edge gives the empty list. Reject repeated labels within the triangle and forbidden or repeated internal edges, including repetitions across the two children. Each triangulation has a unique such decomposition. Counting gives 10,320 retained triangulations, of which 4,872 contain the chord. Forgetting orientation and recording each sorted list of unordered label triangles identifies 5,160 lists, each occurring twice. Of these, 2,724 omit the chord. Quotienting those by label reversal $i\mapsto7-i$ leaves 1,391 representatives.
+
+The triangles $(a,j,b)$ in position order induce coherent orientations before and after gluing. Indeed shared internal edges have opposite directions and the two boundary copies of each step have opposite directions. A spatial realization thus gives, up to sign, six times volume by summing the triangular determinants from the origin. Orientation of a connected triangulated sphere is unique up to simultaneous reversal, so forgetting it in the key is harmless. For each sorted label triangle $x<y<z$ add its orientation sign to the entries $c_{ijk}$ with
+\[
+                  i<x\le j<y\le k<z .
+\]
+As in \cite{Cycle}, this follows by writing the triangle columns as consecutive step sums with $P_0$ at the origin. The array applies to the increasing step determinants. Reversal only changes the order and signs of the steps, and the length comparison is invariant under permutations. The checker finds $|c_{ijk}|\le1$ throughout.
+
+\section{The volume tests}
+Let $w_i>0$ with indices starting at zero. Write $w_I$ for a product over a subset. With elementary symmetric functions of these weights use the notation
+\[
+ S=e_1,\quad E=e_3,\quad B=e_1e_5,\quad C=e_1^2e_7.
+\]
+The squared comass of the full form with increasing entries $\sqrt{w_I}$ is the largest positive root $Y$ of $Y^3-EY^2+BY-C=0$ and $6E/7<Y\le E$ by \cite{Arc,Cycle}. Put $F_I=c_I\sqrt{w_I}$, extended by alternation, and $R=\sum_{c_I=0}w_I$ over increasing triples. We show $\|F\|_*^2\le Y$ for each representative and all weights.
+
+\subsection{Coefficient norm}
+If $6ER\ge7B$, then $E-Y\le B/Y\le R$ and the coefficient norm gives the result. This test uses only coefficients of degree six.
+\subsection{A single contraction}
+Take a coordinate vector or the unit vector with entries $\sqrt{w_i/S}$. Write $a,b,d$ for the squared skew block parameters on its orthogonal complement of the contracted two-form, and $P=ab+ad+bd$, $Q=abd$. Paper 131 \cite{Rot} gives the sufficient condition
+\[
+                   BR+Q-C\le (RE+P-B)Y .
+\]
+For the weighted vector take $M=S$ and $K_{ij}=\sum_x w_x c_{xij}$. Then $M^2P$ is the sum over four-subsets $I$ of $w_I\operatorname{pf}(K_I)^2$, and $M^2Q$ is the corresponding sum over six-subsets divided by $M$. For a coordinate $x$ one can use the same calculation with only $x$ in the defining sums for $M,K$, and then cancel $w_x^2$ in both expressions.
+
+After this cancellation in the coordinate case, or multiplication by $S^2$ in the weighted case, denote the left side by $D$ and the multiplier of $Y$ by $A$. Write $D=D_+-D_-$ by separating coefficients. It suffices to verify
+\[
+                    6EA-7D_++6D_-\ge0
+\]
+by the two bounds for $Y$. Where needed the checker subtracts nonnegative multiples of $w^u+w^v-2w^{(u+v)/2}$ before checking coefficients.
+\subsection{Cubic contraction}
+For the other cases we use the degree-nineteen polynomial of \cite{Cycle}. This includes checking that the alternating four-index differences have absolute value at most one with some zero, and the auxiliary polynomial $A$ of that paper has nonnegative coefficients. The checker computes the cube by signed index paths. Its final polynomial is six times the one printed there. Negative coefficients are covered by rational allocations with exact row masses, centered first moments and column capacity constraints as in \cite{Alloc}.
+\begin{proof}[Conclusion of Theorem~\ref{open}]
+The numbers of checked representatives are as follows.
+\[
+\begin{array}{lr}
+\toprule
+\text{Test}&\text{Classes}\\
+\midrule
+\text{Coefficient norm}&53\\
+\text{Coordinate contraction}&787\\
+\text{Weighted contraction}&66\\
+\text{Cubic contraction}&485\\
+\midrule
+\text{Total}&1391\\
+\bottomrule
+\end{array}
+\]
+Only 67 coordinate cases use squares, 68 terms in total. Of the cubic cases 49 use allocations, with 5,362 entries in all. Thus the comass bound holds throughout. Choose minimizing weights in the formula of \cite{Arc} for $6C(l)$, namely the minimum of $\sqrt Y$ with $\sum_i l_i^2/w_i=3$. After dividing each step column by $\sqrt{w_i}$, the row volume is at most one by the arithmetic--geometric mean inequality. Evaluation of $F$ on these rows gives the result. Equality examples already close on the boundary by \cite{Cycle}.
+\end{proof}
+
+\section{Where a maximizing violation must go}
+\begin{theorem}
+Fix seven positive lengths in order. If the maximum over spatial paths exceeds $C(l)$, every maximizing path has eight distinct extreme points, the hull is simplicial and some step has relative interior in the interior of the hull.
+\end{theorem}
+\begin{proof}
+The maximum exists by compactness after fixing the start. The hull must have positive volume. If any marked point can be discarded without changing the hull, remove it and join its neighbors when necessary. The resulting at most six steps give at most the corresponding convex arc value by \cite{Six} and the smaller cases used there. A zero step may be omitted. This value cannot exceed $C(l)$. Indeed the signed determinant maximum of \cite{Arc} is nondecreasing in each length by linearity in a single column and maximization on a sphere, and inserting an extra column cannot lower the maximum by choice of sign. For a merged step increase its length to the sum of the two original lengths, then split it into parallel steps of the prescribed lengths. The signed sum is unchanged by multilinearity. This contradiction proves the assertion on extreme points.
+
+Triangulate the hull facets using the vertices, and write $L$ for the sum of outward oriented triangle determinants. If vertices move by arbitrary multiples of a common vector, six times the new volume is at least the new value of $L$. To see this, project perpendicular to the vector. Each upper and lower triangle projects as before. Over almost every point of the projection the two marked heights, interpolated in the original upper and lower triangles with the new vertex heights, belong to the new fiber. The signed upper minus lower difference is at most its length. Its integral is $L/6$ at the new positions, by integrating affine heights on projected triangles and cancelling edge terms in the closed oriented surface. Equivalently apply the flux identity for the field equal to height times the unit vertical vector on each oriented triangle. Its flux differs from that of the radial field divided by three by the flux of a divergence-free linear field, which sums to zero by coning the triangles to the origin. This argument does not require the moved surface to be embedded.
+
+Consequently at a maximum the gradient of $L$ in each step is parallel to that step. Indeed changing one step rigidly translates the suffix, $L$ is affine in that change, and the current vector maximizes the affine functional on its sphere. A zero gradient is allowed. This conclusion holds for every triangulation.
+
+Suppose some facet has at least four vertices. Choose a quadrilateral in it, using four consecutive vertices in facet order, and switch its diagonal, keeping the rest of the triangulation fixed. The two polynomials differ up to sign by the affine determinant of the four vertices. Order their path labels as $a<b<c<d$. For every step with index $a\le i<b$, variation by $u$ translates the latter three vertices by $u$. The affine determinant changes up to sign by
+\[
+                       \det(u,P_c-P_b,P_d-P_b).
+\]
+The difference of the gradients is therefore a nonzero face normal. Each step in that interval must be parallel to this normal. Their sum $P_b-P_a$ lies in the face plane and is nonzero, an impossibility.
+
+If every step is on the boundary, all are now hull edges. Distinct labels make the resulting path simple, contradicting Theorem~\ref{open}. For any remaining step a boundary point in its relative interior would force a supporting plane containing the entire step, so its relative interior is inside the hull.
+\end{proof}
+
+\section{Verification}
+Run the chain through Paper 134 and then \texttt{python3 verify.py} in this directory. The standard library suffices and assertions must be enabled. Records in \texttt{cert.json.gz} are in lexicographic order of the canonical triangle lists. The first integer is 8 for the norm test, 0 through 6 for a coordinate, 7 for the weighted direction and 9 for the cubic test. A single contraction record continues with a positive multiplier and triples $(u,v,k)$ for subtractions of $k$ times the displayed midpoint difference from the multiplied polynomial. Cubic records use the allocation format of \cite{Cycle}. Exponent digits use base 32 throughout. The checker uses exact integers and fractions.
+
+The file \texttt{Item20SlitPath.lean} checks scalar tests, a fiber inequality, the diagonal switch identities and the normal chord contradiction. The geometry and enumeration are not formalized in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Six} P. Gaur, The convex hull of six connected segments of arbitrary prescribed lengths in space, Paper 059 (2026).
+\bibitem{Rot} P. Gaur, Rotating a link in the seven-step volume comparison, Paper 131 (2026).
+\bibitem{Alloc} P. Gaur, Exponent allocations and an obstruction for the second compound test, Paper 133 (2026).
+\bibitem{Cycle} P. Gaur, The prescribed-length volume bound for seven steps closing on a spatial hull boundary, Paper 134 (2026).
+\end{thebibliography}
+\end{document}

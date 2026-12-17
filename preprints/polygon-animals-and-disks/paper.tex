@@ -1,0 +1,496 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\title[Regular polygons and disk packings]{Minimum convex hulls of regular polygon animals\\ and finite disk packings}
+\begin{abstract}
+We determine the minimum convex hull area and all minimizers of
+$n$ edge-connected regular $k$-gons when $12\mid k$ and $n$ admits
+a Wegner packing. These sizes have natural density $23/24$.
+For fixed such $n$, the answer also holds with the appropriate
+boundary correction for every sufficiently large multiple of six.
+For the other residues we prove a strictly positive first-order
+penalty when $n\ge3$, and eventual stabilization of the minimizing
+step patterns modulo twelve. For every fixed $n$, including the
+exceptional sizes, the polygon minimum tends to the unrestricted
+disk minimum with error $O_n(1/k)$. This gives an equivalence
+between the value question for exceptional disk packings and a
+family of discrete polygon problems.
+\end{abstract}
+\maketitle
+
+\section{The two minima}
+The minimum problem in \cite[II.10]{K} asks how small the
+convex hull of a connected arrangement of regular polygons can
+be. We use the whole-side connectivity convention of
+\cite{KK,K}. The cells have disjoint interiors and their graph
+of shared whole sides is connected. We take the apothem to be
+$1/2$ throughout, so the centres of neighbours are a unit apart.
+Write
+\[
+ A_k=\tfrac k4\tan(\pi/k),\quad R_k=\tfrac12\sec(\pi/k),
+ \quad D=\sqrt3/2,\quad b=\tfrac12-D/2 .
+\]
+Here $A_k$ and $R_k$ are the area and circumradius of one cell.
+Let $H_k(n)$ be the minimum Euclidean area of the hull of $n$
+cells. Divide by $A_k$ for the answer in cell areas. There are
+only finitely many arrangements up to congruence, since one
+can build along a spanning tree. We consider $k\ge 6$.
+
+If $X$ is a set of $n$ points at mutual distances at least one,
+put $P=\conv X$ and
+\[
+ f(X)=|P|+\tfrac12 p(P),\qquad F(n)=\min_X f(X).
+\]
+Here $p$ is Euclidean perimeter, counted twice along a segment.
+The minimum hull area for disks of radius $1/2$ is $F(n)+\pi/4$.
+The minimum exists by compactness after fixing one point, since
+$p(P)$ bounds twice the diameter. We impose no connectivity
+condition on $X$.
+
+For $n\ge2$ set
+\[
+ h=\lceil\sqrt{12n-3}\rceil,\quad \lambda=h-3,\qquad
+ E=h^2+3-12n .
+\]
+Call $n$ exceptional if $E=9^a(3s-1)$ for positive integers
+$a,s$. Write $\epsilon(n)=1$ in this case and zero otherwise.
+We recall precisely which results on disk packings are used.
+In our normalization Wegner's inequality \cite{W,BR} is
+\begin{equation}\label{weg}
+ f(X)\ge D(n-1)+b\lambda .
+\end{equation}
+Equality means that $X$ triangulates its hull by equilateral
+unit triangles and the perimeter is $\lambda$, with a unit-spaced
+chain admitted in the degenerate case. Such sets are called
+Wegner packings. More generally, the triangulation or chain
+condition alone defines a Groemer packing. Its hull is a filled
+triangular-lattice hexagon, possibly degenerate, and
+\[
+ |P|=D(n-1-p(P)/2).
+\]
+B\"or\"oczky and Ruzsa \cite[Theorems 1.2--1.4]{BR} give the
+exceptional criterion above, the density $23/24$ of the
+nonexceptional sizes, and a Groemer packing with perimeter at
+most $\lambda+1$ for every $n$. Thus the least Groemer perimeter
+is $L=\lambda+\epsilon(n)$. The first exceptional size is $121$.
+We make no assumption that the disk minimum always comes from
+a Groemer packing.
+
+\begin{theorem}\label{exact}
+Suppose $12\mid k$. For every $n\ge2$,
+\begin{equation}\label{interval}
+ A_k+D(n-1)+b\lambda\le H_k(n)\le A_k+D(n-1)+bL.
+\end{equation}
+The lower bound holds with equality precisely at nonexceptional
+sizes. All minimizing arrangements at those sizes are obtained
+by putting cells on the centres of a Wegner packing, aligning
+one unit edge direction of the triangulation with a side normal
+of the cell. For a chain use its own direction.
+\end{theorem}
+
+In particular, for each such $k$ the two leading terms are
+$Dn+b\sqrt{12n}+O(1)$ in Euclidean area. The error bound in
+\eqref{interval} is uniform in both parameters. For $n=7$, for
+example, the centres are a unit regular hexagon and its centre,
+and the answer is $A_k+6D+6b$. At $n=121$ the endpoints of
+\eqref{interval} use $36$ and $37$ in the perimeter term.
+
+\begin{theorem}\label{limit}
+For each fixed $n\ge2$ and all $k$ tending to infinity,
+\[
+ 0\le H_k(n)-\pi/4-F(n)=O_n(k^{-1}).
+\]
+For any given $n$, the following statements are equivalent.
+\begin{enumerate}
+\item A Groemer packing attains the disk minimum.
+\item The upper bound in \eqref{interval} is exact for every
+multiple of twelve.
+\item It is exact for arbitrarily large multiples of twelve.
+\end{enumerate}
+\end{theorem}
+
+This equivalence concerns the minimum value. The assertion
+that \emph{every} disk minimizer is Groemer is stronger
+\cite[Conjecture 1.5]{BR}. The final two sections study how
+minimizers approach the disk limit. They also handle odd $k$,
+where successive polygons reverse orientation.
+
+\section{Transferring the disk inequality}
+For even $k$ all cells are translates of a fixed polygon $K$,
+since the opposite sides are parallel. Their hull is $P+K$.
+The mixed area formula gives
+\begin{equation}\label{mixed}
+ |P+K|=|P|+A_k+\sum_e |e|h_K(\nu_e)
+ \ \ge\ A_k+f(X),
+\end{equation}
+where $\nu_e$ is the outward unit normal to an edge of $P$ and
+$h_K$ is the support function relative to the cell centre.
+For a segment take both normals. Equality holds precisely when
+each such normal is a side normal of $K$. For every $k$, the
+inscribed disks give the weaker lower bound $\pi/4+f(X)$.
+
+Suppose $6\mid k$. In a Groemer packing align one lattice
+direction with a side normal. All six unit directions are then
+side normals. Other lattice distances are at least $\sqrt3$,
+greater than $2R_k$, so this gives a valid animal. Its area is
+\begin{equation}\label{tri}
+ A_k+D(n-1)+(\rho_k-D/2)p(P),\qquad
+ \rho_k=\begin{cases}1/2&12\mid k,\\ R_k&k\equiv6\pmod{12}.
+ \end{cases}
+\end{equation}
+Indeed the normals to the hull sides point respectively towards
+side midpoints or vertices. Equations \eqref{weg}--\eqref{tri}
+give Theorem~\ref{exact}, including necessity of the alignment
+since some pair shares a whole side. For all multiples of six
+they also give $H_k(n)=Dn+\Theta(\sqrt n)$ as $n\to\infty$,
+uniformly in $k$.
+
+\section{Why connectivity survives the disk limit}
+Two issues intervene in passing from disks to polygons. Disk
+packings are unrestricted, and even a connected configuration
+can have cycles whose angles cannot be rounded independently.
+
+\begin{lemma}\label{connected}
+Some minimizer of $f$ has connected unit-distance graph.
+\end{lemma}
+\begin{proof}
+Among minimizers maximize the number of contacts and then
+minimize the number of centres on the boundary of $P$. A
+collinear minimizer has no gaps by the perimeter formula.
+Assume $P$ has interior.
+
+Read the components represented on the boundary in cyclic
+order, including points in the relative interiors of sides.
+This is a noncrossing partition. Unit segments of distinct
+components cannot cross, since endpoints nearest the crossing
+would be at distance at most one. Two disjoint polygonal paths
+in a convex disk cannot join alternating boundary points
+(perturb their interiors slightly into the disk and apply the
+Jordan curve theorem).
+
+If at least two components occur there, at least two have all
+their boundary points in a single consecutive block each.
+Indeed, if a component has separated runs, the nonempty gaps
+between its runs each contain entire blocks of other components.
+Descending inside each of two gaps gives consecutive blocks.
+If there are no separated runs the assertion is immediate.
+One of the consecutive blocks has total exterior angle at most
+$\pi$, counting zero at points internal to sides. All active
+outer normals at its centres therefore lie in a closed semicircle.
+Translate that component a small nonzero distance in a direction
+having nonpositive scalar product with these normals. It stays
+inside $P$ by the finitely many side inequalities, and creates
+no overlap for a sufficiently small move. If the block contains
+a vertex, that vertex is lost and the hull shrinks strictly.
+Perimeter is monotone by the projection formula. Otherwise
+the block is internal to one side and can be moved strictly
+inward, contrary to the secondary choice.
+
+It remains to exclude a single boundary component with others
+inside. All extreme points then belong to this component.
+Translate an interior component in any direction until it meets
+another component or reaches the boundary. In the latter case
+it can meet only one open side. Indeed contacts with two
+different open sides would alternate with two vertices of the
+boundary component, contradicting noncrossing. Now translate
+parallel to that side, keeping at least one centre on it.
+Before a centre can reach a vertex or another side a new contact
+must occur, by the same argument. The motion is bounded, and
+the hull is unchanged throughout. This contradicts the maximum
+number of contacts.
+\end{proof}
+
+\begin{lemma}\label{open}
+Let $X$ have connected unit-distance graph. There are a spanning
+tree $T$ of this graph and constants $c,C>0$ such that, for all
+sufficiently small $t>0$, one can displace the centres by at most
+$Ct$ keeping the edges of $T$ unit and making every other
+distance at least $1+ct$.
+\end{lemma}
+\begin{proof}
+Induct on the number of centres, starting with one or two.
+At a cut vertex apply induction separately to each component
+together with the vertex. Translate the resulting configurations
+to restore that vertex. Distances between different pieces away
+from the vertex had fixed positive slack, and the trees join
+to a tree.
+
+Otherwise take an exposed vertex $v$ of the centre hull. Its
+deletion leaves a connected graph. For the neighbours $w$ of
+$v$, all the vectors $v-w$ lie in an open semicircle. Take an
+extreme one $u=v-a$ such that the counterclockwise quarter-turn
+$Ju$ has positive scalar product with all the others. Keep the
+contact with $a$ by replacing $u$ by
+\[
+ u(t)=\frac{(1-t^2)u+2tJu}{1+t^2}.
+\]
+This has unit length. For every other neighbour $w$ the projection
+of $u(t)-u$ on $v-w$ is at least $dt/2$ for small $t$, where
+$d>0$ is the minimum of $(Ju)\cdot(v-w)$. Indeed the numerator
+is at least $2td-2t^2$. Thus the corresponding distances open
+linearly. Apply induction to the remaining points with parameter
+$\delta t$, anchoring $a$ by a translation. Choose the fixed
+$\delta>0$ small enough that each of their displacements is
+at most $dt/4$. All old noncontacts stay strictly separated,
+and adjoining $va$ to the inductive tree proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{limit}]
+Choose a connected minimizer and use Lemma~\ref{open} with
+$t=M/k$. Starting at the root, round each step to the nearest
+side normal of the parent cell and place the child across that
+side. This is possible also for odd $k$, since the orientation
+of the child is then prescribed before rounding its own steps.
+The rounding error is at most $(n-1)\pi/k$ per centre.
+Choose $cM>2(n-1)\pi+1$. Non-tree distances then exceed
+$2R_k=1+O(k^{-2})$ for large $k$. The hull lies in the
+disk hull enlarged by a disk of radius $O_n(1/k)$. Steiner's
+formula gives the upper estimate, and the inscribed disks give
+the lower one.
+
+If $F(n)=D(n-1)+bL$, the even-cell lower bound \eqref{mixed}
+forces equality at the upper endpoint of \eqref{interval}.
+Conversely along any unbounded sequence of equalities,
+$A_k\to\pi/4$ and the convergence just proved force this
+value of $F(n)$.
+\end{proof}
+
+\section{Rigidity at a Wegner packing}
+Assume henceforth that $n\ge3$ is nonexceptional. Every disk
+minimizer has a triangulation. Indeed a chain would require
+$2(n-1)=\lambda$, which fails for $n\ge3$.
+There are only finitely many labelled Wegner packings modulo
+isometries since they are connected subsets of a fixed unit
+triangular lattice after alignment.
+
+\begin{lemma}\label{growth}
+Let $Y$ be such a packing with one ordered unit edge fixed at
+$(0,0),(1,0)$. For feasible $X$ with this same edge fixed and
+$t=\max_i |x_i-y_i|$ sufficiently small,
+\[
+ f(X)-f(Y)\ge c_Y t
+\]
+for some $c_Y>0$.
+\end{lemma}
+\begin{proof}
+Otherwise take $t\downarrow0$ along a violating sequence with
+quotient tending to zero. Pass to a subsequence with
+$(x_i-y_i)/t\to v_i$. The maximum speed is one. For every
+triangulation edge $ij$ the length derivative
+$\ell_{ij}=(y_i-y_j)\cdot(v_i-v_j)$ is nonnegative by feasibility.
+In a unit equilateral triangle the derivative of area is the
+sum of the three length derivatives divided by $2\sqrt3$,
+by differentiating Heron's formula. The perturbed triangulation
+still embeds for small perturbations, since disjoint closed
+simplices stay apart and the cyclic orders and triangle
+orientations persist. Its area is a lower bound on the hull area.
+
+Join just the original extreme vertices in order at their new
+positions. The resulting polygon remains convex. Each side
+length derivative is the sum of the derivatives along the old
+straight chain of unit edges by telescoping projections.
+Consequently the perimeter of the new hull cannot have negative
+first variation. The area bound now forces every $\ell_{ij}=0$.
+A triangle with two fixed vertices and all three length
+derivatives zero has zero velocity at its third vertex.
+Propagation across the triangulation from the fixed edge
+contradicts the maximum speed one.
+\end{proof}
+
+\begin{theorem}\label{six}
+For fixed nonexceptional $n$ and every sufficiently large
+$k$ divisible by six,
+\[
+ H_k(n)=A_k+D(n-1)+(\rho_k-D/2)\lambda .
+\]
+The minimizing arrangements are exactly the aligned Wegner
+packings. For $6\nmid k$ and $n\ge3$,
+\[
+ H_k(n)-\pi/4-F(n)=\Theta_n(k^{-1}).
+\]
+\end{theorem}
+\begin{proof}
+The case $n=2$ of the first assertion is immediate. Normalize
+an ordered edge of a spanning tree to the indicated fixed edge.
+Along any sequence of minimizing animals with $k\to\infty$,
+take a subsequence with fixed labelled tree and converging
+centres. By Theorem~\ref{limit} the limit is a Wegner packing
+$Y$, and every tree edge is a lattice unit edge. Lemma~\ref{growth}
+gives $t=O_n(1/k)$, uniformly by finiteness and compactness.
+
+When $6\mid k$, the aligned competitor \eqref{tri} has area
+$\pi/4+F(n)+O_n(1/k^2)$, hence $t=O_n(1/k^2)$. But every step
+direction and its limiting direction belong to the same grid
+of spacing $2\pi/k$. They must coincide for large $k$.
+The tree determines every centre.
+
+When $6\nmid k$ there must be two incident noncollinear tree
+edges in the limit, since otherwise the tree is collinear.
+The angle between their outgoing directions is $60^\circ$
+or $120^\circ$. Both directions at that cell must be side
+normals, so the angle is an integer multiple of $2\pi/k$.
+Its distance from the required limit is at least $2\pi/(6k)$
+unless the angle is $120^\circ$ and $3\mid k$.
+For odd multiples of three we address this possibility below.
+If $k$ is odd and divisible by three, suppose every pair of
+incident limiting tree directions makes a $120^\circ$ angle.
+Colour the triangular lattice by $i+2j\bmod 3$ in the basis of
+directions $0^\circ,60^\circ$. Steps $120^\circ$ apart have the
+same colour increment, either $1$ or $-1$. All outgoing tree
+steps at a vertex therefore have the same increment and it
+reverses across each edge. Only two colours could occur in
+the whole tree, whereas an elementary triangle uses all three.
+A straight pair at a vertex also suffices for the angle bound
+when $k$ is odd, since $\pi$ is then off the grid by $\pi/k$.
+Thus in every residue some pair forces $t\gg 1/k$, proving the
+lower bound by Lemma~\ref{growth}. The upper bound is
+Theorem~\ref{limit}.
+\end{proof}
+
+\section{Eventual step patterns}
+For fixed $n$ the last argument restricts the search for all
+large $k$ to a bounded number of patterns. We specify the sense
+in which even the winners stabilize.
+
+\begin{theorem}
+Fix a nonexceptional $n\ge3$ and a residue of $k$ modulo twelve.
+After normalizing a rooted ordered tree edge as above, the
+minimizers for all sufficiently large $k$ in that residue are
+given by a fixed finite list of labelled trees with each directed
+step of the form
+\begin{equation}\label{pattern}
+  j\pi/3+q\pi/k,\qquad j\in\mathbb Z,\quad q\in\tfrac13\mathbb Z .
+\end{equation}
+The minimum area is a real analytic function of $1/k$ near
+zero on this progression. In particular the positive penalty
+in Theorem~\ref{six} has a limiting coefficient on each of the
+indicated progressions.
+\end{theorem}
+\begin{proof}
+Write $z=1/k$. By Lemma~\ref{growth} every minimizing step is
+within $O_n(z)$ of a lattice direction. All steps are multiples
+of $\pi/k$ since reversing an incoming side normal changes
+the angle by $\pi$. This gives \eqref{pattern} with bounded
+$q$. Which steps belong to the available side normals depends
+only on the residue and the depth in the rooted tree, since
+at each depth the normals have indices of fixed parity in units
+of $\pi/k$. The centre coordinates in each pattern are analytic
+in $z$.
+
+Consider feasibility first. Only limiting unit pairs need
+checking. By the separating axis theorem it suffices to test
+side normals of either cell, directed from the first to the
+second (negate the normals of the second). Along each of the
+two grids the sum of the opposing support values is constant,
+a sum of two terms from $\{1/2,R_k\}$. Only the best projection
+on each grid matters. The pair direction differs by $O_n(z)$
+from a multiple of $\pi/3$, so all candidate nearest normals
+have bounded offsets as in \eqref{pattern}. This is a fixed
+finite set on our progression. Each comparison is analytic,
+hence eventually constant in sign, allowing identically zero
+differences.
+
+It remains to handle a hull with a growing number of cell
+vertices. Place angular windows of half-width $Bz$ about the
+outer normals of the limiting centre hull, where $B$ is a
+sufficiently large fixed constant. Outside these windows a
+unique limiting extreme centre wins the support comparison
+and continues to win for the perturbed cells. Indeed the
+projection gap against any competing centre is bounded below
+by a positive constant times the distance to the nearest
+sector endpoint, by linear vanishing there when tied. The
+centre perturbations cost $O_n(z)$ and the cell supports differ
+by $O(z^2)$. This proves the assertion upon increasing $B$.
+
+Each window centre is a multiple of $\pi/6$. Only boundedly
+many vertices per cell can support in that window, because
+a supporting vertex radius lies within $\pi z$ of its normal.
+Their offsets in units of $\pi z$ from the window centre are
+fixed on the progression, since the vertex indices have fixed
+parity and $k$ is fixed modulo twelve. Choose $B$ avoiding
+grid ties at the endpoints. The exposed chain in each window
+is eventually fixed as a list of these vertex labels, up to
+coincident points. Indeed take the convex hull of these finitely
+many candidate vertices. Its cyclic list is determined by signs
+of coordinate differences and oriented triangle areas. The
+start and end supports are determined by the two window endpoint
+directions. All these tests are analytic in $z$. This local
+hull has precisely the required supports throughout the window.
+
+Between windows the chain consists of consecutive vertices of
+one cell. Its first and last vertices are analytic as above,
+and its number of steps is affine in $k$ on the progression,
+by subtracting the angular indices of the endpoints. For
+a chain $x+u_0,\ldots,x+u_m$ about centre $x$, twice its
+signed area contribution in the shoelace sum is
+\[
+ \det(x,u_m-u_0)+mR_k^2\sin(2\pi z).
+\]
+The apparent pole from $m=O(1/z)$ is removable. Adding the
+finite window contributions therefore gives a real analytic
+germ for each feasible pattern. Pairwise differences are
+identically zero or have fixed sign for all small positive
+$z$. This proves stabilization, without an effective threshold
+for its onset.
+\end{proof}
+
+\section{Small values and the exceptional case}
+For a check on normalization take $k=12$, so that
+$A_{12}=3(2-\sqrt3)$. The table gives the perimeter parameter
+and the minimum in cell areas, rounded to four decimals.
+\[
+\begin{array}{c|rrrrrr}
+ n&2&3&4&5&6&7\\\hline
+ \lambda&2&3&4&5&6&6\\
+ H_{12}(n)/A_{12}&2.2440&3.4047&4.5654&5.7261&6.8868&7.9641
+\end{array}
+\]
+The two different minimizing shapes at six cells can be seen
+directly. One is the full triangular array of side two, and the
+other is a parallelogram of lattice sides one and two meeting
+at $60^\circ$, with all six lattice points included. Both have
+perimeter six and triangulate into unit triangles.
+
+For exceptional $n$ the interval \eqref{interval} has length
+$b$. Even deciding whether its upper endpoint is attained for
+arbitrarily large multiples of twelve would decide the disk
+value at that size. The argument for stabilization uses the
+triangulation of every limiting minimizer and does not assume
+this property at exceptional sizes.
+
+\medskip
+\noindent\textit{Formal verification.}
+The companion file \texttt{Item21Wegner.lean} checks the local
+rotation and opening estimates, the projection and rounding
+bounds, the algebraic transfer and converse, and the equilateral
+area derivative identity and a strict gain estimate.
+The geometric and compactness arguments and the cited disk
+theorems are outside this formalization.
+
+\begin{thebibliography}{9}
+\bibitem{BR} K. J. B\"or\"oczky and I. Z. Ruzsa,
+Note on an inequality of Wegner,
+\href{https://doi.org/10.1007/s00454-006-1277-4}{Discrete Comput.
+Geom. \textbf{37} (2007), 245--249}.
+\bibitem{KK} Enumeration of generalized
+polyominoes, \href{https://arxiv.org/abs/math/0605144}{arXiv:math/0605144} (2006).
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\bibitem{W} G. Wegner, \"Uber endliche Kreispackungen in der
+Ebene, Studia Sci. Math. Hungar. \textbf{21} (1986), 1--28.
+\end{thebibliography}
+\end{document}

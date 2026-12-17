@@ -1,0 +1,483 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{14pt}
+\raggedbottom
+\begin{document}
+\title[Seven segments and weighted polygonal arcs]{Seven connected segments in space and the\\ optimal convex arc with prescribed steps}
+\begin{abstract}
+We determine the largest volume of the convex hull of a convex
+polygonal arc in three-space with arbitrary prescribed step lengths.
+The answer is a symmetric scalar minimization. A construction with chords
+of a circle gives the maximizing directions. For seven connected
+segments we prove a sharp bound in terms of the quadratic mean of
+the lengths, and deduce Gori's conjecture for an explicit region
+containing equal lengths. The upper bound uses a computer-assisted
+classification of determinant signs by interval recursions and
+exact inertia tests.
+\end{abstract}
+\maketitle
+
+\section{Two optimization problems}
+
+Let $l_0,\ldots,l_{n-1}$ be positive, $n\ge3$. Write $C(l)$ for
+the maximum hull volume of an injective nonnegative convex polygonal
+arc in $\R^3$ with these successive step lengths. Here convexity
+means that the oriented volumes on increasing quadruples of vertices
+are nonnegative, with some positive. Write $M(l)$ for the largest
+hull volume among all connected systems of segments of these lengths,
+with no condition on the intersections. Gori's Conjecture 1.9
+\cite{G} asks whether an arc is always optimal, allowing the lengths
+to be reordered. See also \cite[Section II.4]{K}.
+
+\begin{theorem}\label{arc}
+For $r_i>0$ let $\lambda(r)$ be the unique positive solution of
+\begin{equation}\label{angle}
+ \sum_{i=0}^{n-1}\arctan(r_i^2/\lambda)=\pi .
+\end{equation}
+Then
+\begin{equation}\label{min}
+ 6C(l)=\min_{\sum_i l_i^2/r_i^2=3}
+       \left(\sum_i r_i^2\right)^{1/2}\lambda(r).
+\end{equation}
+The maximizing arc may be chosen strictly positive on all increasing
+triples of steps. In particular, $C(l)$ is independent of the order.
+\end{theorem}
+
+For equal lengths this gives the polygonal formula of
+Nudel'man \cite{N}. Our use of the formula is to compare the convex
+arc with arbitrary connected arrangements. Put
+$R^2=\sum_i l_i^2/n$, $P=\prod_i l_i$ and
+$B=7\cot^2(\pi/7)$.
+
+\begin{theorem}\label{seven}
+For seven connected segments in space,
+\[
+ 6M(l)\le (7R^2/3)^{3/2}\sqrt B .
+\]
+Equality holds for equal lengths. More precisely,
+\begin{equation}\label{two}
+ 6M(l)\le\max\{6C(l),\,(7R^2/3)^{3/2}\sqrt{30}\}.
+\end{equation}
+Consequently $M(l)=C(l)$ whenever
+\begin{equation}\label{product}
+ \left(P/R^7\right)^{6/7}\ge 30/B .
+\end{equation}
+\end{theorem}
+
+The integer $30$ comes from removing five of the thirty-five
+determinants in a volume estimate. Some sign arrangements do not
+allow five removals. For these we use a matrix with seven rows
+whose third largest eigenvalue gives a bound even when more than
+thirty terms remain. The argument extends the six-segment method
+of \cite{S}. The proof of Theorem~\ref{arc} is independent of the
+finite verification.
+
+\section{A projected skew matrix}
+
+For an alternating three-form $F$ on $\R^n$ define its comass
+$\|F\|_*$ as the largest absolute value on an orthonormal triple.
+Write $F_r$ for the form with increasing coefficients $r_i r_j r_k$.
+Let $K$ be skew symmetric with entries $r_i r_j$ above the
+diagonal, and let $\Pi$ project orthogonally onto $r^\perp$.
+
+\begin{lemma}\label{comass}
+One has $\|F_r\|_*=\|r\|\lambda(r)$. There is an orthonormal
+maximizing triple with all increasing three-column determinants
+strictly positive.
+\end{lemma}
+\begin{proof}
+Identify vectors with covectors. Expanding on three coordinate
+vectors gives $F_r=r\wedge K$. In any three-space choose two
+orthonormal vectors $v,w$ perpendicular to $r$ and complete them
+by $u$. Then $F_r(u,v,w)=(r^tu)v^t K w$. The comass therefore
+equals $\|r\|$ times the norm of $\Pi K\Pi$, with equality at
+$u=r/\|r\|$ and a maximizing pair in $r^\perp$.
+
+To compute this norm take a nonzero eigenvalue $\mathrm i\mu$,
+$\mu>0$, and a complex eigenvector $z$ perpendicular to $r$.
+Thus $Kz=\mathrm i\mu z+c r$. Set
+\[
+ h_j=\sum_{k\ge j}r_kz_k-\sum_{k<j}r_kz_k-c.
+\]
+The equation at $j$ gives
+\[
+ (\mathrm i\mu+r_j^2)z_j=r_j h_j,\qquad
+ h_{j+1}=\frac{\mathrm i\mu-r_j^2}{\mathrm i\mu+r_j^2}h_j,\qquad
+ h_n=h_0 .
+\]
+Conversely, starting with $h_0=1$, the closing condition implies
+$\sum r_jz_j=0$ by telescoping $h_j-h_{j+1}=2r_jz_j$.
+With $c=-1$ this gives the required eigenvector.
+The factors have arguments $2\arctan(r_j^2/\mu)$, all in $(0,\pi)$.
+The largest positive $\mu$ giving a full number of turns therefore
+satisfies \eqref{angle}. Strict monotonicity and $n>2$ give existence
+and uniqueness of this root. Since $\Pi K\Pi$ is skew symmetric,
+this is its norm.
+
+For $\mu=\lambda$ the $h_j$ make one positive turn on the unit
+circle. The real and imaginary parts of $z$ are orthogonal and
+of equal norm, since skew symmetry gives $z^tz=0$. Normalize
+them by the same positive factor to get $v,w$. They satisfy
+$\Pi K\Pi w=\lambda v$. Moreover
+\[
+ \frac{z_j}{r_j}=\frac{h_j+h_{j+1}}{2\mathrm i\lambda}.
+\]
+Thus after dividing column $j$ of the row frame $(u,v,w)$ by
+$r_j$, its first coordinate is constant positive and its other
+two coordinates are obtained from a side midpoint of the inscribed
+polygon by a common rotation and dilation. Each midpoint is
+uniquely exposed among the midpoints by the line of its own side.
+They occur in positive cyclic order. This proves strict positivity.
+\end{proof}
+
+\section{Prescribing the individual lengths}
+
+\begin{proof}[Proof of Theorem~\ref{arc}]
+Write $A$ for the matrix of step columns and $D=\operatorname{diag}(r)$.
+For a nonnegative convex arc the volume formula of Nudel'man
+\cite{N}, stated as Theorem 1.3 in \cite{G}, gives six times the
+volume as the signed sum of the increasing minors of $A$.
+Equivalently we evaluate $F_r$ on the rows of $X=AD^{-1}$.
+Under the constraint in \eqref{min} the squared row norms sum to
+three. Orthogonalization and the arithmetic--geometric mean give
+\[
+ |F_r(X)|\le \sqrt{\det(XX^t)}\,\|F_r\|_*\le\|F_r\|_* .
+\]
+Here and below evaluation on a matrix means evaluation on its rows.
+The upper bound holds for the absolute signed sum of any steps,
+independently of convexity.
+
+The constraint implies $r_i\ge l_i/\sqrt3$. Hence $\lambda(r)$
+is bounded away from zero by monotonicity in \eqref{angle}. The
+objective tends to infinity with $\|r\|$, so an interior minimum
+exists. Write $H(r)=\|r\|\lambda(r)$, a smooth function by
+\eqref{angle}. At a minimizer take the maximizing row frame $Q$
+of Lemma~\ref{comass}. Let $q_i$ be column $i$ of $Q$.
+
+We claim that
+\begin{equation}\label{leverage}
+ \partial_{\log r_i}\log H(r)=\|q_i\|^2 .
+\end{equation}
+Indeed, for fixed $Q$ the function $F_s(Q)$ touches $H(s)$ from
+below at $s=r$. Replacing $r_i$ by $r_i e^t$ in $F_r(Q)$ is
+equivalent to multiplying column $i$ of $Q$ by $e^t$, giving a
+matrix $Q_t$. At fixed $r$ we have
+\[
+ F_r(Q_t)\le H(r)\sqrt{\det(Q_tQ_t^t)}
+ =H(r)\sqrt{1+(e^{2t}-1)\|q_i\|^2}.
+\]
+This too is equality at zero. Differentiating both contacts gives
+\eqref{leverage}.
+
+Stationarity now reads $\|q_i\|^2=2\alpha l_i^2/r_i^2$ for a
+common multiplier. Both the frame and the constraint have sum
+three, so $2\alpha=1$. The matrix $A=QD$ therefore has exactly
+the prescribed lengths. Its path is injective because the first
+coordinate increases. Each oriented vertex determinant is a sum
+of positive step determinants, by multilinearity on the three
+successive disjoint blocks between its four vertices. This gives
+the required arc. Symmetry of \eqref{angle} and \eqref{min} gives
+order independence.
+\end{proof}
+
+The minimizer can be found by convex optimization. In variables
+$x_i=\log r_i$, minimize
+\[
+ \log H(e^x)+\frac32\log\left(\frac13\sum_i l_i^2e^{-2x_i}\right).
+\]
+This removes the constraint by homogeneity. The first term is the
+supremum of $\log F_{e^x}(Q)$ over orthonormal frames with positive
+increasing minors, by Lemma~\ref{comass}. Each such function is
+convex by H\"older's inequality applied to a positive sum of
+exponentials. The second term is strictly convex modulo common
+translations by the equality condition in H\"older's inequality.
+Thus the normalized minimizer is unique.
+
+For equal lengths $L$, symmetry gives $r_i=L\sqrt{n/3}$ and
+$\lambda=r_i^2\cot(\pi/n)$. In particular
+\begin{equation}\label{equal}
+ 6C(L,\ldots,L)=(nL^2/3)^{3/2}\sqrt n\cot(\pi/n).
+\end{equation}
+The maximizing directions in this case are
+\[
+ b_j=\frac1{\sqrt3}\left(1,\sqrt2\cos(2\pi j/n),
+                    \sqrt2\sin(2\pi j/n)\right)
+\]
+up to a common rotation, by the constant ratio in the recurrence.
+
+The construction also gives uniqueness up to isometry for a fixed
+order. In fact, any maximizing arc must have $XX^t=I$ by equality
+in the trace estimate. Its row space contains $r$ by equality in
+the wedge estimate. The recurrence determines the complex
+eigenvector for $\mathrm i\lambda$ from one initial value, so
+the top real invariant plane of $\Pi K\Pi$ is unique. The two
+remaining row directions span that plane, since equality in the
+operator norm estimate forces them to be a maximizing pair.
+Thus the row space of $X$ is fixed. Two orthonormal bases of it
+differ by an orthogonal transformation of the ambient three-space.
+This argument concerns convex arcs, leaving open possible additional
+connected maximizers.
+
+\section{Projection estimates for trees}
+
+We recall the geometric reduction of \cite{S} so that the
+certification below can be checked directly. For a connected system
+choose a spanning tree of the intersection graph and mark the
+parameters of each chosen meeting on both participating segments.
+The positions are determined up to translation by these marks and
+the vectors. Moving one mark translates the segments on one side
+of a cut together. Projecting perpendicular to the translation,
+each fiber of the hull has length convex in the moving parameter.
+Indeed its upper endpoint is a maximum of affine heights of convex
+combinations with fixed projection, and its lower endpoint is a
+minimum. Integrating over the fixed projection proves convexity
+of volume. Move each mark to a maximizing endpoint in turn. The
+result is an abstract tree of segments attached at endpoints,
+possibly with extra coincidences. Thus for the upper bound it
+suffices to consider such trees.
+
+Write $a_i$ for oriented edge vectors, $D_{ijk}=\det(a_i,a_j,a_k)$.
+When adjoining $p+v$ to a polytope containing $p$ in dimension $m$,
+the added volume is at most $\|v\|/m$ times its projected volume
+on $v^\perp$. Sum pyramids over visible facets, bounding their
+heights by the positive normal components of $v$. The corresponding
+facets facing $v$ project with disjoint interiors. Approximation
+covers lower-dimensional polytopes.
+
+Remove a spatial leaf $k$. By this bound its contribution to six
+times hull volume is at most twice its length times the area of
+the projection of the remaining tree hull perpendicular to $a_k$.
+In this projection remove leaves $j$ successively. Applying the same
+bound in dimension two, each contribution is at most
+\begin{equation}\label{width}
+ \left|\sum_{i\in J}\epsilon_i D_{ijk}\right|,
+\end{equation}
+where $J$ is the simple path between two vertices realizing the
+remaining projected width perpendicular to the projected edge $j$.
+The signs orient its edges along that path. The factor twice the
+length of $k$ has been included. Each spatial removal uses its
+own planar order. Each triple belongs to exactly one group before
+restriction to $J$, determined by its first spatial removal and
+the earlier planar removal of the two others.
+
+In a branching tree preserve three edges incident to one vertex
+while pruning other leaves. After the first spatial removal six
+edges remain. In the projection take three successive leaves
+outside the preserved tripod. Each time the remaining tree contains
+the tripod, so no simple path covers it. This omits three distinct
+terms. Repeat for the next two spatial removals, gaining two and
+one more omissions respectively. This leaves at most $35-6=29$
+terms after taking absolute values.
+
+For a path index edges in traversal order and orient them forward.
+All removals can be made at either end. In each group the available
+indices $i$ form an interval with $j,k$ outside, so the parity of
+sorting $(i,j,k)$ is constant over the group. All traversed edges
+have the same orientation relative to the traversal. Consequently
+\eqref{width} is bounded by the greater of the total positive mass
+and the absolute negative mass of the increasing determinants in
+the group. It suffices to bound every form obtained by retaining
+one sign class in each mixed group and all terms in each unmixed
+group. We first suppose all determinants are nonzero.
+
+\section{The finite certificate for seven steps}
+
+Let $F$ now have increasing coefficients $c_I$ equal to the signs
+of retained determinants, zero elsewhere. For every such form,
+\begin{equation}\label{trace}
+ |F(A)|\le(7R^2/3)^{3/2}\|F\|_* .
+\end{equation}
+This is the same orthogonalization bound used in Section 3.
+A support of size at most thirty gives $\|F\|_*^2\le30$ immediately
+by Cauchy--Schwarz and Cauchy--Binet. This covers all branching
+trees. For larger supports put
+\[
+ G_{ij}=\sum_{k<l} c_{ikl} c_{jkl},
+\]
+where repeated indices give zero and all coefficients extend by
+antisymmetry. If $G$ has at most two eigenvalues above $30$, then
+$\|F\|_*^2\le30$. Indeed every three-space has a unit vector $u$
+in the span of the eigenvectors with eigenvalues at most $30$.
+Complete it to an orthonormal basis $u,v,w$ of the three-space.
+The pairing of contraction by $u$ with the unit bivector $v\wedge w$
+gives $|F(u,v,w)|^2\le u^tGu\le30$.
+
+\begin{lemma}\label{test}
+For every nonconstant assignment of signs to the thirty-five
+increasing triples, one can choose spatial and planar end removals
+so that every retained form has support of size at most thirty
+or passes the preceding eigenvalue test.
+\end{lemma}
+\begin{proof}[Computer-assisted proof]
+We describe the exact enumeration implemented in
+\texttt{item20\_seven.cpp}. Order triples lexicographically from
+zero and fix the last sign positive by simultaneous reversal.
+At a partial assignment give a group cost equal to the smaller of
+its two assigned sign counts. Every completion omits at least
+this many terms in that group.
+
+For an interval $I$, write $\partial I$ for its two ends and
+$I-j$ for removal of an end. Let $m(J,j,k)$ be the cost on
+the group of sorted triples from $(i,j,k)$, $i\in J$.
+Compute the two recursions
+\begin{align*}
+ D_k(I)&=\max_{j\in\partial I}
+       \{m(I-j,j,k)+D_k(I-j)\},\\
+ S(I)&=\max_{k\in\partial I}\{D_k(I-k)+S(I-k)\}.
+\end{align*}
+The initial values are zero for $|I|\le2$ in the first recursion
+and $|I|\le3$ in the second. Remaining singleton groups cost zero.
+By induction both maxima are realized by end removals. Prune a
+branch when $S([0,6])\ge5$. Otherwise branch on the highest
+unassigned bit, taking the positive sign first.
+
+For each surviving nonconstant word reconstruct the maximizing
+choices, resolving ties to the left. There are at most four mixed
+groups since each costs at least one. Loop over all choices of
+the sign class to drop in each. If any test fails, repeat the
+whole check for that word with planar ties resolved to the right,
+keeping spatial ties to the left. The second scheme must then
+succeed on every choice.
+
+For support exceeding thirty, compute the characteristic polynomial
+of $H=G-30I$ by Newton's identities. With $c_0'=1$ its coefficients
+in descending order satisfy
+\[
+ c_k'=-\frac1k\sum_{j=1}^k c_{k-j}'\operatorname{tr}(H^j).
+\]
+Accept when there are at most two sign changes after zeros are
+removed. Descartes' rule then bounds the number of positive
+eigenvalues with multiplicity. All operations are integral, with
+exact division checked. The diagonal of $H$ has absolute value
+at most $30$, and each off-diagonal entry is a sum of at most
+$\binom52=10$ signs. Thus the absolute row sums are at most $90$.
+Products in matrix powers and their partial sums through degree
+seven are bounded by $90^7$. The coefficient bound
+$|c_j'|\le\binom7j90^j$ follows by the spectral theorem. Hence
+even partial sums in Newton's identities are bounded by
+$7\cdot2^7\cdot90^7<2^{63}$.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Count\\
+\midrule
+Visited search nodes & $1\,047\,531$\\
+Complete words covered by pruning & $17\,179\,803\,337$\\
+Survivors with cost $0,1,2,3,4$ & $1,\ 35,\ 600,\ 6801,\ 58410$\\
+Words needing the second scheme & $2$\\
+Support tests ending at size at most thirty & $641\,318$\\
+Matrix tests & $234\,559$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The surviving words and the pruned completions total $2^{34}$.
+The only cost-zero word is the all-positive word. All other
+survivors pass, including the two retries. Counts of the tests
+include the partial first attempts on those two words.
+\end{proof}
+
+\section{Comparison with the convex arc}
+
+\begin{proof}[Proof of Theorem~\ref{seven}]
+By the tree reduction, \eqref{trace} and Lemma~\ref{test}, every
+branching tree and every mixed-sign path satisfy the second bound
+inside the maximum in \eqref{two}. Zero determinants cause no
+difficulty by continuity, since two strict opposite signs persist
+under small perturbations. A path with one weak sign has volume
+at most $C(l)$ by the group estimate and the signed-sum bound
+in Theorem~\ref{arc}, reflecting if necessary. Here we use order
+independence, since the tree reduction may change the order.
+This proves \eqref{two}.
+
+For $n=7$, taking $r_i=\sqrt{7/3}\,R$ in \eqref{min} gives
+$6C(l)\le(7R^2/3)^{3/2}\sqrt B$. To see that $B>30$, put
+$x=\cot^2(\pi/7)>1$. Expanding $\sin(7t)$ at $t=\pi/7$ and dividing
+by $\sin^7 t$ gives $f(x)=7x^3-35x^2+21x-1=0$. But
+$f(30/7)<0$ and
+\[
+ f(x)-f(30/7)=(x-30/7)(7x^2-5x-3/7),
+\]
+whose second factor is positive for $x\ge1$.
+The upper bound follows, with equality for equal lengths by
+\eqref{equal}.
+
+Finally take the seven directions $b_j$ of Section 3 with the
+prescribed lengths. The increasing unit determinants are positive
+and invariant under cyclic index shifts. Normalize them to weights
+summing to one. Each index has combined weight $3/7$.
+The weighted arithmetic--geometric mean applied to the triple
+products of lengths gives
+\[
+ 6C(l)\ge (7/3)^{3/2}\sqrt B\,P^{3/7}.
+\]
+Under \eqref{product} this dominates the second entry in
+\eqref{two}, as required.
+\end{proof}
+
+One may use \eqref{min} directly in \eqref{two} even when the
+product condition fails. The remaining issue is whether a
+nonconvex placement can improve on that value for more disparate
+lengths. The interval test controls the number of lost terms.
+For such lengths the sizes of those terms matter as well.
+
+\section{A weighted comparison test}
+
+There is a convenient algebraic form of the target when $n=6$
+or $7$. Write $e_j$ for the elementary symmetric function of
+degree $j$ in the numbers $r_i^2$. Taking imaginary parts of
+$\prod_i(\lambda+\mathrm i r_i^2)$ shows that $H(r)^2$ is the
+largest positive root $b$ of
+\[
+ \begin{cases}
+ b^2-e_3 b+e_1 e_5=0,&n=6,\\
+ b^3-e_3 b^2+e_1 e_5 b-e_1^2 e_7=0,&n=7.
+ \end{cases}
+\]
+Indeed the first positive multiple of $\pi$ attained by the
+argument sum as $\lambda$ decreases gives the largest root,
+and $b=e_1\lambda^2$. For an upper bound by the optimizing arc
+one can now use the minimizing $r$ and replace each coefficient
+$c_{ijk}$ in the projection test by $r_i r_j r_k c_{ijk}$,
+evaluating on $AD^{-1}$. The trace factor is then one.
+A sufficient test is that every retained weighted form in one
+scheme have squared comass at most $b$. For instance, by
+Cauchy--Binet it suffices that the omitted triples have total
+squared weight at least $e_3-b$. The unweighted enumeration
+does not verify this weighted condition.
+
+\medskip
+\noindent\textit{Verification.}
+The Lean file \texttt{Item20Seven.lean} proves the norm identity
+for the bivector of an orthonormal pair, the contraction inequality,
+the partial-count estimate and the strict trigonometric comparison
+$B>30$. The sign classification is an independent C++ computation.
+The geometry, minimization, matrix criterion and interpretation of
+the enumeration are written arguments.
+
+\begin{thebibliography}{9}
+\bibitem{S} P. Gaur, The convex hull of six connected segments in
+space, companion manuscript (2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, \emph{J. Convex Anal.} \textbf{14}
+(2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\bibitem{N} A. A. Nudel'man, Isoperimetric problems for the convex hulls
+of polygonal lines and curves in multidimensional spaces,
+\emph{Math. USSR-Sb.} \textbf{25} (1975), no. 2, 276--294.
+\end{thebibliography}
+\end{document}

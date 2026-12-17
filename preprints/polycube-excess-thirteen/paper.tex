@@ -1,0 +1,191 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\begin{document}
+\title[Polycubes of excess thirteen]{The two residue classes for polycubes of convex hull excess thirteen}
+\newcommand{\co}{\operatorname{conv}}
+\begin{abstract}
+We prove that a face-connected polycube of $n\ge7$ cells has convex hull volume $n+13/6$ for some choice of the cells if and only if $4\mid n$ or $n\equiv1\pmod6$. The constructions are due to the monograph. For necessity we apply the layer inequality in all three directions. Its mixed-area term limits changes between defective layers. When each direction has at most one unit of layer defect, a shortened row in a transverse section must be unique and occur at an end. This last restriction excludes changes that the volume estimate alone allows.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Write $P=C+[0,1]^3$ for the union of $n$ unit cubes with lower corners in $C\subset\mathbb Z^3$. We require $C$ to be connected by unit coordinate steps. Put $m=6\vol(\co P)-6n$. In the first conjecture on p.~66 of~\cite{source}, the monograph asks for converses to three constructions for small values of $m$. The cases ten and eleven are treated in~\cite{small}. Here we consider the remaining value.
+
+\begin{theorem}
+For $n\ge7$, excess $m=13$ occurs exactly for
+\[
+ n\equiv0\pmod4\qquad\text{or}\qquad n\equiv1\pmod6.
+\]
+\end{theorem}
+
+For $n=6k+1$ the monograph adds a cell at a corner of a $2\times3$ end face of a $2\times3\times k$ box. For $n=4k+4$ he places a three-cell L on a $2\times2\times k$ box and one more cell over an end of the L. The volumes are computed in~\cite[p.~62]{source}. We prove necessity.
+
+\section{Layer estimates}
+Slice in a coordinate direction. For consecutive nonempty layers $C_i$, identified with their planar coordinates, set
+\[
+ Q_i=\co C_i,\qquad K_i=Q_i+[0,1]^2,\qquad
+ d_i=2|K_i|-2|C_i|,\qquad D=\sum_i d_i.
+\]
+We use area for planar polygons and cardinality for point sets. Write $U_i=\co(K_i\cup K_{i+1})$, with the outer interfaces equal to the respective end polygons. Denote mixed area by $V$, normalized by $V(K,K)=|K|$. For a pair $K,L$ let $U=\co(K\cup L)$ and put
+\[
+ w(K,L)=2(|U|-|K|)+2(|U|-|L|),\quad
+ e(K,U)=2(V(K,U)-|K|).
+\]
+The monograph's Lemma L~\cite[pp.~58--59]{source} states that
+\begin{equation}\label{L}
+ 13\ge3D+\sum_i w(K_i,K_{i+1})+\sum_i E_i,\qquad
+ E_i=2(V(U_{i-1},U_i)-|K_i|).
+\end{equation}
+The terms are nonnegative integers. A pair costs at least
+$w(K,L)+e(K,U)+e(L,U)$, as each $E_i$ dominates either of the mixed contributions at its layer. We add these contributions only at distinct layers. An additional change always adds its weight. A strict enlargement gives $e\ge1$.
+
+Equality in~\eqref{L} forces the actual hull sections at integer heights to be the interfaces, with linear Minkowski interpolation between them. Indeed these interpolants are contained in the actual sections, and any extra point would increase the integrated area. Consequently the support values in any fixed planar direction must be concave along the list of interfaces. In either order a flat step cannot be followed by a rise. In particular, a repeated end polygon cannot be followed by a polygon extending outside it in an equality case.
+
+No direction has all $K_i$ identical, since the resulting prism would give $m=3D$. Thus $D\le3$ in every direction. We choose a direction maximizing $D$. Its value is positive, since rectangular layers without holes in every direction force a box~\cite[p.~59]{source}.
+
+\begin{lemma}\label{increments}
+If $|U|-|K|\ge3/2$, then $e(K,U)\ge2$.
+\end{lemma}
+\begin{proof}
+By the planar Minkowski inequality $V(K,U)^2\ge |K||U|$. If $e\le1$, writing $s=|K|\ge1$ gives $s(s+3/2)\le(s+1/2)^2$, impossible.
+\end{proof}
+
+For a rectangle $R$ with widths $p,q$ and a layer $K=Q+[0,1]^2$ with widths $a,b$, segment addition gives
+\begin{equation}\label{mix}
+ 2V(K,R)=aq+bp,\qquad |K|=|Q|+a+b-1.
+\end{equation}
+The same area formula applies to the common hull using the convex hull of the two corner sets. An area increase of one half therefore preserves the whole bounding rectangle. A width increase costs at least one in area, strictly more if the underlying corner hull gains area.
+
+\subsection{Low defects}
+By Pick's formula~\cite[p.~58]{source}, $d_i$ is twice the number of missing lattice points in $Q_i$ plus
+\[
+ \delta(Q_i)=\sum_{(x,y)}(|x|+|y|-\gcd(|x|,|y|)),
+\]
+where the sum runs over edge vectors and a segment is counted in both directions. A missing point of $Q_i$ is impossible here. Otherwise there is just one and $\delta\le1$, so $Q_i$ is a coordinate rectangle or a rectangle minus a unit corner triangle. In either case the missing site is adjacent to a retained site. Restoring it would give excess seven, excluded by ~\cite[p.~60]{source}.
+
+Thus a zero-defect layer is a full rectangle. A layer of defect one, called a cut layer, has polygon $A$ obtained from its bounding rectangle $\beta$ by cutting off a unit corner triangle. Both widths are at least two. A layer of defect two has area loss $\ell=1$ or $2$ relative to its bounding rectangle. Indeed the non-axis edges are two unit diagonals or a single edge of absolute components $(1,2),(2,1)$ or $(2,2)$. To see the area loss, the part cut away at each corner of the bounding rectangle is bounded by the monotone chain joining the two adjacent supporting sides. Two unit diagonals on the same corner merge into a single $(2,2)$ edge. On different corners they remove two triangles of area one half. The remaining single-edge cases remove a triangle of area one or two. A diagonal segment gives loss one directly. Adding the unit square preserves all these area losses by~\eqref{mix}.
+
+\section{Three units of defect are impossible}
+Only four units remain in~\eqref{L}. A nested change of area at least $3/2$ costs at least five by Lemma~\ref{increments}. A nonnested change must have both area increases equal to one half and uses all four units. It can therefore be the only change. The bounds coincide and neither polygon is rectangular. With total defect three there are either two layers of defects one and two, impossible since their areas differ in parity after doubling, or three cut layers. In the latter case one end polygon repeats before the other, contradicting equality.
+
+All remaining changes are nested. Any change of widths would increase area by more than one. Indeed an increase by exactly one requires unchanged corner area and a single unit of width increase. Under strict containment this can happen only for collinear corner sets along an axis, hence for two rectangles. Such a change between rectangles costs at least three, leaving too little for a change involving a defective layer. More explicitly, its weight is two and its mixed contribution is on the smaller rectangle. A further change of weight one must be between a full rectangle and its cut layer, with the mixed contribution on the cut side.
+
+We are left with common bounds $\beta$.
+\begin{itemize}
+\item A single layer of defect three would have a rectangular neighbor. Its area loss is an odd multiple of one half and exceeds one half, since equality would give just a unit corner cut and defect one.
+\item With defects two and one, write $K$ for the former and $A$ for the latter. A direct change from $K$ to $\beta$ costs at least four, leaving no weight for the other change. Hence $K$ meets $A$, with $K\subset A$ and $\ell=1$. Without a full layer the exact excess is at most $9+1+2=12$. Indeed for two layers the interpolants are exact and $e(K,A)\le e(K,\beta)=2$. With a full layer the chain starts $K,A,\beta$ up to reversal and equality is forced. In the outward diagonal direction at the cut, $K$ has the same support as $A$, since it lacks just two sites of $\beta$ and so retains at least one neighbor of the missing corner. The next support rises at $\beta$, a contradiction.
+\item With three cut layers, distinct cuts cannot be adjacent. A block of equal cuts between two full layers would allow restoration of a missing corner inside the hull, giving seven. Thus the cuts lie in end blocks. A block of $s$ equal cuts next to a full rectangle contributes $5s$ to the excess. In fact the end slab of length $s$ interpolates between $A$ and $\beta$, with $V(A,\beta)=|\beta|$ and $|A|=|\beta|-1/2$. The two ends add independently since a full layer separates them. This gives fifteen. Without full layers the identical polygons give a prism.
+\end{itemize}
+
+\section{Two units of defect}
+The available cost is now seven. For a rectangle $R$ inside a bounding rectangle $\beta$ write $p,q$ for its widths and $x,y$ for the respective width losses. Set
+\[
+ s=py+qx,\qquad g=|\beta|-|R|=s+xy.
+\]
+If the interface has bounds $\beta$, then $e(R,U)=s$ by~\eqref{mix}. We shall use the following elementary observation twice. If $x,y>0$ and $2g+s\le11$, then $x=y=1$ and $(s,g)$ is $(2,3)$ or $(3,4)$. Indeed $3s+2xy\le11$ and $s\ge x+y$. The two cases give a singleton in a $2\times2$ rectangle and a domino in a $2\times3$ rectangle.
+
+\subsection{A single layer of defect two}
+Let $K$ be its polygon, $\beta$ its bounds, and $R$ a neighboring rectangle. If $R=\beta$ the cost is $4\ell$, so $\ell=1$. No change of rectangles on that side is possible since the weight of a change from $\beta$ is at least four. If all neighbors equal $\beta$, the excess is ten for an end cut and twelve for an internal one, by interpolation or filling the whole box respectively. A different neighbor on the other side would add at least six units besides the weight two of this interface, as the costs below show.
+
+If $R$ properly contains $\beta$, the area increase over $K$ is at least three and the cost exceeds seven. If $R$ extends outside $\beta$ without containing it, both area gains are at least $3/2$. Indeed each polygon gains in at least one coordinate range. Both corner areas increase as well. The only possible degeneracy on the $K$ side is a diagonal segment. An overlapping rectangle extending outside its bounds cannot lie on this diagonal, and its own corner hull cannot contain the diagonal unless it contains its bounds. The resulting cost is at least ten.
+
+It remains to take $R\subsetneq\beta$.
+\begin{enumerate}
+\item If $R\subset K$, its area gain $g-\ell$ is at least two. An increase by one would require nested collinear corner sets as in Section 3, which is impossible here. The pair costs $2(g-\ell)+s\le7$. With just one width loss we get $s=g$, hence $\ell=1$, $g=3$, and cost seven. With both losses positive, $2g+s\le11$. The two possibilities above have $g-\ell=2$, with costs six and seven respectively.
+\item If $R$ is not contained in $K$, the gain over $K$ is at least one half. The gain over $R$ is at least $3/2$ since the corner area increases and a width increases. Also $s\ge2$. Thus $w\ge4$ and the mixed terms contribute at least three. Equality forces gains of one half and $3/2$ respectively, so $g=\ell+1$ and $s=2$. The option $g=3$ would require $\ell=2$ in a $2\times2$ rectangle, impossible since the corner hull in that footprint has area at most one and the loss cannot exceed one. Thus $g=2$.
+\end{enumerate}
+In all these cases the pair costs at least six. A further rectangle change costs at least two in weight. A second neighbor of $K$ costs at least two in weight as well, since the areas are integers. At cost seven equality excludes a repeated $R$ before $K$. At cost six we have a singleton contained in $K$. With $j$ copies of this singleton, integration from $K$ to $R$ gives $m=6+6j$, impossible. The remaining stacks have two layers. For $g=3,\ell=1$ and a single width loss the strip has length three, so $n=2|\beta|-5\equiv1\pmod6$. For $g=4,\ell=2$ the footprint has area six and $n=5$. For $g=2,\ell=1$ the strip has length two and $n=2|\beta|-4$ is divisible by four.
+
+\subsection{Two cut layers}
+First consider adjacent distinct cuts. Their weight is even. At common bounds they have weight two and both mixed terms are positive. If the bounds differ and neither polygon contains the other, a change in both directions costs at least ten by the two area gains of at least $3/2$. If one bounding rectangle contains the other, the larger cut can only gain by filling its missing corner. In that case the smaller cut gains at least $5/2$ in area and the weight is at least six, already too much with both mixed terms. If the cuts are nested with different bounds, their areas differ by at least two. Only difference two is possible by Lemma~\ref{increments}. Their bounds differ by a strip of length two, so the pair costs at least six. On their own these layers have $n=2|\beta|$, where $\beta$ is the smaller rectangle, of even area. Any additional change must have weight one and use no extra mixed contribution. It must join the smaller cut to its full rectangle. This would force equality, but the support in the direction of the strip is flat between the full rectangle and its interface with the smaller cut, then rises. This is impossible.
+
+For changes between a cut $A$ and a rectangle, the neighbor calculation of~\cite[Lemma~3]{small} leaves just three possibilities within seven units. They are its full bounds (cost two), the removal of a strip of length two at the cut (cost five), and a singleton in a cut $2\times2$ layer (cost seven). In the last case there are just the two identical cuts followed by the singleton, since the singleton cannot repeat by equality. This gives $n=7$.
+
+For a strip change the mixed contribution of two is on the smaller rectangle. A later change of rectangles would have to have weight two. If it shrinks the rectangle it requires another mixed term. If it enlarges the rectangle, either a different layer contributes or, at the shared layer, the mixed area strictly increases by~\eqref{mix}. Thus no such change is possible. The other cut must be identical and adjacent. Indeed a distinct adjacent cut costs at least two in weight and a new positive mixed contribution, and separation through full rectangles requires two further interfaces of weight at least one and a new positive mixed contribution. A chain of two identical cuts and $j$ smaller rectangles has $m=6+5j$ by interpolation, which cannot be thirteen. A full rectangle on the opposite side of the two cuts forces equality. Reading from the smaller rectangle, the support along the cut diagonal is equal at the two successive cut interfaces before rising at the full rectangle, again impossible.
+
+Finally, if every cut to rectangle transition is to the corresponding full rectangle, a further rectangle change would cost at least six in addition to the two units already spent on a cut and its full rectangle. Thus all bounds are the same, including the case of two distinct adjacent cuts at common bounds. The box lacks only two cells and $m\le12$.
+
+\section{One unit in every defective direction}
+There is a unique cut layer $A$ in our chosen direction $z$. Crucially, in each of the other two directions there is also at most one cut layer, since we maximized $D$.
+
+\begin{lemma}\label{transverse}
+For each fixed $x$ consider the nonempty rows of $y$ coordinates at successive heights. They are all equal except possibly at one end height where one endpoint may be missing. At most one $x$ admits such a discrepancy. The same holds with $x,y$ interchanged.
+\end{lemma}
+\begin{proof}
+The section at fixed $x$ is a full rectangle of sites or one with a single corner removed. The latter contributes one unit to the total defect in the $x$ direction.
+\end{proof}
+
+Translate the bounds of $A$ to have sites
+$\{0,\ldots,a-1\}\times\{0,\ldots,b-1\}$, with $(0,0)$ missing. Write $\beta$ for the corresponding full polygon. A neighboring rectangle $R$ costs at most ten. We first show that it is contained in $A$ or equals $\beta$.
+
+If $R$ contains $\beta$ strictly it lengthens rows at two or more fixed coordinates, contradicting Lemma~\ref{transverse}. If $R$ reaches beyond $\beta$ without containing it, both area gains are at least $3/2$, since the cut corner hull is two-dimensional and both bounds expand. The weight is odd, hence at least seven, and the two mixed terms are at least two each by Lemma~\ref{increments}. If $R\subsetneq\beta$ contains the missing corner then $U=\beta$. In the notation of Section 4 its cost is $2g+s+2$. For a single width loss this forces a strip of length two. At both shared coordinates along this strip the row changes, since the strip dropped is opposite the missing corner. With both width losses we must have $g=3,s=2$, giving just the missing corner as the neighboring layer. There would be no vertical adjacency across this interface, contrary to connectivity.
+
+Suppose $R\subset A$. Then $2g+s-1\le10$. A single width loss leaves a strip removed at the cut of length two or three. Length three would shorten two full rows and is excluded. With both losses we get either a singleton inside a cut $2\times2$ layer or a domino inside a cut $2\times3$ layer. The domino uses all ten units, so there can be no other change and the domino cannot repeat by equality. This gives $n=7$.
+
+\subsection{A full neighbor}
+A transition between $A$ and $\beta$ already shortens both the $x=0$ and the $y=0$ rows at the height of $A$. Hence no staircase of subsequent rectangles can begin on the $\beta$ side. Indeed any change of rectangles changes a row at a coordinate common to the two layers, by vertical adjacency. This would require a second defective section or a second short row in the same section. Another full neighbor on the other side of $A$ would make those short rows internal. A smaller neighbor on that side shortens a row at a positive coordinate, as seen directly for a strip at the cut or for a singleton, again impossible. A single end cut on a full box gives excess five.
+
+\subsection{A singleton neighbor}
+A singleton inside a cut $2\times2$ layer shares a positive coordinate with the cut. At this coordinate it shortens a row of length two, so it must end the stack. Otherwise the next layer would have to contain the singleton site in projection. No second smaller neighbor of $A$ is affordable since the costs of two contained neighbors add, and the least is five in addition to seven. This gives only four cells.
+
+\subsection{A strip of length two}
+After interchanging axes we have $a=2$ and $R$ has sites
+$\{0,1\}\times\{1,\ldots,b-1\}$. At $x=1$ the row is shortened from length $b$ to $b-1$. The next layer beyond $R$, if present, must therefore avoid $x=1$. It meets $R$ at $x=0$ and there the row is unchanged, since $x=1$ already accounts for the unique defect. The next layer is a rectangle. It cannot extend to a negative $x$, since at any common $y$ the new $x$ interval and $\{0,1\}$ must be nested by Lemma~\ref{transverse}. Thus its sites are exactly $\{0\}\times\{1,\ldots,b-1\}$. All $b-1$ corresponding $y$ sections are shortened, so $b=2$. The new singleton must end the stack by the same adjacency argument.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.63]
+\foreach \offset/\name in {0/A,5/R,10/{R'}}{
+\begin{scope}[xshift=\offset cm]
+\draw[densely dashed,gray] (0,0) grid (2,2);
+\filldraw[fill=blue!14,draw=black] (0,1) rectangle (1,2);
+\ifnum\offset<10
+\filldraw[fill=orange!30,draw=black] (1,1) rectangle (2,2);
+\fi
+\ifnum\offset=0
+\filldraw[fill=orange!30,draw=black] (1,0) rectangle (2,1);
+\fi
+\node at (1,2.55) {$\name$};
+\node at (.5,-.5) {$0$};
+\node at (1.5,-.5) {$1$};
+\end{scope}}
+\draw[->] (2.5,1)--(4.5,1);
+\draw[->] (7.5,1)--(9.5,1);
+\end{tikzpicture}
+\caption{The strip case for $b=2$. The labels below each layer give $x$. The orange row shortens in $R$, so a further layer $R'$ must avoid $x=1$. The blue site then ends the stack.}
+\end{figure}
+
+A strip on each side uses ten units and precludes further changes. They cannot be the same strip since the same row would be shortened twice. Two different strips require $a=b=2$ and give seven cells. With just one strip and a subsequent singleton there are six cells. With just one strip and no further layer the pair has excess $3+5=8$ by direct interpolation. This exhausts the cases and proves the theorem.
+
+\section{Verification}
+The Lean module \texttt{Item02Thirteen} proves the numerical implication of the mixed-area inequality in Lemma~\ref{increments}, the arithmetic for two width losses and the endpoint test for an abstract family of rows. The geometric classification is a written proof. As a separate check, \texttt{check.py} tests distinct pairs of layers in a $3\times3$ footprint up to reversing their order. After pruning with the first two sums in~\eqref{L}, it checks 1,965 connected pairs by exact hull computations. Of these, 220 have $n\ge7$ and $m=13$. All satisfy the stated congruences.
+
+The companion program \texttt{triple.py} runs the analogous test for three layers, including repeated layers. It requires at least seven cells, defect at most three per layer, overlap at both interfaces, connectivity and the first two sums in~\eqref{L} at most thirteen. Of 10,144 stacks up to reversal, the counts at excess thirteen are
+\[
+\begin{array}{crrr}
+\toprule
+n & 7 & 8 & 13\\
+\midrule
+\text{stacks} &128&96&56\\
+\bottomrule
+\end{array}
+\]
+Neither finite computation is used to deduce the general result.
+
+\begin{thebibliography}{9}
+\bibitem{small} P. Gaur, \emph{Polycubes of normalized convex hull excess ten and eleven}, accompanying manuscript, 2026.
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\end{thebibliography}
+\end{document}

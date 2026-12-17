@@ -1,0 +1,209 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\begin{document}
+\title[Volumes near the maximum]{Consecutive convex hull volumes near the maximum for three-dimensional polycubes}
+\begin{abstract}
+We give three families of face-connected polycubes realizing an interval of consecutive normalized hull volumes immediately below the maximum. For $n\ge9$ the interval includes every value for which the spanning tree bound of the monograph forces the edge counts to be balanced. The construction works with prescribed widths, so that overlapping intervals from unbalanced triples give a longer range. The main family moves a branch point by one lattice step at a time while preserving all three projection areas.
+\end{abstract}
+\maketitle
+
+\section{The upper end of the spectrum}
+Let $C\subset\mathbb Z^3$ consist of $n$ points connected by unit coordinate steps. The associated polycube is $P=C+[0,1]^3$. Following ~\cite[II.6]{source}, put
+\[
+ m(P)=6\vol(\conv P)-6n,\qquad M(n)=\max_{|C|=n}m(P).
+\]
+The normalization makes $m$ integral, since a lattice tetrahedron has volume in $\frac16\mathbb Z$. For nonnegative integers $a,b,c$ write
+\[
+ S(a,b,c)=3(ab+bc+ca)+abc.
+\]
+The maximum theorem of the monograph gives $M(n)=S(a,b,c)$ for a balanced triple of sum $n-1$, meaning that its entries differ by at most one.
+
+Conjecture 3 of \cite[p.~66]{source} asks, in particular, whether all integers close to $M(n)$ occur for $n\ge9$. There is a natural scale for this question. Count the edges in the three directions of any spanning tree of $C$. If these counts are unbalanced then $m(P)\le M(n)-\rho(n)$, where $\rho(n)$ is three plus the median of the triple of sum $n-1$ and spread two~\cite[p.~65]{source}. Thus the last $\rho(n)$ positions in the spectrum must be filled using balanced trees alone.
+
+\begin{theorem}\label{main}
+Write $n-1=3q+r$, with $0\le r\le2$. For $n\ge9$ every integer between $M(n)-D$ and $M(n)$ inclusive occurs, where
+\[
+ D=\begin{cases}
+ 12 & n=9,\\
+ 2q+7 & r=0,\\
+ 3q+11 & r=1,\\
+ 3q+13 & r=2,\quad n>9.
+ \end{cases}
+\]
+\end{theorem}
+
+The first interval in the proof already covers the range forced by the tree bound. We then change the edge counts and use the same constructions again.
+
+\section{Working with fixed widths}
+Set $K=\conv C$. Let $w_i$ denote the length of its projection on axis $i$, and $A_{ij}$ twice the area of its projection on the $ij$-plane. Adding the three coordinate unit segments to $K$ gives
+\[
+ \vol(\conv P)=\vol K+\tfrac12(A_{12}+A_{23}+A_{31})+\sum_i w_i+1.
+\]
+Indeed, adding a unit segment increases volume by the perpendicular projection area, by integration on parallel lines. Applying the same observation in the projected planes gives the width terms and the unit constant. In particular, when $\sum_i w_i=n-1$,
+\begin{equation}\label{identity}
+ m(P)=6\vol K+3(A_{12}+A_{23}+A_{31}).
+\end{equation}
+Throughout, a segment between specified corners includes all its intermediate lattice points. These points count as cells but do not change the convex hull of the endpoints.
+
+\begin{lemma}\label{fixed}
+Suppose $a,c\ge2$, $b\ge3$ and $(a-1)(b-2)(c-1)\ge2$. With widths $(a,b,c)$ and $n=1+a+b+c$, all the integers
+\[
+ S(a,b,c)-d,\qquad 0\le d\le b+3,
+\]
+occur as $m(P)$.
+\end{lemma}
+
+We prove the lemma in two steps. A loss of one in any doubled projection area costs three in~\eqref{identity}. We first incur a loss only in the volume of $K$. For the longer part of the interval we allow one projection to lose one unit.
+
+\section{The first three values}
+For $d=0$ take the segments from the origin to $ae_1,be_2,ce_3$. The corner hull is a tetrahedron with normalized volume $abc$, and the three doubled areas are $ab,bc,ca$.
+
+For $d=1,2$ put
+\[
+ \alpha=(a-1,b-d,c-1),\qquad\beta=(1,d,1).
+\]
+Read subscripts cyclically modulo three. From the origin draw three broken lines with successive vertices
+\[
+ 0,\quad u_i=\alpha_i e_i,\quad v_i=u_i-\beta_{i+1}e_{i+1}.
+\]
+All lengths are positive. The lines meet only at zero, so they give exactly $n$ connected corners. The widths are $\alpha_i+\beta_i$. In the $i,i+1$ plane the segment from $-\beta_i e_i$ to $u_i$ divides the projection into two triangles of heights $\alpha_{i+1}$ and $\beta_{i+1}$. Thus each doubled area is still the product of the corresponding widths.
+
+\begin{lemma}
+For the three broken lines above,
+\[
+ 6\vol K=\prod_i(\alpha_i+\beta_i)-\prod_i\beta_i.
+\]
+\end{lemma}
+\begin{proof}
+A facet missing zero has supporting equation $y\cdot x=1$ with
+\[
+ \alpha_i y_i\le1,\qquad \alpha_i y_i-\beta_{i+1}y_{i+1}\le1.
+\]
+Draw the edge $i\to i+1$ when the second inequality is tight. Its head satisfies $y_{i+1}\le0$. If all three edges were present, all $y_i$ would be nonpositive and
+$\beta_{i+1}(-y_{i+1})=1+\alpha_i(-y_i)$.
+Multiplication contradicts $\prod\alpha_i\ge\prod\beta_i$, which follows from the size hypothesis.
+
+Consequently the components are directed paths, allowing isolated vertices. Only the start of a path can satisfy $\alpha_i y_i=1$. Every path needs this equality, since otherwise the tight equations on its coordinates have rank less than the number of coordinates, whereas three affinely independent points on the facet determine $y$. Conversely, start each path with $y_i=1/\alpha_i$ and solve the edge equations in order. The remaining coordinates are nonpositive and all omitted edge inequalities are strict because the next start is positive. This gives exactly one triangular facet for each proper subset of edges.
+
+Cone these facets to zero. In path order the determinant of the three tight vertices is triangular up to row and column order, with absolute diagonal entries $\alpha_i$ for starts and $\beta_i$ elsewhere. The sum over nonempty sets of starts is the stated difference of products.
+\end{proof}
+
+Since $\prod\beta_i=d$, equation~\eqref{identity} gives the desired two values.
+
+\section{Moving a branch point}
+For $0\le t\le b$ set $B=b-t$, $X=a-1$, $Y=c-1$. Use the following corners, with $p_0=0$:
+\[
+\begin{array}{lll}
+ p_1=(1,0,0), &p_2=(1,-B,0), &p_3=(1,-B,-Y),\\
+ p_4=(0,t,0), &p_5=(0,0,1), &p_6=(-X,0,1).
+\end{array}
+\]
+Take the paths $0123$, $04$ and $056$ in this notation. The total length is $1+B+Y+t+1+X=a+b+c$. After suppressing zero steps there are no repeated corners except the common origin. The coordinate ranges are $[-X,1],[-B,t],[-Y,1]$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.68]
+\foreach \u/\s in {0/0,6/2,12/4}{
+\begin{scope}[xshift=\u cm]
+\draw[gray!50,step=1] (-3,-4) grid (1,4);
+\draw[fill=blue!8,draw=blue!60!black] (-3,0)--(1,{\s-4})--(1,0)--(0,\s)--cycle;
+\draw[very thick] (0,\s)--(0,0)--(1,0)--(1,{\s-4});
+\draw[very thick,dashed] (-3,0)--(0,0);
+\foreach \p in {(-3,0),(0,0),(1,0),(1,{\s-4}),(0,\s)} \fill \p circle(2.5pt);
+\node at (-1,-4.6) {$t=\s$};
+\end{scope}}
+\end{tikzpicture}
+\caption{The $xy$ projection for $a=b=4$. The dashed segment lies one level above the solid path. The two triangle heights always sum to four.}
+\end{figure}
+
+In the $xy$ projection split along the segment from $(-X,0)$ to $(1,0)$. The heights are $B,t$, giving $A_{12}=ab$. In the $yz$ projection the segment from $(-B,0)$ to $(t,0)$ has opposite heights $Y,1$, giving $A_{23}=bc$. Finally the $xz$ hull has boundary points
+\[
+ (1,-Y),\ (1,0),\ (0,1),\ (-X,1)
+\]
+in that order. It contains zero since $XY\ge1$. The shoelace formula gives $A_{31}=ac-1$.
+
+\begin{lemma}\label{slide}
+For this family $6\vol K=abc-t$.
+\end{lemma}
+\begin{proof}
+First suppose $X,Y>1$ and $B,t>0$, allowing real lengths for the hull calculation. The origin lies inside the tetrahedron $1346$, since
+\[
+ (XY-1)p_1+p_3+(B/t)p_4+Yp_6=0
+\]
+and the determinant of $p_1,p_3,p_4$ is $tY$. For an ordered triple $ijk$ put
+\[
+ s_r=-\det(p_j-p_i,p_k-p_i,p_r-p_i).
+\]
+In particular $s_0=\det(p_i,p_j,p_k)$. For compactness put
+$L=aYt+B$, $H=aYt+BXY$, $J=cXt+BX$.
+Expansion gives the following table, where the last column lists the three slacks at the remaining nonzero points in increasing index order.
+\[
+\begin{array}{ccc}
+\toprule
+ijk &s_0 & (s_r)_{r\notin\{0,i,j,k\}}\\
+\midrule
+123 & BY & (BY,BY,aBY)\\
+152 & B & (BY,B,BX)\\
+134 & tY & (BY,tY+B,L)\\
+145 & t & (B,tY+B,tX)\\
+263 & BXY & (aBY,H,BXY)\\
+256 & BX & (BX,BXY,bX)\\
+364 & t(XY-1) & (L,H,J)\\
+465 & tX & (tX,bX,J)\\
+\bottomrule
+\end{array}
+\]
+Strict positivity makes each triangle a facet. Euler’s formula gives at most eight facets on six vertices, so the list is exhaustive. Coning to zero and adding the second column gives
+\[
+ B(1+X)(1+Y)+t\big((1+X)(1+Y)-1\big)=abc-t.
+\]
+Volume of a finite point hull is continuous in the point coordinates. Taking limits proves the identity also for $X=1$, $Y=1$, $t=0$ or $B=0$.
+\end{proof}
+
+Substituting into~\eqref{identity} gives $m(P)=S(a,b,c)-3-t$. Together with the first three constructions this proves Lemma~\ref{fixed}.
+
+\section{Overlapping intervals}
+\begin{proof}[Proof of Theorem~\ref{main}]
+In each sorted triple use the largest entry as $b$ and the others as $a,c$. The first triple is balanced. The other columns record the loss in $S$ from the preceding row within the same residue class and the length in unit steps supplied by Lemma~\ref{fixed}.
+\[
+\begin{array}{clcc}
+\toprule
+ r & \text{sorted triple} & \text{loss} & b+3\\
+\midrule
+0 &(q,q,q)&0&q+3\\
+  &(q-1,q,q+1)&q+3&q+4\\
+\midrule
+1 &(q,q,q+1)&0&q+4\\
+  &(q-1,q+1,q+1)&q+4&q+4\\
+  &(q-1,q,q+2)&q+2&q+5\\
+\midrule
+2 &(q,q+1,q+1)&0&q+4\\
+  &(q,q,q+2)&q+3&q+5\\
+  &(q-1,q+1,q+2)&q+5&q+5\\
+\bottomrule
+\end{array}
+\]
+Omit the last row when $q=2$. All other rows satisfy the lemma's hypotheses, as is seen by substituting the smallest allowed $q$ in each row. To check the losses, replacing two equal entries $u,u$ by $u-1,u+1$ decreases $S$ by the third entry plus three. Each loss is at most the preceding interval length. Thus the intervals overlap, and adding the losses to the final length gives $D$.
+\end{proof}
+
+For example, at $n=12$ the triples $(3,4,4),(3,3,5),(2,4,5)$ have scores $168,162,154$. Their intervals cover $146$ through $168$. The same argument cannot simply be iterated indefinitely. Separating unequal entries $u\le v$ by another step costs $(v-u+1)(w+3)$ for third entry $w$, which can exceed the length available from a single moving branch.
+
+\section{Verification}
+The accompanying program expands each path into lattice points, checks the cardinality and widths, and computes the projected areas and hull volumes by exact integer arithmetic. It checks the triples in the proof for $9\le n\le144$. These finite tests play no role in the proof. The Lean file \texttt{Item17Top.lean} proves nonnegativity of the eight rows of slacks and the determinant sum in Lemma~\ref{slide}, using $A=X-1$, $C=Y-1$, $T=t$. The facet enumeration, geometric volume formulas and interval construction are written arguments.
+
+\begin{thebibliography}{9}
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\end{thebibliography}
+\end{document}

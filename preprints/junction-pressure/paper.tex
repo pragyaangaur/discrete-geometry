@@ -1,0 +1,274 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Junctions and determinant coefficients]{A quantitative obstruction to branching at a spatial convex hull volume maximum}
+\begin{abstract}
+We show that a balanced junction of a maximizing spatial
+tree forces determinant coefficients of magnitude at least
+two in arbitrarily fine inscribed approximations. With
+length one the weighted excess over magnitude one has
+lower limit at least $1/(48\pi)$. The estimate sums the
+three translation derivatives and uses the variance of
+lengths in three planar projections. A planar graph test
+then excludes a three-arm maximizer admitting boundary
+triangulations that follow the vertices of each arm in
+order. The test is sufficient.
+\end{abstract}
+\maketitle
+
+\section{A cut at a junction}
+Consider $W(E)=6\vol_3(\conv E)$ on compact connected
+sets of Hausdorff length one in $\R^3$, with maximum
+$M$. This is the connected version of the volume problem
+of \cite[II.4]{K}. We have
+$M\ge1/(3\sqrt3\pi)$ from the one-turn helix.
+By \cite{Leaves} a maximizer can be chosen to be an
+embedded tree with at most four leaves and rectifiable
+arcs with tangents of bounded variation. Its junctions
+are trivalent and balanced.
+
+Take such a maximizing tree and a junction $o$.
+The three closed branches $E_1,E_2,E_3$ meet at $o$
+and have outgoing unit tangents $u_1,u_2,u_3$ there,
+with $\sum u_a=0$. Translate $o$ to zero.
+Subdivide the arcs with mesh tending to zero, including
+all junctions, and replace the pieces by their chords
+$v_i$, oriented away from $o$. Form the convex hull
+of the sampled sites \emph{other than} $o$. It tends
+to the full hull because the nearest samples approach
+$o$. We omit $o$ even if it is a boundary point, so
+each retained site belongs to a unique branch.
+
+Triangulate the hull boundary using only extreme sites.
+Give a sample $p$ the branch indicator $b_a(p)$ and the
+indicator $s_i(p)$ of the path from the root to $p$
+using edge $i$. Thus $p=\sum_i s_i(p)v_i$. For scalar
+functions $f,g,h$ on the samples write
+\[
+ [f,g,h]=\sum_{(p,q,r)}\det
+ \begin{pmatrix}f(p)&g(p)&h(p)\\f(q)&g(q)&h(q)\\
+ f(r)&g(r)&h(r)\end{pmatrix}
+\]
+with the sum over outward triangles. Define
+\[
+ c_{aij}=[b_a,s_i,s_j],\qquad
+ m_{ij}=\max_a|c_{aij}|,\qquad
+ \Delta=\sum_{i<j}(m_{ij}-1)_+|v_i\times v_j|.
+\]
+The coefficients are integers. Since
+$[1,g,h]=0$ by edge cancellation, $\sum_a c_{aij}=0$.
+These are translation coefficients at the fixed junction,
+as distinguished from the coefficients of triples of
+ordinary tree steps used in \cite{Cuts}.
+
+\begin{theorem}\label{main}
+At any such junction and for every sequence of the
+indicated subdivisions and triangulations,
+\[
+                         \liminf\Delta\ge\frac1{48\pi}.
+\]
+\end{theorem}
+In particular a sequence with coefficients all in
+$\{-1,0,1\}$ is impossible. The result makes no assertion
+that such a sequence always exists. We give a sufficient
+geometric condition in the last section.
+
+\section{Translation pressure}
+For branch $a$ translated by $w$ with the others fixed,
+let $G_a(w)$ be six times the resulting hull volume,
+including $o$ on both sides of the cut. This function
+is convex along each line. Indeed the projection along
+the motion is unchanged and the upper end of each fibre
+is a maximum of affine functions over fixed barycentric
+representations. The lower end is a minimum. Integrate
+their difference.
+
+\begin{lemma}\label{gradient}
+On the sample hull let $g_a$ be the gradient at zero of
+the oriented sum of triangle determinants when branch
+$a$ is translated. Then
+\[
+          g_a=\sum_{i<j}c_{aij}(v_i\times v_j)
+                      \longrightarrow 3M u_a .
+\]
+\end{lemma}
+\begin{proof}
+The equality follows by multilinearity or expansion
+in the columns $(b_a,s_i,s_j)$. As in \cite{Strain},
+the oriented sum is locally a lower bound with equality
+at zero. Cone to an interior point and use injectivity
+of sufficiently small piecewise affine deformations
+of the solid triangulation. By convexity the affine
+tangent bound holds globally for the translated sample
+hull. The gradients stay bounded by testing both signs
+of three coordinate vectors. For fixed $w$, sample hull
+volumes converge to $G_a(w)$, including both copies of
+$o$ in the limit. Hence any limit $g$ satisfies
+\[
+       M+g\cdot w\le G_a(w)\le M(1+|w|)^3.
+\]
+The last inequality uses a connecting segment.
+Thus $|g|\le3M$. Take $w=-tu_a$ and delete the first length $t$ of
+the translated branch, joining the new end to $o$ at
+cost $o(t)$. This leaves length at most $1-t+o(t)$.
+The deleted piece lies within $o(t)$ of the segment
+from $-tu_a$ to zero by the outgoing tangent limit.
+The midpoint of the other two arms at arclength $2t$
+is $t(u_b+u_c)+o(t)=-tu_a+o(t)$. Thus the whole segment
+is within $o(t)$ of the new hull. The volume error is
+$o(t)$ by comparison with a dilation about an interior
+ball of fixed radius. We obtain
+$G_a(-tu_a)\le M-3Mt+o(t)$, so $g\cdot u_a\ge3M$.
+This identifies every limit as claimed.
+\end{proof}
+
+\section{Three projections}
+Let $z_1,z_2,z_3$ be the cyclic differences
+$(u_2-u_3)/\sqrt3,(u_3-u_1)/\sqrt3,(u_1-u_2)/\sqrt3$.
+They are unit vectors summing to zero. For any vector $w$
+the range of the three numbers $u_a\cdot w$ is
+\[
+                    \frac{\sqrt3}{2}\sum_a |z_a\cdot w|.
+\]
+For any three zero-sum coefficients bounded in magnitude
+by $m$, their scalar product with the three numbers is
+at most $m$ times this range, by subtracting the median.
+As the range is at most $\sqrt3|w|$, Lemma~\ref{gradient}
+gives on each subdivision
+\[
+  \sum_a u_a\cdot g_a
+  \le \frac{\sqrt3}{2}\sum_a\sum_{i<j}|\det(z_a,v_i,v_j)|
+                               +\sqrt3\Delta .
+\]
+
+Write $\mu$ for the distribution of unit tangents $U$
+under length measure, and $S_a=\int |z_a\times U|\,d\mu$.
+The pair sum at $z_a$ is bounded by
+$\frac12\iint|\det(z_a,U,V)|\,d\mu(U)d\mu(V)$ since
+each chord is the integral of tangents on its interval.
+By the absolute sine Fourier estimate of \cite[Section 5]{Strain}
+this is at most $S_a^2/\pi$. We now improve the direct
+Cauchy estimate $\sum S_a^2\le2$.
+
+\begin{lemma}
+One has $\sum_a S_a^2\le47/24$.
+\end{lemma}
+\begin{proof}
+Set $X_a=z_a\cdot U$, $Y_a=\sqrt{1-X_a^2}$ and
+$R=\sum_a X_a^2$. By isotropy
+$\int UU^t\,d\mu=I/3$, obtained by differentiating the
+normalized volume under linear maps \cite{Strain}.
+Thus $\mathbb E X_a^2=1/3$ and $\mathbb E R=1$.
+Since $\sum_a X_a=0$ we have $2\sum_a X_a^4=R^2$, so
+\[
+ \sum_a\operatorname{Var}(X_a^2)
+                 =\tfrac12\mathbb E R^2-1/3\ge1/6 .
+\]
+On $[0,1]$ squaring is two-Lipschitz. By the independent
+copy formula for variance,
+$\operatorname{Var}(X_a^2)=\operatorname{Var}(Y_a^2)
+\le4\operatorname{Var}(Y_a)$. Summing gives
+$1/6\le4(2-\sum_a S_a^2)$.
+\end{proof}
+
+Taking lower limits in the pressure inequality gives
+\[
+        \frac{\sqrt3}{\pi}\le9M
+          \le\frac{\sqrt3}{2\pi}\frac{47}{24}
+                         +\sqrt3\liminf\Delta .
+\]
+This proves Theorem~\ref{main}.
+
+\section{A planar obstruction}
+To interpret a coefficient, insert a formal edge
+immediately before branch $a$, with all its sites
+descended from that edge. Its indicator is $b_a$.
+Cut it together with edges $i,j$. This gives four
+components, assigning four colours to the hull vertices.
+Components without hull labels are allowed.
+
+\begin{lemma}\label{colour}
+If any colour is absent or at least three colour classes
+induce connected graphs in the boundary triangulation,
+then $|c_{aij}|\le1$.
+\end{lemma}
+\begin{proof}
+Contracting the components gives a rooted tree on four
+vertices. The three path indicators, together with the
+constant one, give a unimodular matrix of values on
+these vertices. Indeed order parents before children
+and index edges by their children. Since a constant
+column in the bracket gives zero, the absolute coefficient
+equals the absolute bracket of the indicators of any
+three distinct colours. This follows also by subtracting
+the fourth row from each of the other three. Absence
+of any colour therefore gives zero.
+
+For three connected colours the bracket counts oriented
+triangles using those colours once each, with signs.
+In each such triangle draw a new centre joined to its
+three corners. Contract disjoint spanning trees of
+the three colour classes in the sphere. The new centres
+and these three contracted vertices contain a planar
+$K_{3,r}$ with $r$ the number of these triangles.
+Thus $r\le2$ by the bipartite planar edge bound. With
+two centres the three two-edge paths between them
+have opposite cyclic orders at their ends by separation
+in the sphere. Hence the two signs cancel, since the
+cyclic orders at the centres were unchanged. This proves
+the lemma.
+\end{proof}
+
+\begin{corollary}
+A three-arm maximizing tree cannot have a sequence of
+subdivisions as in Theorem~\ref{main} in which the hull
+vertices of each arm, read in arm order, form a path of
+the chosen boundary triangulation, allowing a single
+vertex or an empty list.
+\end{corollary}
+\begin{proof}
+Every component away from the root after the three cuts
+is an interval on one arm, including the possibility of
+a terminal interval. Its hull vertices therefore form a
+connected set if nonempty. Lemma~\ref{colour} applies
+to all coefficients, contradicting Theorem~\ref{main}.
+\end{proof}
+
+Thus a branching candidate must have substantial weighted
+contributions from cuts with at least two disconnected
+colours. The projection estimate alone does not exclude
+these cuts. In particular a tree drawing gives no automatic
+adjacency of consecutive arm vertices on the hull.
+
+The accompanying \texttt{Item20Tripod.lean} checks
+range, fourth moment, variance and pressure inequalities,
+including the numerical obstruction. The limiting
+gradient, geometric and topological arguments are written
+proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Leaves} P. Gaur, At most four leaves for a spatial hull
+volume maximizer, manuscript (2026), Paper 071.
+\bibitem{Strain} P. Gaur, Length transfers and tangent directions
+at a spatial convex hull volume maximum, manuscript (2026), Paper 084.
+\bibitem{Cuts} P. Gaur, Cut inequalities and a finite list of
+three-forms for six connected segments, manuscript (2026), Paper 058.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

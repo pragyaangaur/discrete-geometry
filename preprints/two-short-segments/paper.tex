@@ -1,0 +1,417 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{44pt}
+\raggedbottom
+\emergencystretch=2em
+\begin{document}
+\title[Two short segments]{Two short segments in a spatial tree}
+\begin{abstract}
+We prove Gori's convex hull conjecture for six segments
+when four lengths range in a compact subset of the positive
+orthant and the remaining two are sufficiently small. Their
+ratio is unrestricted. The four-edge limit allows three
+tree types. A first variation rules out the two branching
+types. A second comparison uses rotations at a common
+insertion site and a bound for a signed sum missing one
+consecutive determinant. The latter bound holds at every
+positive six-tuple.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let $M(l)$ be the largest volume of the convex hull of a
+connected union of segments with prescribed lengths $l$ in
+$\R^3$. Write $C(l)$ for the maximum over injective polygonal
+arcs whose increasing affine four-point determinants are
+nonnegative with at least one positive, allowing any order.
+For the problem see Gori \cite[Conjecture 1.9]{G} and
+ \cite[II.4]{K}.
+
+\begin{theorem}\label{main}
+For each compact $K\subset(0,\infty)^4$ there is an $\eta>0$
+such that
+\[
+ M(l_1,l_2,l_3,l_4,r,t)=C(l_1,l_2,l_3,l_4,r,t)
+ \qquad(l\in K,\ 0<r,t<\eta).
+\]
+\end{theorem}
+The one-edge result \cite{Short} permits a threshold depending
+on the fifth length, which can approach zero here. We obtain
+no explicit threshold.
+
+Write $[x,y,z]=x\cdot(y\times z)$ and
+$S(v)=\sum_{i<j<k}[v_i,v_j,v_k]$. The signed bound and
+attainment in \cite{Arc} give $6C(l)=\max S(v)$ over vectors
+of the given lengths. This formula gives continuity even at
+zero lengths by compactness of the direction spheres.
+We use the endpoint reduction in \cite{Short}. A spanning
+tree of segment contacts can be retained while sliding one
+contact mark at a time to an endpoint. This translates a
+component along a fixed line. Hull volume is convex in the
+translation by integration of parallel section lengths,
+so one endpoint does at least as well. We can thus work with
+abstract trees whose edges have the prescribed lengths.
+
+\section{A determinant that can be restored}
+\begin{lemma}\label{restore}
+For any six vectors of positive lengths $l$, deleting a single
+cyclically consecutive triple from $S$ leaves a sum at most
+$6C(l)$.
+\end{lemma}
+\begin{proof}
+Cyclically rotate the list to put the omitted triple first.
+This preserves all signs since a cyclic permutation of three
+letters is even. Write the list as $x,y,z,b,c,d$ and put
+\[
+ B=b+c+d,\quad W=b\times c+b\times d+c\times d,\quad
+ N=x\times y+x\times z+y\times z.
+\]
+The sum in question is
+\[
+ [b,c,d]+W\cdot(x+y+z)+B\cdot N .
+\]
+Reversing the last three entries and negating the first
+three preserves the last two terms and negates the first.
+Thus it suffices to treat $[b,c,d]\ge0$. By continuity we
+can assume strict positivity, approximating dependent triples
+by positively oriented ones. The comparison permits the
+corresponding change of lengths.
+
+Hold $b,c,d$ fixed. Maximize the displayed expression over
+directions and all orders of the first three lengths. At a
+maximum $B\cdot N\ge0$ by reversing the first block. The three
+linear coefficients for the individual vector optimizations
+are
+\[
+ h=W+(y+z)\times B,\qquad
+ h'=h+B\times(x+y),\qquad h''=h'+B\times(y+z).
+\]
+Each has dot product $W\cdot B=[b,c,d]>0$ with $B$, so
+$x,y,z$ are positive multiples of $h,h',h''$, respectively.
+Subtracting consecutive columns gives
+\begin{align*}
+ [h,h',h'']&=[h,B\times(x+y),B\times(y+z)]\\
+ &=(h\cdot B)\,B\cdot((x+y)\times(y+z))
+   =(h\cdot B)\,B\cdot N\ge0 .
+\end{align*}
+Consequently $[x,y,z]\ge0$ at this maximum. Restoring it
+gives a signed sum bounded by $6C(l)$.
+\end{proof}
+
+\section{The limiting tree}
+Let $v_0,\ldots,v_3$ denote four steps with arbitrary signs.
+For the four-length maximizing weights $w_i>0$ of \cite{Arc}
+normalize $\sum l_i^2/w_i=3$. Put $d=e_3(w)$ and $f=e_4(w)$,
+using elementary symmetric functions. The absolute sum of
+the four minors is at most $\sqrt d=6C(l)$. Indeed the row
+volume of the matrix with columns $q_i=v_i/\sqrt{w_i}$ is
+at most one by the trace normalization. Apply Cauchy--Schwarz
+to its minors and the four numbers $\sqrt{w_iw_jw_k}$.
+The signed bound is attained by the convex arc theorem,
+since every three-form on four coordinates is simple.
+At equality the rows are orthonormal and
+\begin{equation}\label{minors}
+ |[v_i,v_j,v_k]|=w_iw_jw_k/\sqrt d\qquad(i<j<k).
+\end{equation}
+
+\begin{lemma}\label{tree}
+Root the tree and direct its edges away from the root.
+For a maximizing four-edge tree, after a possible reflection
+the directed edges are $(-1)^i\sigma_i v_i$, where
+$\sigma_i$ is $(-1)$ to the depth of the parent of edge $i$
+and all increasing minors of $v$ are positive. All five
+vertices are in affine general position.
+\end{lemma}
+\begin{proof}
+For five vertex positions let $z_j$ be the alternating signed
+maximal minors of their augmented position matrix with a row
+of ones. Then $\sum z_j=0$ and $\sum z_j p_j=0$. Six times
+volume is $\sum |z_j|/2$. Indeed for generic points the
+tetrahedra omitting one index with $z_j>0$ tile the hull.
+In the fiber of nonnegative barycentric representations of
+each point, move in direction $-z$ until a coordinate first
+vanishes. Ties occur only on shared boundaries. Continuity
+extends the formula.
+
+Put $a_i=\sum z_j$ over the subtree below edge $i$. These
+are the coefficients of dependence of the directed steps.
+Their absolute values equal the complementary absolute step
+minors. To see the normalization, order parents before
+children and subtract the parent column from each child
+column in reverse order. The change has determinant one and
+transforms the cofactor vector by the inverse column operation,
+adding the child coefficient to the parent, from leaves up.
+The augmented matrix now has only the root entry nonzero
+in the row of ones. Expanding the minors gives the assertion.
+
+At each vertex $z_j$ is the incoming coefficient minus the
+sum of outgoing coefficients. Thus $\sum |z_j|/2\le\sum |a_i|$.
+Equality at the maximum forces \eqref{minors} and forbids
+cancellation at any vertex. The incoming and outgoing
+coefficients have opposite signs, so up to a global sign the
+$a_i$ have signs $\sigma_i$. Every $z_j$ is nonzero.
+Changing directed steps by $(-1)^i\sigma_i$ makes the
+dependence signs alternating, giving the stated minor signs.
+\end{proof}
+
+\section{The linear terms}
+Suppose Theorem~\ref{main} fails. Take a sequence of strict
+violations with $r,t\to0$, using endpoint trees. We may assume
+generic positions since a strict violation persists under small
+perturbations. Each affine four-point determinant has independent
+tree difference rows and is multilinear in the steps, so it
+cannot vanish identically on the product of positive-radius
+spheres. Pass to fixed labels, converging lengths and directions,
+and a fixed list of outward oriented triangular faces.
+Contract the two short edges. The limiting tree maximizes by
+continuity and Lemma~\ref{tree}. Use the same signs and
+labels for the surviving vectors along the sequence.
+
+Each limiting hull face is represented by precisely one
+triangle with three distinct limiting vertices. Indeed any
+such triangle must limit to a supporting triangle. Conversely,
+project parallel to a limiting outward normal near the center
+of its face. A small disk about the projected center lies in
+the projected hull for all sufficiently late terms, and its
+upper surface over the center tends to the old face. This
+follows by taking points just inside and outside along the
+normal. A triangle covering the center cannot collapse to
+an old edge or vertex. Two representatives would both project
+over the center with outward normals pointing up, impossible
+for distinct faces. All remaining triangles collapse.
+
+Let $u,z$ be the two small displacements of lengths $r,t$,
+with orientations to be specified. Write
+$H_c=\sum_{i<j}c_{ij}v_i\times v_j$. Six times volume has
+the exact form
+\begin{equation}\label{exp}
+ S(v)+u\cdot H_c+z\cdot H_e+D\cdot(u\times z)
+\end{equation}
+for fixed coefficient arrays and a fixed linear combination
+$D$ of the old steps. Indeed sum the face determinants using
+positions from tree paths. The resulting polynomial is
+multilinear in the steps. Its constant term is the old volume
+in units of six, equal to $S(v)$ because the old affine
+cofactor signs persist for nearby steps and there is still
+no cancellation in Lemma~\ref{tree}.
+
+For the linear coefficient contract the other short edge.
+An insertion at vertex $s$ divides the components of the old
+tree minus $s$ between two copies of $s$. Fix the component
+containing the least remaining label and move the other side
+of the cut by $u$. For each face $F=(i,j,k)$ the multiplier
+$m_F$ is the number of moving vertices other than $s$, plus
+one if its representative uses the moving copy of $s$. Thus
+\[
+ H_c=\sum_F m_F (p_j-p_i)\times(p_k-p_i).
+\]
+In fact differentiation of the determinant sum at a vertex
+gives the sum of its incident area vectors, since the terms
+containing the vertex position cancel around its oriented
+link. Collapsed faces have zero area at coincidence. This
+proves the formula even if the boundary changes during
+contraction.
+
+Define $H=H_{\mathrm{1}}$ with all six signs positive.
+For a path numbered from vertex zero to vertex four write
+$H_s$ for the array with negative signs precisely on
+$i<s\le j$, corresponding to a forward insertion at $s$.
+In particular $H_0=H_4=H$.
+
+\begin{lemma}\label{first}
+At the limiting maximum every assignment above gives
+$\|H_c\|<\|H\|$ except for five path assignments, one per
+vertex. Each exception splits the two incident edges at an
+internal vertex or extends an endpoint, and in forward
+orientation gives $H_s$ with $\|H_s\|=\|H\|>0$.
+\end{lemma}
+\begin{proof}
+Set
+\[
+ A_i(c)=\sum_{j<k,\ i\notin\{j,k\}}
+ (-1)^{\mathrm{1}_{j<i<k}} c_{jk} w_jw_k,\qquad
+ P_c=\sum_i w_i A_i(c)^2 .
+\]
+At the limit $v_i\cdot H_c=w_i A_i(c)/\sqrt d$ by
+\eqref{minors}. The frame identity $\sum q_iq_i^t=I$
+gives $d\|H_c\|^2=P_c$. In particular $A_0(\mathrm{1})>0$.
+
+Here and below \texttt{verify.py} gives the integer calculations.
+Use parent lists $(0,1,2,3),(0,0,0,3),(0,0,0,0)$ for vertices
+one through four, with edge $i$ ending at $i+1$. These exhaust
+the tree types by maximum degree. Compute positions as formal
+sums using Lemma~\ref{tree}. The signs of affine determinants
+are constant for all positive weights by the noncancellation
+argument. Thus testing with all increasing minors set to one
+suffices to list outward faces. For each $s$, enumerate the
+binary side choices constant on each component and zero on
+the fixed component. Independently choose a copy for each
+incident face. Expand each area vector by two-row minors of
+its two difference vectors. Comparing coefficients gives
+\[
+\begin{array}{lrrr}
+\toprule
+ &\text{choices}&P_{\mathrm{1}}-P_c\text{ positive}&
+ P_{\mathrm{1}}-P_c=0\\\midrule
+ \text{path}&96&91&5\\
+ \text{degree three}&104&104&0\\
+ \text{star}&40&40&0\\\bottomrule
+\end{array}
+\]
+Positive means all coefficients nonnegative with at least one
+positive. In each zero case the program checks the cut and
+the signs of $c$, negating $c$ at the initial endpoint to
+orient forward. At either endpoint at least one incident
+face uses the outer copy.
+\end{proof}
+
+For each linear term with a strict gap, insert a step at the
+end of the signed old list in direction $H/\|H\|$ at the
+current vectors. For an exceptional term retain its actual
+forward direction and site. This gives one signed comparison
+list with the same constant term. Since both mixed terms
+are bounded by a common constant times $rt$, any strict
+gain of order $r$ or $t$ dominates the mixed difference.
+This contradicts strict violation. Thus both choices are
+exceptional. Moreover each forward unit direction must tend
+to $H_s/\|H_s\|$ at its respective limiting site. Otherwise
+replacing that direction alone in the comparison list by
+the maximizing one gives the same strict gain argument.
+
+The full tree is a path. At distinct sites this follows from
+the cuts. At a common internal site each short edge separates
+the two old neighbors, so both lie on their connecting path.
+At a common endpoint the only alternative is two leaves at
+the same old endpoint. The unique exceptional assignment at
+that endpoint requires the same incident face to use the outer
+copy for both leaves. Its single representative cannot do so.
+
+\section{The mixed term}
+Let $s\le j$ be the sites in path order, with $u$ first.
+Put $T=\sum_i v_i$. The signed path sum has
+\[
+ D_{sj}=T-2\sum_{s\le i<j} v_i .
+\]
+The possible additional values in \eqref{exp} are as follows,
+where $P_k=\sum_{i<k}v_i$.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Sites & Additional values of $D$\\\midrule
+$(0,1),(3,4)$ & $T-v_0,\ T-v_3$ respectively\\
+$(0,4)$ & $0$\\
+$(k,k)$ for $1\le k\le3$ & $0,\ P_k,\ T-P_k$\\
+$(0,0),(4,4)$ & $0,\ -v_i,\ T-v_i$ with $i=0,3$ respectively\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We detail how to reproduce the table. Enumerate oriented
+triangulated spheres up to overall reversal, on subsets of
+the seven labels. Starting with a tetrahedron, insert a new
+vertex into any face, then close under diagonal flips across
+two triangles when the opposite edge is absent. The program
+also checks closure under adjacent transpositions of labels
+at each size. The counts on subsets with four through seven
+vertices are $35,210,1365,5712$.
+
+For completeness, a triangulated sphere has a vertex of
+degree at most five by Euler's formula. Delete its open star.
+The existing diagonals among the link vertices are noncrossing
+in the remaining disk. Triangulate the hole avoiding those
+diagonals. For a triangle this needs no choice, for a
+quadrilateral take an unused diagonal, and in a pentagon
+the at most two existing diagonals share an endpoint if
+both occur. A fan at a vertex incident to neither avoids
+both. In reverse, insert the deleted vertex in a triangle
+of this triangulation and flip across the successive common
+edges to absorb its neighboring triangles. Each adds a new
+link vertex since the triangulation is of a polygon without
+interior vertices. This proves completeness by induction
+and the checked relabellings.
+
+For each site pair use the seven prefix sums of the six
+steps in order, including the empty sum. Label the first
+occurrence of each contracted vertex by its old index and
+the two remaining occurrences by five and six in order.
+Keep lists whose noncollapsed triangles give exactly
+$(0,i+1,i),(i-1,i,4)$ for $1\le i\le3$, choosing overall
+orientation accordingly. Expand the sum of face determinants
+by three-column minors of the prefix coefficient rows in
+column order $v_0,\ldots,v_3,u,z$. Require the linear
+coefficients $H_s,H_j$. The last four coefficients, on
+$[v_i,u,z]$, give exactly the table and $D_{sj}$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+The value $D_{sj}$ itself gives a signed path sum. In the
+first row of the table the change deletes precisely the first
+or last consecutive triple. Apply Lemma~\ref{restore}.
+Whenever zero occurs the two linear coefficients are identical,
+so averaging the two signed lists interchanging $u,z$ cancels
+the mixed term.
+
+It remains to compare the nonzero extra entries at equal
+sites. Write $h=H_s$ and let $D$ be any of these entries.
+We claim at the limit that
+\begin{equation}\label{trans}
+                 \|T\times h\|^2>\|D\times h\|^2.
+\end{equation}
+Indeed the unit null vector of the row frame has entries
+$(-1)^i\sqrt{f/(dw_i)}$ by \eqref{minors}. Its complementary
+orthogonal projection gives the Gram matrix
+$v_i\cdot v_j=\delta_{ij}w_i-(-1)^{i+j} f/d$.
+Ignoring an overall sign, for $L=\sum_{i\in I}v_i$ we obtain
+\[
+ d^2\|L\times h\|^2=
+ \left(d\sum_{i\in I}w_i-f\left(\sum_{i\in I}(-1)^i\right)^2\right)
+ P_c-d\left(\sum_{i\in I}w_iA_i(c)\right)^2 ,
+\]
+where $c$ is the array of $H_s$. Subtract the expression for
+each listed subset from that for the full set. For the two
+subsets at each of the five sites the program checks that
+all coefficients are nonnegative and some are positive.
+
+Now $w=u+z$ is eventually nonzero and its unit direction tends
+to $h/\|h\|$ at the limit, regardless of the ratio of the two
+lengths. Hence \eqref{trans} holds with $w$ in place of $h$
+at the current vectors. Rotate $u,z$ together around $w$.
+This preserves their sum and the linear contribution.
+The largest signed mixed contribution with coefficient $T$
+is $\|u\times z\|\,\|T\times w\|/\|w\|$, since the cross
+product is perpendicular to $w$. This dominates the actual
+contribution with coefficient $D$. The resulting signed sum
+is bounded by $6C$, the last contradiction. Inclusion gives
+the reverse inequality.
+\end{proof}
+
+\section{Verification scope}
+The module \texttt{Item20Pair.lean} proves the gradient
+determinant identity, the restoration sign under the stated
+alignment and sign hypotheses, and supporting identities
+and inequalities. The geometric argument, optimization,
+compactness and finite enumeration are outside Lean.
+
+\begin{thebibliography}{9}
+\bibitem{Short} P. Gaur, Adding a short sixth segment to a spatial
+tree, manuscript (2026), Paper 055.
+\bibitem{Arc} P. Gaur, Convex polygonal arcs with prescribed
+step lengths in arbitrary dimension, manuscript (2026), Paper 029.
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, J. Convex Anal. \textbf{14}
+(2007), 49--68.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

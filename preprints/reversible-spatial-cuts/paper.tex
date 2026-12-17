@@ -1,0 +1,174 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Reversible cuts in maximizing paths]{Reversing a subarc at an end of a spatial volume maximizing path}
+\begin{abstract}
+On a spatial path maximizing convex hull volume at fixed
+length, the distance from either endpoint increases
+strictly when leaving it. We characterize every interior
+zero of the one-sided radial speeds by an exact reversal
+of a terminal piece preserving maximality. Such a cut
+requires a jump of the tangent, with a positive lower
+bound depending on the path. Cuts allowing reversal of
+the same end are separated by a positive parameter gap.
+Off these finite sets the endpoint distances have locally
+Lipschitz inverses.
+\end{abstract}
+\maketitle
+
+\section{Reversals}
+In the spatial path problem of \cite[II.4]{K}, let
+$M$ be the maximum of six times convex hull volume
+among paths of length one. Let $\gamma:[0,1]\to\R^3$
+be any maximizing arclength parametrization, translated
+so $\gamma(0)=0$. Put $D=\gamma(1)$. Use the height
+theorem \cite{Height}. The tangent has bounded variation
+and all one-sided unit tangents $u$ satisfy
+\[
+                         u\cdot D\ge c>0
+\]
+for a constant $c$ of this path. The theorem also gives
+$1/3\le|D|\le1/\sqrt3$. At an interior cut $s$ write
+\[
+       p=\gamma(s),\quad q=D-p,\quad
+       u_-=\tau(s-),\quad u_+=\tau(s+).
+\]
+Reversing the prefix means traversing the first piece
+backwards from $p$ to zero and then the remaining piece
+translated by $-p$. Reversing the suffix means traversing
+the first piece as given and then the remaining piece
+backwards translated by $-q$.
+Call a reversal admissible here if the resulting path
+still attains $M$.
+
+\begin{theorem}\label{main}
+The following assertions hold for every interior cut.
+\begin{enumerate}
+\item $u_-\cdot p>0$ and $u_+\cdot q>0$.
+\item $u_+\cdot p=0$ exactly when the prefix reversal
+is admissible. Similarly $u_-\cdot q=0$ exactly when
+the suffix reversal is admissible.
+\item Either admissible reversal forces
+\[
+                u_-\cdot p>c/2,\qquad u_+\cdot q>c/2 .
+\]
+The jump $|u_+-u_-|$ exceeds $c/2$. Two distinct
+prefix cuts with admissible reversals are separated
+by more than $c/2$ in arclength, and likewise for
+two suffix cuts.
+\end{enumerate}
+\end{theorem}
+These are necessary restrictions. In particular the result
+does not assert that a maximizing path has a corner.
+
+\section{Proof}
+From \cite[Section 3]{Height}, the two scalar products
+with $p,q$ of either one-sided tangent are nonnegative.
+The volume after translating the second piece by $w$,
+in the normalization used above, is at least
+\[
+                      M+3M u\cdot w
+\]
+for either tangent $u$. Both copies of the cut point
+are kept in taking the hull. With $w=-p$, vanishing
+of either product with $p$ suffices for the prefix
+reversal to be admissible. Conversely if that reversal
+is admissible, its initial displacement at the joint is
+$-p$ and its outgoing tangent there is $u_+$. Applying
+the same nonnegativity at this new cut gives
+$u_+\cdot(-p)\ge0$, hence $u_+\cdot p=0$.
+The suffix result follows by reversing the full path.
+
+The new chord after prefix reversal is $q-p$. Its
+strict height property gives, in the original order,
+\[
+          u\cdot(p-q)>0\quad\text{on the prefix},
+   \qquad u\cdot(q-p)>0\quad\text{on the suffix}.
+\]
+Here at the cut itself one uses the incoming tangent
+on the prefix and the outgoing one on the suffix.
+The inequalities hold also after an admissible suffix
+reversal, which gives chord $p-q$ and negates the
+suffix tangents. Combining with the original height
+lower bound yields
+\begin{equation}\label{both}
+           u\cdot p>c/2\ \text{on the prefix},\qquad
+           u\cdot q>c/2\ \text{on the suffix}.
+\end{equation}
+In particular $u_-\cdot p$ could not have vanished:
+it would imply prefix admissibility, contradicting
+\eqref{both}. The same argument gives $u_+\cdot q>0$.
+
+In the prefix case $(u_--u_+)\cdot p>c/2$ and $|p|\le1$.
+In the suffix case use $(u_+-u_-)\cdot q>c/2$.
+For two prefix cuts $s<t$ with admissible reversals,
+the right tangent $u$ at $s$ satisfies
+\[
+           u\cdot\gamma(s)=0,\qquad
+           u\cdot\gamma(t)>c/2
+\]
+by applying \eqref{both} at $t$. Since $\gamma$ is
+one-Lipschitz, $t-s>c/2$. Reverse the traversal for
+the suffix assertion. This proves Theorem~\ref{main}.
+
+\section{Consequences}
+The initial distance $r(s)=|\gamma(s)|$ has positive
+left derivative at every interior point. Its right
+derivative is nonnegative and vanishes precisely on
+the finite set of admissible prefix cuts. It is strictly
+increasing, since it is nondecreasing and no interval
+can be constant. On any compact interval avoiding these
+cuts the one-sided derivatives are bounded below by a
+positive constant. Indeed the tangent has one-sided
+limits, the radial unit vector is continuous away from
+zero, and near zero it tends to $\tau(0+)$, giving
+limiting derivative one. At the other end use the
+strict chord height. A sequence contradicting a positive
+bound would converge along a subsequence from one side
+to a point with zero derivative on that side. Integrating
+gives a Lipschitz inverse there. All conclusions apply
+from the other endpoint as well. In particular for a
+continuously differentiable unit-speed maximizer both
+radial coordinates give bi-Lipschitz parametrizations.
+
+If $V$ is total variation of the unit tangent, the
+union of the two exceptional sets has cardinality
+at most $2V/c$ by the jump estimate. At each such cut
+the two chord bounds from \cite{Height}, applied to
+$p+q$ and either sign of $p-q$, yield
+\[
+     \frac19+2|p\cdot q|\le |p|^2+|q|^2
+                                 \le\frac13-2|p\cdot q|.
+\]
+The signs also localize both pieces. On the prefix
+$u\cdot p>|u\cdot q|$ and on the suffix
+$u\cdot q>|u\cdot p|$. Thus both pieces are themselves
+Lipschitz graphs over their own chords, by \eqref{both}.
+
+The supporting file \texttt{Item20Radial.lean} verifies
+the scalar reversal, jump, count, cone and chord
+inequalities. The geometric characterization and the
+one-sided limit arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Height} P. Gaur, Strict increase of height along every
+spatial convex hull volume maximizing path, manuscript (2026), Paper 088.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

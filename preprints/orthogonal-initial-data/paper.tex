@@ -1,0 +1,157 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Orthogonal initial data]{Reducing weighted determinant comparisons to orthogonal initial data}
+\begin{abstract}
+We compare partial signed sums of spatial step determinants with the full ordered sum under a weighted quadratic constraint. Both sides include arbitrary linear functionals of displacement and vector area. We prove that it suffices to verify the inequality for perpendicular coefficient vectors. The proof uses an exact scalar optimization for the full sum. Away from perpendicular data, the displacement and area of a maximizer are unique up to rotations about the common axis of parallel data. A covariance inequality handles this latter case in the comparison.
+\end{abstract}
+\maketitle
+
+\section{The reduction}
+Fix positive weights $w_1,\ldots,w_n$ and energy $E>0$. Use steps $v_i\in\R^3$ with $\sum |v_i|^2/w_i\le E$. Set
+\[
+ D=\sum_i v_i,\quad Y=\sum_{i<j}v_i\times v_j,\quad
+ H=D\cdot Y=\sum_{i<j<k}\det(v_i,v_j,v_k).
+\]
+Let $F$ be the last sum with fixed coefficients of absolute value at most one. For $X,Z\in\R^3$ define
+\[
+ V(X,Z)=\max\bigl\{|H|+X\cdot Y+Z\cdot D\bigr\},
+\]
+allowing all orders of the weights on the right. For a single step or two steps $F=H=0$, so we may take $n\ge3$.
+\begin{theorem}\label{main}
+Suppose for all $X\perp Z$ and all admissible steps in the original weight order,
+\begin{equation}\label{compare}
+                  |F|+X\cdot Y+Z\cdot D\le V(X,Z).
+\end{equation}
+Then \eqref{compare} holds for all $X,Z$.
+\end{theorem}
+The coefficient vectors describe initial displacement and area for continuation of signed volume \cite{Var}. At zero data the signed optimization is that of \cite{Arc}. The use of the full two-vector family is motivated by joining successive lists. No claim about unrestricted hull volume follows from the reduction alone.
+
+\section{Sign and coherence}
+Call a list coherent if its increasing triple determinants all have one weak sign. Then $|F|\le|H|$. We collect two facts about maximizers.
+
+First suppose $X\cdot Z>0$. At any maximizer for $V$ we have $H\ge0$. Indeed the possible pairs $(D,Y)$ are invariant under simultaneous proper rotation and independent negation of either vector, by negating the steps or reversing their order. For a fixed pair, the maximum linear term over rotations is
+\[
+ \sqrt{|Z|^2|D|^2+|X|^2|Y|^2+
+ 2(X\cdot Z)H+2|X\times Z|\,|D\times Y|}.
+\]
+This is the sum of the two leading singular values of $DZ^t+YX^t$, since the unused axis allows the proper orientation. The sum of their squares follows by the Frobenius norm and their product by the second exterior power. A negative $H$ would strictly improve on changing its sign. Thus it suffices to maximize
+\[
+       (X+D)\cdot(Z+Y)=V(X,Z)+X\cdot Z
+\]
+where the equality refers to the optimum. If $X\cdot Z=0$ the same optimum formula holds by the non-strict argument.
+
+Second, any maximizer of this last product with nonzero $R=X+D$ and positive maximum is coherent. The same is true for maximizers of $X\cdot Y+Z\cdot D$ alone for $(X,Z)\ne(0,0)$. We give the argument for both. For the linear objective use $R=X$, treating $X=0$ separately by Cauchy--Schwarz, which makes the steps parallel. Holding the displacement fixed shows that every consecutive pair of disjoint adjacent sublists with displacements $a,b$ satisfies
+\[
+                           R\cdot(a\times b)\ge0,
+\]
+since interchanging the sublists is allowed. Write $e=R/|R|$. First variation of the energy ball gives
+\[
+ \lambda v_i/w_i=B+R\times(2P_{i-1}+v_i-D),
+ \qquad P_j=\sum_{i\le j}v_i ,
+\]
+where $B=Z+Y$ for the product and $B=Z$ for the linear objective. The multiplier is nonnegative. In the product case $\lambda>0$ by taking the dot product with $R$. In the other case zero would give a zero gradient. This is impossible since the quadratic part $X\cdot Y$ is positive definite on some two-plane of variations: vary just two steps by $u,e\times u$ for $u\perp e$. A nonzero tangent variation in this plane would increase the objective, with a second order inward correction if needed.
+
+The parallel components are thus a constant times $w_i$. Identify $e^\perp$ with the complex plane, $e\times$ acting by $\mathrm i$. With $z_i$ the transverse step, the equations have the form
+\[
+  (\lambda/|R|-\mathrm i w_i)z_i=w_i h_i,\qquad
+  h_{i+1}=h_i+2\mathrm i z_i .
+\]
+Hence $|h_i|$ is constant and $z_i/w_i$ is a fixed positive multiple of the side midpoint $(h_i+h_{i+1})/2$. If these points are nonzero, the successive rotations are through angles $2\arctan(w_i|R|/\lambda)$ in $(0,\pi)$. The adjacent-sublist inequalities say that all increasing triples of the $h_i$ have nonnegative orientation. In particular each directed edge has all vertices on its left. On the common circle it therefore joins consecutive distinct points in positive cyclic order. The walk cannot continue past a full turn: after returning to the start, the first vertex, the third vertex and the repeated second vertex would give a negative ordered triple. Here there are at least three distinct points since every advance is less than $\pi$. Thus the side midpoints occur in convex order. Each is exposed by its side line, including for an open chain closed by the remaining chord. The common axial component after division by $w_i$ proves coherence. If $h_i=0$ all steps are axial and the conclusion is immediate.
+
+\section{A scalar formula for the product maximum}
+We work with $X,Z$ both nonzero and $X\cdot Z\ge0$. Put $x=|X|$, $N=\sum w_i$ and
+\[
+ \theta(\mu)=\sum_i\arctan(w_i/\mu),\quad
+ \theta(\mu_0)=\pi,\quad a=\mu/N,\quad k=a-\cot\theta(\mu)
+ .
+\]
+For $\mu>\mu_0$, $k>0$, since for $\theta<\pi/2$ tangent addition gives $\tan\theta>N/\mu$. For $R=se$ with $s>0$ and unit $e$, write $c=e\cdot X$. The product is bounded above by
+\begin{equation}\label{upper}
+ G_\mu(s,e)=s\left[Z\cdot e+\tfrac12(\mu E-a(s-c)^2)-\tfrac12\cot\theta(\mu)(x^2-c^2)\right].
+\end{equation}
+
+To see this, prescribe $D=se-X$. Use the coordinates of the steps divided by $\sqrt{w_i}$ as three rows. Their components along $d=(\sqrt{w_i})/\sqrt N$ are prescribed by $D/\sqrt N$. Let $K$ be skew with entries $\sqrt{w_iw_j}$ above the diagonal and $J$ its compression to $d^\perp$. We maximize
+\[
+ e\cdot Y-\tfrac\mu2\sum_i |v_i|^2/w_i
+\]
+at this displacement. The axis row has no free component at the maximum. For the two transverse rows the remaining quadratic part is negative definite since $\|J\|=\mu_0$ by \cite{Arc}. Rotate the transverse coordinates so only the first row has a prescribed component along $d$, of magnitude $\sqrt{x^2-c^2}/\sqrt N$. With free components $b,f$ the additional terms are
+\[
+ b^t J f-\tfrac\mu2(|b|^2+|f|^2)+\sqrt{(x^2-c^2)/N}\,K(d,f)
+\]
+where the area is $b^tJf$ on the free rows. Completing squares first in $b$, then in $f$, the gain above the constant penalty $-\mu|D|^2/(2N)$ is
+\[
+ \frac{x^2-c^2}{2N\mu}\,p^t(1+\mathrm i J/\mu)^{-1}p
+              =\tfrac12 k(x^2-c^2),\qquad p=K(d,\cdot).
+\]
+Indeed the scalar inverse here agrees with that for $1+J^2/\mu^2$ by skew symmetry. As in \cite[Section 3]{Block}, taking the Schur complement in $1+\mathrm i K/\mu$ gives
+\[
+ 1-\mu^{-2}p^t(1+\mathrm i J/\mu)^{-1}p
+ =\frac{\Re\prod_i(1+\mathrm i w_i/\mu)}
+             {(\mu/N)\Im\prod_i(1+\mathrm i w_i/\mu)}
+ = (N/\mu)\cot\theta(\mu).
+\]
+This proves \eqref{upper}, with equality if the unique maximizing rows for the penalized problem have energy $E$.
+
+\begin{lemma}\label{scalar}
+The product maximum is $\min_{\mu>\mu_0}\max_{s\ge0,e}G_\mu(s,e)$. At any minimizing $\mu$ the maximizing $s,c$ are unique and $s>c>0$.
+\end{lemma}
+\begin{proof}
+For fixed $\mu$ the maximum is positive: take $s=x$, $e=X/x$. For fixed $s>0$ write $Z\cdot e$ at its maximum given $c$ as
+\[
+            \beta c+\delta\sqrt{x^2-c^2},\qquad
+ \beta=(X\cdot Z)/x^2,\quad \delta=|Z-\beta X|/x .
+\]
+The variable part in the bracket is
+\[
+       (\beta+as)c+\delta\sqrt{x^2-c^2}-kc^2/2.
+\]
+Thus there is a unique maximizing $c=c(s)>0$, nondecreasing and concave on the positive axis. For $\delta=0$ it is $(\beta+as)/k$ capped at $x$. Otherwise it is obtained by inverting the increasing convex function $kc+\delta c/\sqrt{x^2-c^2}$ on $[0,x)$. The optimized bracket $f(s)$ satisfies $f'(s)=-a(s-c(s))$ by differentiation at the unique maximum. This also holds at the cap by the one-sided formulas.
+
+Where $s\le c(s)$ and $f>0$ the product $sf(s)$ is strictly increasing. Once $s>c(s)$, concavity and the nonnegative initial value give $c(t)/t\le c(s)/s<1$ for $t>s$. Thus $s-c(s)$ increases strictly there, $f$ decreases and $f+s f'$ decreases strictly. The product tends to minus infinity at infinity. These observations give a unique positive maximum with $s>c(s)$.
+
+The optimized value tends to infinity as $\mu\to\infty$ by taking $s=c=x$. As $\mu\downarrow\mu_0$ take any $s>0,c=0$. Then $-\cot\theta\to+\infty$. Thus a minimum exists in the open interval. Its derivative is the partial derivative at the optimizing $s,c$: locally the maximizing radii stay bounded by the cubic term, and uniqueness gives continuity of the maximizing pair by compactness. The difference quotient is squeezed by using the old and new optimizing pairs in turn. The same argument applies to the unique penalized rows in \eqref{upper}, which vary smoothly for fixed $s,e$ by the invertible quadratic system. The derivative therefore equals $s/2$ times the difference between $E$ and the actual energy. At the minimum that energy equals $E$, proving attainment and the formula.
+\end{proof}
+
+For nonparallel data the maximizing $e$ is now unique by the formula for $Z\cdot e$. Thus $D$ is unique. The area $Y$ is also independent of the order of the weights. Indeed \eqref{upper} is the same in every order, so for each order the penalized maximizers realize the product optimum. At fixed optimizing $\mu$, the maximum over $s,e$ is differentiable in $X$ by the same difference quotient argument, using uniqueness and compactness. Its gradient equals $Z+Y$ since the product for any attaining list touches the upper bound. This argument uses the bound for the signed product itself, valid for nearby $X$ even if $X\cdot Z$ changes sign.
+
+For parallel data with $X\cdot Z>0$, write $Z=\beta X$. All maximizing displacements have identical axial component and transverse radius about $X$. The transverse part of $Y$ equals $-\beta$ times that of $D$ by stationarity under common rotations of the steps. The axial component of $Y$ then follows from the product value and $R\cdot X=sc>0$. Consequently any convex average $(\bar D,\bar Y)$ of maximizing pairs satisfies
+\[
+              \bar D\cdot\bar Y\ge\operatorname{average}(D\cdot Y).
+\]
+This is just convexity of squared transverse norm with multiplier $-\beta$. The same inequality holds by uniqueness for nonparallel data.
+
+\section{Proof of the reduction}
+Take the maximum of the left side of \eqref{compare} over the original energy ball and subtract $V$. This continuous gap has nonpositive upper limit at infinity. Indeed, along any sequence of data escaping to infinity take a convergent subsequence of their unit directions and of the maximizing original steps. If the limiting steps do not maximize the limiting linear term over all orders, the gap goes to minus infinity along this subsequence. Otherwise they are coherent by Section 2. The gap is bounded by $|F|-|H|$ on the maximizing original steps, so its upper limit along the subsequence is nonpositive.
+
+A positive gap would therefore have a global positive maximum. Its data are nonorthogonal by hypothesis and may be taken with $X\cdot Z>0$, since negating all steps permits replacing $Z$ by $-Z$. Fix maximizing original steps at those data. Their pair $(D,Y)$ belongs to the convex hull of the pairs attaining $V$. Otherwise strict separation gives a direction in the two data vectors along which the fixed left side increases faster than $V$. Indeed the one-sided derivative of $V$ is the maximum linear slope on its attaining set, by compactness and the difference quotient using maximizing steps at nearby data.
+
+Take a finite convex representation. Each attaining pair has nonnegative $H$ by Section 2. The preceding average inequality yields
+\[
+ D\cdot Y+X\cdot Y+Z\cdot D\ \ge\ V(X,Z).
+\]
+Thus the fixed original steps themselves maximize the signed product. They are coherent by Section 2, contradicting the positive gap. This proves Theorem~\ref{main}.
+
+The file \texttt{Item20Support.lean} checks scalar derivative comparisons, a weighted mean estimate and the final numerical implication. The spectral, compactness and optimization arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Var} P. Gaur, Sharp variation of signed spatial volume with prescribed step lengths, Paper 102 (2026).
+\bibitem{Block} P. Gaur, Compressing a consecutive block in a spatial determinant sum, Paper 104 (2026).
+\end{thebibliography}
+\end{document}

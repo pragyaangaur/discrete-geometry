@@ -1,0 +1,553 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\newcommand{\D}{\mathcal D}
+\newcommand{\abs}[1]{\left|#1\right|}
+\title[Spatial volume near the helix]{A local isoperimetric inequality for spatial\\ convex hull volume near the helix}
+\begin{abstract}
+We show that the one-turn helix with pitch angle
+$\arcsin(1/\sqrt3)$ is a strict local maximizer of convex
+hull volume for spatial curves of prescribed length in
+the $C^1$ topology, modulo isometry and reparametrization.
+Both ends may vary. After normalization by the endpoint
+chord the deficit bounds a squared derivative distance.
+The proof separates ordinary supporting lines, contacts
+near the apex of a ruling and interactions near the chord.
+The last contribution is bounded by the mixed area of two
+concave envelopes.
+\end{abstract}
+\maketitle
+\section{The result}
+Let $T=2\pi$, $b=1/\sqrt2$ and
+$P(t)=(\cos t-1,\sin t)$ on $[0,T]$. Write $\gamma_X$
+for the curve $(X(t),bt)$, $L(X)$ for its length and
+$V(X)$ for its hull volume. Let $J$ be positive planar
+quarter turn. Use subscript zero for the reference $X=P$.
+Then $6V_0=bT^2$, $L_0=T\sqrt{3/2}$.
+
+\begin{theorem}\label{main}
+For some $c,\delta>0$, if $X=P+f$ with $f(0)=f(T)=0$,
+$\|f\|_{C^1}<\delta$ and $\int_0^T f\cdot JP=0$, then
+\[
+    6V_0(L(X)/L_0)^3-6V(X)\ge c\int_0^T|f'|^2 .
+\]
+\end{theorem}
+
+For any sufficiently $C^1$-close parametrized curve, align
+the endpoint chord by translation, rotation and uniform
+scaling, then parametrize by increasing height. A small
+rotation around the chord gives the integral condition,
+since its derivative at the reference curve is
+$\int |P|^2>0$. These operations are continuous at the
+reference in $C^1$. Thus the ratio $V/L^3$ has strict
+local maximum $1/(18\sqrt3\pi)$ modulo similarities and
+reparametrization. 4]{K}.
+
+The $C^{1,1}$ result \cite{L} used absolute determinants,
+whose upper bound can fail in weaker neighborhoods
+\cite{O}. The endpoint projections in \cite{C} treat $C^1$
+changes supported inside a fixed interior interval. Simply
+taking the entire cone from each endpoint may amplify a
+very short perturbation near its apex. We use the actual
+support inequalities there, and a different pair of graphs
+near the chord.
+
+\section{The comparison to prove}
+Conduct the volume calculation in coordinates $(x,y,h)$
+with physical height $bh$. Write
+\[
+  S(X)=T\int_0^T\det(X,X')\,dt,\qquad
+  \mathcal V(X)=6V(X)/b .
+\]
+Use the oriented frame $U=P'$, $W=P''$ and for $Z'=uU+vW$
+write
+\[
+  A(Z)=\int_0^T(v^2+u^2/3),\quad
+  Q(Z)=A(Z)-\int_0^T\det(Z,Z')
+                  +\frac4{3T}\left(\int_0^T u\right)^2 .
+\]
+Suppose a sequence $f_j\to0$ in $C^1$ violates the
+conclusion with $c=1/j$. Set $\eta=\|f_j'\|_2>0$,
+$F_j=f_j/\eta$ and $X=P+f_j$. After extraction $F_j$
+converges uniformly and weakly in $H^1$ to $F$ vanishing
+at both endpoints. We also take a weak limit $\nu$ of
+the probability measures $|F_j'|^2\,dt$ on $[0,T]$.
+
+As in \cite{C}, the Taylor expansion of the speed at
+$\sqrt{3/2}$ gives
+\[
+ T^2(L(X)/L_0)^3-S(X)=T\eta^2 Q(F_j)+o(\eta^2).
+\]
+Indeed for $f_j'=uU+vW$ the speed change is
+$(u+(v^2+u^2/3)/2)/\sqrt{3/2}+O(|f_j'|^3)$ and the
+linear change of $S$ is $2T\int u$ by integration by parts.
+For $Z=xU+yW$ with zero endpoints, $u=x'-y$ and
+$v=y'+x$. Integration of $(xy)'$ gives
+\[
+   Q(Z)=\int_0^T(y'^2-y^2+u^2/3)
+                       +\frac4{3T}\left(\int_0^T y\right)^2 .
+\]
+The periodic Wirtinger inequality gives $Q\ge0$. Equality
+requires $u=0$ and $y$ a first harmonic with zero mean.
+Thus $y=a\sin t$ by the endpoint values, and
+$x=a(1-\cos t)$, so $Z=aJP$. Our rotation condition removes
+this possibility except at zero.
+
+It therefore suffices to show
+\begin{equation}\label{goal}
+   \limsup_j\left\{\frac{\mathcal V(X)-S(X)}{T\eta^2}
+                      -\frac34 A(F_j-F)\right\}\le0.
+\end{equation}
+Indeed $Q(F_j)=Q(F)+A(F_j-F)+o(1)$ by the convergences.
+A violating sequence would force $Q(F)=0$ and
+$A(F_j-F)\to0$, hence $F=0$ and $\|F_j'\|_2\to0$,
+a contradiction.
+
+\section{Reference surfaces and error convention}
+Fix small $\sigma>0$ and a smooth planar field $G$ supported
+in $(0,T)$ with $\|G'\|_2\le2$. Use
+\[
+         R=P+\eta G,\qquad g=X-R=\eta(F_j-G).
+\]
+Write $\zeta=\|g\|_\infty$, so $\|g'\|_2\le3\eta$ and
+$\|g\|_{C^1}\to0$. We first let $j\to\infty$ for fixed
+$\sigma,G$, then approximate $F$ by $G$ in $H^1_0$, then
+let $\sigma\downarrow0$. For fixed $\sigma$ the term
+\begin{equation}\label{err}
+      O_\sigma(\zeta^2+\eta\zeta)+o_{\sigma,G}(\eta^2)
+\end{equation}
+is negligible in these limits after division by $\eta^2$,
+because $\zeta/\eta\to\|F-G\|_\infty$. All constants with
+subscript $\sigma$ alone are independent of $G$ for
+sufficiently large $j$ since $R\to P$ smoothly.
+We use the uncentered interval maximal function $M$ of
+$|g'|$, with $\|M\|_2\le C\eta$ by the Hardy--Littlewood
+maximal inequality. In particular
+$|g(s)-g(t)|\le M(t)|s-t|$.
+
+Put $r(t)=(R(t),t)$ in the height coordinates. The reference
+hull has two surfaces
+\[
+ Y=e+\lambda(r(t)-e),\qquad 0<\lambda<1,\quad 0<t<T,
+ \qquad e=(0,0,0)\text{ or }(0,0,T).
+\]
+Write $n_e(t)$ for the outward cross product of $r(t)-e$
+and $r'(t)$ in the appropriate order, $N=n_e/|n_e|$.
+The area element is $dA=\lambda|n_e|\,d\lambda\,dt$.
+Indeed the planar traces $R(t)/\ell(t)$, for
+$\ell=t,T-t$ respectively, close by vertical segments
+to convex regions as in \cite{C}. The reference determinant
+of first and second derivatives there is
+$(\ell-\ell'\sin t)/\ell^3>0$ for $P$, and the perturbation
+is smooth and fixed away from the ends. The angle of $R$
+is strictly increasing. In each direction the two cones
+are attained up to their meeting point on the curve by
+the corresponding rulings. In particular $\mathcal V(R)=S(R)$.
+
+Choose a fixed interior point $O=(-c_0,0,T/2)$ with
+$c_0>0$ small. The reference support distances
+$N\cdot(Y-O)$ are bounded below uniformly. On the ray
+from $O$ through $Y$ write $Y+\rho(Y-O)$ for the actual
+radial boundary point. The Hausdorff bound $\zeta$ and
+an inscribed ball give $\rho=O(\zeta)$ by dilation.
+Set $d_Y=\rho N\cdot(Y-O)$. Radial integration gives
+\begin{equation}\label{rad}
+ \mathcal V(X)-S(X)
+ =6\int_{\partial\conv r}
+       \left(d_Y-\lambda N\cdot(g(t),0)\right)dA
+            +O(\zeta^2+\eta\zeta).
+\end{equation}
+Indeed the radial Jacobian for the displacement parameter
+is $(1+\rho)^2N\cdot(Y-O)$. The subtracted integral
+including its factor six equals $S'(R)g$, by adding
+$n_0+n_T=-(0,0,T)\times r'$ and integrating in $\lambda$.
+The remaining quadratic term in $S$ is $O(\zeta\eta)$.
+
+\section{Near a ruling apex}
+Take the lower apex and $0<t<\sigma$. Constants in this
+section are absolute. For a fixed small $s_0>0$ and all
+sufficiently small $\sigma$,
+\[
+   N\cdot r(s)\le-c s(s-t)^2\quad (0\le s\le s_0),
+   \qquad N\cdot r(s)\le-c'\quad(s_0\le s\le T)
+\]
+for positive $c,c'$. In fact $R(s)/s$ extends smoothly
+to zero. For $P$ its derivative there is $(-1/2,0)$ and
+second derivative $(0,-1/3)$. Its supporting tangent
+therefore has uniform quadratic separation on the short
+arc, by Taylor expansion, also for $R$. Multiplication
+by $s$ restores the spatial inequality, with the horizontal
+normal component bounded away from zero. On the remaining
+compact interval the limiting inequality is strict by
+$\sin s<s$. Also $|n_0(t)|=O(t^2)$.
+
+Tilt $N$ by adding vertical component
+$-N\cdot(g(t),0)/t$, of magnitude $o(1)$. The resulting
+functional vanishes on the perturbed ruling. Its maximum
+on the whole perturbed hull is at most
+\[
+                 C\big(\eta^2/t^2+M(t)^2/t\big).
+\]
+Indeed for $s<t/2$ the error is at most
+$|g(s)|+s|g(t)|/t\le6\eta\sqrt s$, against a loss
+at least $cs t^2/4$. For $t/2\le s\le s_0$ subtract
+the value at $t$. The error is at most
+$2M(t)|s-t|$, against $ct(s-t)^2/2$. Complete the
+square in either case. The rest stays strictly negative.
+
+At $Y$ this functional has value $-\lambda N\cdot(g(t),0)$.
+Its value on $Y-O$ is within $C|g(t)|/t$ of the positive
+reference support distance. Dividing the radial inequality
+thus bounds the integrand in \eqref{rad} above by
+\[
+         C\big(\eta^2/t^2+M(t)^2/t+|g(t)|^2/t\big).
+\]
+Integration with the area weight $O(t^2)$ costs
+$O(\sigma\eta^2)$. Reversing height and reflecting the
+second coordinate handles the other apex.
+
+\section{Changing the comparison surface on a ray}
+For the rest of either surface $\ell(t)\ge\sigma$.
+We use the point on the \emph{perturbed ruling surface}
+on the same ray, whether or not this is a hull point.
+Denote it by
+\[
+  Y^*=Y+\rho_*(Y-O)
+      =e+\lambda_*\big((X(t_*),t_*)-e\big).
+\]
+Allow $\lambda_*>1$. Near the end opposite the apex extend
+the parameter slightly beyond the interval if necessary
+by a $C^1$ extension of the perturbation using endpoint
+derivatives. In fact $t_*$ stays inside as shown below.
+
+Set $\rho_*=\lambda z$ and $\lambda_*=\lambda(1+l)$.
+After division by $\lambda$ the equation has unknowns
+$z,l,t_*-t$ and leading columns $Y-O$, $-(r(t)-e)$,
+$-r'(t)$. The determinant has magnitude
+$|n_e|N\cdot(Y-O)$, bounded below on this compact range
+including $\lambda=0$. The inverse function theorem gives
+a unique nearby solution with
+\[
+                 |z|+|l|+|t_*-t|\le C_\sigma |g(t)|.
+\]
+For uniformity, on a fixed small ball the derivative differs
+from the leading matrix by an arbitrarily small amount
+by smooth convergence of $R$ and $C^1$ smallness of $g$.
+The contraction obtained by multiplying the residual by the
+inverse leading matrix has initial displacement bounded by
+$C_\sigma|g(t)|$. Since $g$ vanishes at the ends with
+$\|g'\|_\infty=o(1)$, no extension is ultimately needed.
+Also the parameter maps tend to identity in $C^1$ by
+implicit differentiation.
+
+Dotting the equation with $N$ now gives
+\[
+ \rho_* N\cdot(Y-O)=\lambda N\cdot(g(t),0)
+       +O_\sigma\big(\lambda(|g(t)|^2+M(t)|g(t)|)\big).
+\]
+Thus up to \eqref{err} we need only bound
+$6\int(\rho-\rho_*)_+ N\cdot(Y-O)\,dA$.
+The change $(\lambda,t)\mapsto(\lambda_*,t_*)$ is
+injective on the surface rectangle by $C^1$ closeness
+to identity. Its Jacobian is $1+o(1)$ and
+$\lambda_*/\lambda=1+o(1)$. This also shows that area
+on the perturbed surface pulls back to $(1+o(1))dA$.
+
+\section{Ordinary contacts}
+For $\sigma\le t\le T-\sigma$ we use the graph argument
+of \cite{C}. We give the details needed for localization.
+Consider the projection $q=R/\ell$ and the perturbed
+trace $X/\ell$. On a short chart in the middle range the
+latter is a graph in oriented tangent coordinates, lying
+above its lower convex envelope. Use the supporting line
+of that envelope at the horizontal coordinate of $t_*$.
+It lifts to a supporting inequality for the entire actual
+hull through $e$. Indeed these lines tend uniformly to
+the reference tangent lines there. This follows by strict
+positive curvature and uniform convergence, on any smaller
+chart. All other parameters outside the chart have a
+uniform strict separation for the limiting projected trace,
+including the removable value at the apex. The full
+projected traces converge uniformly even there since
+$|g|/\ell\le\|g'\|_\infty$. Use finitely many smaller
+charts with larger charts available around them.
+
+For a planar graph gap $D$ at $t_*$ the slack at $Y^*$
+in this inequality, using a horizontal normal of length
+one, is at most $\lambda_*\ell(t_*) D$. The lifted
+outward normal tends to $N$ divided by the length of
+its horizontal component. Divide by its positive product
+with $Y-O$ to bound $\rho-\rho_*$. Since the horizontal
+component of $n_e$ has length $\ell^2|q'|$, changing
+variables to the perturbed surface and integrating
+$6\lambda_*^2$ up to $1+o(1)$ gives the upper bound
+\[
+             (2+o(1))\int \ell^3 |q'| D\,dt_*
+\]
+when charts are taken in the tangent direction of each
+gap. More precisely the intervals off the contact set
+have lengths uniformly tending to zero by strict convexity
+of the limiting trace. Each is bounded by a supporting
+chord, so we take the graph over the tangent at the left
+end of this interval. The chord endpoints and gap arcs
+are independent of the local coordinates as they are
+consecutive contact points of the full projected hull.
+This counts each gap once. Include each such interval
+meeting the changed parameter range in full. For large
+$j$ these intervals lie in $[\sigma/2,T-\sigma/2]$.
+
+For clarity, if $l$ is the chord, $z$ the perturbed graph
+minus $l$, and $a$ the smooth reference graph with
+$a''\ge k>0$, then
+\begin{equation}\label{bridge}
+ k\int z\le-\int z'a'
+    =\int z'((l+z)'-a')-\int(z')^2
+    \le\tfrac14\int| (l+z)'-a'|^2 .
+\end{equation}
+The horizontal coordinate on the perturbed chart has
+derivative $|q'|+o(1)$ and the lower curvature bound
+may be taken as $\det(q',q'')/|q'|^3+o(1)$ uniformly
+on that gap. The difference in slopes at the same
+abscissa is
+\[
+ \frac{\det(q',g')}{\ell|q'|^2}
+                 +O_\sigma(|g|)+o(1)|g'|.
+\]
+This follows by subtracting ratios at equal parameter,
+then shifting the reference parameter by $O_\sigma(|g|)$.
+Freezing the continuous factors on each shrinking interval
+and using \eqref{bridge} thus bounds each surface contribution
+up to \eqref{err} by
+\[
+ \frac12\int_{\sigma/2}^{T-\sigma/2}
+          \ell\,\frac{\det(q',g')^2}{\det(q',q'')}\,dt.
+\]
+Here $R$ may be replaced by $P$ by smooth convergence.
+
+Write $g'=uU+vW$, $p=t-\sin t$, $q_*=T-p$, $c=1-\cos t$.
+Since $P=\sin t\,U-cW$, the sum of the two integrands
+before the factor $1/2$ equals
+\[
+ \frac{(pv-cu)^2}{p}+\frac{(q_*v+cu)^2}{q_*}
+              =T(v^2+c^2u^2/(pq_*)).
+\]
+Now $pq_*\ge2c^2$ since the difference vanishes at zero,
+is symmetric about $\pi$ and has derivative
+$c(T-2t-2\sin t)\ge0$ up to $\pi$. Thus the middle
+contribution is at most
+\begin{equation}\label{middle}
+             \frac{3T}4\int_{\sigma/2}^{T-\sigma/2}
+                                   (v^2+u^2/3)\,dt
+\end{equation}
+up to \eqref{err}.
+
+\section{The chord and its two profiles}
+It remains to treat the surface from the upper apex
+at $0<t<\sigma$ and the surface from the lower apex at
+$T-\sigma<t<T$. Use $(x,y,h)$ coordinates, with
+$\alpha=1-h/T$, $\beta=h/T$. From the curve near zero
+form the graph
+\[
+             s=\frac{X_2(t)}{1-t/T},\qquad
+             A_0(s)=\frac{X_1(t)}{1-t/T}.
+\]
+From the other end use
+$s=-X_2(t)/(t/T)$ and $A_1(s)=X_1(t)/(t/T)$.
+Take both domains $[0,8\sigma]$ by local inversion, possible
+since the derivatives in time measured from the respective
+ends are $1+O(\sigma)+o(1)$. The corresponding reference
+graphs $B_i$ from $R$ start at zero with zero derivative,
+and
+\[
+      -B_i''=1+O(\sigma)+o(1)\ge k,
+       \qquad k=1-C\sigma>0
+\]
+for large $j$. Use an absolute $C$ large enough.
+The actual graphs converge in $C^1$ to the limiting
+profiles. Let $C_i$ be their least concave majorants.
+
+For $-\beta\,8\sigma\le y\le\alpha\,8\sigma$ put
+\[
+  Z(y,h)=\max_{\alpha s-\beta t=y}
+             \{\alpha C_0(s)+\beta C_1(t)\},\qquad
+  Z_0(y,h)=
+  \begin{cases}
+   \alpha A_0(y/\alpha)&y\ge0,\\
+   \beta A_1(-y/\beta)&y<0 .
+  \end{cases}
+\]
+Only $0<h<T$ is needed. The two patches of $Y^*$ lie
+on $x=Z_0$. On the first patch $0\le y/\alpha\le
+(1+O(\sigma)+o(1))\sigma$, and the corresponding
+negative ratio obeys the same bound on the second.
+Indeed $\lambda_*$ equals $\alpha$ divided by $1-t_*/T$
+on the first patch. Also $h$ remains in $(0,T)$ since
+$|\rho_*|\le C_\sigma\lambda |g(t)|$, with $|g(t)|$
+bounded by $o(1)$ times distance to the nearer end.
+The two patches have disjoint planar projections apart
+from null sets and project injectively by the graph formulas.
+
+\begin{lemma}
+At each of these base points $(y,h)$ the plane
+\[
+  x'=p y'+(1-h'/T)M_0+(h'/T)M_1,
+  \qquad
+  M_i=\max_s (A_i(s)-(-1)^i p s)
+\]
+passes through $(Z(y,h),y,h)$ for some $|p|\le2\sigma$
+and bounds the entire actual hull from above in $x'$.
+\end{lemma}
+\begin{proof}
+Suppose $y\ge0$ and start the constrained maximum at
+$s=y/\alpha,t=0$. If increasing both variables does not
+help, use a supporting slope $p$ of $C_0$ there with
+$-p$ supporting $C_1$ at zero. Otherwise at the maximum
+use opposite supporting slopes. To justify the bounds,
+the envelope slopes differ uniformly from $-s$ by
+$O(\sigma^2)+o(1)$. At contacts this follows from the
+derivatives, and on gaps from the chord slopes since
+maximum gap length tends to zero by strict concavity.
+At the endpoints take one-sided slopes, also controlled
+by the same argument. Thus a maximum away from the starting
+point occurs before either variable reaches $2\sigma$,
+and the common slope there has magnitude at most
+$O(\sigma^2)+o(1)$ since both upper slopes have this
+upper bound. At the starting point the slope has magnitude
+below $2\sigma$ by the patch bound. This also covers
+$y=0$, and the other half follows by interchange.
+A linear functional has the same maximum on the graph
+and its upper concave envelope for the indicated sign,
+proving equality at $Z$.
+
+Both intercepts $M_i$ are nonnegative. On the first
+curve portion $x'-py'\le(1-h'/T)M_0$ by definition
+and similarly on the second. On the intervening curve
+$x'-py'\le0$ for large $j$, since in the limit
+$1-\cos t>2\sigma|\sin t|$ throughout the middle
+interval, whose ends have distance at least $6\sigma$
+from zero and $T$. This proves the bound.
+\end{proof}
+
+The plane normal with first coordinate one is within
+$O(\sigma)$ of the first axis, as $M_i=O(\sigma^2)$.
+So are the outward unit normals on both reference and
+perturbed patches. Use the plane at the base of $Y^*$
+to bound $(\rho-\rho_*)_+$, dividing the slack $Z-Z_0$
+by its normal product with $Y-O$. The ratio of
+$N\cdot(Y-O)$ to this denominator is $1+O(\sigma)$
+by uniform transversality. Changing to perturbed surface
+area and then projecting to $(y,h)$ costs another factor
+$1+O(\sigma)+o(1)$. The resulting integrand is nonnegative,
+so we may enlarge to the entire domain of $Z$. This bounds
+the chord contribution by
+\begin{equation}\label{mix}
+     (1+O(\sigma)+o(1))\,6\int_0^T\int (Z-Z_0)\,dy\,dh .
+\end{equation}
+
+\section{Evaluating the mixed area}
+Put $D_i=C_i-A_i$, $k_i=A_i-B_i$, $g_i=C_i-B_i$.
+The exact value of the double integral in \eqref{mix},
+including its factor six, is
+\begin{equation}\label{area}
+   2T\sum_i\int D_i+
+             T\iint(C_0'(s)+C_1'(t))_+\,ds\,dt .
+\end{equation}
+Indeed replacing each $A_i$ in $Z_0$ by $C_i$ gives
+the first term by integration of $\alpha^2,\beta^2$.
+For the rest start at the point on the constraint with
+one variable zero. Increasing $\alpha s$ and $\beta t$
+by a common amount $z$ gives derivative $C_0'+C_1'$,
+nonincreasing almost everywhere. The maximum gain is
+the integral of its positive part. The Jacobian from
+$s,t$ to $y,z$ is $\alpha\beta$ in absolute value on
+either side. Integration in $h$ proves \eqref{area}.
+
+By $B_i'(s)\le-ks$, the double integral of positive
+parts is at most
+\[
+  \iint\left((g_0'(s)-kt)_++(g_1'(t)-ks)_+\right)\,ds\,dt
+            \le\frac1{2k}\sum_i\int (g_i')^2 .
+\]
+For each profile, dropping the index, integration by parts
+on the open gaps gives
+\[
+ \int (k_i')^2
+    =\int (g_i')^2+\int (D_i')^2+2\int (-B_i'')D_i .
+\]
+Indeed the majorant is affine on each gap, $D_i$ vanishes
+at its ends and $D_i'=0$ almost everywhere on the contact
+set. Also $4k\int D_i\le\int(k_i')^2$ by
+\eqref{bridge} with signs reversed. It follows that
+\eqref{area} is at most
+\[
+                  \frac{3T}{4k}\sum_i\int(k_i')^2 .
+\]
+In particular the mixed term and the separate gaps cannot
+simultaneously use their individual worst bounds.
+
+At the same abscissa in the two profile graphs, subtraction
+of derivatives as in Section 6 gives on the first portion
+\[
+     k_0'(s)=g_1^{\rm hor}{}'(t)
+                 +O(\sigma)|g'(t)|+O(|g(t)|),
+\]
+where $g_1^{\rm hor}$ denotes the first coordinate of
+the spatial perturbation's planar part $g=X-R$.
+Indeed the denominator derivative $ds/dt$ is $1+O(\sigma)$,
+the reference slope is $O(\sigma)$ and the change of
+reference parameter is $O(|g(t)|)$. The second formula
+uses reversed time. Since $W$ is within $O(\sigma)$ of
+the negative first axis here, this bounds the total
+in \eqref{mix} by
+\[
+ \frac{3T}4\int_{\min(t,T-t)\le10\sigma} v^2\,dt
+       +O(\sigma\eta^2)+O_\sigma(\eta\zeta+\zeta^2)
+       +o_{\sigma,G}(\eta^2).
+\]
+
+\section{Conclusion}
+Add the apex, middle and chord bounds in \eqref{rad}.
+The overlap of the last two estimates costs at most
+$C\int_{\sigma/2\le\min(t,T-t)\le10\sigma}|g'|^2$.
+Divide by $T\eta^2$, pass to the upper limit and approximate
+$F$ by $G$ as above. The overlap is bounded in these limits
+by a constant times the mass of the closed overlap under
+$\nu+|F'|^2\,dt$. This tends to zero as $\sigma\downarrow0$,
+even if $\nu$ charges the endpoints, since the overlap
+excludes the endpoints. All other errors vanish by
+\eqref{err} or the factor $\sigma$. This proves
+\eqref{goal} and Theorem~\ref{main}.
+
+The module \texttt{Item20FreeEnds.lean} checks the scalar
+splitting, mixed term, support and deficit estimates.
+The geometric and limiting arguments are outside Lean.
+
+\begin{thebibliography}{9}
+\bibitem{C} P. Gaur, Endpoint cones and a $C^1$ volume
+bound for perturbations inside a helix, manuscript (2026),
+Paper 068.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\bibitem{L} P. Gaur, A quantitative local maximum at the
+helix for the volume of a convex hull, manuscript (2026),
+Paper 065.
+\bibitem{O} P. Gaur, Oscillating tangents and the absolute
+determinant bound for convex hull volume, manuscript (2026),
+Paper 067.
+\end{thebibliography}
+\end{document}

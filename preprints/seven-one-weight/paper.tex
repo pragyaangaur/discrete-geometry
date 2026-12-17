@@ -1,0 +1,428 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{36pt}
+\raggedbottom
+\begin{document}
+\title[Seven segments with one prescribed length]{Seven connected segments in space\\ with one prescribed length}
+\begin{abstract}
+Among seven segments with connected union in three-space,
+prescribe the length of one segment and the sum of the squares
+of the other six lengths. We prove that the largest convex
+hull volume is attained by a convex polygonal arc in which
+those six lengths are equal. In particular this proves
+Gori's conjecture for seven spatial segments with six equal
+lengths, without a restriction on the seventh. The proof
+uses a finite calculation with integers. A change of parameter
+turns the comparison of alternating forms into polynomial
+sign tests on three intervals. One path configuration requires
+a separate calculation with the facets of a hull.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $M(l)$ be the maximum volume of the convex hull of seven
+segments of positive lengths $l_0,\ldots,l_6$ in $\R^3$ with
+connected union. The maximum exists by compactness after fixing
+one endpoint. Let $C(l)$ be the corresponding maximum for
+injective polygonal arcs with nonnegative affine determinants
+on increasing quadruples of vertices, some positive. One may
+choose the order of the lengths. In fact the value on the arc
+side is independent of that order \cite{A}.
+
+Gori \cite[Conjecture 1.9]{G} asks if connected systems admit
+convex arc maximizers. See \cite[II.4]{K} for the question
+in the context of hull extremal problems. Here we consider a
+constraint which leaves five of the length parameters free.
+
+\begin{theorem}\label{main}
+Put $L=l_0$ and $U^2=(l_1^2+\cdots+l_6^2)/6$. Then
+\[
+                M(l)\le C(L,U,U,U,U,U,U).
+\]
+Equality holds if $l_1=\cdots=l_6$.
+\end{theorem}
+
+In particular one can retain any one of seven given lengths
+and replace the others by their quadratic mean to get an upper
+bound. For lengths $1,1,1,1,1,1,L$ the result is sharp both
+for arbitrarily small $L$ and for arbitrarily large $L$.
+
+
+The six-segment argument of \cite{B} bounds contributions
+of volume by deleting terms from a sum of absolute determinants.
+For seven segments we have to track the position of the
+distinguished segment in every sign class. There is also
+a geometric difficulty when its weight tends to zero. In
+one configuration the projection estimate retains too many
+terms for the test used here. We compute the volume of the
+remaining six-edge path directly in that case.
+
+\section{Weights and the arc value}
+For $x>0$ let $w=(x,1,1,1,1,1,1)$ and $w_I=\prod_{i\in I}w_i$.
+A three-form has comass equal to its largest absolute
+evaluation on an orthonormal triple. By the convex arc
+formula \cite{A} the form with coefficients $\sqrt{w_I}$
+on increasing triples has squared comass
+\begin{equation}\label{phase}
+ Y=(6+x)m,\qquad
+ 6\arctan(1/\sqrt m)+\arctan(x/\sqrt m)=\pi .
+\end{equation}
+Furthermore
+\begin{equation}\label{scale}
+ 6C(L,U,U,U,U,U,U)=
+ \min_{x>0}\left(\frac{L^2/x+6U^2}{3}\right)^{3/2}\sqrt Y.
+\end{equation}
+Indeed the unique minimizing weights of \cite{A} with
+$\sum l_i^2/w_i=3$ for this list are equal on the six
+equal lengths by symmetry. Scaling the displayed vector
+$w$ to satisfy the constraint gives the factor in
+\eqref{scale}.
+
+Label and orient the actual segments, writing $D_i$ for
+their vectors and $D_I$ for increasing determinants. We
+will find increasing coefficients $c_I$, possibly depending
+on the parameter, with
+\begin{equation}\label{goal}
+ 6V\le\sum_I c_I D_I,\qquad
+ \left\|\sum_{i<j<k} c_{ijk}\sqrt{w_iw_jw_k}\,
+                 e_i^*\wedge e_j^*\wedge e_k^*\right\|_*^2
+            \le Y ,
+\end{equation}
+where $V$ is the hull volume, the star denotes comass and
+$e_i^*$ are the coordinate covectors. For the first inequality
+we may first move the segments to increase volume, as detailed
+below. The matrix with columns $D_i/\sqrt{w_i}$ has squared
+Frobenius norm $L^2/x+6U^2$. The exterior product of its
+rows has norm bounded by the cube of the quadratic mean
+of its three singular values. Evaluating the form on that
+product and using \eqref{scale} proves the theorem, since
+the reverse inequality in the equal case follows by inclusion.
+
+\section{Projection and the tree}
+We recall the projection construction of \cite{S,T}.
+Choose a spanning tree in the intersection graph, marking
+one meeting on each of the two segments for each tree
+adjacency. Moving one mark translates one component of
+the cut rigidly. Hull volume is convex along this motion:
+over each point of the perpendicular projection the
+admissible convex combinations of endpoints are unchanged,
+and the top and bottom heights are respectively a maximum
+and a minimum of affine functions. Integrate the difference.
+Moving each mark to a maximizing endpoint therefore reduces
+the problem to an abstract tree with the seven given edges.
+Perturb the directions to make all triple determinants
+nonzero, using continuity at the end.
+
+Orient the edges and denote their vectors by $D_i$.
+Write $D_I$ for their increasing determinants. Adding
+back a removed leaf edge $k$ increases hull volume by at
+most $l_k/3$ times the area of the old hull projected
+perpendicular to it. Indeed sum the pyramids to the
+visible facets. Their heights are bounded by the outward
+normal components of the step, and their projected bases
+have disjoint interiors. The planar version uses a factor
+$1/2$ and projected width. Degenerate cases follow by the
+pyramid formula or continuity.
+
+Choose any spatial leaf removal order. For each removed
+edge $k$, choose a separate planar leaf removal order on
+the remaining tree. At the removal of $j$ in the latter
+order let $R$ be the edges still left. The triples
+$\{i,j,k\}$ with $i\in R$ form one group. The groups
+partition all thirty-five triples. The width is realized by
+the difference of two vertices, hence by a path in $R$.
+After multiplying by the projection factors, six times
+the volume is bounded by a sum over groups of terms
+\[
+              \left|\sum_{i\in J}\sigma_i
+                         \det(D_i,D_j,D_k)\right|,
+\]
+where $J$ is the path and $\sigma_i$ orients its edges
+along the path. Relative to $\sum_I|D_I|$, all terms
+outside $J$ and all terms of the losing sign inside it
+can be deleted.
+
+Two consequences will be useful.
+\begin{enumerate}
+\item In a branching tree protect three edges at a common
+vertex. Remove the four outside edges first both in space
+and, among the edges available, in each plane. For each
+pair of outside edges there is a group containing all
+three protected edges as choices for $i$. A path misses at
+least one of them. This gives six distinct losses.
+\item In a path tree orient the edges forward. In a group
+the remaining edges are consecutive, and sorting $(i,j,k)$
+into path order has constant parity. Thus two triples of
+opposite signs in path order in that group force at least
+one loss between them.
+\end{enumerate}
+
+We can also work just with the ordinary edges, meaning
+edges other than edge zero, by contracting edge zero in
+the abstract tree. Lift any prescribed leaf removal order
+from the contracted tree. If an intended leaf is blocked
+by the contraction being undone, the exceptional edge
+itself is pendant and can be removed first. Do this in
+space and separately in each plane. Each path used for
+width projects to a path in the contracted tree under the
+contraction. Thus losses forced among ordinary triples
+by either rule still hold. All contributions involving
+edge zero may be bounded by their absolute values in
+this argument.
+
+\section{A polynomial test for comass}
+Extend $c$ by alternation and put
+\[
+    N_{ij}(x)= w_i\sum_{p<q} w_p w_q\,c_{ipq}c_{jpq}.
+\]
+The Gram matrix of the seven contractions of our form
+by coordinate vectors is similar to $N$, by diagonal
+scaling with $\sqrt{w_i}$. In any three-plane choose a
+unit vector orthogonal to two leading eigenvectors of
+the Gram matrix. The squared norm of the corresponding
+contraction is at most its third eigenvalue in decreasing
+order. Pairing the contraction with a unit bivector
+completing the frame shows that this eigenvalue bounds
+the squared comass. Consequently at most two sign changes
+among the coefficients of $\det(XI+YI-N)$ suffice by
+Descartes' rule, omitting zero coefficients.
+
+The matrix is affine in $x$ since repeated indices give
+zero. The comparison value $Y$ is nonlinear. To eliminate
+it use $m=p/q$ in \eqref{phase}. As $x$ increases from
+zero to infinity, $m$ increases from $3$ to
+$\cot^2(\pi/12)=7+4\sqrt3$. Taking the imaginary part of
+$(\sqrt m+\mathrm i)^6(\sqrt m+\mathrm i x)$ gives
+\[
+ x=F/D,\quad F=6p^3-20p^2q+6pq^2,\quad
+ D=-p^3+15p^2q-15pq^2+q^3 .
+\]
+Here $D=(p-q)(14pq-p^2-q^2)>0$ for the required $m$
+and $q>0$. For $A=N(0)$ and $B=N(1)$ the matrix
+\[
+ H=p(6D+F)I-q\big((D-F)A+FB\big)
+\]
+is $qD(YI-N)$. We test the coefficients of $\det(XI+H)$.
+
+\subsection*{Covering an unbounded interval}
+For each row below put $p=a+bz$, $q=d(1+z)$, $z>0$.
+Endpoints shared by two intervals follow by continuity.
+\[
+\begin{array}{c|rrr}
+ m & a& b&d\\ \hline
+ (3,7/2)&6&7&2\\
+ (7/2,6)&7&12&2\\
+ (6,7+4\sqrt3)&6&14&1
+\end{array}
+\]
+The last substitution goes beyond the required interval.
+Here $D=(5+13z)(47+110z-z^2)$. Remove every factor
+$47+110z-z^2$ from each nonzero coefficient in $X$ by
+exact division. It is positive on the required interval.
+After division the sign test is made on all $z>0$.
+
+Each coefficient in $X$ is now an integer polynomial of
+degree at most 28 in $z$. Give it the signs occurring among
+its nonzero coefficients in $z$, skipping the zero polynomial.
+Check that even the largest possible number of variations
+is at most two. This is sufficient since a polynomial
+with both signs can also vanish, and omitting an entry
+cannot increase variation. If necessary subdivide, replacing
+each polynomial $f$ by
+\[
+ (1+t)^{28} f\big(t/(1+t)\big)
+ \quad\hbox{and}\quad
+ t^{28} f\big((1+t)/t\big)
+\]
+on the two subintervals, with $t>0$. A test still undecided
+after six subdivisions is treated as unsuccessful. Point
+tests can reject a candidate early. Only successful tests
+are used as upper bounds.
+
+The program uses Newton identities to compute the determinant
+coefficients. To recover the polynomials before division it
+suffices to evaluate at $z=2^{256}$ and read signed digits
+in that base. Indeed the sums of absolute coefficients of
+$p,q$ are at most $20,4$, respectively. Those of $D,F$
+are at most $36864,81920$. All forms tested have
+$|c_I|\le1$, so $|A_{ij}|,|B_{ij}|\le15$. Each entry of
+$H$ has coefficient sum in absolute value below $2^{25}$.
+Even $2^7\,7!\,2^{175}$ is below half the digit base.
+The code also checks the recovered values at $z=1$.
+
+\section{Sign classes and losses}
+Label triples in lexicographic order from zero through 34.
+By projecting along edge zero and orienting the six
+projected vectors into an open half-plane in angular order
+we make the first fifteen increasing signs positive.
+For every fixed $i$ and $a<b<c<d$ distinct from it,
+the planar determinant identity excludes agreement among
+all three signs of
+\[
+       D_{iab}D_{icd},\quad -D_{iac}D_{ibd},\quad
+       D_{iad}D_{ibc},
+\]
+in alternating notation. We assign the remaining twenty
+signs successively, testing each relation when its last
+entry becomes known. This leaves 908 lists.
+
+Take the lexicographically first remaining list, with
+$-1<1$, and remove its images under the following signed
+permutations. Read $1,\ldots,6$ forwards or backwards,
+moving an initial block of $i$ labels to the end,
+$0\le i<6$. Negate the moved columns, negate column zero
+for the backwards reading, and optionally negate all six
+ordinary columns. These operations preserve the normalized
+first fifteen signs and all weights. Repeating gives 43
+representatives numbered from zero. For class zero the
+ordinary signs are all negative. Negating all six ordinary
+columns gives the arc form, so the absolute sum suffices.
+
+\subsection*{The full search}
+For each remaining sign list $S$ and interval, call a
+deletion set certified if the polynomial test succeeds
+with $c$ equal to $S$ off that set and zero on it. It is
+enough for the losses to contain a certified set. All
+other lost terms can be restored as absolute values.
+
+Start with the empty set and examine sets of increasing
+cardinality, retaining a nonempty set only if all its
+immediate subsets were retained and it fails certification.
+Stop when a level is empty. The maximal retained sets
+$K$ cover every loss set containing no certificate.
+None contains six elements in the full searches here,
+which proves the branching case.
+
+For paths we enumerate all $7!/2$ orders up to reversal
+and the $2^6$ orientations up to simultaneous negation.
+We seek a single choice of projection orders for which,
+for each $K$, some group contains two opposite signs
+outside $K$. Then the losses cannot be contained in any
+$K$. The code first looks for a pair outside the union
+of the $K$ that can occur together in a group. Otherwise
+it tries the end removal orders in space. At each step
+list, for every planar order, the subset of the family
+of $K$ witnessed at that step. Discard contained subsets
+and take unions with the possibilities accumulated from
+earlier steps. Reaching the whole family suffices. Groups
+of size one may be ignored.
+
+\subsection*{Small weights}
+On the first interval the full search is used for classes
+$7,16,21,24,32,36,37,41,42$. For all others test ordinary
+single deletions. Every pair among the unsuccessful ones
+is certified. Consequently a loss set with no certificate
+has at most one ordinary member.
+
+Except for the six classes below we use the contracted
+tree. A branch gives at least three ordinary losses. For
+a path, allow all fifteen exceptional triples in each
+$K$ together with one unsuccessful ordinary singleton
+(or none if there is no such singleton). The path check
+includes the orders obtained by appending edge zero at
+an end. Suppressing that edge in the removal orders
+preserves every witnessed pair of ordinary triples.
+
+In classes $17,20,31,35,39,40$ use the original tree.
+For a path take one $K$ consisting of all exceptional
+triples. For each unsuccessful ordinary singleton add
+a further $K$ consisting of that singleton and just
+the exceptional triples which fail when paired with it.
+Each such further set has size below six. In a branching
+tree six losses all involving edge zero are possible
+under the tripod rule only if edge zero is protected.
+They must then consist of that edge together with each
+pair of the four outside edges. All fifteen choices of
+the outside set pass the polynomial test in each class.
+
+\section{The exceptional path}
+There is one failure of the path check, in class 41 on
+the first interval. In the chosen representative the order
+is $(2,6,4,0,1,5,3)$ and the negative determinants in
+path positions numbered from zero are
+\[
+                  (1,3,4),\quad(2,3,4),\quad(2,3,5).
+\]
+Use the ordinary projection bound for the first edge
+in this order, retaining all its terms. Write the seven
+remaining vertices as $P_1,\ldots,P_7$ in path order.
+We may suppose no four are coplanar by generic perturbation
+of the directions. For $a<b<c<d$ their affine determinant
+is the sum of path determinants over
+\[
+         a\le i<b,\qquad b\le j<c,\qquad c\le k<d .
+\]
+Only ten quadruples contain both signs. Try both choices
+for each of these. For a triple of vertices to be a facet
+all other vertices must lie on the same side of its
+plane, a test using only these signs. Keep precisely those
+triangles passing the test and orient them outwards.
+Reject assignments giving fewer than four faces or some
+edge occurring a positive number of times other than two.
+
+The 132 remaining assignments include the actual hull.
+Cone each facet not incident with $P_1$ to $P_1$ and
+expand its determinant by the same formula, using the
+outward orientation. Together with the terms retained
+for the first edge this gives six distinct coefficient
+lists after returning to the normalized labeling and
+orientation. Each passes the polynomial test. This use
+of signed coefficients is justified by the actual volume
+expansion, even when a coefficient reverses sign.
+
+\section{Reproduction}
+The accompanying \texttt{verify.py} runs with Python 3
+and the standard library. The table counts paths needing
+the full choice of projection orders after the single
+pair test, including the exceptional path. The last column
+counts maximal retained sets over classes using the full
+deletion search.
+\[
+\begin{array}{crr}
+\toprule
+\text{Interval}&\text{Paths}&\text{Maximal sets}\\
+\midrule
+1&8734&67\\
+2&260554&1328\\
+3&19021&1320\\
+\bottomrule
+\end{array}
+\]
+Together these checks establish \eqref{goal}, completing
+the proof of Theorem~\ref{main}.
+
+The file \texttt{Item20SevenWeight.lean} checks the
+imaginary part identity, the denominator and tail signs,
+the scaled matrix entry and the logical implication from
+the covering and witness conditions. The geometric
+reduction, the spectral argument and the integer searches
+are outside Lean.
+
+\begin{thebibliography}{9}
+\bibitem{B} P. Gaur, Six connected segments in space with
+independently varying lengths, manuscript (2026), Paper 049.
+\bibitem{S} P. Gaur, The convex hull of six connected segments
+in space, manuscript (2026), Paper 027.
+\bibitem{A} P. Gaur, Convex polygonal arcs with prescribed step
+lengths in arbitrary dimension, manuscript (2026), Paper 029.
+\bibitem{T} P. Gaur, Six connected segments in space with at
+most two distinct lengths, manuscript (2026), Paper 039.
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, J. Convex Anal. \textbf{14}
+(2007), 49--68.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

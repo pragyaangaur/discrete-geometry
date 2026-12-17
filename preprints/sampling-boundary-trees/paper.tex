@@ -1,0 +1,329 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Sampling boundary trees]{Sampling boundary trees and a necessary interior segment at a spatial hull volume maximum}
+\begin{abstract}
+An embedded finite tree of rectifiable arcs maximizing
+the volume of its convex hull at fixed Hausdorff length
+in space cannot branch while lying entirely on the hull
+boundary. More generally, from no junction can all
+three branches consist of initial straight stems followed
+by boundary trees. We approximate each boundary tree
+by a tree in the edge graph of a sampled hull, with
+simultaneous bounds on finitely many projected lengths.
+The result implies that any branching finite maximizer
+with one-sided tangent limits at junctions would give
+arbitrarily fine counterexamples to the spatial prescribed
+segment conjecture.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Use $W(E)=6\vol_3(\conv E)$ and write $M$ for the
+maximum over compact connected spatial sets of Hausdorff
+length at most one. Consider an embedded finite tree $E$
+of rectifiable arcs attaining $M$, with outgoing unit
+tangent limits at its junctions. Suppress degree two
+vertices. All junctions are trivalent with the three
+outgoing tangents summing to zero by the shortening
+argument of \cite{Leaves}. We have $M\ge1/(3\sqrt3\pi)$
+by the unit-length helix. Put $K=\conv E$.
+
+\begin{theorem}\label{main}
+There is no junction $o$ for which each of the three
+closed branches from $o$ consists of a single straight
+initial segment, possibly of length zero, followed
+by a finite tree on $\partial K$. The latter tree may
+be a point. The initial segment meets that tree just
+at its terminal point.
+\end{theorem}
+
+In particular if $E$ branches it has a straight
+subarc of positive length in the interior of $K$.
+Indeed otherwise it lies on the boundary: any open
+interval of an arc in the interior must be straight,
+since replacing a compact subinterval by a chord
+preserves every extreme point of the hull and allows
+scaling up if any length was saved. An interior junction
+also has such intervals. The theorem covers the
+four-leaf case of the reduction in \cite{Leaves}, for
+which a branch can itself have a junction. In the
+three-leaf case the more specific return chord statement
+is in \cite{Trace}.
+
+\begin{corollary}\label{gori}
+Existence of a branching $E$ as above implies failure
+of the spatial assertion of Gori for arbitrarily fine
+lists of prescribed positive lengths of sum one.
+\end{corollary}
+\begin{proof}
+Apply the curvature test of \cite{Curve} at an interior
+point of the straight subarc. Alternatively retain
+a short part of that segment as a single step and
+approximate everything else arbitrarily finely. The
+fixed step incurs a strictly positive penalty for the
+signed bound of \cite{Curve}, while the approximating
+volume tends to $M$.
+\end{proof}
+
+
+\section{Boundary trees in a sampled hull}
+For a finite rectifiable tree $F$ write $P_z(F)$ for
+the sum of projected traversal lengths of its arcs on
+the plane perpendicular to the unit vector $z$.
+We allow marks at interior arc points by subdivision.
+
+\begin{lemma}\label{sample}
+Let finitely many pairwise disjoint embedded finite
+trees on the boundary of a convex body in $\R^3$ have
+rectifiable arcs, at most trivalent vertices and one
+marked point each. Allow singleton trees. There are
+finite sets of sites, one group for each tree, with
+the following properties along a sequence.
+\begin{enumerate}
+\item The groups converge to their respective trees
+in Hausdorff distance, with chosen sites approaching
+the marks.
+\item All sites are vertices of their common hull.
+Each group has a spanning tree using exposed hull edges.
+\item For each of finitely many prescribed $z$, the
+upper limit of the projected length of each spanning
+tree is at most the corresponding $P_z(F)$.
+\end{enumerate}
+The sites may leave the original surface.
+\end{lemma}
+
+\begin{proof}
+First apply the surface smoothing in \cite[Section 2]{Trace}
+to the entire boundary. Recall that the gauge about
+an interior point is mollified and a small positive
+quadratic is added. Radial projection to level one
+preserves all incidences, and velocities on each arc
+converge in $L^1$. Indeed the radial scale tends
+uniformly to one, and its arclength derivative tends
+to zero almost everywhere with uniform bound because
+every limiting subgradient of the gauge annihilates the
+two-sided arc derivative. It suffices by a diagonal
+choice to work on a fixed smooth strictly convex
+surface with positive curvatures.
+
+At each nonsingleton tree take all vertices including
+the mark, inserting a degree two vertex if necessary.
+Choose pairwise disjoint small open caps about them
+using planes parallel to the tangent planes.
+Their closures can be confined to arbitrarily small
+neighborhoods by strict convexity. For each incident
+arc fix a small initial portion at the vertex, disjoint
+in parameter from the portion at its other end.
+Choose the caps so small that the closed caps avoid
+all nonincident arcs and all parts outside the chosen
+initial portions. This is possible by compactness.
+Leave singleton trees unchanged and away from the caps.
+
+Now approximate each full arc separately by a smooth
+regular simple arc on the surface, including its ends
+inside the appropriate open caps. Use the trace
+construction in \cite[Section 2]{Trace}: lift short
+chords radially, perturb finitely many nodes to avoid
+overlaps, erase loops and round corners. This preserves
+the projected upper bounds to arbitrary accuracy and
+the arcs can be kept arbitrarily close in the original
+order, allowing pauses. In particular loop deletion
+only skips parameter intervals of vanishing diameter
+by uniform continuity of the inverse of the original
+embedding. These separate approximations can be chosen
+disjoint outside the caps. In detail, take smaller
+closed caps inside the open ones still containing
+the corresponding vertices in their relative interiors.
+The parts of distinct original arcs outside the smaller
+cap interiors are compact and disjoint. Their positive
+separation and the clearance between the cap boundaries
+give the assertion for sufficiently close approximations.
+The prescribed avoidance outside initial portions is
+also retained.
+
+For each arc keep the interval from its last exit
+from the cap at the first end to its first entry into
+the cap at the last end, using the last and first
+\emph{closed} cap contacts. They occur in that order
+by the choice of initial portions. The retained arcs
+are mutually disjoint with interiors strictly outside
+all closed caps. Their end sites lie in the corresponding
+cutting planes. Loss of the omitted portions is
+arbitrarily small in Hausdorff distance as the initial
+portions shrink. No transversality of a cap crossing
+is required.
+
+Take sufficiently dense ordered samples of these
+retained smooth arcs, including their ends. By the
+exposure argument of \cite{Trace}, consecutive samples
+are exposed edges of the common finite hull. Briefly,
+tilt the supporting normal at the first point by a
+small multiple of its unit tangent so that the two
+values agree. The functional is strictly concave
+locally along the arc by positive normal curvature.
+It is strictly smaller outside the intervening interval
+locally, and on the complementary compact portions
+by unique exposure and sufficiently fine sampling.
+This applies also at the retained endpoints. All sites
+are exposed by strict convexity.
+
+At each former vertex of degree two or three there
+are exactly two or three end sites in its cutting
+plane. All other sites lie strictly on the opposite
+side from the open cap. Thus the two sites span an
+exposed edge or the three span a triangular exposed
+face, since a strictly convex surface contains no
+three collinear points. In a triangle choose any
+two sides. These new edges join the ordered lists
+into a tree: contracting each of the small connecting
+trees recovers the original subdivided tree. They
+cost at most twice the diameter of each closed cap
+in every projection. At a marked vertex choose any
+one of its sites. The case of only a single isolated
+point is immediate. The successive approximation
+choices and a diagonal sequence prove the lemma.
+\end{proof}
+
+\section{The four colours}
+Assume the configuration in Theorem~\ref{main}.
+Set $o=0$, and let $u_a$ be the three outgoing unit
+tangents, $a=1,2,3$. Let $z_a$ be the cyclic differences
+$(u_b-u_c)/\sqrt3$. The three boundary trees span $K$:
+they contain $o$ if any stem has length zero, and
+otherwise $o$ is a convex combination of the other
+stem ends with weights proportional to reciprocal
+lengths by balance. Trim an initial length tending
+to zero on any branch starting immediately on the
+boundary, before the next vertex. The remaining boundary
+trees are disjoint. Mark their entry points from the
+root and apply Lemma~\ref{sample} with the three
+directions $z_a$. Join each marked site to the formal
+root by one edge. Omit the root from the sampled hull.
+
+The resulting formal tree has edge vectors $v_i$ directed
+outwards. The hulls tend to $K$, and
+\[
+      \limsup\sum_i |z_a\times v_i|\le S_a=P_{z_a}(E)
+\]
+because the three connections converge to the specified
+stems. Write $b_a$ for the indicator of membership in
+branch $a$ and $s_i$ for the indicator of descent through
+edge $i$ at each sampled vertex. The position of a
+vertex is $\sum_i s_i v_i$. Triangulate the hull with
+its own vertices. For scalar functions $f,g,h$ on
+these sites let $[f,g,h]$ denote the sum over outward
+triangles of the determinants with rows $(f,g,h)$
+at the three vertices. Then
+\[
+               c_{aij}=[b_a,s_i,s_j],\qquad
+               \sum_a c_{aij}=0
+\]
+by cancellation around edges.
+
+We claim $|c_{aij}|\le1$. Mark the three edges whose
+descendants these indicators describe, using the root
+connection for $b_a$. Repeated edges give zero directly.
+Otherwise deletion leaves four components. A nonroot
+component is connected by retained hull edges because
+every formal edge away from the root connections belongs
+to the hull graph. More explicitly, the three indicator
+bits start empty at the root, each appearing for the
+first time on a unique edge. For any occurring nonempty
+set of bits, consider the edge where one root path first
+acquires that whole set. Every other path ending with
+the same set must traverse that edge, since it introduces
+a particular bit. From its head onward the bits stay
+constant. This proves connectivity without using the
+omitted root.
+
+If all four colours occur, at least three are therefore
+connected. If a colour is absent the coefficient vanishes.
+The four-colour lemma of \cite{J} gives the claim:
+the determinant sum reduces up to sign to the signed
+count of triangles using three specified colours.
+Contracting the three connected colour trees after
+adding a centre in each such triangle gives a planar
+$K_{3,r}$, so there are at most two triangles, with
+opposite signs if there are two.
+
+\section{Pressure contradiction}
+By multilinearity the gradients for translation of a
+whole group are $g_a=\sum_{i<j}c_{aij}v_i\times v_j$.
+They tend to $3M u_a$ as in \cite{J,Trace}. To recall
+the limiting argument, the signed triangulation gives
+a global affine lower bound for translation by convexity
+along each line. Testing positive and negative coordinate
+translations bounds the gradients. At fixed translation
+$w$, any limiting translated hull is contained in the
+hull of the original translated branch and the other
+branches, with the root retained on both sides. Thus
+any gradient limit $g$ satisfies $M+g\cdot w\le G_a(w)$
+for this latter sixfold volume. A connector gives
+$G_a(w)\le M(1+|w|)^3$, hence $|g|\le3M$.
+At $w=-tu_a$ delete the first length $t$ of the
+translated branch and reconnect at cost $o(t)$.
+The deleted segment to first order is in the retained
+hull because the other branches at distances $2t$
+have midpoint $-tu_a+o(t)$. Volume changes by $o(t)$
+by comparison using a common interior ball. Therefore
+$G_a(-tu_a)\le M-3Mt+o(t)$, identifying the limit.
+
+For each pair the zero-sum coefficients of magnitude
+at most one bound their scalar combination by the
+range of the three scalar products. The three-projection
+estimate of \cite{J} then gives
+\[
+ \sum_a u_a\cdot g_a
+     \le\frac{\sqrt3}{2\pi}
+                \sum_a\left(\sum_i|z_a\times v_i|\right)^2 .
+\]
+Indeed the range against $w$ is
+$\sqrt3\sum_a|z_a\cdot w|/2$ and each projected pair
+sum is bounded by squared projected length divided by
+$\pi$ by the absolute sine inequality. By isotropy
+on the original tree the variance lemma of \cite{J}
+gives $\sum_a S_a^2\le47/24$. Taking limits yields
+\[
+              \frac{\sqrt3}{\pi}\le9M
+                  \le\frac{\sqrt3}{2\pi}\frac{47}{24},
+\]
+a contradiction proving Theorem~\ref{main}.
+
+\texttt{Item20JunctionCap.lean} proves the rooted
+connectivity assertion for any number of indicators,
+assuming monotone sets along edges, root paths and
+unique entry for each bit. It also checks the cap
+cost and numerical contradiction. The approximations,
+planarity and pressure argument are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Trace} P. Gaur, A return chord is necessary for a
+spatial volume maximizer with three leaves, Paper 087 (2026).
+\bibitem{Curve} P. Gaur, A curvature test for counterexamples
+to the spatial convex arc problem, Paper 096 (2026).
+\bibitem{Leaves} P. Gaur, At most four leaves for a spatial hull
+volume maximizer, manuscript (2026), Paper 071.
+\bibitem{Strain} P. Gaur, Length transfers and tangent directions
+at a spatial convex hull volume maximum, manuscript (2026), Paper 084.
+\bibitem{J} P. Gaur, A quantitative obstruction to branching at a
+spatial convex hull volume maximum, manuscript (2026), Paper 086.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

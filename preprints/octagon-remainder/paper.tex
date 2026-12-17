@@ -1,0 +1,222 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[A sharp remainder for octagons]{A sharp remainder for the minimum convex\\ hull area of connected regular octagons}
+\begin{abstract}
+For $n$ regular octagons of apothem $1/2$ with disjoint
+interiors and connected graph of shared whole sides, the
+least area of the convex hull is
+$(\sqrt2-1/2)n+\Theta(n^{2/3})$.
+The same estimate holds for paths with no additional
+contacts. The upper bound was obtained by a construction
+using separated rows. For the lower bound we use the
+triangulation estimate of Paper 079. On the dual tree
+we contract edges whose deviations from the critical
+stagger exceed a threshold. The algebraic cost of a
+nonzero sum on a contracted face is paid entirely by
+original exceptional faces. The regular triangles
+contribute zero to this sum, even if many of them have
+been contracted.
+\end{abstract}
+\maketitle
+
+\section{The minimum}
+Use the conventions of \cite[II.10]{K}. Let $H(n)$
+be the least Euclidean area of the convex hull of $n$
+regular octagons of apothem $1/2$, with disjoint interiors
+and connected by common whole sides. Write $H_p(n)$
+for the minimum when the cells must form a path with
+all other pairs disjoint, even on their boundaries.
+Set $D=\sqrt2-1/2$.
+
+\begin{theorem}\label{main}
+There exist positive absolute constants $a,b$ and $n_0$
+such that for $n\ge n_0$
+\[
+    Dn+a n^{2/3}\le H(n)\le H_p(n)\le Dn+b n^{2/3}.
+\]
+\end{theorem}
+The upper estimate is from \cite{Rows,Even}. In cell
+units the linear coefficient is $(3+\sqrt2)/4$.
+The point of the lower estimate is that no assumption
+about rows, their lengths or the lengths of the paths
+between them is required.
+
+\section{Errors on a plane graph}
+For a given animal let $P$ be the centre hull, $V$ the
+cell hull area and $T=V-Dn+1$. We use \cite{Tri}, in
+particular $1+\operatorname{diam}P+\sqrt n=O(T)$.
+Fix a spanning tree of whole-side steps and the plane
+graph of that theorem. Every other edge, called a cross
+edge here, belongs to at least one of $2n-O(T)$ selected
+triangles. Each selected triangle has a tree base from
+$(0,0)$ to $(1,0)$ in local coordinates and apex
+\[
+           (1/2+u,D+v),\qquad |u|\le v\le0.001.
+\]
+The sum of $v$ is $O(T)$ and the other face boundaries
+have $O(T)$ edge occurrences altogether. The axes in
+each local description differ from the global ones by
+octagonal symmetries.
+
+Associate to an oriented cross edge of vector $w$ the
+vector $w^0$ obtained by replacing the apex by $(1/2,D)$.
+This does not depend on the incident selected triangle.
+Indeed the possible ideal vectors are rotations by multiples
+of $\pi/4$ of $(\pm1/2,D)$ and their negatives. Distinct
+possibilities are separated by more than $0.01$.
+For example the angle of $(1/2,D)$ lies strictly between
+$60^\circ$ and $62^\circ$, and reflection and octagonal
+rotation give separation of at least $11^\circ$.
+The error has magnitude at most $0.001\sqrt2$.
+For a tree edge put $w^0=w$. Write
+\[
+                       e(w)=w-w^0 .
+\]
+The error reverses under reversal of an edge. The sum of
+its magnitudes over the graph is $O(T)$. No cross edge
+has zero error. Indeed in local coordinates the horizontal
+component of any whole-side walk is in
+$\mathbb Z+(\sqrt2/2)\mathbb Z$, which excludes $\pm1/2$.
+The tree connects every pair of sites.
+
+For an oriented boundary walk around a face $F$, keeping
+the face on the left, put
+\[
+                q(F)=\sum_{\partial F} e(w)
+                    =-\sum_{\partial F}w^0 .
+\]
+Include the unbounded face and count bridges twice in
+opposite directions. Every selected triangle has $q=0$,
+since its ideal triangle closes.
+
+\section{Contraction and the algebraic estimate}
+The plane dual edges corresponding to the cross edges
+form a tree on the faces. Indeed deleting all cross edges
+leaves the spanning tree with a single face, so the dual
+edges connect all faces, and their number is one less than
+the face count by Euler's formula.
+
+Choose a threshold $h>0$. Delete all cross edges with
+$|e|>h$, contracting the corresponding edges of the dual
+tree. At most $O(T/h)$ edges disappear. Let $F$ denote
+a current face, and let $m(F)$ count the original boundary
+occurrences of the \emph{nonselected} faces merged into
+it, with no contribution from selected triangles.
+Then
+\begin{equation}\label{cost}
+ \sum_F m(F)=O(T),\qquad
+ q(F)=\sum_{G\text{ merged into }F}q(G).
+\end{equation}
+The second identity follows by cancelling opposite
+traversals of deleted edges. It is important here that
+we can use the original exceptional boundaries even for
+a merged face with a very long current boundary.
+
+\begin{lemma}\label{charged}
+The number of current faces of dual degree at most two
+and with $q(F)\ne0$ is $O(hT)$.
+\end{lemma}
+\begin{proof}
+Such a face satisfies $|q(F)|\le2h$. Its coordinates are
+sums of at most $m(F)$ signed ideal components by
+\eqref{cost}. All ideal components belong to a fixed
+finite subset of $\mathbb Q(\sqrt2)$, including the
+components of the tree steps. For a nonzero coordinate
+multiply by a fixed common denominator to obtain
+$a+b\sqrt2$ with integral $a,b$. Its absolute value is
+$O(h)$ and its conjugate has absolute value $O(m(F))$.
+Their product is a nonzero integer. Thus
+$1\le C h m(F)$ for an absolute constant $C$. Sum
+using \eqref{cost}.
+\end{proof}
+
+Every dual leaf has nonzero $q$, since its unique surviving
+cross edge has nonzero error. A tree with at least two
+vertices has at most as many vertices of degree at least
+three as leaves. Thus the number of vertices other than
+degree-two vertices with $q=0$ is $O(1+hT)$. The same
+bound holds for the number of maximal chains through
+those degree-two vertices by suppressing them in the
+tree. This convention also covers a one-vertex tree.
+
+\section{Length along a chain}
+Orient such a chain and orient each crossed primal edge
+so that the walk passes from its left face to its right
+face. The incoming and outgoing errors are then identical
+at every internal face by $q=0$. Write $e$ for this fixed
+nonzero vector and $a$ for the unit vector obtained by
+rotating $e/|e|$ clockwise through a right angle.
+
+\begin{lemma}\label{step}
+At each internal face that is an original selected
+triangle, the displacement from the incoming edge midpoint
+to the outgoing edge midpoint has projection on $a$
+at least $1/(2\sqrt2)$.
+\end{lemma}
+\begin{proof}
+Choose positively oriented coordinates with the base
+horizontal and the apex above it. When moving from the
+left side to the right side both crossed vectors point
+from a base endpoint towards the apex. Their common
+error is $(u,v)$, and the midpoint displacement is
+$(1/2,0)$. Its projection is
+$v/(2\sqrt{u^2+v^2})\ge1/(2\sqrt2)$.
+Reversing the passage reverses both vectors in the
+projection.
+\end{proof}
+
+All current faces other than surviving selected triangles
+have combined boundary length $O(T+T/h)$. Indeed the
+original exceptional boundaries have length $O(T)$ as
+edge lengths are bounded. At most twice the number of
+deleted edges in selected triangles can have been touched,
+and the boundary of each merged face consists of parts
+of its original boundaries. Consequently the sum of
+the absolute midpoint displacements at all exceptional
+internal faces is $O(T+T/h)$, since each such displacement
+is bounded by the length of its face walk.
+
+The projections along each chain telescope to at most
+$\operatorname{diam}P=O(T)$. Sum the preceding lemma over
+the chains, allowing the total exceptional displacement
+as an error. An original surviving selected triangle is
+always an internal degree-two vertex with $q=0$.
+Counting also the lost triangles gives
+\[
+                   n=O\big(T(1+hT)+T+T/h\big).
+\]
+Take $h=T^{-1/2}$ to obtain $n=O(T^{3/2})$.
+This proves Theorem~\ref{main}.
+
+The file \texttt{Item21OctDual.lean} checks arithmetic,
+projection, tree counts, cancellation and scale estimates.
+The plane dual argument, the geometric input from
+\cite{Tri} and the full theorem are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Rows} P. Gaur, The minimum convex hull of a connected
+arrangement of regular octagons, manuscript (2026), Paper 033.
+\bibitem{Even} P. Gaur, The leading term for minimum convex hulls
+of animals of even regular polygons, manuscript (2026), Paper 041.
+\bibitem{Tri} P. Gaur, A triangulation estimate for nearly dense
+connected arrangements of regular octagons, manuscript (2026), Paper 079.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

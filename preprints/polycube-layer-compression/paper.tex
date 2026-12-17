@@ -1,0 +1,185 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{24pt}
+\begin{document}
+\title[Polycubes of excess fourteen]{Compression of lattice layers and the polycubes of convex hull excess fourteen}
+\newcommand{\Z}{\mathbb Z}
+\begin{abstract}
+We characterize the integers $n$ for which the convex hull of an $n$-cell polycube has volume $n+7/3$. The criterion consists of two factorizations and three congruences. Our proof bounds the number of incomplete layers of a filled lattice hull independently of the number of cells. After removing repeated full layers, only boxes of side at most five remain. An integer enumeration in these boxes proves necessity. Explicit connected constructions prove sufficiency.
+\end{abstract}
+\maketitle
+
+\section{The occurrence criterion}
+
+Let $C$ be a nonempty finite subset of $\Z^3$ connected by unit coordinate steps. Put $P=C+[0,1]^3$, $n=|C|$ and
+\[
+ m=6\vol(\conv P)-6n.
+\]
+The monograph leaves fourteen among the possible exceptions to the interval in Conjecture~3 of \cite[II.6, p.~66]{source}. In \cite{runs} we determined its occurrence through 143 cells starting at twelve. Here we remove the dependence of the enumeration on $n$.
+
+\begin{theorem}\label{main}
+An $n$-cell polycube of excess fourteen exists if and only if $n\ge7$ and at least one of the following holds, with all factors integral:
+\begin{align}
+ n+3&=abc,\qquad a\ge2,\ b,c\ge3,\label{three}\\
+ n+4&=abc,\qquad a\in\{2,3\},\ b,c\ge2,\label{four}\\
+ 4&\mid n+5\quad\text{or}\quad 9\mid n+5,\label{five}\\
+ 6&\mid n+7.\label{seven}
+\end{align}
+\end{theorem}
+
+For instance $n=25$ fails all four tests, while $n=26$ passes~\eqref{four} with $(a,b,c)=(2,3,5)$. The excluded sizes from seven through one hundred are
+\[
+ 9,10,18,25,30,34,54,70,73,82,90.
+\]
+A reason for the shifted products is that a long box must have a rectangular middle. Removing an entire section then preserves the number of missing sites in the box. We first establish the bound that forces this middle to appear.
+
+\section{How many layers can be incomplete?}
+
+Set $Q=\conv C$ and fill it with the sites $F=Q\cap\Z^3$. Write $N=|F|$, $V=6\vol(Q+[0,1]^3)$ and $M=V-6N$. Thus $M=m-6(N-n)\ge0$ by disjointness of cube interiors. We will also use these definitions for any finite saturated set $F$, meaning $F=\conv(F)\cap\Z^3$, with all intermediate coordinate levels occupied. A layer is full if it contains every site of its plane inside the bounding box of $F$.
+
+Choose the vertical direction and index the layers by $0\le i<H$. Write $T_i$ for the planar convex hull of the sites at height $i$, $K_i=T_i+[0,1]^2$ and
+\[
+ A_i=2|K_i|,\qquad d_i=A_i-2|T_i\cap\Z^2|,\qquad D=\sum_i d_i,
+\]
+where bars on planar bodies denote area. Each $d_i$ is a nonnegative integer. It vanishes exactly when the sites fill their own rectangle. Indeed adding the square adds one plus the two coordinate spans to the area. By Pick's formula the defect is therefore the sum of
+$|x|+|y|-\gcd(|x|,|y|)$ over directed edges $(x,y)$ of $T_i$ as in \cite[p.~58]{source}. A segment contributes its two directions, a point contributes zero. Vanishing requires every edge to be axial.
+
+\begin{lemma}\label{stairs}
+Let $s$ take the integer value $s_i$ on $(i,i+1)$, and let $g$ be the upper boundary of the convex hull of the horizontal segments $[i,i+1]\times\{s_i\}$. Then
+\[
+ 2\int_0^H(g-s)\,dt\ \ge\ \#\{i:s_i<\max_j s_j\}.
+\]
+\end{lemma}
+\begin{proof}
+Each sloping edge of $g$ has integral horizontal length $L$ and absolute rise $r$ a positive integer. Since $s\le\lfloor g\rfloor$ almost everywhere, its contribution to the integral is at least the integral of the fractional part of $g$. This consists of $r$ triangles of base $L/r$ and height one, of total area $L/2$. Every horizontal edge is at the maximum by concavity. On such an edge each deficient interval contributes at least one. All breakpoints have integer abscissae, so no interval is split between edges.
+\end{proof}
+
+\begin{theorem}\label{bound}
+In each coordinate direction at most $\lfloor M/3\rfloor$ layers of $F$ are incomplete.
+\end{theorem}
+\begin{proof}
+Write $S_t$ for the section of $Q+[0,e_3]$ at height $t$ in planar coordinates. For $i<t<i+1$ we have $T_i\subseteq S_t$. With $u$ ranging over the four signed planar coordinate vectors and $h$ denoting support functions, the square addition formula gives
+\[
+ |S_t+[0,1]^2|-|K_i|\ \ge\
+ \sum_u \big(h_{S_t}(u)-h_{T_i}(u)\big).
+\]
+Indeed the difference left after subtracting the support gains is $|S_t|-|T_i|$. In each direction the true support is concave in $t$ by convexity and dominates the upper boundary in Lemma~\ref{stairs} for the values $h_{T_i}(u)$. Let $J$ count pairs of a layer and a bounding side it misses. Integration now yields
+\[
+ M\ge3D+3J.
+\]
+Each incomplete layer either has positive defect or misses a side. This proves the assertion.
+\end{proof}
+
+\section{Shortening a box}
+
+Suppose two adjacent layers at heights $j,j+1$ are full. Keep the part up to $j$ and translate the part from $j+1$ upwards down one unit, identifying the two rectangles. If their dimensions in cells are $a,b$, this decreases $N$ by $ab$ and $V$ by $6ab$.
+
+To see this first work with $Q$. At either cut its section is the complete rectangle $R=[0,a-1]\times[0,b-1]$ after translation of the origin. Between the cuts the body is a prism. The two remaining parts glued at $R$ form a convex body since a segment joining them crosses the gluing plane inside $R$. Both parts are generated by retained sites together with rectangle corners, so this body is the new hull and the sites remain saturated. Adding the horizontal unit square replaces $R$ by the rectangle of area $ab$ and removes exactly one prism of that base from the original expanded body. Finally adding the vertical unit segment increases either volume by the same projection area $ab$. This proves the changes claimed above.
+
+Full layers occur consecutively by saturation. If a side exceeds $\lfloor M/3\rfloor+1$, Theorem~\ref{bound} therefore allows a shortening. The original step connectivity guarantees that successive layers in each direction overlap in at least one projected site. Shortening preserves this property along the chosen axis, and the surviving full layer ensures it in the two transverse directions. The other dimensions do not change. Thus for $M\le14$ we can replace each dimension $a$ by $\min(a,5)$, preserving both $M$ and the difference between box size and $N$. A side of length five in the final box has a full layer perpendicular to it.
+
+\section{The finite calculation}
+
+Now let $m=14$. The only possible residuals are $14,8,2$. All dimensions are at least two since a polycube in a single layer has excess divisible by three. Sort the shortened dimensions as $2\le a\le b\le c\le5$. The following table gives the output of the enumeration, with $r=abc-N$ in the shortened box. Unqualified dimensions vary subject to these inequalities.
+\[
+\begin{array}{crl}
+\toprule
+M&r&\text{dimensions}\\
+\midrule
+8&3&a=b=2\\
+14&3&b\ge3\\
+14&4&a=2\text{ or }3\\
+14&5&(a,b)=(2,2),(2,4),(3,3)\\
+14&5&(a,b,c)=(2,3,3),(2,3,4)\\
+14&7&(a,b)=(2,3)\\
+\bottomrule
+\end{array}
+\]
+There is no row for two. The table is used only as a necessary condition. The enumeration permits sets without global connectivity and does not require that every missing lattice site be outside the hull.
+
+\subsection{Enumeration and pruning}
+For each $a,b$ the program \texttt{boxes.cpp} generates masks row by row, using every interval or the empty set in each row. Saturation implies the interval property. Discard empty masks and those with $d_i>4$. Join masks sharing a site in projection. For adjacent layers set $U_i=\conv(K_i\cup K_{i+1})$ and use the corresponding end polygon at either outside interface. Put
+\[
+ l_i=2|U_{i-1}|-A_i,\qquad t_i=2|U_i|-A_i.
+\]
+We use the following weaker form of the layer estimate of \cite{runs}:
+\[
+ M\ge\sum_i(3d_i+l_i+t_i+\mathbf1_{\max(l_i,t_i)>0}).
+\]
+Indeed the actual sections contain the Minkowski interpolation of the two interfaces. Its integrated area is one third the sum of their areas and their mixed area. By monotonicity the mixed area is at least $|K_i|$. If either interface strictly enlarges $K_i$, twice the mixed area exceeds $2|K_i|$ by at least one. For this compare the enlarged polygon against $K_i$ in the edge formula for twice mixed area. Each primitive outward normal of $K_i$ contributes its support increase times the lattice length of the edge. All contributions are nonnegative integers and at least one is positive since the edge inequalities define $K_i$.
+
+The recursion adds a layer defect charge on entry, the two area gains at each join and the indicator once both neighbours are known. A positive incoming gain forces the next indicator even before choosing a successor. Prune whenever these charges exceed fourteen. Require the four bounding sides to be touched in total and a full mask when $c=5$. Reversing the order allows the first mask index to be at most the last.
+
+\subsection{Exact test and lifting}
+For each of the 32,413 terminal stacks form $Q$ from its layer vertices. Adding the three unit segments in turn gives
+\begin{equation}\label{vol}
+ V=6\vol Q+6\sum_{i<j}|\pi_{ij}Q|+6\sum_i w_i(Q)+6,
+\end{equation}
+where $\pi_{ij}$ is coordinate projection and $w_i$ is span. The program takes each distinct supporting plane through a noncollinear triple once, using a primitive integer normal $u$. For a fixed site $p$ the pyramid from $p$ to a face in $u\cdot x=d$ contributes to $6\vol Q$ its doubled projected area times $|d-u\cdot p|/|u_j|$, dropping any coordinate $j$ with $u_j\ne0$. Faces through $p$ contribute zero. This formula follows by cancelling the projection factor against the normal length in the pyramid height. All tests thus use integers. The 48 distinct output rows are supplied in \texttt{expected.txt}.
+
+Restore the original dimensions. The number missing from the original box is $r+(14-M)/6$. Dimensions strictly below five in the table are unchanged. Hence the first row gives~\eqref{four}, and the next two give~\eqref{three} and~\eqref{four}. For $r=5$ the product is divisible by four or nine, including the exceptional products eighteen and twenty-four. The last row gives~\eqref{seven}. The only possibility below seven is $n=4$ in the first row. A spanning tree would then have one edge of each direction. Its four sites form a unimodular simplex, since their tree differences are a signed coordinate basis. Each coordinate projection is a unit right triangle. Formula~\eqref{vol} gives $V=34$, excluding this case.
+
+\section{Connected realizations}
+
+All boxes of sites start at zero. We use the following observation for the end calculations. Suppose a full horizontal layer is followed outwards by nested layers with cell hulls $R\supset A\supset B$, starting with the full rectangle $R$. If $(R+B)/2\subseteq A$, then the sections of the hull across the two outer slabs interpolate first from $R$ to $A$ and then from $A$ to $B$. Indeed the interpolated support in each planar direction has nonincreasing slopes, including the preceding constant part. The body so defined is convex and contains all cells. Conversely the interface polygons belong to the hull. The same argument applies to a single outer slab and independently at opposite ends.
+
+For a slab of $q$ cells interpolating from $U$ to its own smaller cell hull $K$, the contribution to excess is
+\begin{equation}\label{slab}
+ 3(2|K|-2q)+2(|U|-|K|)+2(V_2(K,U)-|K|),
+\end{equation}
+with $V_2$ mixed area. This follows by integrating as in the pruning estimate.
+
+\subsection{Three deletions}
+For~\eqref{three} remove $(0,0,0),(0,1,0),(0,0,1)$ from the $a\times b\times c$ box. The site hull is cut by $2x+y+z\ge2$, since the three intercepts are retained sites and all other box vertices remain. The projections and spans are unchanged. The lost tetrahedron has sixfold volume four, giving $18-4=14$. The sites form an upper set in the box, hence are connected.
+
+\subsection{Four deletions}
+For~\eqref{four} with $a=3$ choose $c\ge3$ by swapping factors if necessary. Delete a corner in the bottom layer and the three sites of the row $y=0$ in the top layer. Both ends attach to the full middle. The bottom corner cut has charges $3,1,1$ in~\eqref{slab}, as only its diagonal edge gains support. The strip has charges $0,6,3$, giving fourteen in all.
+
+For $a=2$ and $b,c\ge3$ delete $(1,0)$ at height $c-2$ and $(0,0),(1,0),(1,1)$ at height $c-1$. Each surviving site over the middle has a vertical path to it. With $R=[0,2]\times[0,b]$ we have
+\[
+ A=R\cap\{x-y\le1\},\qquad B=R\cap\{y\ge1,\ x-y\le0\}.
+\]
+The midpoint condition holds. The first slab contributes $3+1+1$, the second $3+4+2$. In the latter mixed increment the bottom edge of length one and the diagonal each contribute one.
+
+This leaves $n=4h$, $h\ge2$. For $h\ge3$ start with a $2\times2\times h$ box and add $(0,0,h)$. The cap contributes $0+6+2$ by~\eqref{slab}. Delete $(1,1,1)$, which lies between retained sites in its column. The hull is unchanged, the other three columns keep the set connected and the excess increases by six.
+
+For eight cells take two copies of the triangle of sites $(0,0),(0,1),(1,1)$ followed by its diagonal endpoints $(0,0),(1,1)$. Both endpoints attach vertically. The site hull has a triangular prism followed by a slab with area $(1-t^2)/2$ at local height $t\in[0,1]$, by cutting off a triangle of side $t$. Thus $6\vol Q=5$. Doubled projection areas are $1,4,4$ and the spans sum to four. Formula~\eqref{vol} yields $V=62$.
+
+\subsection{Five and seven deletions}
+For $n+5=9h$ we have $h\ge2$. Replace one end layer of a $3\times3\times h$ box by a $2\times2$ corner square. The end contributes $0+10+4$.
+
+For $n+5=4h$ or $n+7=6h$ we have $h\ge3$. Take the following layers in order, repeating the last one until there are $h$ layers. Write $[k]=\{0,\ldots,k-1\}$.
+\[
+\begin{array}{ccll}
+\toprule
+ &0&1&2\text{ and higher}\\
+\midrule
+4h-5&\{(0,0)\}&\{0\}\times[2]&[2]\times[2]\\
+6h-7&\{(1,2)\}&[2]\times\{1,2\}&[2]\times[3]\\
+\bottomrule
+\end{array}
+\]
+All sites attach to the full part by vertical paths. Additional full layers preserve excess, so take $h=3$. For the first stack the section of $Q$ at one is the hull of the middle sites and half the top square. It has area $3/8$ and spans $1/2,1$ respectively. The lower pyramid contributes $3/4$ to $6\vol Q$. The upper interpolant contributes $2(3/8+1+3/4)$, since mixed area with a unit square is half the sum of the spans. The doubled projection areas are $2,2,3$ and the spans sum to four, so $V=56$.
+
+For the second stack the midpoint section is already the middle unit square. The lower pyramid contributes two to $6\vol Q$, and the upper slab of linearly increasing width contributes nine. The doubled projection areas are $4,3,4$ and the spans sum to five, so $V=80$. These volumes give fourteen at seven and eleven cells respectively, completing the proof of Theorem~\ref{main}.
+
+\section{Reproducibility}
+Run \texttt{python3 check.py} in the accompanying directory with a C++17 compiler. This regenerates the table and separately tests sample constructions. The Lean module \texttt{Item04Compression} verifies the arithmetic of the layer bound and shortening, and proves the implication from the grouped rows to the occurrence conditions with unrestricted original dimensions. The geometric arguments and the finite enumeration remain outside Lean.
+
+\begin{thebibliography}{9}
+\bibitem{runs} P. Gaur, \emph{Missing convex hull volumes for polycubes of small excess}, accompanying manuscript, 2026.
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\end{thebibliography}
+\end{document}

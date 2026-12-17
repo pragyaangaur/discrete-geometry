@@ -1,0 +1,864 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{38pt}
+\raggedbottom
+\begin{document}
+\title[Minimum hulls with $6h+5$ sides]{The minimum hull coefficient for animals\\ of regular $(6h+5)$-gons}
+\newcommand{\area}{\operatorname{area}}
+\begin{abstract}
+For every sufficiently large $k\equiv5\pmod6$ the minimum
+hull area per cell of a whole-side connected animal tends
+to
+\[
+   \cos\left(\frac\pi6-\frac{\pi}{3k}\right)
+                   \frac{1+\sec(\pi/k)}2
+\]
+at apothem one half. This holds also for paths with no
+additional contacts. When incidental boundary contacts
+are allowed the error has order the square root of the
+number of cells. Attaining the exact row height requires
+order $k$ whole-side steps. We show that nearly tight sectors
+force neighbouring triangles into disjoint pairs. Their
+areas can be bounded without a Taylor remainder by keeping
+track of the orientation of the two cells at the ends
+of a diagonal. This gives the last of three residue
+formulas for the leading coefficient for large odd polygons.
+For strict paths in all three classes a varying connection
+length gives an error $O_k(n^{d/(2d-1)})$, $d=\varphi(k)/2$.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let $H_k(n)$ be the smallest area of the convex hull of
+$n$ regular $k$-gons of apothem one half with disjoint
+interiors and connected graph of whole-side adjacencies.
+Write $H_k^p(n)$ if the cells must form a path with
+nonconsecutive cells disjoint even on their boundaries.
+See \cite[II.10 and II.11(6)]{K} for the minimum
+hull problem and the authors of the enumeration study \cite{KK} for the animals.
+Put
+\[
+ k=6h+5,\quad t=\pi/k,\quad D=\sqrt3/2,\quad
+ \alpha=\pi/6-t/3,
+\]
+\[
+ c=\cos\alpha,\quad s=\sin\alpha,\quad g=(1+\sec t)/2 .
+\]
+
+\begin{theorem}\label{main}
+For all sufficiently large $k$ in this residue class,
+with $d=\varphi(k)/2$ and absolute $a>0,C$,
+\[
+ cgn+a\sqrt n-C\le H_k(n)\le H_k^p(n)
+                 \le cgn+C_k n^{1/2+1/(2d)}.
+\]
+In addition $H_k(n)\le cgn+O(k\sqrt n)$, so the ordinary
+excess has order $\sqrt n$ for fixed $k$.
+For every fixed positive integer $m$, the upper bound
+$cgn+O_m(\sqrt n+nt^m)$ holds uniformly in $n$ as
+$k$ tends to infinity in this class.
+\end{theorem}
+
+The coefficient has expansion
+\[
+                      cg=D+t/6+7Dt^2/36+O(t^3).
+\]
+The first correction was found in \cite{F}. Together
+with \cite{T,A} we now have the following limits of
+$H_k(n)/n$ and $H_k^p(n)/n$ for each sufficiently large
+odd $k$, as $n\to\infty$.
+\[
+\begin{array}{cl}
+\toprule
+ k\bmod6&\text{Limit}\\ \midrule
+ 1&\cos(t/2)Y\quad\text{with $Y$ from \cite[eq.~(1)]{A}}\\
+ 3&D\big(1+(1-\cos t)/\cos(\pi/3-t)\big)\\
+ 5&\cos(\pi/6-t/3)(1+\sec t)/2\\
+\bottomrule
+\end{array}
+\]
+Divide by $(k/4)\tan t$ for the corresponding limits in
+cell units. The proof gives an asymptotic threshold.
+
+\section{A local accounting of the first-order bound}
+We refine the sector calculation of \cite{F}, doubling
+its weights. The refinement will let us remove whole
+triangles from the calculation. We use the cap lemma of
+\cite{S} in the following form. For $n\ge2$ the centres
+have unit separation and each has a unit neighbour. Put
+$P$ equal to their hull, $R=1/\sqrt3$ and $B$ equal to
+the unit disk. The Voronoi cell at $z$ cut by the disk
+of radius $R$ has area $D+\delta_z$ with $\delta_z\ge0$.
+Its part inside $P+\tfrac12B$ has area at least
+$D+\min(\delta_z,c_0)$ for an absolute $c_0>0$ except
+at $O(1)$ centres.
+
+Call a centre good if $\delta_z\le1000t$, and write $b$
+for the number of bad centres. For small $t$ a good centre
+has six neighbours at distances $1+O(t)$ with successive
+angles $\pi/3+O(t)$, including every unit neighbour.
+Their bisectors delimit the full Voronoi cell inside
+$P$, since they enclose the centre in a hexagon of
+inradius at least $D-O(t)$, and the Voronoi radius
+is $R+O(t)$. No seventh centre can be within $1.3$
+by unit separation. Use the triangles from a centre
+to successive neighbours. At good vertices of the same
+triangle these descriptions agree, by the angles and
+lengths. Give each edge $e$ between good neighbours
+the weight
+\[
+                     w_e=2\sqrt3(|e|-1)/t .
+\]
+The weights are nonnegative and bounded. Allow two copies
+of each weight, one for each side of the edge.
+
+Choose a spanning tree of the side contacts. Use a
+centre for the sector calculation if every centre within
+distance two, including itself, is good. At most $25b$
+centres are omitted by packing disks of radius $1/2$.
+Between consecutive tree rays at such a centre take the
+sector of $m$ near-equilateral triangles, using a complete
+turn at a leaf. All sides are between good neighbours.
+Write $I$ for the weight sum on internal rays, $W$ for
+the sum on outer edges opposite the centre. Bounding
+rays have zero weight. A triangle with radial weights
+$u,v$ and outer weight $w$ has angle
+\begin{equation}\label{angle}
+        \pi/3+(2w-u-v)t/6+O(t^2)
+\end{equation}
+at the centre by the cosine law. Since the sector
+angle is $2pt$ for some integer $p$, putting $j=p-m(h+1)$
+gives
+\begin{equation}\label{balance}
+        W-I=m+6j+O(t),\qquad\sum_{\rm sectors}j=-1
+\end{equation}
+at each sector centre.
+
+Give each sector the demand $2(1+j)$. This sums to
+$2(d_z-1)$ at tree degree $d_z$. A sector is active
+if $j\ge0$. It uses the copies opposite its centre in
+its triangles, totalling $W$. Inactive sectors use no
+copies and have nonpositive demand. We keep their
+negated demands as slack.
+
+\subsection*{Assigning the copies}
+For $m\ge2$ an active sector has excess
+\begin{equation}\label{budget}
+         W-2(1+j)=m-2+I+4j+O(t).
+\end{equation}
+For $m=1$ we have $I=0$ so $j\ge0$, and if $j\ge1$
+the excess is at least $3-O(t)$. Call $m=1,j=0$ a short
+sector. It has an outer edge $AB$ of weight $1+O(t)$
+and needs one more unit up to $O(t)$. The other copy
+of $AB$ cannot correspond to another one-triangle
+sector since the four tree edges would form a cycle.
+In particular the short edges are distinct.
+
+Use the following payment rule, as in \cite{F}.
+\begin{enumerate}
+\item If the other copy is unused, assign it to the short
+sector.
+\item If the copy is used in an active sector away from
+the two end triangles, spend one unit from $m-2$ there.
+\item If it is in an end triangle $ABF$ at $F$, say with
+$AF$ a tree edge, spend the internal weight of $AB$ at
+$A$. Indeed with $C$ the short centre, $AC,AF$ bound
+a two-triangle sector containing the internal ray $AB$.
+If $A$ is a sector centre, this is active since
+$I=1+O(t)$ and otherwise \eqref{balance} would give
+$W<0$. If $A$ is omitted we leave the short sector
+unpaid, at a cost of at most two.
+\end{enumerate}
+The last exception occurs at most $150b$ times by the
+degree bound on the good neighbours of omitted good
+centres. No resource is spent twice. In particular
+the third rule uses distinct internal rays of two-triangle
+sectors. For this rule transfer the actual internal weight,
+and for the second transfer exactly one.
+
+Define the slack of each active sector as its received
+weight less its demand, after transfers, counting an
+unpaid short sector with its demand reduced by two.
+Every slack is at least $-O(t)$. Each unused copy left
+after this assignment is a separate nonnegative slack.
+The sum of all slacks equals the sum of the two copies
+of every weight less the total adjusted demand.
+
+\section{Tight neighbourhoods}
+Consider a sequence with $t\to0$ and disks of radii
+tending to infinity around chosen centres. Suppose all
+vertices there are sector centres and all sector slacks
+and unused copies left over tend uniformly to zero.
+As in \cite{A}, take a labelled limit on each fixed
+patch. The centres form a triangular lattice in the
+limit, since every point forces its six nearest neighbours
+and distinct centres stay at least one apart. Propagation
+from the origin gives the whole lattice, whose covering
+radius excludes other points. We may pass diagonally to
+fixed incidences of tree edges, types, sector integers
+and payment decisions and to limiting weights. The
+integers are bounded by \eqref{balance}. In this section
+all weights and slacks refer to the limit.
+
+\begin{lemma}\label{structure}
+In the limit each vertex has one inactive sector with
+$j=-1$ and at least four triangles. All its other sectors
+have $j=0$ and one or two triangles. In a two-triangle
+active sector the internal weight is zero and the two
+outer weights sum to two.
+\end{lemma}
+\begin{proof}
+Tightness of inactive sectors and \eqref{budget} first
+force all $j$ to be $-1$ or zero. Indeed at most $m-2$
+middle units and $I$ internal units can be spent in
+\eqref{budget}. There is just one inactive sector by
+\eqref{balance}. Every middle slot of a longer active
+sector must be spent, and all its internal weights vanish
+except possibly a weight of one in a two-triangle sector
+used in the third payment rule.
+
+That rule cannot occur. In its notation the sector at
+$A$ would have outer weight three, one outer edge $BC$
+being a tree edge. Thus $BF$ has weight three. But it is
+an internal ray in the active sector at $F$, where every
+internal weight is at most one. This proves that all active
+internal weights vanish. Every active sector of length
+at least two has middle outer edges of weight one and
+its two end weights sum to two. In particular every
+positive weight is at most two, since unused positive
+copies must be assigned to short sectors.
+
+The triangle on the other side of a short edge $AB$
+has no tree edge. Indeed $AB$ is not a tree edge, and
+if $AF$ were one then the two-triangle sector at $A$
+would have internal weight one. It cannot be inactive
+by \eqref{balance}, or active by the previous paragraph.
+Nor can two short edges have the same opposite triangle.
+At their common endpoint the two tree edges towards
+the two short centres would bound three triangles with
+two positive internal rays of weight one. The sector
+cannot be active, and in an inactive three-triangle
+sector $I-W=3$, which is impossible with $I=2$.
+
+There cannot be two positive edges in any triangle.
+At the common endpoint of two such edges, both rays
+are internal to the inactive sector. At the other end
+of each positive edge the triangle is also in an inactive
+sector because the edge there is internal. Hence the
+copy of each weight opposite its edge in this triangle
+is unused by active sectors. Both edges would have to
+be short edges with this same opposite triangle.
+
+Finally every positive edge at a vertex is next to a
+tree ray there. For a short edge this follows from its
+definition. For another positive edge both copies are
+used in active sectors, necessarily at end triangles.
+Thus there is a tree edge on each side joining one
+endpoint to the opposite vertex. If both were at the
+same endpoint, the intervening two-triangle sector would
+be inactive with $I\le2$ and $I-W=4$, impossible.
+This proves the assertion at both ends.
+
+An inactive sector cannot have one triangle. With two
+triangles $I\le2$ and with three $I\le2$ as consecutive
+rays cannot both be positive. These contradict
+$I-W=6-m$. Hence the inactive sector has at least four
+triangles, as claimed.
+\end{proof}
+
+\begin{figure}
+\centering
+\begin{tikzpicture}[scale=1.68]
+\begin{scope}
+\coordinate (C) at (0,.866);
+\coordinate (A) at (-.5,0);
+\coordinate (B) at (.5,0);
+\coordinate (F) at (0,-.866);
+\draw[very thick] (A)--(C)--(B);
+\draw[blue!75!black,thick] (A)--(B);
+\draw[dashed] (A)--(F)--(B);
+\foreach \p/\d in {A/left,B/right,C/above,F/below}
+ \fill (\p) circle(.025) node[\d] {$\p$};
+\end{scope}
+\begin{scope}[xshift=3.1cm]
+\coordinate (Z) at (0,.5);
+\coordinate (X) at (0,-.5);
+\coordinate (B) at (-.866,0);
+\coordinate (C) at (.866,0);
+\coordinate (P) at (-.866,-1);
+\draw[very thick] (B)--(Z)--(C) (X)--(P);
+\draw[dashed] (P)--(B)--(X)--(C);
+\draw[blue!75!black,thick] (Z)--(X);
+\foreach \p/\d in {Z/above,X/below,B/left,C/right,P/below}
+ \fill (\p) circle(.025) node[\d] {$\p$};
+\end{scope}
+\end{tikzpicture}
+\caption{The two pairs in lattice coordinates. Heavy black
+lines are tree edges. At right $BX$ has positive limiting
+weight. The tree edge $XP$ fixes the orientation at $X$.}
+\end{figure}
+
+\section{Area of the forced pairs}
+Return to the sequence of actual polygons giving the limit.
+Call the two types the two possible orientations of a
+cell. Their normal grids differ by $t$ modulo $2t$
+because a shared side changes the cell to its negative.
+Put $\lambda=2(h+1)t=\pi/3+t/3$ and $\nu=t/6$. By
+\eqref{angle} each triangle angle differs from $\lambda$
+by
+\begin{equation}\label{phase}
+                   -(2-2w+u+v)\nu+o(t)
+\end{equation}
+in terms of the limiting weights. Thus, measuring turns
+from a tree ray, we can read the ray positions modulo
+$2t=12\nu$. Opposite rays differ by $6\nu$ modulo $12\nu$.
+
+\begin{lemma}\label{short}
+The triangle of a short sector together with the opposite
+triangle on its outer edge has area at least $cg$ for
+all sufficiently late members of the sequence.
+\end{lemma}
+\begin{proof}
+Use $C,A,B,F$ as in the figure. We have $|CA|=|CB|=1$
+and the included angle is exactly $\lambda$, so
+$|AB|=2a_0$ and the altitude of $C$ is $b_0$, where
+$a_0=\sin(\lambda/2)$ and $b_0=\cos(\lambda/2)$. The other two sides
+$AF,BF$ have length $1+o(t)$ since $AB$ has positive
+weight. Consequently $F=A+B-C+o(t)$ by the two circle
+equations, whose gradients at the limiting intersection
+are independent.
+
+We claim that $F$ has the type of $C$. At $F$ the two
+rays towards $A,B$ are not tree rays. Their triangle
+belongs to the inactive sector since there are no middle
+triangles in active sectors. In an inactive sector each
+positive outer weight is one, coming from a short edge
+on the other side. Thus every loss $2-2w+u+v$ in
+\eqref{phase} is nonnegative. The first and last losses
+are at least two because a short edge cannot have a tree
+edge in its opposite triangle. The losses sum to twelve
+by \eqref{balance}. Hence every internal ray at $F$
+misses its own normal grid by at least $2\nu+o(t)$.
+But $FA$ agrees in direction with $BC$ up to $o(t)$,
+which lies on the grid of $B$. Thus $F$ has the opposite
+type from $B$, proving the claim.
+
+The directions from $F$ to $A,B$ are within $o(t)$ of
+the negatives of normals at $F$. For opposite types
+the difference body is twice the starting cell. Both
+distances are therefore at least
+$\sec(t-o(t))=1+t^2/2-o(t^2)$. If $z$ is the altitude
+of $F$ over $AB$, the smaller horizontal distance to
+an endpoint is at most $a_0$. Hence
+$z^2\ge b_0^2+t^2-o(t^2)$ and
+$z\ge b_0+t^2/(2D)-o(t^2)$.
+The area of the pair is at least
+\[
+        2a_0b_0+t^2/(4D)-o(t^2)
+            = c g + (D/12)t^2+o(t^2).
+\]
+Indeed $2a_0b_0=\sin\lambda=D+t/6-Dt^2/18+O(t^3)$.
+The strict quadratic margin proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{two}
+The two triangles of a two-triangle active sector have
+area at least $cg$ for all sufficiently late members.
+Neither triangle is in another such sector.
+\end{lemma}
+\begin{proof}
+Write $Z$ for the centre, $ZB,ZC$ for the tree edges,
+and $ZX$ for the internal ray. Suppose the outer edge
+$BX$ has positive limiting weight $p$ by choosing the
+sense of reading, so $0<p\le2$. It cannot be a short
+edge since its triangle here has a tree edge. By the
+proof of Lemma~\ref{structure}, in the triangle across
+$BX$ the edge $XP$ is a tree edge and $BP$ has weight
+zero. Also $ZX$ has weight zero and neither $BX$ nor
+$CX$ is a tree edge: together with $ZB$ or $ZC$ this
+would force a one-triangle sector with outer edge $ZX$
+of positive weight.
+
+Take the counterclockwise order $ZB,ZX,ZC$, reflecting
+if necessary. Relative to the grid at $Z$, the direction
+$ZX$ has offset $(2p-2)\nu+o(t)$ by \eqref{phase}.
+At $X$ the order is $XZ,XB,XP$. The outer edges in
+these two triangles have zero weight and the radial
+weights are $0,p,0$. Thus $XZ$ has offset
+$(4+2p)\nu+o(t)$ from the grid at $X$. Reversing the
+first direction adds $6\nu$ modulo $12\nu$, so the
+two grids agree, since the alternative differs by $6\nu$.
+In particular $X$ and $Z$ have like types.
+
+The bisector of the sector at $Z$ is an exact side
+normal, since the sector angle is $2\lambda$.
+The internal ray makes angle at most $t/3+o(t)$ with it.
+For like types the difference body is a regular $2k$-gon
+of apothem $g$ with this facet normal. Since the angle is
+less than $t/2$, the projection of $ZX$ on the bisector
+is at least $g$. The sum of the two triangle areas is
+this projection times $\sin\lambda=c$, proving the bound.
+
+In triangle $ZBX$ the only tree edge is $ZB$. If $B$
+also uses this triangle in an active two-triangle sector,
+the same argument gives $B$ and $X$ like types. But
+$Z$ and $B$ have opposite types. The other triangle
+is handled identically, irrespective of the weight of
+$CX$.
+\end{proof}
+
+\section{Using the exact bounds at most centres}
+We spell out the uniformity and the effect on the earlier
+accounting. There are absolute constants $L,\eta>0$ and
+a threshold in $k$ such that the following statements
+hold at a centre with all vertices within $L$ sector
+centres and all slacks there below $\eta$. Include the
+remaining unused copies in this condition, located at
+their edge midpoints. Every active sector there has
+$j=0$ and is short or has two triangles. For each of
+these sectors remove the pair of triangles in
+Lemma~\ref{short} or \ref{two}, including all six edge
+copies on their sides, one for each incidence of a side
+and a triangle. The pairs are disjoint as sets of triangles,
+have area at least $cg$, and all removed copies are
+accounted for solely by the indicated sector or as
+remaining unused copies.
+
+Indeed failure for increasing radii and thresholds in
+$k$ and decreasing $\eta$ would produce the labelled
+limit above. For a short sector the opposite triangle
+has no tree edges and is opposite no other short sector.
+The two copies of its base pay that sector. At $A,B$
+the opposite triangle is in an inactive sector because
+the base is an internal ray of positive weight. For a
+two-triangle active sector both triangles have exactly
+one tree edge, and the only possible second active use
+is excluded by Lemma~\ref{two}. The internal edge is
+not the base of any short sector, since the two triangles
+on it each have just one tree edge. Thus the other copies
+in the removed pairs are unused or have weight zero on
+a tree edge. More explicitly a tree edge cannot be the
+base of a short sector, and in the opposite triangle
+of a short sector no other side is such a base. No
+transfer involving these sectors is needed. These
+incidence statements hold on a fixed neighbourhood of
+the limit and hence along the sequence, a contradiction.
+We may make $L$ larger and $\eta$ smaller so that each
+removed sector slack and each removed unused copy is
+less than any fixed positive tolerance used to identify
+strict defects below.
+
+For precision in counting, first fix a radius and tolerance
+giving the stated local conclusions. Let $q$ count all
+slacks at least that tolerance, with unused copies included.
+Remove pairs only at centres for which the full local
+condition holds, increasing the inspection radius by
+three to ensure the removed copies lie in the inspected
+region. No slack counted by $q$ is removed. By unit
+separation all but $O(b+q)$ centres qualify. If $p$ pairs
+are removed, the number of active sectors at each qualifying
+centre is its degree minus one. Hence
+\[
+              n-2-O(b+q)\le p\le n-2 .
+\]
+Ignoring the inactive sector of demand and slack zero
+at each qualifying centre, there
+are only $O(1+b+q)$ sectors requiring any further estimate,
+and at most $6n-6p$ copies left. The latter count follows
+from the six neighbours at each good centre.
+
+Let $W'$ be the sum of remaining copies. The total
+initial demand is at least $2(n-2)-250b$ before paying
+for the exceptional omissions, since $d_z\le6$.
+The unpaid shorts reduce this by at most $300b$.
+Each removed active sector has demand two. Summing the
+remaining slacks therefore gives
+\begin{equation}\label{remainder}
+ W'\ge 2(n-p)-4-550b+\eta q-O(t)(1+b+q).
+\end{equation}
+Here $\eta$ denotes the fixed tolerance defining $q$.
+No $O(t)$ error per removed pair has been introduced.
+
+To convert \eqref{remainder} into area, divide each full
+Voronoi cell of a good centre into portions in its six
+incident triangles. As in \cite{T}, subtract
+$(\gamma-\pi/3)/6$ from a portion with angle $\gamma$.
+The adjustments sum to zero at each centre and in each
+removed triangle. For incident side lengths $a,b_1$
+and opposite angles $A,B_1$ the original portion is
+$(a^2\cot A+b_1^2\cot B_1)/8$. Taylor expansion gives
+the adjusted value
+\[
+              D/6+t(w_1+w_2)/24+O(t^2).
+\]
+Here use the same distance formula for weights to bad
+neighbours, discarding them after expansion. Each
+remaining edge copy on a good pair contributes at both
+endpoints. Indeed on either side of the edge the two
+good vertices have the same third neighbour, even if
+bad, by unit separation and the near-equilateral angles.
+There are $6(n-b-p)$ portions left. Adding the parts
+at bad centres inside $P+\tfrac12B$ therefore gives hull
+area at least
+\[
+  pcg+(n-p)D+tW'/12+1000tb-O(1)-O(t^2)(1+b+q).
+\]
+Since $cg=D+t/6+O(t^2)$ and $n-p=O(1+b+q)$, this is
+at least $ncg-O(1)$ by \eqref{remainder}, absorbing
+the quadratic errors with the positive multiples of
+$tb$ and $tq$.
+
+For completeness, if $b'$ bad disks of radius $R$ extend
+outside $P$, their deficits are bounded below by an
+absolute positive constant since six neighbours of a
+near-regular hexagon enclose that disk. Thus there is
+an additional gain of order $b'$ up to a bounded loss.
+Also at least $\max(0,\operatorname{per}(P)/2-\pi R^2b')$
+of the exterior strip is uncounted because good cells
+in the Voronoi sum are contained in $P$. Together these
+give the boundary term since $\operatorname{per}(P)
+\ge\sqrt n-1$ by packing the inscribed disks in a disk
+of radius $\operatorname{per}(P)/2+1/2$. This proves
+the lower bound.
+
+\section{Paths approaching the bound}
+Use outward normals at angles $-\alpha+2t\mathbb Z$
+on type $A$ and the opposite normals on type $B$.
+The downward vertical belongs to the first grid since
+$\pi/2-\alpha=2(h+1)t$. At a right endpoint $P$ place
+the following row of centres, $0\le i\le L$,
+\[
+ A_i=P+(-2ic,0),\qquad B_i=P+(-(2i+1)c,-s).
+\]
+The steps to the right from $A$ and $B$ are at angles
+$-\alpha$ and $\alpha$ respectively. They are legal
+since $2\alpha=(2h+1)t$. Translate this row through the
+first $J$ nonnegative multiples of
+\[
+                       (2Mc+x,y),
+\]
+where $M$ is a large fixed integer, $y>g$ and
+$|x|+|y-g|=o(t)$.
+
+The like-type exclusion body is a regular $2k$-gon
+of apothem $g$, with a horizontal facet at height $g$.
+Thus like types in distinct rows miss strictly. For
+unlike types in neighbouring rows the closest possible
+squared distance is at least
+\[
+ (c-|x|)^2+(y-s)^2=1+2Dt/3+o(t)>\sec^2 t.
+\]
+All other nonconsecutive distances have a fixed margin
+above one. This test allows each row one further step
+to the right. We shall use the extra cell to start a
+connection.
+
+\subsection*{The allowable translations}
+We recall the path approximation lemma of \cite{A}.
+From two starts of type $A$ one can descend along two
+legs of equal length ending at type $A$ so that the
+first displacement minus the second approximates any
+vector of length at most two to within $O_k(Q^{1-d})$
+in $O_k(Q)$ steps for $Q\ge2$. Alternatively the error
+is $O_m(t^{m+2})$ in $O_m(1)$ steps. The width is
+bounded absolutely. To see why the change of grids
+does not affect the lemma, put $\omega=e^{2it}$ and
+$v=e^{-i\alpha}$. The four-step blocks now start with
+a vertical and alternate verticals with the two tilts
+$\pm t$. At a single position one can still realize
+either sign of $v\omega^j(1-\omega)$, using the type
+whose two choices have midpoint direction in the
+downward semicircle. Hence the generators of the
+difference module and the horizontal corrections in
+that proof work unchanged. Modified steps are within
+$\pi/2+2t$ of downward and separated from one another
+and the ends by at least eight ordinary steps.
+
+Target $(0,g+C'_k Q^{1-d})$ with $C'_k$ larger than
+twice the error constant. Take the actual displacement
+difference as $(x,y)$. For fixed sufficiently large
+$k$ all strict distance tests above hold once $Q$ is
+large, by continuity of the unlike-type test at $(0,g)$.
+In the uniform version target $(0,g+10t^{m+1})$ instead.
+
+\subsection*{Exact height with incidental contacts}
+There is a shorter construction for the ordinary minimum.
+Only the vertical component is critical. Put
+\[
+ \omega=e^{2\mathrm i t},\quad u=\omega^{(k-1)/2}
+       =-e^{-\mathrm i t},\quad U=u+u^{-1},\quad
+ r_0=(u-1)/U.
+\]
+Then $U=-2\cos t$ and
+\[
+              2\Re r_0=1-2/U=2g,\qquad
+              \Im r_0=-\tfrac12\tan t.
+\]
+We can cancel the first-order imaginary part without
+changing the real part. Choose $j$ with $2jt$ nearest
+to $\arccos(1/8)$ and set
+\[
+ r=r_0+(\omega^{j+1}-\omega^j)
+              -(\omega^{-j-1}-\omega^{-j}).
+\]
+The added imaginary part is
+$4\sin t\cos((2j+1)t)=t/2+O(t^2)$.
+Thus $\mathrm i r=x+\mathrm i g$ with $x=O(t^2)$.
+Since $u^2$ has odd order $k$, $U^{-1}$ is $-u$
+times the sum of the odd powers of $u^2$ up to
+exponent $k-2$. Consequently $r$ is a sum of $O(k)$
+differences of powers of $\omega$. As $-\mathrm i$
+is a normal at $A$, the displacement $\mathrm i r$
+can be realized in $O(k)$ steps by the two-block
+splitting argument after the exact translation lemma
+in \cite{A}. The width remains bounded absolutely.
+
+With $y=g$ the like-type exclusion test permits a
+boundary contact. The unlike-type test still has
+strict margin of order $t$. No change is needed in
+the other separation estimates.
+
+\begin{corollary}
+The minimum number of whole-side steps to connect
+two type $A$ centres at exact vertical separation $g$
+in the above orientation, with unrestricted horizontal
+separation, has order $k$.
+\end{corollary}
+\begin{proof}
+The construction just given, completed by the bottom
+row below, gives the upper bound. Divide the walk
+displacement by $\mathrm i$ and call the result $d_0$.
+Each summand is a signed power of $\omega$, and
+$d_0+\bar d_0=2g=1-2/U$. Apply the cyclotomic
+automorphism taking $\omega$ to $\omega^{(k-1)/2}$.
+It commutes with conjugation and takes $U$ to a
+real number of modulus $2\sin(t/2)$, since the image
+of $u$ is $(-1)^{(k-1)/2}\exp(-\mathrm i(\pi/2-t/2))$.
+Each transformed step still has modulus one. The
+walk therefore needs at least
+$(1/\sin(t/2)-1)/2$ steps.
+\end{proof}
+
+\subsection*{Connections and area}
+At alternate pairs of right endpoints take the extra
+step and then 39 downward steps with alternating choices
+at ties. This brings both legs to type $A$. Append the
+first approximating leg to the lower row and the second
+to the upper. Their bottoms differ by $(2Mc,0)$, so
+$M$ pairs of steps at $-\alpha,\alpha$ connect them.
+Use a half-turn about the midpoint of the first right
+and last left endpoints for connections on the other
+side, choosing the pairs still to be joined. This
+half-turn preserves the rows and interchanges types.
+
+Here are the separation details. The first downward
+step puts the centre at distance tending to $\sqrt3$
+from the original endpoint and still farther from
+earlier cells of that row. The rows above clear it by
+height, the rows below by the horizontal increment.
+Choose $M$ larger than ten times the width bound plus
+ten. Then legs are separated horizontally, as are the
+connecting bottom rows on the same side. Two successive
+steps within a leg have resultant length at least
+$\sqrt{2-2\sin(3t)}$, and any three descend at least
+$2\cos t-\sin(2t)$. Longer runs retain a strict margin
+since a possible upward step is isolated by ordinary
+steps. Across each bottom turn the two-step distance
+tends to $\sqrt3$. From the second step along the
+bottom row the horizontal separation from the preceding
+leg point is at least $2c-O(t)$. All points at least
+two steps back up the leg clear the bottom row by height,
+using the ordinary final blocks.
+
+Take $J=\lceil\sqrt n\rceil$, $L=\lceil n/(2J)\rceil$.
+With leg lengths bounded by $F=o(\sqrt n)$ the two
+opposite families of connections are disjoint since
+the parallel lines of endpoints have separation of
+order $\sqrt n$. Truncate at $n$ cells. The enclosing
+parallelogram for the row baselines has base $2Lc$,
+height $(J-1)y$ and perimeter $O(\sqrt n)$. Its
+$O(1+F)$ neighbourhood contains the cells and has area
+at most
+\[
+                 ncy+O((1+F)\sqrt n).
+\]
+For fixed $k$ set $Q=\lceil n^{1/(2d)}\rceil$ and
+$F=O_k(Q)$. In the uniform estimate $F=O_m(1)$.
+A single row covers bounded sizes on increasing the
+constants. With the exact height we have $F=O(k)$.
+For $n\ge C_0 k^2$ with a sufficiently large absolute
+$C_0$ this is at most a sufficiently small constant
+times $\sqrt n$ for the same separation and area
+estimates. Below this threshold one row costs
+$O(n)=O(k\sqrt n)$. This completes the proof of Theorem~\ref{main}.
+
+\section{A sharper bound for strict paths in all three classes}
+In this section let $k$ be any sufficiently large odd
+integer. Keep $t,D,d$ as before and write $A_k$ for
+the limit in the table in Section~1. For fixed $k$
+we can improve the exponent in the strict construction
+by using a different precision at each connection.
+The difficulty with a long thin array is that a single
+long leg below the first row could enlarge the area by
+the length of the leg times the length of a row.
+
+\begin{theorem}\label{strict}
+For all sufficiently large odd $k$,
+\[
+                 H_k^p(n)\le A_k n+O_k(n^{d/(2d-1)}).
+\]
+\end{theorem}
+\begin{proof}
+Use the rows in \cite{A}, \cite{T} and Section~6
+respectively. Let $2a$ be the horizontal period, $Y$
+the critical height, and $X_0$ the horizontal displacement
+between corresponding right endpoints modulo the period.
+Write $(X_1,Y_1)$ for the solution of the stagger
+equations in \cite{A}. Then $A_k=aY$ with
+\[
+\begin{array}{c|ccc}
+ k\bmod6 & a& Y& X_0\\ \hline
+ 1& \cos(t/2)&Y_1&X_1-\cos(t/2)\\
+ 3& D&1+(1-\cos t)/\cos(\pi/3-t)&0\\
+ 5& \cos(\pi/6-t/3)&g&0.
+\end{array}
+\]
+For any sufficiently large integer $q$ we can achieve
+an increment $(2Ma+x,y)$ between successive rows with
+\[
+ |x-X_0|+|y-Y|\le C q^{1-d},\qquad y>Y ,
+\]
+strict separation and connecting legs of length at
+most $C q$, with bounded horizontal deviations. Here
+and below constants can depend on $k$. Indeed apply
+the approximation lemma of \cite{A} targeting
+$(X_0,Y+C' q^{1-d})$ with $C'$ more than ten times
+the error constant. In class three the vertical is a
+normal on one grid and the generators and isolated
+changes are exactly as in Section~6. The row test in
+\cite{T} requires $y-Y>3|x|$, which holds. For that
+class the slight upward tilt of isolated steps is
+harmless by the two- and three-step estimates of
+Section~6. The other two tests were given above and
+in \cite{A}. Take $M$ fixed large enough for the
+width bounds.
+
+Put $u=n^{1/(2d-1)}$, $J=\lceil u^{d-1}\rceil$,
+$L=\lceil n/(2J)\rceil$. Use $J$ rows of $2L+2$
+cells, with gaps indexed $i=0,\ldots,J-2$ from the
+bottom. For gap $i$ take
+\[
+ q_i=q_0^*+\lfloor\epsilon\min(i,J-2-i,u)\rfloor
+\]
+with $q_0^*$ a fixed admissible starting precision
+and $0<\epsilon<Y/(4C)$. The increments differ in
+total absolute error from the critical increments by
+\[
+ O_k\left(\sum_{l=1}^\infty l^{1-d}+Ju^{1-d}\right)
+                         =O_k(1)
+\]
+since $d>2$. Hence the endpoints stay within bounded
+distance of the two reference lines. Each connection
+is made locally as before, taking the half-turn at
+alternate gaps about the midpoint between a right
+endpoint and the opposite left endpoint of the other
+row in that pair. Only neighbouring rows enter the
+row test. The uniform horizontal increment separates
+different connections on the same side, and opposite
+connections stay apart since $L$ has order $u^d$
+and legs have length $O_k(u)$.
+
+The downward excursions at gap $i$ are at most
+$Cq_0^*+iY/4+O_k(1)$, while the lower endpoint is
+at height at least $iY$. The reflected excursions
+have the analogous bound from the top. Consequently
+the full range of heights is $JY+O_k(1)$. In the
+sheared coordinate $x' = x-(2Ma+X_0)y/Y$ the range
+is at most $2La+O_k(u)$, including all cells.
+Truncation gives the area bound
+\[
+ (2La+O_k(u))(JY+O_k(1))
+             = nA_k+O_k(L+uJ)=nA_k+O_k(u^d).
+\]
+Increasing the constant covers bounded sizes.
+\end{proof}
+
+\begin{corollary}
+Fix $B>0$. Consider complete arrays of $J\ge2$ of
+these rows with $2L+2$ cells each, $L\ge1$, successive
+height gaps $y_i>Y$, and at most $Bp$ additional cells,
+where $p$ is the perimeter of the centre hull.
+Assume that corresponding endpoints (left or right,
+chosen separately at each gap) are connected by walks
+of lengths $\ell_i$ with $\sum_i\ell_i\le Bp$.
+Then the area is at least
+$A_k n+c_{k,B}n^{d/(2d-1)}-C_{k,B}$ with $c_{k,B}>0$.
+\end{corollary}
+\begin{proof}
+The vertical is a normal on one of the two grids, so
+twice the vertical component of each step is an algebraic
+integer in the real cyclotomic field of degree $d$, with
+all conjugates bounded by two in magnitude. The exact
+connection constructions here and in \cite{A,T} show
+that $2Y$ is also such an integer, with conjugates
+bounded in terms of $k$. Thus the nonzero norm of
+$2(y_i-Y)$ gives $y_i-Y\gg_k \ell_i^{1-d}$. Summing
+by convexity gives $\sum_i(y_i-Y)\gg_{k,B} J^d p^{1-d}$.
+
+Let $T$ be the area minus $nA_k$ plus a sufficiently
+large constant. The perimeter terms in the lower bounds
+here and in \cite{A,T} give $p=O_k(T)$. By the diameter
+bound $L,J=O_k(p)$, so $n=2LJ+O_{k,B}(p)$.
+The extreme row baselines span area $2La\sum_i y_i$.
+Subtraction yields $LJ^d=O_{k,B}(T^d)$, hence
+$(LJ)^d=O_{k,B}(T^{2d-1})$. This proves the assertion.
+\end{proof}
+
+Before truncation the construction satisfies these
+hypotheses since the total connection length is
+$O_k(uJ)=O_k(L)$. This gives sharpness within this
+class only. The general strict path problem does not
+prescribe a decomposition into rows.
+
+\section{Verification scope}
+The file \texttt{Item21FiveExact.lean} checks the
+scalar constraints on tight sectors, phase arithmetic,
+the short-pair estimates and the accounting inequalities.
+The file \texttt{Item21ExactRows.lean} checks the
+trace inversion, ideal membership of the initial shift
+and the doubled real part identity from the stated
+root relations. The file \texttt{Item21RowScale.lean}
+checks the area and taper estimates and the exponent
+calculation for the row obstruction. The limiting configurations, geometric exclusions,
+area decomposition and path construction are written
+arguments.
+
+\begin{thebibliography}{9}
+\bibitem{F} P. Gaur, Minimum hulls of regular polygon
+animals with $6h+5$ sides, manuscript (2026), Paper 047.
+\bibitem{S} P. Gaur, Minimum hulls of odd polygon animals
+to second order, manuscript (2026), Paper 046.
+\bibitem{T} P. Gaur, The exact leading term for minimum
+hulls of odd polygon animals with $3\mid k$, manuscript
+(2026), Paper 052.
+\bibitem{A} P. Gaur, The optimal stagger and minimum
+hulls of animals of regular $(6h+1)$-gons, manuscript
+(2026), Paper 053.
+\bibitem{KK} Enumeration of generalized
+polyominoes, \href{https://arxiv.org/abs/math/0605144}{arXiv:math/0605144} (2006).
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

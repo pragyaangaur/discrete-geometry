@@ -1,0 +1,369 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{14pt}
+\raggedbottom
+\begin{document}
+\title[Seven hendecagons and exact hull areas]{Seven hendecagons and exact hull areas\\ of regular polygon animals}
+\begin{abstract}
+We count $17\,507$ free edge-connected animals of seven regular
+hendecagons. Exactly six contain a pair of cells without a shared
+edge whose open circumdisks intersect. Two pairs touch and four
+are strictly separated. The stronger disk exclusion therefore
+gives exactly the earlier published count $17\,501$. We identify
+the six paths by their turns and verify them independently of
+the census. We also certify the maxima and multiplicities of
+The monograph's Table II.1 and give the corresponding minima, with exact
+area expressions and all extremizers in a machine-readable table.
+\end{abstract}
+\maketitle
+
+\section{The discrepancy}
+
+A cell is a regular $k$-gon of circumradius one. An animal is a
+finite set of cells with disjoint interiors, connected by full
+common edges. Boundary contacts between other cells are allowed.
+We count up to all Euclidean isometries, including reflections.
+The authors of the enumeration study \cite[Table 1]{KK} give $17\,501$ animals with
+$k=11$ and $n=7$. \cite[Section II.13]{K} reports a later
+calculation giving $17\,507$ and describes two cases involving
+vertex contacts. The following result separates the counting
+question from the possible cause of the earlier discrepancy.
+
+\begin{theorem}\label{eleven}
+There are $17\,507$ seven-cell hendecagon animals. Exactly two
+have nonedge boundary contacts. Exactly six have a pair without
+a common edge at center distance less than two. In each of the
+six the full-edge graph is a path and the pair consists of its
+ends. Thus forbidding nonedge contacts gives $17\,505$, whereas
+requiring disjoint open circumdisks for every nonedge pair gives
+$17\,501$.
+\end{theorem}
+
+The latter rule gives a precise geometric distinction of the
+right size. The counts alone cannot identify which individual
+figures an older computation generated. In particular we do not
+assert that the implementation in \cite{KK} used the disk rule.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.44]
+\path[use as bounding box] (-4.1,-4.1) rectangle (4.1,4.1);
+\draw[fill=blue!23,line width=.4pt] (-1.29553,2.04435)--(-1.60017,2.51837)--(-2.11271,2.75244)--(-2.67044,2.67225)--(-3.09628,2.30326)--(-3.25503,1.76262)--(-3.09628,1.22198)--(-2.67044,0.85299)--(-2.11271,0.77280)--(-1.60017,1.00687)--(-1.29553,1.48089)--cycle;
+\draw[fill=black!4,line width=.4pt] (0.66396,1.76262)--(0.50521,2.30326)--(0.07937,2.67225)--(-0.47836,2.75244)--(-0.99090,2.51837)--(-1.29553,2.04435)--(-1.29553,1.48089)--(-0.99090,1.00687)--(-0.47836,0.77280)--(0.07937,0.85299)--(0.50521,1.22198)--cycle;
+\draw[fill=black!4,line width=.4pt] (1.88012,0.59408)--(1.57549,1.06810)--(1.06294,1.30217)--(0.50521,1.22198)--(0.07937,0.85299)--(-0.07937,0.31235)--(0.07937,-0.22830)--(0.50521,-0.59729)--(1.06294,-0.67748)--(1.57549,-0.44340)--(1.88012,0.03061)--cycle;
+\draw[fill=black!4,line width=.4pt] (3.53498,-0.72514)--(3.37623,-0.18450)--(2.95040,0.18450)--(2.39267,0.26469)--(1.88012,0.03061)--(1.57549,-0.44340)--(1.57549,-1.00687)--(1.88012,-1.48089)--(2.39267,-1.71496)--(2.95040,-1.63477)--(3.37623,-1.26578)--cycle;
+\draw[fill=black!4,line width=.4pt] (1.88012,-1.48089)--(1.57549,-1.00687)--(1.06294,-0.77280)--(0.50521,-0.85299)--(0.07937,-1.22198)--(-0.07937,-1.76262)--(0.07937,-2.30326)--(0.50521,-2.67225)--(1.06294,-2.75244)--(1.57549,-2.51837)--(1.88012,-2.04435)--cycle;
+\draw[fill=black!4,line width=.4pt] (0.07937,-1.22198)--(-0.07937,-0.68134)--(-0.50521,-0.31235)--(-1.06294,-0.23216)--(-1.57549,-0.46623)--(-1.88012,-0.94025)--(-1.88012,-1.50371)--(-1.57549,-1.97773)--(-1.06294,-2.21180)--(-0.50521,-2.13161)--(-0.07937,-1.76262)--cycle;
+\draw[fill=orange!38,line width=.4pt] (-1.57549,0.09724)--(-1.88012,0.57125)--(-2.39267,0.80533)--(-2.95040,0.72514)--(-3.37623,0.35615)--(-3.53498,-0.18450)--(-3.37623,-0.72514)--(-2.95040,-1.09413)--(-2.39267,-1.17432)--(-1.88012,-0.94025)--(-1.57549,-0.46623)--cycle;
+\node at (0,-4.4) {\small\texttt{000413253442}};\end{tikzpicture}%
+\begin{tikzpicture}[scale=.44]
+\path[use as bounding box] (-4.1,-4.1) rectangle (4.1,4.1);
+\draw[fill=blue!23,line width=.4pt] (1.45576,0.89308)--(1.15113,1.36710)--(0.63859,1.60117)--(0.08086,1.52098)--(-0.34498,1.15199)--(-0.50373,0.61135)--(-0.34498,0.07071)--(0.08086,-0.29828)--(0.63859,-0.37847)--(1.15113,-0.14440)--(1.45576,0.32962)--cycle;
+\draw[fill=black!4,line width=.4pt] (3.41526,0.61135)--(3.25651,1.15199)--(2.83067,1.52098)--(2.27294,1.60117)--(1.76040,1.36710)--(1.45576,0.89308)--(1.45576,0.32962)--(1.76040,-0.14440)--(2.27294,-0.37847)--(2.83067,-0.29828)--(3.25651,0.07071)--cycle;
+\draw[fill=black!4,line width=.4pt] (2.57758,-0.85249)--(2.27294,-0.37847)--(1.76040,-0.14440)--(1.20267,-0.22459)--(0.77683,-0.59358)--(0.61808,-1.13422)--(0.77683,-1.67486)--(1.20267,-2.04385)--(1.76040,-2.12404)--(2.27294,-1.88997)--(2.57758,-1.41595)--cycle;
+\draw[fill=black!4,line width=.4pt] (0.77683,-1.67486)--(0.61808,-1.13422)--(0.19224,-0.76523)--(-0.36549,-0.68504)--(-0.87803,-0.91911)--(-1.18266,-1.39313)--(-1.18266,-1.95660)--(-0.87803,-2.43061)--(-0.36549,-2.66468)--(0.19224,-2.58450)--(0.61808,-2.21550)--cycle;
+\draw[fill=black!4,line width=.4pt] (-1.18266,-1.39313)--(-1.48730,-0.91911)--(-1.99984,-0.68504)--(-2.55757,-0.76523)--(-2.98341,-1.13422)--(-3.14216,-1.67486)--(-2.98341,-2.21550)--(-2.55757,-2.58450)--(-1.99984,-2.66468)--(-1.48730,-2.43061)--(-1.18266,-1.95660)--cycle;
+\draw[fill=black!4,line width=.4pt] (-1.41526,0.22459)--(-1.57400,0.76523)--(-1.99984,1.13422)--(-2.55757,1.21441)--(-3.07012,0.98034)--(-3.37475,0.50632)--(-3.37475,-0.05714)--(-3.07012,-0.53116)--(-2.55757,-0.76523)--(-1.99984,-0.68504)--(-1.57400,-0.31605)--cycle;
+\draw[fill=orange!38,line width=.4pt] (-0.19910,1.95660)--(-0.50373,2.43061)--(-1.01627,2.66468)--(-1.57400,2.58450)--(-1.99984,2.21550)--(-2.15859,1.67486)--(-1.99984,1.13422)--(-1.57400,0.76523)--(-1.01627,0.68504)--(-0.50373,0.91911)--(-0.19910,1.39313)--cycle;
+\node at (0,-4.4) {\small\texttt{00041334495c}};\end{tikzpicture}%
+\begin{tikzpicture}[scale=.44]
+\path[use as bounding box] (-4.1,-4.1) rectangle (4.1,4.1);
+\draw[fill=blue!23,line width=.4pt] (0.19910,1.95660)--(-0.10554,2.43061)--(-0.61808,2.66468)--(-1.17581,2.58450)--(-1.60165,2.21550)--(-1.76040,1.67486)--(-1.60165,1.13422)--(-1.17581,0.76523)--(-0.61808,0.68504)--(-0.10554,0.91911)--(0.19910,1.39313)--cycle;
+\draw[fill=black!4,line width=.4pt] (2.15859,1.67486)--(1.99984,2.21550)--(1.57400,2.58450)--(1.01627,2.66468)--(0.50373,2.43061)--(0.19910,1.95660)--(0.19910,1.39313)--(0.50373,0.91911)--(1.01627,0.68504)--(1.57400,0.76523)--(1.99984,1.13422)--cycle;
+\draw[fill=black!4,line width=.4pt] (3.37475,0.50632)--(3.07012,0.98034)--(2.55757,1.21441)--(1.99984,1.13422)--(1.57400,0.76523)--(1.41526,0.22459)--(1.57400,-0.31605)--(1.99984,-0.68504)--(2.55757,-0.76523)--(3.07012,-0.53116)--(3.37475,-0.05714)--cycle;
+\draw[fill=black!4,line width=.4pt] (3.14216,-1.67486)--(2.98341,-1.13422)--(2.55757,-0.76523)--(1.99984,-0.68504)--(1.48730,-0.91911)--(1.18266,-1.39313)--(1.18266,-1.95660)--(1.48730,-2.43061)--(1.99984,-2.66468)--(2.55757,-2.58450)--(2.98341,-2.21550)--cycle;
+\draw[fill=black!4,line width=.4pt] (1.18266,-1.39313)--(0.87803,-0.91911)--(0.36549,-0.68504)--(-0.19224,-0.76523)--(-0.61808,-1.13422)--(-0.77683,-1.67486)--(-0.61808,-2.21550)--(-0.19224,-2.58450)--(0.36549,-2.66468)--(0.87803,-2.43061)--(1.18266,-1.95660)--cycle;
+\draw[fill=black!4,line width=.4pt] (-0.61808,-1.13422)--(-0.77683,-0.59358)--(-1.20267,-0.22459)--(-1.76040,-0.14440)--(-2.27294,-0.37847)--(-2.57758,-0.85249)--(-2.57758,-1.41595)--(-2.27294,-1.88997)--(-1.76040,-2.12404)--(-1.20267,-2.04385)--(-0.77683,-1.67486)--cycle;
+\draw[fill=orange!38,line width=.4pt] (-1.45576,0.89308)--(-1.76040,1.36710)--(-2.27294,1.60117)--(-2.83067,1.52098)--(-3.25651,1.15199)--(-3.41526,0.61135)--(-3.25651,0.07071)--(-2.83067,-0.29828)--(-2.27294,-0.37847)--(-1.76040,-0.14440)--(-1.45576,0.32962)--cycle;
+\node at (0,-4.4) {\small\texttt{000611233440}};\end{tikzpicture}\\[5pt]
+\begin{tikzpicture}[scale=.44]
+\path[use as bounding box] (-4.1,-4.1) rectangle (4.1,4.1);
+\draw[fill=blue!23,line width=.4pt] (0.83125,1.43785)--(0.52662,1.91187)--(0.01407,2.14594)--(-0.54366,2.06575)--(-0.96949,1.69676)--(-1.12824,1.15612)--(-0.96949,0.61548)--(-0.54366,0.24649)--(0.01407,0.16630)--(0.52662,0.40037)--(0.83125,0.87439)--cycle;
+\draw[fill=black!4,line width=.4pt] (2.79075,1.15612)--(2.63200,1.69676)--(2.20616,2.06575)--(1.64843,2.14594)--(1.13588,1.91187)--(0.83125,1.43785)--(0.83125,0.87439)--(1.13588,0.40037)--(1.64843,0.16630)--(2.20616,0.24649)--(2.63200,0.61548)--cycle;
+\draw[fill=black!4,line width=.4pt] (3.02334,-0.46160)--(2.71871,0.01242)--(2.20616,0.24649)--(1.64843,0.16630)--(1.22259,-0.20269)--(1.06385,-0.74333)--(1.22259,-1.28397)--(1.64843,-1.65296)--(2.20616,-1.73315)--(2.71871,-1.49908)--(3.02334,-1.02506)--cycle;
+\draw[fill=black!4,line width=.4pt] (1.80718,-2.19360)--(1.64843,-1.65296)--(1.22259,-1.28397)--(0.66486,-1.20378)--(0.15232,-1.43785)--(-0.15232,-1.91187)--(-0.15232,-2.47534)--(0.15232,-2.94935)--(0.66486,-3.18343)--(1.22259,-3.10324)--(1.64843,-2.73425)--cycle;
+\draw[fill=black!4,line width=.4pt] (0.15232,-0.87439)--(-0.15232,-0.40037)--(-0.66486,-0.16630)--(-1.22259,-0.24649)--(-1.64843,-0.61548)--(-1.80718,-1.15612)--(-1.64843,-1.69676)--(-1.22259,-2.06575)--(-0.66486,-2.14594)--(-0.15232,-1.91187)--(0.15232,-1.43785)--cycle;
+\draw[fill=black!4,line width=.4pt] (-1.06385,0.29415)--(-1.22259,0.83479)--(-1.64843,1.20378)--(-2.20616,1.28397)--(-2.71871,1.04990)--(-3.02334,0.57588)--(-3.02334,0.01242)--(-2.71871,-0.46160)--(-2.20616,-0.69567)--(-1.64843,-0.61548)--(-1.22259,-0.24649)--cycle;
+\draw[fill=orange!38,line width=.4pt] (-0.83125,2.47534)--(-1.13588,2.94935)--(-1.64843,3.18343)--(-2.20616,3.10324)--(-2.63200,2.73425)--(-2.79075,2.19360)--(-2.63200,1.65296)--(-2.20616,1.28397)--(-1.64843,1.20378)--(-1.13588,1.43785)--(-0.83125,1.91187)--cycle;
+\node at (0,-4.4) {\small\texttt{00061123344k}};\end{tikzpicture}%
+\begin{tikzpicture}[scale=.44]
+\path[use as bounding box] (-4.1,-4.1) rectangle (4.1,4.1);
+\draw[fill=blue!23,line width=.4pt] (0.83125,2.47534)--(0.52662,2.94935)--(0.01407,3.18343)--(-0.54366,3.10324)--(-0.96949,2.73425)--(-1.12824,2.19360)--(-0.96949,1.65296)--(-0.54366,1.28397)--(0.01407,1.20378)--(0.52662,1.43785)--(0.83125,1.91187)--cycle;
+\draw[fill=black!4,line width=.4pt] (2.79075,2.19360)--(2.63200,2.73425)--(2.20616,3.10324)--(1.64843,3.18343)--(1.13588,2.94935)--(0.83125,2.47534)--(0.83125,1.91187)--(1.13588,1.43785)--(1.64843,1.20378)--(2.20616,1.28397)--(2.63200,1.65296)--cycle;
+\draw[fill=black!4,line width=.4pt] (3.02334,0.57588)--(2.71871,1.04990)--(2.20616,1.28397)--(1.64843,1.20378)--(1.22259,0.83479)--(1.06385,0.29415)--(1.22259,-0.24649)--(1.64843,-0.61548)--(2.20616,-0.69567)--(2.71871,-0.46160)--(3.02334,0.01242)--cycle;
+\draw[fill=black!4,line width=.4pt] (1.80718,-1.15612)--(1.64843,-0.61548)--(1.22259,-0.24649)--(0.66486,-0.16630)--(0.15232,-0.40037)--(-0.15232,-0.87439)--(-0.15232,-1.43785)--(0.15232,-1.91187)--(0.66486,-2.14594)--(1.22259,-2.06575)--(1.64843,-1.69676)--cycle;
+\draw[fill=black!4,line width=.4pt] (0.15232,-1.91187)--(-0.15232,-1.43785)--(-0.66486,-1.20378)--(-1.22259,-1.28397)--(-1.64843,-1.65296)--(-1.80718,-2.19360)--(-1.64843,-2.73425)--(-1.22259,-3.10324)--(-0.66486,-3.18343)--(-0.15232,-2.94935)--(0.15232,-2.47534)--cycle;
+\draw[fill=black!4,line width=.4pt] (-1.06385,-0.74333)--(-1.22259,-0.20269)--(-1.64843,0.16630)--(-2.20616,0.24649)--(-2.71871,0.01242)--(-3.02334,-0.46160)--(-3.02334,-1.02506)--(-2.71871,-1.49908)--(-2.20616,-1.73315)--(-1.64843,-1.65296)--(-1.22259,-1.28397)--cycle;
+\draw[fill=orange!38,line width=.4pt] (-0.83125,1.43785)--(-1.13588,1.91187)--(-1.64843,2.14594)--(-2.20616,2.06575)--(-2.63200,1.69676)--(-2.79075,1.15612)--(-2.63200,0.61548)--(-2.20616,0.24649)--(-1.64843,0.16630)--(-1.13588,0.40037)--(-0.83125,0.87439)--cycle;
+\node at (0,-4.4) {\small\texttt{000611233459}};\end{tikzpicture}%
+\begin{tikzpicture}[scale=.44]
+\path[use as bounding box] (-4.1,-4.1) rectangle (4.1,4.1);
+\draw[fill=blue!23,line width=.4pt] (0.98357,1.95660)--(0.67894,2.43061)--(0.16639,2.66468)--(-0.39134,2.58450)--(-0.81718,2.21550)--(-0.97592,1.67486)--(-0.81718,1.13422)--(-0.39134,0.76523)--(0.16639,0.68504)--(0.67894,0.91911)--(0.98357,1.39313)--cycle;
+\draw[fill=black!4,line width=.4pt] (2.94306,1.67486)--(2.78431,2.21550)--(2.35848,2.58450)--(1.80075,2.66468)--(1.28820,2.43061)--(0.98357,1.95660)--(0.98357,1.39313)--(1.28820,0.91911)--(1.80075,0.68504)--(2.35848,0.76523)--(2.78431,1.13422)--cycle;
+\draw[fill=black!4,line width=.4pt] (3.17565,0.05714)--(2.87102,0.53116)--(2.35848,0.76523)--(1.80075,0.68504)--(1.37491,0.31605)--(1.21616,-0.22459)--(1.37491,-0.76523)--(1.80075,-1.13422)--(2.35848,-1.21441)--(2.87102,-0.98034)--(3.17565,-0.50632)--cycle;
+\draw[fill=black!4,line width=.4pt] (1.95949,-1.67486)--(1.80075,-1.13422)--(1.37491,-0.76523)--(0.81718,-0.68504)--(0.30463,-0.91911)--(0.00000,-1.39313)--(0.00000,-1.95660)--(0.30463,-2.43061)--(0.81718,-2.66468)--(1.37491,-2.58450)--(1.80075,-2.21550)--cycle;
+\draw[fill=black!4,line width=.4pt] (-0.00000,-1.39313)--(-0.30463,-0.91911)--(-0.81718,-0.68504)--(-1.37491,-0.76523)--(-1.80075,-1.13422)--(-1.95949,-1.67486)--(-1.80075,-2.21550)--(-1.37491,-2.58450)--(-0.81718,-2.66468)--(-0.30463,-2.43061)--(-0.00000,-1.95660)--cycle;
+\draw[fill=black!4,line width=.4pt] (-1.21616,-0.22459)--(-1.37491,0.31605)--(-1.80075,0.68504)--(-2.35848,0.76523)--(-2.87102,0.53116)--(-3.17565,0.05714)--(-3.17565,-0.50632)--(-2.87102,-0.98034)--(-2.35848,-1.21441)--(-1.80075,-1.13422)--(-1.37491,-0.76523)--cycle;
+\draw[fill=orange!38,line width=.4pt] (-0.98357,1.95660)--(-1.28820,2.43061)--(-1.80075,2.66468)--(-2.35848,2.58450)--(-2.78431,2.21550)--(-2.94306,1.67486)--(-2.78431,1.13422)--(-2.35848,0.76523)--(-1.80075,0.68504)--(-1.28820,0.91911)--(-0.98357,1.39313)--cycle;
+\node at (0,-4.4) {\small\texttt{00061336495c}};\end{tikzpicture}%
+\caption{The six paths, with the two end cells shaded. Labels
+are the canonical codes of Section~\ref{census}. The drawings
+are illustrative. Contact is decided algebraically.}
+\end{figure}
+
+\section{A separate short-path calculation}
+
+Let $\theta=\pi/11$, $z=e^{\mathrm i\theta}$ and $c=\cos\theta$.
+Consecutive centers differ by $2cz^j=z^{j-1}+z^{j+1}$ for some
+$j$ after choosing the first step along the positive real axis.
+A turn is an odd multiple of $\theta$, since the normal directions
+switch parity at every shared edge. The absolute turn is at most
+$7\theta$. Indeed the two neighbors of a cell must have center
+distance at least $2c$ by their inscribed disks. This forces
+the smaller angle between the two outward normals to be at
+least $\pi/3$, hence at least $4\theta$.
+
+Take a shortest full-edge path joining a nonedge pair at distance
+less than two, minimizing the number of steps over all such pairs.
+Every proper subpath of at least two steps has endpoints at
+distance at least two. A closer pair either shortens the choice
+or gives a shortcut along a common edge. We can therefore work
+with words on $\{\pm1,\pm3,\pm5,\pm7\}$ without first generating
+all animals.
+
+Start with the empty turn word, representing one step. Append
+one letter, requiring that the word with its first letter removed
+has already passed the distance test. Together with the previous
+prefix this checks all proper subpaths. For the new endpoints
+retain the word for extension only if the distance is at least
+two. At smaller distance test for a full edge, overlap, contact
+or positive clearance by the support calculation below. The
+numbers retained at two through six steps are
+\[
+ 8,\quad58,\quad410,\quad2866,\quad19918.
+\]
+No shorter path produces a legal close nonedge pair. At six
+steps the following six words remain after identifying reversal
+and simultaneous negation. For each we list a separating normal
+$z^a$ and the corresponding projected gap.
+\[
+\begin{array}{lcrr}
+\text{code}&\text{turns in units of }\theta&a&\text{gap}\\
+\hline
+\texttt{000413253442}&(-3,1,-7,-3,-1)&16&g\\
+\texttt{00041334495c}&(-7,-3,-1,-5,-3)&9&g\\
+\texttt{000611233440}&(-3,-3,-5,-1,-3)&13&g\\
+\texttt{00061123344k}&(-5,-3,-5,-1,-3)&9&0\\
+\texttt{000611233459}&(-5,-3,-1,-5,-3)&13&0\\
+\texttt{00061336495c}&(-5,-3,-3,-3,-3)&11&g
+\end{array}
+\]
+Since a path of six steps uses all seven cells, no further
+attachments are possible. No proper nonconsecutive pair can
+share an edge. Conversely each listed word specifies an animal,
+and isometries of a path act on turns by reversal and sign.
+This proves the exceptional-pair classification independently
+of the total count. The calculation is implemented in
+\texttt{paths.py} with integer cosine comparisons.
+
+To see the gap directly, let $j_0=0$ and let $j_1,\ldots,j_5$
+be the partial sums of the turn word. The end cells have equal
+orientation. The sum of their facing supports on each tested
+axis is $1+c$. Projecting the displacement onto $z^a$ gives
+\[
+ \sum_{s=0}^5\big(\cos((j_s-1-a)\theta)+
+                   \cos((j_s+1-a)\theta)\big).
+\]
+Folding the angles by reflection and a half-turn gives $1+c$
+for the two contacts and $2\cos(2\theta)+2\cos(5\theta)$ in the
+other four cases. Put $t=\sin(\pi/22)$. Then $c=1-2t^2$ and
+$\cos(5\theta)=t$, so
+\[
+ g=2\cos(2\theta)+2\cos(5\theta)-1-c
+   =2t(1-7t+8t^3)>0
+\]
+since $0<t<\pi/22<1/7$. Numerically this is about $0.007644$
+in circumradius units. In the two zero cases all other separating
+inequalities are strict on the overlapping side. The facing
+features are a vertex and an edge, so each contact is in the
+relative interior of the edge.
+
+\section{The exact census}\label{census}
+
+For general $k$ set $z=\exp(\mathrm i\pi/k)$ and $c=\cos(\pi/k)$.
+A cell of parity $p$ has outward normals $z^j$ for $j\equiv p$
+modulo two and vertex offsets $z^j$ for the other parity.
+Attachment along normal $j$ adds $z^{j-1}+z^{j+1}$ to its center
+and sets the new parity to $j+k$ modulo two. Begin at zero with
+parity zero.
+
+For two cells with displacement $d$ test the normals of the first
+and the negatives of the normals of the second. This is the
+separating-axis criterion applied to their difference polygon.
+If the two normal lists coincide, the sum of facing supports is
+$2c$ on each axis. Otherwise the lists are disjoint and the sum
+is $1+c$. A projection $\Re(dz^{-j})$ strictly above this sum
+separates the cells. Equality on a maximizing axis gives contact,
+and strict inequalities below the thresholds on every axis give
+interior overlap. In the coincident-list case a whole edge is
+shared precisely when $d=z^{j-1}+z^{j+1}$ on a tight axis.
+For the separate circumdisk count we test $|d|^2<4$ only on
+pairs without a common edge.
+
+Grow one cell at a time along every side of every old cell.
+Reject interior overlaps and record all new full-edge adjacencies.
+Every animal is reached by deleting a leaf of a spanning tree
+and reversing that deletion. To remove repetitions try every
+directed full edge as a first step, rotate its direction to zero,
+and try both senses of angular order. Perform breadth-first search
+from the initial cell, discovering unseen neighbors in increasing
+normalized direction. For each discovered cell record its parent
+index followed by the direction, each as one base-32 digit from
+$0,\ldots,9,\mathrm a,\ldots,\mathrm v$. Use discovery indices
+starting at zero. The lexicographically first word is the code.
+All these choices are intrinsic under congruence. Conversely the
+word reconstructs each center and parity, so equal codes imply
+congruence. The use of all edges of the figure in the search
+also handles cycles.
+
+\section{Certificates for arithmetic}
+
+The program \texttt{regular.cpp} uses integer coefficient vectors
+in powers of $z$, folding by $z^k=-1$. For an equality test we
+reduce the polynomial modulo $\Phi_{2k}$ by monic division.
+The input generator \texttt{roots.py} computes these polynomials
+from $X^m-1=\prod_{d\mid m}\Phi_d(X)$. For the sign of an imaginary
+part, equality is equivalent to the vanishing of the difference
+from the conjugate. For a real part use the sum instead.
+
+We describe the sign filters because a small tolerance alone would
+not certify the two contacts. Put $S=10^{15}$. For $0\le j<k$
+the real and imaginary parts of $Sz^j$ are enclosed within one
+unit of the stored integers. The generator uses the first eighteen
+terms of each arctangent in Machin's formula for $\pi$, with error
+at most $20/(37\cdot5^{37})$. The sine and cosine series use
+twenty-six terms each. The next term bound $4^{52}/52!$ suffices
+for both on the arguments used. Including rational rounding gives
+the claimed unit error. The other half of the circle follows by
+negation.
+
+Each center uses at most eighteen unit summands and each vertex
+at most nineteen. Thus a difference coordinate has scaled error
+at most $38$ and absolute value at most $38S$ before rounding.
+In a comparison of coordinates use a margin of $40$. For a dot
+product with a unit normal minus the support, in units of $S^2$,
+the error is at most $2(38+38)S+2+2S<160S$.
+For a determinant of two differences or a squared distance the
+bound is $4\cdot38^2 S+2\cdot38^2<6000S$. Outside these margins
+the integer sign is conclusive. Inside, the program uses the
+polynomial test, including a second filter with error bounded
+by the sum of absolute coefficients for an imaginary part.
+Every unresolved comparison must be an algebraic equality or
+the program aborts. All assertions were enabled.
+
+For the hull we sort the vertices lexicographically and use the
+two monotone chains. The turn at $a,b,c'$ is tested by the
+imaginary part of $\overline{(b-a)}(c'-a)$. For cyclic hull
+vertices $v_i$ the output polynomial $p$ represents
+$\sum_i\overline{v_i}v_{i+1}$. The exact area in cell units is
+therefore
+\begin{equation}\label{area}
+ \frac{\Im p(z)}{k\sin(2\pi/k)} .
+\end{equation}
+Integer signs compare areas and certify both sides of every
+displayed rounding interval. There are at most $160$ vertices,
+so the coefficient norm of the area sum is at most
+$160\cdot19^2$. Coordinate products and scaled sign sums use
+signed 128-bit arithmetic. Coefficients use signed 64-bit
+arithmetic. The input polynomials have coefficients of absolute
+value at most one, and each of at most sixteen monic reduction
+steps at most doubles the largest coefficient.
+
+\section{Extrema}
+
+Tables~\ref{maxima} and~\ref{minima} give the certified values
+rounded to four decimal places. Superscripts count inequivalent
+extremizers when there is more than one. Empty positions were
+outside the computation. The file \texttt{all.csv} gives exact
+coefficients in ascending order for \eqref{area}, every extremal
+code and the total census, including $n=2$. In all, the calculation
+covers $407\,505$ classes over $68$ parameter pairs.
+
+\begin{table}[ht]
+\caption{Maximum area in cell units.}\label{maxima}
+\centering\scriptsize\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$k\backslash n$&3&4&5&6&7&8&9&10\\
+\midrule
+5 & 3.9597 & 5.8541 & 7.9193 & 10.7082 & 13.3262 & 16.5623 & 20.0748 & 23.8636\\
+7 & 3.8764 & 5.6878$^{2}$ & 8.1286 & 10.9187 & 13.9027 & 17.4298 & 20.8014 & \\
+8 & 3.8410 & 5.7249$^{2}$ & 8.0355 & 10.6997 & 13.7907 & 17.1317 & 20.8995 & \\
+9 & 3.8731 & 5.8543 & 8.2846 & 10.9166 & 14.1050 & 17.8284 &  & \\
+10 & 3.9271 & 5.9451 & 8.3249 & 11.0666 & 14.2554 & 17.7825 &  & \\
+11 & 3.9158 & 5.9368 & 8.3230 & 11.0177 & 14.2582 &  &  & \\
+12 & 3.8600 & 5.8704 & 8.2751 & 11.0741 & 14.1842 &  &  & \\
+13 & 3.9204 & 5.9578 & 8.3516 & 11.1128$^{2}$ & 14.3608 &  &  & \\
+14 & 3.9302 & 5.9574 & 8.3885 & 11.1943 & 14.4498 &  &  & \\
+16 & 3.9029 & 5.9195 & 8.3534 & 11.1567 &  &  &  & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Minimum area in cell units.}\label{minima}
+\centering\scriptsize\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$k\backslash n$&3&4&5&6&7&8&9&10\\
+\midrule
+5 & 3.5125 & 4.6833$^{2}$ & 5.8541 & 6.8541 & 8.1957 & 9.3666 & 10.5374 & 11.7082\\
+7 & 3.6825 & 5.0968 & 6.5110 & 7.6334 & 9.3396 & 10.7538 & 12.1681 & \\
+8 & 3.4142 & 4.6213$^{2}$ & 5.8284 & 7.0355$^{2}$ & 8.2426 & 9.4497$^{2}$ & 10.6569$^{2}$ & \\
+9 & 3.7234 & 5.1143 & 6.2853 & 7.5383$^{2}$ & 8.9748 & 10.3082$^{3}$ &  & \\
+10 & 3.5889 & 4.7597 & 6.0687$^{2}$ & 7.2249 & 8.5339$^{2}$ & 9.6902 &  & \\
+11 & 3.5348 & 4.7959$^{2}$ & 6.0570 & 7.2326 & 8.5746 &  &  & \\
+12 & 3.4047 & 4.5654 & 5.7261 & 6.8868$^{2}$ & 7.9641 &  &  & \\
+13 & 3.7044 & 5.0570 & 6.4144 & 7.5412 & 8.8718 &  &  & \\
+14 & 3.5680 & 4.7884 & 6.1360 & 7.2928 & 8.7035$^{2}$ &  &  & \\
+16 & 3.5137 & 4.6748 & 5.9674$^{2}$ & 7.0928 &  &  &  & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every entry and multiplicity of Table II.1 of \cite{K} agrees
+with Table~\ref{maxima}. The only maximizing full-edge graph
+that is not a path occurs at $k=8,n=4$, where a three-leaf star
+ties a path. In the hendecagon case with seven cells, the unique
+minimum and maximum have codes \texttt{0004080c1f5c} and
+\texttt{000811273246}, respectively. The complete sorted list
+of $17\,507$ codes is included as \texttt{hendecagons.txt}.
+The calculation proves Theorem~\ref{eleven} and settles these
+finite instances of the two area problems.
+
+\medskip
+\noindent\textit{Formal verification.}
+The Lean file \texttt{Item21Eleven.lean} checks the folded
+projection coefficient lists and proves the strict trigonometric
+inequality for the four positive gaps. The census and independent
+path calculation are computer-assisted arguments outside Lean.
+
+\begin{thebibliography}{9}
+\bibitem{KK} Enumeration of generalized
+polyominoes, \href{https://arxiv.org/abs/math/0605144}{arXiv:math/0605144} (2006).
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

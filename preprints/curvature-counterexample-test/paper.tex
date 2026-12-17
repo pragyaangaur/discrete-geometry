@@ -1,0 +1,249 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[A curvature test for prescribed segments]{A curvature test for counterexamples to the spatial convex arc problem}
+\begin{abstract}
+Suppose a length-one spatial hull volume maximizer has
+a regular arc point with curvature strictly less than
+$2\pi\sqrt{2/3}$, the curvature of the reference helix.
+Then there are arbitrarily fine lists of prescribed
+positive lengths on which a connected system beats
+every nonnegative convex polygonal arc. This applies
+both to maximizing paths and to finite trees of arcs
+maximizing among continua. A single replacement chord
+suffices, with the rest approximated using a number
+of edges of order at most the inverse three-halves
+power of the chord length for tangents of bounded
+variation. No such low-curvature point is assumed
+to have been found.
+\end{abstract}
+\maketitle
+
+\section{A conditional test}
+Let $W$ denote sixfold convex hull volume. Put
+\[
+        B=1/(3\sqrt3\pi),\qquad k_0=2\pi\sqrt{2/3}.
+\]
+These are $W$ and curvature for the unit-length helix
+of pitch angle $\arcsin(1/\sqrt3)$ over one turn.
+Take either of the following maximizing objects of
+length one, with value $M\ge B$:
+\begin{enumerate}
+\item an arclength path maximizing $W$ for traversal
+length at most one,
+\item an embedded finite tree of rectifiable arcs
+maximizing $W$ among compact connected sets of
+Hausdorff length at most one.
+\end{enumerate}
+Both kinds exist, with bounded variation tangents
+available by \cite{Height,Leaves}.
+
+For a list $l$ of positive lengths of sum one write
+$C(l)$ for the maximum of $W$ over injective polygonal
+arcs using those lengths in any order, with nonnegative
+increasing affine four-point determinants and positive
+volume. This is the comparison class of the spatial
+problem in \cite{K}. By \cite{Arc}, $C(l)$ is the
+maximum absolute signed sum of increasing step triples
+for any fixed order.
+
+\begin{theorem}\label{main}
+Suppose on the interior of an arc, using local arclength
+$x$ starting at a point and increasing in one direction,
+the unit tangent satisfies
+\[
+          \tau(x)=u+xA+o(x)\quad(x\downarrow0),
+             \qquad |u|=1,\qquad |A|<k_0
+\]
+outside a null set. Then for every sufficiently small
+$s>0$ a connected system of segments with positive
+lengths $l$ of sum one exists with
+\[
+               \max l_i\sim s,\qquad W>C(l).
+\]
+In the path case a polygonal path suffices. If the
+tangents on all arcs have bounded variation, the list
+can have $O(s^{-3/2})$ entries.
+\end{theorem}
+Thus even an eventual affirmative answer for fine lists
+requires the helix curvature as a lower bound at every
+such regular point on every maximizer of either kind.
+In particular it excludes straight subarcs. This differs
+from the conditional sufficiency result in \cite{Graded},
+which assumes uniqueness of the connected continuum
+helix. Neither hypothesis about the maximizers is
+established here.
+
+\section{A discrete penalty}
+If $h=\max l_i$ then
+\begin{equation}\label{penalty}
+          C(l)\le B\left(1-\frac{\pi^2\sum_i l_i^3}
+                                        {3(1+\pi^2h^2)}\right).
+\end{equation}
+Indeed use $r_i^2=l_i/3$ as test weights in the signed
+bound of \cite{Arc}. The constraint $\sum l_i^2/r_i^2=3$
+holds and the bound is $B\pi y$ where
+$\sum\arctan(l_i/y)=\pi$, $y>0$. Thus $\pi y\le1$ and
+\[
+ 1-\pi y=\sum_i\int_0^{l_i}\frac{x^2}{y^2+x^2}\,dx
+     \ge\frac{\sum_i l_i^3}{3(y^2+h^2)}
+     \ge\frac{\pi^2\sum_i l_i^3}{3(1+\pi^2h^2)} .
+\]
+This estimate needs no asymptotic expansion of the
+optimal weights.
+
+\section{A replacement in one fixed direction}
+Write $\gamma$ for the arc in the hypothesis,
+$p=\gamma(0)$, and $K_s$ for the hull after replacing
+$\gamma([0,s])$ by its chord, leaving the rest fixed.
+Let $W_s=6\vol_3 K_s$. We claim
+\begin{equation}\label{loss}
+       \limsup_{s\downarrow0}\frac{M-W_s}{s^3}
+                                  \le\frac{3M|A|^2}{12}.
+\end{equation}
+Fix an interior point $O$ of the original hull and a
+closed ball of radius $r>0$ about it contained in $K_s$
+for all small $s$. This follows by Hausdorff convergence
+and comparison of support functions. Write
+\[
+   L_s(x)=p+(x/s)(\gamma(s)-p),\qquad b_s(x)=x(s-x)/2.
+\]
+Uniformly for $0<x<s$ we have
+\[
+              L_s(x)-\gamma(x)=b_s(x)(A+o(1)).
+\]
+Indeed after subtracting the quadratic Taylor polynomial,
+the derivative is bounded almost everywhere by $o(s)$.
+Subtract the interpolant as well and bound from the
+nearer endpoint by $o(s)\min(x,s-x)$.
+
+For fixed $\epsilon>0$ set $v=A+\epsilon(O-p)$ and
+move the arc to $\gamma(x)+b_s(x)v$. Every such point
+is in $K_s$ for small enough $s$. In fact its difference
+from
+\[
+           (1-\epsilon b_s(x))L_s(x)+\epsilon b_s(x)O
+\]
+has norm at most $b_s(x)(o(1)+\epsilon O(s))$, where
+$O(s)$ here denotes a bound by a constant times $s$.
+The ball of radius $\epsilon b_s(x)r$ about that
+combination is contained in $K_s$. At the endpoints
+the displacement vanishes. This inward correction
+allows a single direction of motion even when the
+curve is not planar.
+
+Multiply the displacement by a real parameter $t$,
+keeping everything else fixed. The resulting sixfold
+hull volume is convex in $t$ by projection along $v$:
+on each fibre the upper height is a maximum of affine
+heights of convex combinations and the lower a minimum.
+For $v=0$ it is constant. It is bounded above by $M$
+times the cube of total traversal length, using the
+sum over arcs for a tree, since the deformed image
+remains connected. At zero this bound is exact and
+differentiable with derivative
+\[
+                3M\int_0^s \tau(x)\cdot v\,(s/2-x)\,dx .
+\]
+Use both signs of $t$ and convexity to obtain this
+supporting slope. Evaluation at one, by containment,
+gives
+\[
+ W_s\ge M+3M\int_0^s\tau(x)\cdot v\,(s/2-x)\,dx
+       =M-\frac{3M}{12}\,A\cdot v\,s^3+o_\epsilon(s^3).
+\]
+Letting $\epsilon$ decrease to zero proves \eqref{loss}.
+
+\section{Recovering the length}
+Write $d_s=|\gamma(s)-p|$. The variance identity for
+the unit tangent gives
+\[
+ s^2-d_s^2=\frac12\int_0^s\int_0^s|\tau(x)-\tau(y)|^2
+                                \,dx\,dy
+              =|A|^2s^4/12+o(s^4).
+\]
+Consequently the new total length is
+$L_s^*=1-s+d_s=1-|A|^2s^3/24+o(s^3)$. After scaling
+back, \eqref{loss} implies
+\[
+  \limsup_{s\downarrow0}\frac{M-W_s/(L_s^*)^3}{s^3}
+                     \le\frac{3M|A|^2}{24}.
+\]
+For $M=B$ this upper bound is strictly smaller than
+$B\pi^2/3$ since $|A|^2<8\pi^2/3$. For $M>B$ there
+is already a constant advantage.
+
+Approximate all remaining arcs by inscribed polygons
+keeping the replacement chord intact, using mesh less
+than $s/2$ and sixfold volume loss at most $\delta s^3$
+for a sufficiently small fixed $\delta>0$. This is
+possible by Hausdorff continuity. Delete zero steps.
+Total length is at most $L_s^*$, and can be taken
+tending to one by rectifiability. Scale to unit total
+length. The distinguished step now has length asymptotic
+to $s$, so \eqref{penalty} deducts at least
+$(B\pi^2/3+o(1))s^3$ from $B$. The strict comparison
+above survives choosing $\delta$ small. This proves
+the claimed finite inequality.
+
+For the count, partition the remaining arcs into
+$O(N)$ intervals of length at most $1/N$ and tangent
+variation on each open interval at most $1/N$.
+Use length subdivision together with the quantiles at
+multiples of $1/N$ of the cumulative variation measure,
+including each distinct cut only once. Atoms at cut
+points are harmless. The tangent differs from its
+interval mean by at most $1/N$ almost everywhere, so
+linear interpolation costs at most $1/N^2$ in uniform
+distance and loses at most $O(1/N)$ in total length.
+Volume loss is at most $C/N^2$ by dilation using the
+fixed interior ball. Taking $N$ the ceiling of a
+sufficiently large constant times $s^{-3/2}$ finishes
+Theorem~\ref{main}.
+
+\begin{corollary}
+If a maximizing embedded three-arm tree with outgoing
+unit tangents exists, then the spatial prescribed
+segment assertion fails for arbitrarily fine positive
+lists.
+\end{corollary}
+\begin{proof}
+The return chord result of \cite{Return} gives an
+open straight subarc, where $A=0$.
+\end{proof}
+
+The module \texttt{Item20Curvature.lean} checks the
+scalar integrand and penalty comparison, interpolation
+identities, moments and strict numerical gap. The
+geometric argument and limit passages are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and
+the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Height} P. Gaur, Strict increase of height along every
+spatial convex hull volume maximizing path, Paper 088 (2026).
+\bibitem{Leaves} P. Gaur, At most four leaves for a spatial hull
+volume maximizer, Paper 071 (2026).
+\bibitem{Graded} P. Gaur, Removing the length ratio restriction
+in local rigidity of polygonal helices, Paper 095 (2026).
+\bibitem{Return} P. Gaur, A return chord is necessary for a
+spatial volume maximizer with three leaves, Paper 087 (2026).
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

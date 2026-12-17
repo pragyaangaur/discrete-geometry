@@ -1,0 +1,209 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,tikz,hyperref}
+\emergencystretch=2em
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\title[Hull areas for odd regular polygon cells]{The leading convex-hull area coefficient for odd regular polygon cells}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\begin{document}
+
+\begin{abstract}
+For edge-connected nonoverlapping regular $k$-gon cells with odd $k\ge5$, we derive a matching upper bound for the leading coefficient conjectured in the monograph's manuscript. The argument applies the connected-segment tree bound to a spanning tree on the smaller of the two cell-orientation classes. Together with the monograph's zigzag lower construction, it determines the maximum hull area up to $O(n)$.
+\end{abstract}
+\maketitle
+\section{Introduction}
+For square and hexagonal cells, a fixed tiling provides a lattice of centres with a small number of edge directions. For a regular polygon with an odd number of sides, crossing an edge changes the orientation of the next cell. This alternation imposes a restriction on long paths of centres. The restriction reduces the leading hull-area coefficient by the factor $\cos^2(\pi/(2k))$.
+
+\cite[II.9]{source} gives constructions and asks for the largest possible hull area for regular polygon cells. For odd $k$, his zigzag construction suggests the coefficient studied here. We obtain its matching upper bound by passing to a tree on the smaller orientation class. Two-step displacements in this tree are shorter than two unconstrained adjacency steps by the factor $\cos(\pi/(2k))$. A discrete sine-kernel inequality then distributes these shorter edges among their possible directions.
+
+The result determines the quadratic term for each fixed odd $k\ge5$. It does not determine the coefficient of the linear term, the exact maximum at a prescribed finite size, or a classification of maximizing arrangements.
+
+\section{Model and main theorem}
+An arrangement consists of finitely many congruent regular $k$-gons in the Euclidean plane, with disjoint interiors and connected full-edge adjacency graph. A shared edge is an entire side of both cells. We normalize their side length to one before dividing areas by the area of a cell. All constants implicit in $O_k(\cdot)$ may depend on $k$, which is held fixed as $n$ tends to infinity.
+Cells have side length one and area $A_k=(k/4)\cot(\pi/k)$. Put $\rho=\tfrac12\cot(\pi/k)$, $R=(2\sin(\pi/k))^{-1}$ and
+\[\gamma_k=\frac{\cot(\pi/k)\cot(\pi/(2k))}{k^2}.\]
+Let $M_k(n)$ be the largest hull area in units of $A_k$.
+\begin{theorem}
+For each fixed odd $k\ge5$,
+\[M_k(n)=\cos^2\!\left(\frac{\pi}{2k}\right)\gamma_k n^2+O_k(n).\]
+\end{theorem}
+The lower bound is construction (c) of \cite[II.9]{source}. We prove the matching upper bound. The distinction between the two cell orientations is essential to the upper bound.
+\section{Orientations and the two-step tree}
+Fix one cell and call its centred polygon $P_0$. Reflection across one of its supporting edge lines places the neighboring cell on the other side of that edge. When $k$ is odd, the centered reflected polygon is $-P_0$, up to a rotation that already preserves the regular polygon. Repeating this observation along an adjacency path shows that every cell is a translate of either $P_0$ or $-P_0$.
+
+These two translation classes are distinct because an odd regular polygon is not centrally symmetric. Adjacent cells belong to different classes. Consequently the adjacency graph is bipartite, and each spanning tree inherits the same bipartition. This gives a geometric reason for working on one orientation class rather than using all centre edges at their full length.
+A connected arrangement of odd regular $k$-gons has two orientations, translates of $P_0$ and $-P_0$. Sharing an edge exchanges the orientations. With angles measured in units of $\pi/k$, a step out of the first orientation has an even direction and a step out of the second an odd direction, each of length $2\rho$.
+Assume $n\ge2$ and choose a spanning tree of the cell adjacency graph. Let $A$ be its smaller orientation class and $B$ the other. Then $|A|\le n/2$. Every point in $B$ lies within $2\rho$ of a point of $A$. Join two points of $A$ whenever their tree distance is two and choose a spanning tree $T'$ in this connected graph. It has $s'=|A|-1\le(n-2)/2$ edges.
+An edge vector of $T'$ has the form
+\[f=2\rho u(\theta)+2\rho u(\theta')=4\rho\cos\left(\frac{(\theta'-\theta)\pi}{2k}\right)u\left(\frac{\theta+\theta'}2\right),\]
+where $\theta'-\theta$ is odd. Hence $|f|\le4\rho\cos(\pi/(2k))$, and $f$ is parallel to one of $k$ lines with angles $(2p+1)\pi/(2k)$. Denote by $N_p$ the number of edges on line $p$.
+\begin{lemma}[Connectivity of the smaller-class graph]
+If a tree is bipartite with nonempty parts $A,B$, the graph on $A$ that joins vertices at tree distance two is connected.
+\end{lemma}
+\begin{proof}
+The unique tree path between two vertices of $A$ alternates between $A$ and $B$. Reading every second vertex gives a walk in the stated graph. A spanning tree of that graph has $|A|-1$ edges. Moreover every vertex of $B$ has a neighbor in $A$, provided the original tree has at least two vertices.
+\end{proof}
+This argument justifies both the two-step tree and the distance bound used later to restore the omitted cells. The case $n=1$ is irrelevant to the asymptotic assertion and may be handled separately.
+
+\section{The circulant inequality}
+The planar connected-segment bound \cite{gori} gives
+\[\area(\conv A)\le\frac12\sum_{i<j}|\det(f_i,f_j)|.\]
+With $S_{pq}=|\sin(\pi(p-q)/k)|$, this implies
+\[\area(\conv A)\le4\rho^2\cos^2\left(\frac\pi{2k}\right)N^\top S N.\]
+\begin{lemma}[Conditional negativity of the sine matrix]\label{sine}
+For any real vector $x=(x_0,\ldots,x_{k-1})$,
+\[
+x^\top Sx\le \frac1k\cot\!\left(\frac{\pi}{2k}\right)
+\left(\sum_p x_p\right)^2.
+\]
+Equality holds precisely when all coordinates of $x$ are equal.
+\end{lemma}
+\begin{proof}
+Put $\theta=\pi/k$. The matrix is real symmetric and circulant. Its Fourier eigenvalue at frequency $j$ is
+\[
+\lambda_j=\sum_{r=1}^{k-1}\sin(r\theta)\cos(2jr\theta).
+\]
+For an odd integer $m$, the finite sine sum is
+\[
+\sum_{r=1}^{k-1}\sin(mr\theta)=\cot(m\theta/2).
+\]
+Indeed the usual geometric-series formula gives
+\[\frac{\sin((k-1)m\theta/2)\sin(km\theta/2)}{\sin(m\theta/2)},\] which reduces to the stated cotangent because $m$ is odd. Its denominator is nonzero for the frequencies used here.
+
+The product-to-sum identity therefore gives
+\[
+\lambda_j=\frac12\left[\cot\!\left(\frac\theta2+j\theta\right)
++\cot\!\left(\frac\theta2-j\theta\right)\right]
+=\frac{\sin\theta}{2(\sin^2(\theta/2)-\sin^2(j\theta))}.
+\]
+At $j=0$ this is $\cot(\theta/2)>0$. For $1\le j<k$, the denominator is negative. Decompose $x$ into its constant component and its orthogonal complement. The latter is a sum of eigenspaces with strictly negative eigenvalues, so it can only decrease the quadratic form. This proves the inequality and its equality criterion.
+\end{proof}
+
+Applying the lemma to the edge-count vector $N$, whose coordinates sum to $s'$, gives $N^\top SN\le (s'^2/k)\cot(\pi/(2k))$. Equality in this spectral step requires equal counts, although equality in the entire geometric bound requires additional conditions on the tree and its embedding.
+
+\subsection{A proof by projections}
+The inequality in Lemma~\ref{sine} also has a direct proof that avoids diagonalization. This is the version used in the formalization. Set $\theta=\pi/k$ and, for $0\le r<k$, put
+\[
+ z_r(i)=\cos((2i-r)\theta).
+\]
+The difference of two cosines gives
+\[
+ \sum_{r=0}^{k-1}|z_r(i)-z_r(j)|
+ =2|\sin((i-j)\theta)|\sum_{r=0}^{k-1}|\sin((i+j-r)\theta)|
+ =2\cot(\theta/2)S_{ij}.
+\]
+Indeed, the absolute sine has period $\pi$, so each shifted sum contains the same terms. The unshifted sum telescopes after multiplication by $2\sin(\theta/2)$, using
+\[
+ 2\sin(r\theta)\sin(\theta/2)
+ =\cos((r-\tfrac12)\theta)-\cos((r+\tfrac12)\theta).
+\]
+
+Suppose $\sum_i y_i=0$. For any real numbers $z_i$, let $b_1<\cdots<b_m$ be their distinct values. Each consecutive gap contributes to $|z_i-z_j|$ exactly when it separates the two values. Summing first over those gaps yields
+\[
+ \sum_{i,j}y_i y_j |z_i-z_j|
+ =-2\sum_{h=1}^{m-1}(b_{h+1}-b_h)
+    \left(\sum_{z_i\le b_h}y_i\right)^2\le0.
+\]
+Apply this inequality to every projection $z_r$ and sum over $r$. The positive factor $2\cot(\theta/2)$ can be cancelled, giving $y^\top S y\le0$. Taking $y_i=x_i-k^{-1}\sum_j x_j$ and using the constant row sum $\cot(\theta/2)$ proves the required bound. The Fourier argument above also gives the strict equality criterion.
+
+
+\section{Restoring the cells with an explicit error bound}
+The cell union lies in $\conv A+B(0,2\rho+R)$. The perimeter of $\conv A$ is at most twice the total length of $T'$, by integrating the projection-width bound, and is therefore at most $8\rho s'$. Steiner's formula, also valid for a segment or point with the corresponding degenerate perimeter, gives
+\[\area(\conv P)\le4\rho^2\cos^2\left(\frac\pi{2k}\right)\frac{s'^2}{k}\cot\left(\frac\pi{2k}\right)+O_k(n).\]
+Since $4s'^2\le(n-1)^2$ and $\rho^2\cot(\pi/(2k))/(kA_k)=\gamma_k$, division by $A_k$ proves the upper bound. The monograph's lower construction gives the same coefficient with $n$ replaced by $n-2k$, completing the proof.
+\section{The error term and the lower construction}
+Write $d_k=2\rho+R$ and $s'=|A|-1$. The parallel-body argument gives the explicit estimate
+\[
+\area(\conv P)\le
+\frac{4\rho^2\cos^2(\pi/(2k))}{k}\cot\!\left(\frac\pi{2k}\right)s'^2
++8\rho d_k s'+\pi d_k^2.
+\]
+Here the perimeter estimate follows by projecting a traversal of the tree which uses each edge twice. The length of that closed traversal is twice the tree length and bounds the perimeter of its convex hull. Equivalently, integrate the inequality that a projection interval has length at most the sum of the projected edge lengths. A segment of length $l$ has degenerate perimeter $2l$, and a point has perimeter zero, so the estimate remains valid for small orientation classes.
+
+Substituting $s'\le(n-2)/2$ and dividing by $A_k$ gives, for $n\ge2$,
+\[
+M_k(n)\le c_k(n-2)^2+
+\frac{4\rho d_k}{A_k}(n-2)+\frac{\pi d_k^2}{A_k},
+\quad c_k=\cos^2\!\left(\frac\pi{2k}\right)\gamma_k.
+\]
+This displays a constant for the upper linear error rather than hiding the whole geometric approximation in asymptotic notation.
+
+\paragraph{An alternative avoiding parallel-body formulas.}
+For the leading term it suffices to enclose the radius-$d_k$ disk in the square $[-d_k,d_k]^2$. If $w_x,w_y$ are the coordinate widths of $K=\conv A$, successive addition of horizontal and vertical segments gives
+\[
+\area(K+[-d_k,d_k]^2)=\area(K)+2d_k(w_x+w_y)+4d_k^2.
+\]
+Each width is at most the total length $L$ of the two-step tree. Thus the area increase is at most $4d_kL+4d_k^2$, with $L\le4\rho s'$. This gives the weaker but sufficient explicit error $16\rho d_k s'+4d_k^2$, using only segment addition. It also applies to a point or segment. The quadratic coefficient is unchanged.
+
+\section{Separation along the zigzag}
+We give the details of the monograph's construction (c) with a shorter separation argument. Write $\theta=\pi/k$. Number steps from zero. For $n\ge2k+1$, put $\ell=\lfloor(n-1)/(2k)\rfloor$. For step $i$ put $s=\min(\lfloor i/(2\ell)\rfloor,k-1)$ and choose the member of $\{s,s+1\}$ with the parity of $i$. The step has that direction in units of $\theta$ and length $2\rho$. Thus the first $2k\ell$ steps form $k$ runs of $2\ell$ steps each. Any remaining steps continue the alternation on the last run. Consecutive indices differ by exactly one, including at a run boundary. Indeed the index changes parity there and the two allowed pairs are $\{s,s+1\}$ and $\{s+1,s+2\}$.
+
+Start with a polygon having a normal in direction zero. At each step reflect across the indicated side. The parity rule makes this side available and adjacent cells have disjoint interiors. The next lemma addresses all other pairs.
+
+\begin{lemma}
+Suppose a chain of at least two steps of length $2\rho$ has direction indices in $\{0,\ldots,k\}$ and successive indices differ by one. The distance between its endpoints exceeds $2R$.
+\end{lemma}
+\begin{proof}
+Let $\alpha,\beta$ be the least and greatest indices. Project onto the direction with index $m=(\alpha+\beta)/2$, which need not be integral. Each step has nonnegative projection because $\beta-\alpha\le k$. The chain visits every index between the extremes. In particular it visits the two distinct indices $\lfloor m\rfloor$ and $\lfloor m\rfloor+1$, both within one unit of $m$. Together these steps contribute at least
+\[
+ 4\rho\cos\theta=4R\cos^2\theta>2R,
+\]
+since $\theta\le\pi/5<\pi/4$. This also bounds the length of the displacement from below.
+\end{proof}
+
+Apply the lemma to the intervening steps of any two nonadjacent cells. Their closed circumdisks are disjoint. In particular extending the last run preserves the packing.
+
+Each complete run has displacement of length $b=4\rho\ell\cos(\theta/2)$ in direction $(s+1/2)\theta$. Its endpoints, taken over all runs, trace half a regular $2k$-gon of side $b$. The closing chord is a diameter. Joining its midpoint to all the vertices divides the enclosed half into $k$ triangles of base $b$ and height $(b/2)\cot(\theta/2)$. Thus the hull of the cells has area at least
+\[
+ \frac{k b^2}{4}\cot(\theta/2)
+ = A_k c_k(2k\ell)^2 \ge A_k c_k(n-2k)^2.
+\]
+All the endpoints still occur after the additional steps. This proves the lower estimate and, together with the upper estimate, Theorem~1.
+
+\section{The upper bound in coordinates}
+We state the precise form of the bound used in the Lean development. This version allows a larger linear error and requires no assumption on the shapes of the cells beyond a coordinate bound.
+
+\begin{proposition}
+Let $G$ be a connected bipartite graph on $n$ vertices with a nonempty part $A$ of size at most $n/2$. Give each vertex $x$ a centre $c_x\in\R^2$. Suppose every edge directed out of $A$ has displacement $2\rho u_i$ for some $i$, where $u_i=(\cos(2i\theta),\sin(2i\theta))$ and $\theta=\pi/k$. Let $P$ lie in the union of the squares $c_x+[-R,R]^2$. For odd $k\ge5$ and $d=R+2\rho$ we have
+\[
+ \area(\conv P)\le
+ \frac{\rho^2\cos^2(\theta/2)\cot(\theta/2)}{k}n^2
+ +16\rho d n+4d^2.
+\]
+\end{proposition}
+\begin{proof}
+A two-step displacement is $2\rho(u_i-u_j)$. Its signed length along the line perpendicular to $u((i+j)\theta)$, with the argument here in radians, is $4\rho\sin((i-j)\theta)$. Since $k$ is odd, $|i-j|$ differs from $k/2$ by at least $1/2$. This proves the length bound and puts the direction in one of the $k$ classes indexed by $i+j$ modulo $k$.
+
+For $|A|\ge2$ the two-step tree and Lemma~\ref{sine} give the quadratic term as an upper bound on the area of the retained centre hull. Fix one retained centre. A simple path from it has fewer than $n$ edges, each changing either coordinate by at most $2\rho$. Thus both widths are at most $4\rho n$. Every omitted centre has a retained neighbour, so adding $[-d,d]^2$ covers the cells. The rectangular estimate gives the claimed error. If $|A|=1$, the single square of side $2d$ already covers $P$.
+\end{proof}
+
+\section{Formal statement and geometric conventions}
+The Lean theorem \texttt{DiscreteGeometry.Regular.odd\_polygon} proves that for each odd $k\ge5$ there is a positive $C$ such that
+\[
+ \left|M_k(n)-c_kn^2\right|\le Cn\qquad(n\ge2k+1).
+\]
+Here is the precise coordinate definition of the supremum used in that statement. Choose a nonempty smaller colour class $A$ and rotate the arrangement so that the outward normals of its cells are $u_j=(\cos(2j\theta),\sin(2j\theta))$, $0\le j<k$. A cell centred at $z$ is the intersection of the closed radius-$R$ disk about $z$ with the half-planes
+\[
+ \langle p-z,\varepsilon u_j\rangle\le\rho,
+ \qquad \varepsilon=1\text{ on } A,\quad \varepsilon=-1\text{ otherwise}.
+\]
+The disk is expressed by bounding the absolute projection in every direction. Neighbouring supporting lines meet on the angle bisector at radius $\rho/\cos\theta=R$, so intersecting with the disk does not change the polygon. Strict face inequalities describe its interior. Each side has length $2\rho\tan\theta=1$, and the $k$ triangles from the centre to the sides give area $k\rho/2=A_k$.
+
+A layout has a connected bipartite graph with these parts. Edges directed out of $A$ have displacement $2\rho u_j$ and distinct cells have disjoint interiors. This displacement places the two opposite supporting sides on the same line with the same midpoint, so their entire unit sides coincide. Conversely, by the orientation argument of Section 3, any arrangement admits these coordinates after a rigid motion. The graph need only record enough shared sides to connect the cells. Fixing a root at the origin and following a spanning tree leaves finitely many possible displacements at each step, so the supremum agrees with the maximum.
+
+The file \texttt{Item15Regular.lean} uses this definition directly. The upper estimate uses the projection proof, followed by the rectangular error bound. The lower estimate constructs the centres recursively, checks the path graph and separation, and applies the area calculation in \texttt{Item15Fan} and \texttt{Item15Runs}. The proof of the coordinate theorem includes both estimates and normalization. The geometric interpretation of the definitions above, attainment up to rigid motion, and the strict equality criterion in Lemma~\ref{sine} are written arguments.
+\begin{thebibliography}{9}
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\bibitem{gori} M. Gori, On a maximization problem for the convex hull of connected systems of segments, \emph{Journal of Convex Analysis} \textbf{14} (2007), 49--68.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,258 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{14pt}
+\begin{document}
+\title[Junctions in extremal polyiamonds]{Junctions and turns in polyiamonds of maximum convex hull area}
+\begin{abstract}
+The monograph found two local rules in all extremal polyiamonds on 13 through 72 cells. Every junction is of type Y or T, and no leg has more than one turn. We prove both rules, including the assertions about paths and the segment joining two junctions, for every size from 13 onwards. We obtain the four families $H,U,A,B$ directly from the edge words of the tree. The proof avoids enumeration, even at the exceptional size 14, by analyzing equality in a bound on the frequency of a letter.
+\end{abstract}
+\maketitle
+
+\section{The skeleton}
+
+An extremal polyiamond is a finite side-connected set of $n$ triangles in the triangular tiling whose convex hull has maximum area. By ~\cite[II.8]{source} the maximum in units of one triangle is $\lfloor(n^2+10n+4)/12\rfloor$. The cell graph of every maximizer is a tree with at most four leaves. Its vertices of degree three are called branches. A segment is a maximal path with all interior vertices of degree two. A segment between a leaf and a branch is a leg and a segment joining two branches is a bridge.
+
+Label a tree edge by the direction of the side it crosses, numbering the directions modulo three. A path gives a word $w_1\cdots w_d$ with adjacent letters different. A turn at $i$ means $w_i\ne w_{i+2}$. A straight path has no turns. Its word alternates two letters. The initial spin of a segment read outwards from a branch is $w_2-w_1$ modulo three if $d\ge2$. Relabelling may reverse all spins together.
+
+A Y-junction has equal initial spins on all its incident segments of length at least two. A T-junction has a singleton leg and a straight continuation through the branch on the other two segments. The latter condition is local. The first two edges available on each side must alternate across the junction. A turn farther along the leg is allowed.
+
+\begin{theorem}\label{main}
+For an extremal polyiamond with $n\ge13$ the following assertions hold.
+\begin{enumerate}
+\item Every branch is a Y-junction or a T-junction.
+\item Every bridge is straight. Every leg is straight or has one turn. At a turn the two maximal straight parts each have at least two edges, sharing the middle edge of the turning triple.
+\item If there are no branches, the path has exactly two turns.
+\end{enumerate}
+With two branches at most one leg is bent. With one branch at most two legs are bent.
+\end{theorem}
+
+These are the assertions (S1) and (S2) and the restrictions on the turn patterns observed in \cite[pp.~128--129]{source}. We will derive them together with the following more explicit conclusion.
+
+\begin{theorem}\label{families}
+For $n\ge13$ every extremal polyiamond belongs to one of $H,U,A,B$ up to congruence.
+\end{theorem}
+
+For precision we use the following conventions from \cite[pp.~86,92]{source}. In $H(r;l_0,l_1,r_0,r_1)$ the row is $M_0,\ldots,M_{r-1}$, $r\ge4$, starting with an up triangle and running horizontally to the right. The four lengths are the lengths of straight outward arms at $M_0,M_1,M_{r-1},M_{r-2}$ in that order. Each arm first crosses the side parallel to the row. For a row alternating $x,y$ and ending in $y$, the outer arm alternates $k,y$ and the inner one $k,x$, starting in $k$. Zero lengths are allowed. In the following table the base receives one more cell.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+ & Base & Position of the cell\\
+\midrule
+$U$ & $H(r;l_0,0,r_0,0)$ & above $M_j$, $j$ odd\\
+$A$ & $H(r;l_0,0,r_0,1)$ & outside cell $2i$ of arm $r_0$\\
+$B$ & $H(r;0,l_1,r_0,0)$ & below $M_j$, $j$ even\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $U$ the row length $r$ is odd and $3\le j\le r-4$. For $B$ it is even and $2\le j\le r-4$. We allow $r_0=0$ in the attachment rule for $B$ at $n=14$. For $A$ both $r,r_0$ are odd and $1\le i\le(r_0-1)/2$. Our argument reads the position directly from the bridge. In particular it does not require the case analysis of all possible attachments to an arbitrary member of $H$.
+
+\section{Balance and the shortening rules}
+
+Put $m=n-1$. For each letter let $a_i$ count its occurrences in the tree and $w_i^*$ count the occupied strips between consecutive parallel lattice lines of that class. Write $b_i=a_i+1-w_i^*$. Call the letter monotone if $b_i=0$. Let $\iota$ be the difference of the two triangle colour counts. By Propositions E1, E3 and Theorem L10 of \cite{source} and the bimonotonicity theorem of \cite{mono}, we start with two monotone letters $x,y$, a third letter $k$, and
+\[
+ |\iota|\le1,\qquad a_i\le\lceil m/3\rceil,\qquad
+ |\conv S|=n+\sum_{i<j}a_i a_j-(m^2-1+\iota^2)/4 .
+\]
+The last identity defines an equality pair. For $m\ge12$ we have
+\begin{equation}\label{bound}
+ 2a_i\le m-3,\qquad
+ 2a_i=m-3\ \Longrightarrow\ (m,a_i)=(13,5).
+\end{equation}
+Indeed $3a_i\le m+2$ forces $m\le13$ in the borderline case, and $m=12$ gives $a_i\le4$.
+
+We use the following size-independent parts of \cite[Lemmas 2,3,5,6]{paths} and \cite[Section 2]{bridge}.
+\begin{enumerate}
+\item On any oriented path a monotone letter occurs in just one parity if present. Conversely a letter appearing in both parities on some path is nonmonotone. This follows by reading the strip numbers along the path. A reversal repeats a crossing line. Thus on distinct routes out of a vertex a monotone letter must have opposite outward parities.
+\item Trimming two edges from the tip of a leg preserves equality. If $b_k>0$ that pair must contain $k$. Monotone labels remain monotone, and a single leaf of monotone label can also be deleted preserving equality and all $b_i$. Thus a leg starting with $x$ or $y$ may be removed completely.
+\item From the tip of a leg, an even occurrence of a letter cannot be followed by an odd occurrence of the same letter, continuing along any simple path. For consecutive occurrences this is the strict support condition on the inner cell of a pendant domino. Iteration gives the statement.
+\item If a leg starting with a monotone letter has, for each outward parity of $k$ on it, a different route out of its base whose first $k$ has that parity, then the $k$ positions from its tip are $1,3,\ldots,2s-1$ for some $s\ge0$. Indeed the last $k$ from the tip must be odd by the preceding rule applied towards the witnessing route. All earlier ones are then odd, and each trimmed pair must contain $k$ while a witness applies.
+\end{enumerate}
+We only apply balance to the original tree.
+
+\section{Paths and tripods}
+
+An all-monotone path has a letter filling one parity by the pigeonhole principle. This contradicts \eqref{bound}, even after removing one leaf since $2\lfloor(m-1)/2\rfloor\ge m-2$. Otherwise by \cite[Lemma 5]{paths} the path word after naming the letters is
+\begin{equation}\label{word}
+ (ky)^u(xy)^t(xk)^v,\qquad u,v\ge1 .
+\end{equation}
+Here $t\ge1$ since otherwise $k$ fills half the word. There are exactly two turns, at the two changes of alternating pair. This is $H(2t+3;2u-1,0,2v-1,0)$.
+
+\begin{lemma}
+An extremal tripod in this range has no singleton leg of monotone label.
+\end{lemma}
+\begin{proof}
+Delete such a leg. The resulting path has word \eqref{word} by the preceding argument. Its length $d$ is even, and its endpoints have the majority colour. The removed edge is $x$ or $y$ since $k$ is nonmonotone. Let its base be at distance $j$ from the initial endpoint. If the edge is $x$, the occurrence at $d-1$ must lie to the right of the base, since it cannot be incident there. Its distance $d-1-j$ must be even by the opposite parity rule. If the edge is $y$, use the occurrence at position two to the left, whose position from the base is $j-1$. Again this must be even. Thus $j$ is odd and the removed leaf has the majority colour, giving $|\iota|=2$ on restoration.
+\end{proof}
+
+For three legs of lengths $l_1,l_2,l_3$, at most two are odd since otherwise the branch colour has deficit two. Hence
+\[
+ 2\sum_i\lfloor l_i/2\rfloor\ge m-2 .
+\]
+All contradictions from a letter occupying half rounded down of every leg in the tripod proof of \cite[Section 4]{paths} therefore hold under \eqref{bound}, including $m=13$. These were the only uses of the strict frequency bound there after treating the singleton case.
+
+For clarity, the resulting words have two forms. In the first, up to naming letters, the three legs start with $xy,yk,kx$, with a singleton allowed to omit its second letter. They alternate in these pairs except that the $xy$ leg may have a suffix alternating $k$ with its last prefix letter. The prefix has at least two edges when there is a suffix. This gives a Y-junction, at most one turn, and the row consisting of the prefix and the first $y$ of the second leg. The cyclic order of the three initial pairs gives equal spins.
+
+In the second form a singleton $k$ meets two legs with words
+\[
+ (xy)^p(xk)^q,\qquad (yx)^s(yk)^v,\qquad q,v\ge1 .
+\]
+Here the terminal rule applies because each leg witnesses the other, and $k$ occurs only in outward even positions on both legs. The row is formed by prefixes of lengths $2p+1$ and $2s+1$. At least one exceeds one by the frequency bound. If one is one, the singleton is an inner arm of $H$, and the initial pairs on the two longer legs have equal spins. Otherwise the singleton forms a T-junction on an odd row at an odd index at least three from either end. Its cell is above the row, giving $U$. Each bend consists of a change of alternating pair with the final prefix edge common to the two straight parts.
+
+\section{A forbidden path}
+
+We give a short geometric check of the obstruction needed below, so that no polynomial certificate or finite search is required.
+
+\begin{lemma}\label{bad}
+In an all-monotone equality tree no path contains a consecutive word
+\[
+ y(xk)^a(xy)^b xk,\qquad a,b\ge1 ,
+\]
+even after permuting the letters.
+\end{lemma}
+\begin{proof}
+By single leaf deletions we can keep precisely the indicated path. Use axial coordinates as in \cite[Lemma 3]{bridge}, starting with an up triangle at the origin. Reflect the first coordinate, writing $(t,h)=(-u,v)$ for a point originally at $(u,v)$. An up cell at $(t,h)$ has vertices
+\[
+ (t,h),\quad(t-1,h),\quad(t,h+1),
+\]
+and a down cell replaces the first by $(t-1,h+1)$. The moves across $x,y,k$ from an up cell change its indices by $(0,-1),(1,0),(0,0)$ respectively, with reversed moves from a down cell. Write $s=a+b$. Starting with $U(0,0),D(1,0)$, the repeated pairs give
+\[
+ \begin{array}{ll}
+ U(1,j),D(1,j)&1\le j\le a,\\
+ U(j,a+j),D(j+1,a+j)&1\le j\le b ,
+ \end{array}
+\]
+and the last two cells are $U(b+1,s+1),D(b+1,s+1)$.
+
+The lower convex chain of the hull joins
+\[
+ (-1,0),\quad(0,0),\quad(1,1),\quad(b+1,s+1).
+\]
+The upper concave chain joins
+\[
+ (-1,0),\quad(0,a+1),\quad(b,s+2),\quad(b+1,s+2).
+\]
+Indeed all these points occur. At $t=-1,0,1$ the heights are respectively zero, between zero and $a+1$, or between one and $a+2$, except for the possible point $(b,s+2)$ when $b=1$. For the second block and last cells with $1\le t\le b+1$, apart from $(b,s+2)$, it suffices to check $a+t\le h\le a+t+1$. This interval is between the chains, since
+\[
+ 1+(1+a/b)(t-1)\le a+t,\qquad
+ a+t+1\le a+1+(1+1/b)t
+\]
+and $a+t+1\le s+2$. These tests give the claimed hull by convexity. Taking the absolute value of the sum of consecutive determinants gives
+\[
+ |\conv S|=n+(s+1)(b+1)+(b+1)(a+1)+(a+1)(s+1)
+ -\frac{(2s+3)^2-1}{4}-1 .
+\]
+The three edge counts are $s+1,b+1,a+1$, and $\iota=0$. The slack is one.
+\end{proof}
+
+\section{Four leaves and the exceptional count}
+
+Write $L,R$ for the branches. Call an occurrence pattern dense in a letter $z$ if the bridge has odd length and $z$ occupies every odd bridge position and every even leg position. Then $2a_z\ge m+1-4=m-3$. By \eqref{bound} we have $m=13$, all four legs odd and counts $5,4,4$ with $a_z=5$. This observation is the reason that size 14 warrants separate treatment.
+
+\begin{lemma}\label{dense}
+Every dense pattern gives straight legs and bridge. It yields either an $H$ with two Y-junctions or a $B$ with $r_0=0$ and a T-junction and a Y-junction.
+\end{lemma}
+\begin{proof}
+At most one leg at each branch has length greater than one. Otherwise both second edges have label $z$ and are even from their tips. Starting at one tip, the second edge out along the other leg would have odd position, contradicting rule 3. Hence the $z$ edges are all on a single path and have one parity there. The letter $z$ is monotone.
+
+If a nonmonotone letter exists call it $k$ and the third letter $y$. Each branch has a $k$ leg and a $y$ leg. The former alternates $k,z$ since $y$ cannot occur on it at an odd position. If no $y$ leg contains $k$, all $k$ edges lie on the path between the two $k$ tips, in a single parity by the pattern on the bridge. This is impossible.
+
+Suppose the left $y$ leg contains $k$. All its $k$'s are odd outwards and the local $k$ leg witnesses this parity. Thus by rule 4 it ends in $k$. The local $k$ leg is a singleton, and we have two leaves of the same colour and label. By Lemma L3(b) of \cite{source} all opposite-colour leaves have that label. The two right legs have odd lengths and the bridge is odd, so both end in $k$. In particular the right $y$ leg also contains $k$.
+
+While either $y$ leg is trimmed, the other and its local $k$ leg force $b_k>0$. Each pair removed must contain $k$, so the only $y$ on each leg is its first letter. Delete the right $y$ leg and trim from the right $k$ tip towards $L$. The two left legs keep $b_k>0$. Any $y$ on the bridge is between two $z$ edges and would be trimmed with one of them. This leaves only two $y$ edges in total, contrary to $a_y=4$.
+
+Thus all labels are monotone. The legs alternate their initial letters with $z$. If both other letters occur in the even bridge positions, choose two consecutive runs there with different letters, say $k^a y^b$ with $a,b\ge1$. A path extending through both runs can be taken to start with $y$ just before them and end with $k$ just after, with $z$ between successive letters. At the bridge ends use the first edge of the required leg, and internally use the preceding or following run. This contradicts Lemma~\ref{bad}.
+
+Choose the common even letter $y$ (either choice for a one-edge bridge). Extend the bridge by the first $y$ at each end. If the $y$ legs both stop there this is the required row with two inner arms. Otherwise a longer $y$ leg forces a singleton $k$ leg on its side. Both $y$ legs cannot be long since then $a_k=2$. On the side of the long $y$ leg, regard the $y,z$ continuation as part of the row instead. The singleton $k$ is then an extra cell on that row. More precisely write the bridge length as $2h+1$. The four occurrences of $y$ force the long $y$ leg to have length $5-2h$, with $h=0$ or $1$. The long $k$ leg has length five. Starting at the singleton $y$ gives $H(8;0,5,0,0)$ with the extra cell below $M_{2h+2}$. This is $B$ in the attachment convention of \cite[p.~92]{source}, allowing the zero outer arm at size 14. At the extra cell's base the other segments continue straight. At the opposite branch the initial pairs $zy,kz$ have the same spin whenever defined.
+\end{proof}
+
+\section{The other bridges}
+
+We now exclude dense patterns from consideration. To specify exactly how the earlier bridge argument applies, we trace its reductions under the weaker bound \eqref{bound}. Write $W$ for the word of the bridge from $L$ to $R$. As in \cite[Section 4]{bridge}, an initial $k$ would confine both $x,y$ to even positions. A final $x$ or $y$ would then give even distance between branches carrying the same remaining monotone letter on their legs, which violates the parity rule. Two end letters $k$ give an odd bridge with every odd letter $k$, and all legs alternating their first letter with $k$. This is dense. Thus after interchanging ends and letters $W$ starts with $x$ and ends with $y$ at even length or $x$ at odd length.
+
+At each branch the leg starting with $k$, denoted $K_L$ or $K_R$, alternates with the incident bridge letter. At the left end, for example, an even $y$ is already reached via the bridge, precluding an even $y$ on $K_L$. Denote the remaining legs by $D_L,D_R$. Both may be removed by rule 2.
+
+\subsection{Even length}
+The argument of \cite[Section 5]{bridge} gives odd $K$ lengths and
+\[
+ W=(xk)^a(xy)^{t+1}(ky)^b .
+\]
+Indeed the path remaining after deleting both $D$ legs has both parities of $k$, so \eqref{word} applies after relabelling. Its end letters are $k$ and its second and penultimate letters are $x,y$. In the original tree every pair trimmed from either $D$ leg must contain $k$ by the two $K$ legs. Thus $t=0$ would give $2a_k\ge m-2$. With $t\ge1$ the middle block has at least four edges. An odd $k$ on $D_L$ and the first edge of $K_L$ would force a $k$ in every pair when trimming from $K_R$ after deleting $D_R$, which fails inside that block. Likewise at $R$. Hence the $D$ legs alternate $y,k$ and $x,k$ respectively.
+
+The bridge contributes one more triangle of the branch colour than the other colour. The two odd $K$ legs each cancel one such triangle in the colour difference. Minimal imbalance therefore requires \emph{both} $D$ legs even. A positive $a$ now gives an even $k$ on $W$ and on $D_L$, forcing the same impossible trim in the middle block from the right. Similarly $b=0$. The row is the bridge extended by the first $D$ edge at each end. Both junctions are Y, and this is an $H$ with straight legs.
+
+\subsection{Odd length}
+The path through the $K$ legs after removing both $D$ legs is monotone in $k$. Otherwise \eqref{word} would require both $K$ legs odd but the path length even. Thus
+\[
+ W=xz_1x\cdots z_hx,\qquad z_i\in\{y,k\}.
+\]
+The local $K$ leg and the route toward the opposite $K$ leg witness both parities of $k$ for rule 4. If neither $D$ leg contains an even $k$, then every even leg position is $x$ and we have a dense pattern. We can therefore assume
+\[
+ D_L=(yx)^p(yk)^q,\qquad p\ge0,\quad q\ge1.
+\]
+In particular $D_L$ has even length.
+
+The ordering argument of \cite[Section 6]{bridge} forces all bridge $k$'s before all bridge $y$'s when read from $R$. While any bridge $k$ survives, it witnesses nonmonotonicity with $D_L$. Thus after deleting $D_R$ and trimming from $K_R$ a preceding $y$ could not be paired with either of its neighbours $x$.
+
+If $D_R$ also contains an even $k$, we have the reverse ordering too. Each $D$ leg forces a $k$ in every pair removed from the other, so both alternate $y,k$ and have even length. All $z_i$ are $y$, since otherwise the absence of $y$ on the bridge gives $2a_k\ge m-1$. This gives an $H$ with two Y-junctions as before.
+
+An odd $k$ on $D_R$ forces every pair trimmed from the left after deletion of $D_L$ to contain $k$, so no $y$ occurs on the bridge. Again every pair trimmed from either $D$ leg must contain $k$. Here $2a_k\ge m-2$ since the bridge loses one, $D_R$ loses at most one, $D_L$ is even and both $K$ legs start with $k$. This is impossible.
+
+Thus $D_R$ is a singleton $y$, since a pair without $k$ cannot be trimmed. If both letters occur among the $z_i$, delete $D_L$. The remaining tree is all-monotone, and the path from $D_R$ to the first vertex on $K_L$ has precisely the word prohibited by Lemma~\ref{bad}, by the ordering just proved.
+
+Write $d=|K_R|$. This length is odd. After removing $D_R$, follow the route from the $K_R$ tip across the bridge and along $D_L$. If $d$ were even, the first $k$ from the tip would be even but the $k$'s on $D_L$ would be odd, contrary to rule 3. Also $p>0$ forces $K_L$ to be a singleton by the competition for an even $x$.
+
+\begin{itemize}
+\item If $W$ has no $k$, start the row at $D_R$, take $W$ in reverse and continue through $(yx)^p y$ on $D_L$. For $p=0$ this gives an $H$ with both inner arms and two Y-junctions. For $p>0$ it gives
+\[
+ H(2h+2p+4;0,d,2q-1,0)
+\]
+with the extra cell of $B$ at $j=2h+2$. Its base $L$ is a T-junction and $R$ a Y-junction.
+\item If $W$ contains $k$ but no $y$, then $h\ge1$ and $p>0$, since $p=0$ would give $2a_k\ge m-2$. Take the row from the end of the prefix $(yx)^p y$ back to $L$ and across the first $x$ of $W$. This gives
+\[
+ H(2p+3;2q-1,0,2h+d,1)
+\]
+with an extra cell on the $2h$-th cell of the right outer arm. The edge $y$ there is the unused side of the alternating $k,x$ arm, the outer attachment of $A$. The initial pairs $xk$ and $yx$ at $L$ have equal spin. At $R$ the arm continues straight past the attachment.
+\end{itemize}
+
+In both additional-cell cases the only bent leg is $D_L$, whose two alternating parts share the last $y$ of the prefix. This completes both proofs.
+
+\section{Checks}
+
+As a check independent of the word analysis, the following counts result from the equality recursion of \cite[II.8]{source}. Columns $T_i$ and $D_i$ count tripods and two-branch trees with $i$ bent legs, up to congruence.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & Paths & $T_0$ & $T_1$ & $T_2$ & $D_0$ & $D_1$\\
+\midrule
+13&1&2&2&0&3&3\\
+14&0&3&5&3&6&0\\
+15&2&4&8&0&10&11\\
+16&0&1&2&1&1&0\\
+17&2&4&10&0&13&13\\
+18&0&3&7&4&5&0\\
+19&1&2&4&0&6&5\\
+20&0&3&8&4&7&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{item14\_junctions.py} checks turns, spins and straight continuations on these trees. The Lean module \texttt{Item14Junctions} verifies the frequency and parity bounds and containment in the seven supporting half-planes of Lemma~\ref{bad} for the stated cell coordinates. The shoelace identity is in \texttt{Item14Bridges}. The structural arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{mono} P. Gaur, \emph{Bimonotonicity of extremal polyiamonds by deletion of pendant dominoes}, manuscript, 2026.
+\bibitem{paths} P. Gaur, \emph{Paths and tripods in the equality case of the polyiamond hull bound}, manuscript, 2026.
+\bibitem{bridge} P. Gaur, \emph{The classification of polyiamonds with maximum convex hull}, manuscript, 2026.
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\end{thebibliography}
+\end{document}

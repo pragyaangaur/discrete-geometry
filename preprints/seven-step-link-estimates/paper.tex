@@ -1,0 +1,96 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\raggedbottom
+\addtolength{\textheight}{35pt}
+\begin{document}
+\emergencystretch=3em
+\title[Link estimates for seven steps]{Pfaffian link estimates for seven spatial steps}
+\begin{abstract}
+For prescribed spatial steps we bound a weighted alternating three-form by separating the terms through one coordinate. The two smaller squared singular values of its link, counted once per pair, give an improvement over the coefficient norm. A cubic comparison and integer certificates exclude 75 of the 133 residual boundary-cycle classes of Paper 108, leaving 58 classes for arbitrary positive lengths.
+\end{abstract}
+\maketitle
+\section{The path comparison}
+Let $C(l)$ denote the maximal convex arc volume for seven positive lengths $l$ in the ordered determinant sense of \cite{Arc}. We continue the restricted case of the connected segment problem of Gori \cite{G} studied in \cite{Oct}.
+\begin{theorem}
+Suppose the seven steps and their closing chord form a Hamiltonian edge cycle of a simplicial three-dimensional hull with eight vertices. If its volume exceeds $C(l)$, the two disks bounded by that cycle belong, up to exchange and reversal, to the 58 classes in \textnormal{\texttt{classes.json}}. These cover 113 of the original 2,436 unordered pairs.
+\end{theorem}
+The surviving list describes a limitation of the bounds. We have no counterexample. The assumptions on the cycle are essential to the enumeration.
+
+Use the disk numbering of \cite{Oct}. For disks $i>j$ take the difference of the increasing oriented triangle sums for $j$ and $i$. The absolute value is six times volume. With initial vertex zero and steps numbered from zero, a triangle $a<b<c$ contributes one to each triple $h<a\le k<b\le m<c$ by consecutive column subtraction. Write $c_T$ for the resulting difference on triple $T$. The checker confirms $|c_T|\le1$ in every case considered below.
+
+For positive weights $w_i$ put $w_T=\prod_{i\in T}w_i$. In the standard exterior basis consider
+\[
+ F=\sum_{|T|=3}c_T\sqrt{w_T}\,e^T,\qquad
+ G=\sum_{|T|=3}\sqrt{w_T}\,e^T,\qquad Y=\|G\|_*^2 ,
+\]
+where comass is the maximum absolute evaluation on an orthonormal frame. It suffices to show $\|F\|_*^2\le Y$ for all weights. Indeed dividing each step column by $\sqrt{w_i}$ cancels the weights in the evaluation on the three rows. Under $\sum l_i^2/w_i=3$ the row volume is at most one by the arithmetic--geometric mean inequality. By \cite{Arc} the minimum of $\sqrt Y$ under this constraint is $6C(l)$.
+
+Write $e_k$ for the elementary symmetric polynomials in the weights. With $E=e_3$, $B=e_1e_5$, $C=e_1^2e_7$, Paper 028 gives $Y$ as the largest positive root of
+\[
+ f(t)=t^3-Et^2+Bt-C.
+\]
+In particular $Y$ is symmetric. We have $5E/6\le Y\le E$. The upper bound is the squared coefficient norm. Newton's inequalities give $B/E^2\le7\cdot21/35^2=3/25$ by log concavity of $e_k/\binom7k$. Hence $f(5E/6)<0$.
+
+\section{Loss from a link}
+Fix one coordinate $x$ and split $F=e^x\wedge L+M$, where $L$ and $M$ are forms on the orthogonal complement. Put $R=\sum_{c_T=0}w_T$. Let $a\ge b\ge d\ge0$ be the squares of the three skew block parameters of $L$ in orthogonal normal form.
+\begin{lemma}
+We have $a\le Y$ and $\|F\|_*^2\le E-R-b-d$.
+\end{lemma}
+\begin{proof}
+The squared comass of $L$ is $a$ by the operator norm of its matrix. Take two orthonormal rows in the complement. Bound the evaluation by the sum of absolute planar minors times $\sqrt{w_x w_i w_j}$. Flip individual planar columns into one half-open angular interval of length $\pi$ and sort by angle, placing zero columns last. All increasing minors are now nonnegative and the rows remain orthonormal. With $x$ first and the other weights permuted with the columns, the sum is the evaluation of the full form on the coordinate vector followed by these rows. Symmetry gives the bound $\sqrt Y$.
+
+For any unit simple trivector choose two orthonormal vectors of its plane perpendicular to the coordinate vector. Expanding the remaining frame vector along $x$ and its complement splits the trivector into orthogonal parts of norms $u,v$ with $u^2+v^2=1$. The first part is the coordinate vector wedged with a simple bivector. The evaluation is bounded by $u\sqrt a+v\|M\|_2$. Its square is at most $a+\|M\|_2^2=E-R-b-d$, since $\|L\|_2^2=a+b+d$ in the exterior coefficient norm.
+\end{proof}
+Let $K_{ij}=c_{xij}$ using alternating extension and zero diagonal on the six other indices. Put
+\begin{align*}
+ P&=ab+ad+bd=w_x^2\sum_{|S|=4,\ x\notin S}\operatorname{pf}(K_S)^2 w_S,\\
+ Q&=abd=w_x^3\operatorname{pf}(K)^2\prod_{i\ne x}w_i.
+\end{align*}
+Indeed the coefficients of $t^2$ and $1$ in $(t^2+a)(t^2+b)(t^2+d)$ are sums of principal minors of the skew matrix of $L$ of orders four and six. These determinants are squared Pfaffians, with the displayed weights obtained by row and column scaling. Now
+\[
+ Y^2(b+d)-PY+Q=(Y-a)(Y(b+d)-bd)\ge0.
+\]
+
+\section{A polynomial certificate}
+For each link set $A=RE+P-B$, $D=BR+Q-C$. Separate the combined coefficients as $D=D_+-D_-$ with both parts coefficientwise nonnegative and disjointly supported. Define the degree-nine polynomial
+\[
+ H_x=5EA-6D_++5D_- .
+\]
+If $H_x\ge0$, then $A\ge(6D_+-5D_-)/(5E)\ge D/Y$ by the two bounds on $Y$. This works for either sign of $A$. The identity
+\begin{align*}
+ Y^3(Y-E+R+b+d)
+ &=(Y+R)f(Y)+CR+Y(AY-D)\\
+ &\quad+Y\big(Y^2(b+d)-PY+Q\big)
+\end{align*}
+proves $Y\ge E-R-b-d$. Thus a single successful link suffices and its index may vary with the weights.
+
+For every certified pair we verify a polynomial identity of the form
+\[
+ \sum_s n_s w^{m_s} H_{x_s}
+ = U+\sum_t k_t\big(w^{p_t}+w^{q_t}-2w^{(p_t+q_t)/2}\big)
+\]
+with nonempty left sum, positive integers $n_s,k_t$, nonnegative integral exponents and coefficientwise nonnegative $U$. The parenthesized expressions are squares on the positive orthant. At least one $H_{x_s}$ must therefore be nonnegative.
+
+\section{Verification and scope}
+Run \texttt{python3 verify.py} first in the directory of \cite{Oct}, then here. The first check leaves 133 representatives. Each record in \texttt{cert.json} consists of a disk pair, a list of triples $([x_s],m_s,n_s)$ and a list of triples $(p_t,q_t,k_t)$. Monomials are lists of variable indices with repetitions. The second checker regenerates disk coefficients, computes Pfaffians recursively and recovers $U$ by subtraction. Across 75 distinct representatives it checks 200 left terms and 48 squares using integer arithmetic. Search used numerical optimization. No numerical decisions enter the checker.
+
+Deleting these representatives leaves 58, of which three are fixed by label reversal. This proves the theorem using the reduction in \cite{Oct}. The module \texttt{Item20LinkBudget.lean} checks the scalar inequalities and certificate implication. The exterior algebra and geometry are written arguments, and the finite calculation is in Python.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Oct} P. Gaur, Seven spatial steps on a boundary cycle, Paper 108 (2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull of connected systems of segments, \emph{J. Convex Anal.} \textbf{14} (2007), 49--68.
+\end{thebibliography}
+\end{document}

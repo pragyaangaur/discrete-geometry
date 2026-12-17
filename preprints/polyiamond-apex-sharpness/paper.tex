@@ -1,0 +1,166 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{24pt}
+\begin{document}
+\title[Apex sharpness for polyiamonds]{Apex sharpness at every leaf of a polyiamond equality pair}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\slk}{\operatorname{sl}}
+\begin{abstract}
+The sharp corner inequality bounds the loss of convex hull area when a leaf triangle is removed. We show that every leaf attains this bound whenever the hull area equals the tree potential of the monograph. This includes leaves whose neighbour has degree three and whose two other neighbours are not leaves. We compare the leaf slack before and after a deletion in a disjoint branch. A seven-cell example shows that the equality hypothesis cannot simply be dropped.
+\end{abstract}
+\maketitle
+
+\section{The local question}
+
+Consider a finite union $S$ of cells of the triangular lattice connected by shared sides, with a spanning tree $T$ of its cell graph. Write $A(S)=\area(\conv S)$ in units of one triangle. The two cell colours are $U,D$ and the colour opposite $c$ is $\bar c$. In coordinates along two unit vectors at $60^\circ$ an up cell has vertices $(x,y),(x+1,y),(x,y+1)$, and a down cell has vertices $(x+1,y),(x,y+1),(x+1,y+1)$.
+
+Put $\sigma=x+y$. The edge classes $1,2,3$ correspond respectively to sides on level lines of $y,x,\sigma$. Let $a_i$ count edges of $T$ in class $i$, and $w_i$ denote the width of $S$ in the corresponding coordinate. With $n=n_U+n_D$ and $\iota=n_U-n_D$ put
+\[
+ \Psi=n+a_1a_2+a_1a_3+a_2a_3-\frac{(n-1)^2-1+\iota^2}{4},
+ \qquad R=\Psi-A(S).
+\]
+\cite[II.8]{source} proves $R\ge0$. He calls $(S,T)$ an equality pair if $R=0$. In particular, every maximum-area polyiamond gives an equality pair.
+
+A leaf $p$ has type $(c,k)$ when it has colour $c$ and its incident tree edge has class $k$. Write $M_f=\max_S f$ and define
+\[
+ A_U=M_{-x}+M_{-y}+M_\sigma,\qquad
+ A_D=M_x+M_y+M_{-\sigma},\qquad
+ \mu_{c,k}=A_c-w_k.
+\]
+On deleting cells we always use the tree with the same cells deleted. A minus sign in a set argument denotes deletion of the specified cells. By the apex lemma of the monograph, the following slack is nonnegative:
+\[
+ \slk_p(S)=\mu_{c,k}(S-p)-\big(A(S)-A(S-p)\big).
+\]
+The inequality compares the area added by the apex of $p$ with a quantity determined by three supporting lines of the smaller figure.
+
+\begin{theorem}\label{main}
+If $(S,T)$ is an equality pair with at least two cells, then $\slk_p(S)=0$ for every leaf $p$ of $T$.
+\end{theorem}
+
+On p.~109 of \cite{source} the configuration is called a lonely leaf. Its neighbour has degree three and neither of the other two neighbours is a leaf. The problem is that a direct application of the pendant deletion lemma gives no estimate for this leaf. Deleting in a different branch gives an inequality in the required direction, provided the branch is chosen using both colour and edge class.
+
+\section{Comparison under a second deletion}
+
+We recall the relevant identities of \cite[II.8, Lemmas I--V and Corollary III]{source}. Put
+\[
+ b_i=a_i+1-w_i,\qquad d_c=n_{\bar c}+1-A_c.
+\]
+For the fixed type $(c,k)$ define $K=b_k-d_c$ on any remaining tree. The one-leaf identity at an equality pair reads
+\begin{equation}\label{one}
+ R(S-p)=K(S-p)-\slk_p(S).
+\end{equation}
+Indeed $\Psi(S)-\Psi(S-p)=n_{\bar c}(S-p)-a_k(S-p)$, and subtracting this from $\mu_{c,k}(S-p)$ gives $K(S-p)$.
+
+A pendant domino consists of a leaf and its degree-two neighbour, removed in that order. A pendant cherry consists of two leaves at the same degree-three neighbour, removed first, and the neighbour, removed last. For either piece $D$ the deletion inequality is
+\begin{equation}\label{drop}
+ R(S)\ge R(S-D).
+\end{equation}
+This holds for every pair, even when $R(S)>0$. For an equality pair the smaller pair again has equality. Moreover each leaf removed first has zero apex slack, with either order allowed in a cherry. The last cell of the piece, when its turn comes, is a leaf whose removal decreases its distinguished support maximum by one. These assertions follow by vanishing of the nonnegative summands in Lemma IV of the monograph.
+
+For a leaf of type $(f,i)$ its distinguished functional is $\phi_{f,i}$, where
+\[
+ (\phi_{U,1},\phi_{U,2},\phi_{U,3})=(y,x,-\sigma),
+ \qquad \phi_{D,i}=-\phi_{U,i}.
+\]
+Its removal lowers the corresponding maximum by $\delta\in\{0,1\}$ and leaves the other five maxima unchanged. If $\delta=1$, the apex strictly exceeds all points of the remaining cells in that functional. This strict inequality persists if other cells have already been omitted, provided the leaf and its incident edge remain. Indeed the two endpoints of its common side still belong to the reduced figure.
+
+\begin{lemma}\label{comparison}
+Let $p$ be a lonely leaf of type $(c,k)$ in an equality pair. Let $D$ be a pendant domino or cherry in one of the other branches at its neighbour, with no original leaf of type $(c,k)$ in $D$. Then
+\[
+ \slk_p(S)\le\slk_p(S-D).
+\]
+\end{lemma}
+\begin{proof}
+The two deletions can be carried out in either order. In particular the degree of each vertex of $D$ is unchanged by removing $p$, and the attachment of $D$ to the rest of the tree survives. The cell $p$ remains a leaf of the same type in $S-D$.
+
+Delete $D$ in its prescribed order from $S-p$. At an individual step removing a leaf of type $(f,i)$, Lemma II(c) gives the drop in $K$ as
+\begin{equation}\label{step}
+ (1-\delta)\big(\mathbf 1_{i=k}-\mathbf 1_{f=\bar c}\big).
+\end{equation}
+Indeed $b_k$ drops by $1-\delta$ if $i=k$, and $d_c$ drops by that amount if $f=\bar c$. The only potentially positive step thus has type $(c,k)$. None of the original leaves of $D$ has this type. The last cell may have it, but that cell has $\delta=1$ in the deletion from $S$, by equality in~\eqref{drop}. The strict support comparison persists in the deletion from $S-p$, so the last step also contributes zero. Consequently
+\[
+ K(S-p)\le K(S-D-p).
+\]
+On the other hand~\eqref{drop} applied to $S-p$ gives $R(S-p)\ge R(S-D-p)$. Subtract this inequality from the preceding one and apply~\eqref{one} at the two equality pairs $S$ and $S-D$.
+\end{proof}
+
+\section{Choosing the branch}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We induct on the number of cells. For two cells the area drop is one and the single remaining triangle gives $\mu_{c,k}=1$. For larger trees, if a leaf is part of a pendant domino or is one of the two outer cells of a cherry, start the deletion with that leaf. Equality in Lemma IV gives the assertion immediately.
+
+It remains to consider a lonely leaf $p$ of type $(c,k)$ at a vertex $x$. Besides the singleton $\{p\}$, the tree with $x$ removed has two components, each containing at least two cells. By Corollary L6 of \cite[p.~85]{source}, at most two leaves of an equality pair have any given type. Thus at least one of these two components contains no leaf of type $(c,k)$.
+
+In that component choose a leaf farthest from $x$ and consider its parent on the path to $x$. The parent is in the component. If it has degree two, the two cells form a pendant domino. If it has degree three, its other child is also a leaf by maximal distance, giving a cherry. In either case the entire piece lies in the chosen component and satisfies Lemma~\ref{comparison}. Therefore
+\[
+ 0\le\slk_p(S)\le\slk_p(S-D)=0
+\]
+by induction on the smaller equality pair. This proves the theorem.
+\end{proof}
+
+In particular, the argument needs no bound of four on the total number of leaves. It also needs neither balance of the edge counts nor a restriction on the colour imbalance.
+
+\section{An exact boundary criterion}
+
+The preceding theorem also gives a local geometric condition. We make the boundary arc precise in the observation of \cite[II.13, p.~130]{source}. The criterion works for arbitrary leaves, including those with $\delta_p=0$.
+
+Use the unimodular corner coordinates of Lemma 8.4 and Lemma P3 of \cite{source}. Translate the apex to zero and take as basis the two vectors from the shared endpoints to the apex, ordered to give positive orientation. Thus $P=(-1,0)$ and $Q=(0,-1)$ belong to $B=\conv(S-p)$. In these coordinates
+\[
+ \mu_{c,k}(S-p)=X+Y-Z,\qquad
+ X=\max_B x,\quad Y=\max_B y,\quad Z=\max_B(x+y).
+\]
+Define the arc as the counterclockwise chain from the upper endpoint of the face $x=X$ to the left endpoint of the face $y=Y$. Use maximal straight edges, merging collinear pieces. The arc is empty when its endpoints coincide. Its edges have vectors $(-u,v)$ with $u,v>0$. This definition includes the whole chain even when some of its edges are invisible from the apex.
+
+\begin{lemma}\label{arc}
+The apex slack is zero if and only if every edge of this arc contains $P$ or $Q$.
+\end{lemma}
+\begin{proof}
+For a counterclockwise edge with vector $e$ put
+$H_e=\max_{z\in B}\det(z,e)$. The edge is the entire maximizing face. Its contribution to the area gain on adjoining zero is $\max(0,-H_e)$, by decomposing the new region into triangles over the visible edges. Areas are in cells, so no factor of one half is needed. Evaluation at $P,Q$ shows that $H_e<0$ requires an arc direction, and on the arc
+\[
+ H_e\ge\max(-v,-u)=-\min(u,v).
+\]
+Since $\min(u,v)>0$, the gain reaches $\min(u,v)$ exactly when this support bound is tight. This happens precisely when at least one of $P,Q$ lies on the edge.
+
+Finally $x+y$ first increases weakly and then decreases along the arc, by convexity. Split at a maximizing vertex $(x_0,y_0)$. Before it the smaller component is $u$, and after it the smaller is $v$, allowing either assignment on a tie. Thus the sum of the upper bounds is
+\[
+ (X-x_0)+(Y-y_0)=X+Y-Z.
+\]
+The total slack vanishes exactly when all these nonnegative edge deficits vanish.
+\end{proof}
+
+\section{Why equality matters}
+
+The assertion for arbitrary trees would be false. In the coordinates above take the three up cells
+\[
+ (-1,0),\quad (0,0),\quad(1,0)
+\]
+and the four down cells
+\[
+ (-1,-1),\quad(-1,0),\quad(0,-1),\quad(0,0).
+\]
+The down cell $p=(0,-1)$ is a leaf of class one at the up cell $(0,0)$. The two other branches from this cell are paths of lengths three and two. The full hull in cyclic order has vertices
+\[
+ (-1,0),(0,-1),(1,-1),(2,0),(1,1),(-1,1).
+\]
+After removal of $p$ the vertex $(1,-1)$ disappears and the other five remain. The two areas are nine and eight by the determinant formula. The remaining figure has $A_D=4$ and $w_1=2$. Thus the bound is two while the area drop is one. The edge counts are $2,2,2$, so $\Psi=10$ and the pair is not an equality pair.
+
+\section{Formal verification}
+The Lean module \texttt{Item05Sharp} checks the numerical edge equality test, the sign of~\eqref{step} for the permitted steps, summation over the piece, the numerical branch choice, the comparison of slacks and the final induction under an explicit smaller-pair hypothesis. The geometric interpretation of the steps and the source lemmas are used in the written proof.
+
+\begin{thebibliography}{9}
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\end{thebibliography}
+\end{document}

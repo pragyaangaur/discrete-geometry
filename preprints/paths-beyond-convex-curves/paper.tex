@@ -1,0 +1,116 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Paths beyond the convex curve bound]{Rectifiable paths beyond the convex curve bound in dimensions six and seven}
+\begin{abstract}
+We give two integer polygonal paths for the open-curve hull volume problem. After scaling to traversal length at most one, their hull volumes exceed the sharp convex-curve values by factors greater than $1.001$ in dimension six and $1.011$ in dimension seven. Thus the convex curves proposed as conditional optimizers for both the path problem and the connected-set problem cannot maximize in these dimensions. Two exact determinant checks certify the lower bounds. We also obtain counterexamples for every sufficiently fine list of prescribed lengths.
+\end{abstract}
+\maketitle
+
+\section{The comparison}
+For a compact set $K\subset\R^d$ put $W_d(K)=d!\vol_d(\conv K)$. Let $P_d$ be the maximum of $W_d$ over images of continuous paths of traversal length at most one, and $M_d$ its maximum over compact connected sets of one-dimensional Hausdorff measure at most one. The length of a path bounds the measure of its image, so $M_d\ge P_d$. These are Gori's Problems 7.1 and 7.2 \cite{G}, with the factorial included. See also \cite{Z} for the space curve problem.
+
+For comparison write
+\[
+     B_d=\frac{\pi^{(1-d)/2}}{d^{d/2}\Gamma((d+1)/2)}.
+\]
+This is the open convex curve value in the isoperimetric problem of Nudel'man \cite{N}. Here convexity refers to one weak sign for increasing affine determinants, with some nonzero, in a suitable orientation. In particular
+\[
+           B_6=\frac{8}{15\pi^3\,6^3},\qquad
+           B_7=\frac{1}{6\pi^3\,7^{7/2}} .
+\]
+
+\begin{theorem}\label{main}
+The following strict bounds hold:
+\[
+            M_6\ge P_6>1.001 B_6,\qquad
+            M_7\ge P_7>1.011 B_7 .
+\]
+One can use 94 segments for the first inequality on paths and 60 for the second.
+\end{theorem}
+In particular neither problem has an optimizer given by the convex curve described conditionally in Section 7 of \cite{G} in either dimension. We make no claim identifying the unrestricted maxima.
+
+For clarity one can recover the upper comparison directly from the signed bound. Parametrize a convex arc at constant speed at most one and take $r$ equal time intervals. The inscribed polygonal path has steps of length at most $1/r$ and inherits the weak affine signs by multilinearity. Its normalized hull volume is the absolute signed sum of increasing step determinants \cite[Theorem 1.3]{G}. For sufficiently fine partitions it spans the ambient space. The row volume is bounded by $(rd)^{-d/2}$ by the trace bound. The comass of the signed form on the rows, by \cite{Arc}, is
+\[
+ \begin{cases}
+ \prod_{j=1}^3\cot((j-\tfrac12)\pi/r)&d=6,\\
+ \sqrt r\prod_{j=1}^3\cot(j\pi/r)&d=7.
+ \end{cases}
+\]
+After multiplication by the row bound the limit is $B_d$. The inscribed hulls converge in Hausdorff distance, proving the comparison.
+
+\section{Integer witnesses}
+The files \texttt{steps6.txt} and \texttt{steps7.txt} contain the successive integer displacements $u_1,\ldots,u_N$, one row per step. Let $p_0=0$, $p_i=\sum_{j=1}^i u_j$. The path for the theorem visits $p_i/(10^6N)$ in order. Each displacement has squared length at most $10^{12}$ before scaling. This gives the traversal budget without computing any square roots.
+
+The search started from short paths and numerically maximized hull volume by moving the unit step directions. For a fixed list of facets opposite the start, the objective is a sum of signed simplex determinants, so its gradient follows by differentiating the determinants. Recomputing the hull allowed changes of facets. Interpolating the directions to a finer mesh and optimizing again gave the candidates. The data for verification use integer truncation toward zero of the directions multiplied by $10^6$. The proof below uses the final data only.
+
+\section{Certifying volume from below}
+For $d=6,7$ use \texttt{faces6.txt} or \texttt{faces7.txt}. Each row is an increasing tuple $I$ of $d$ indices in $\{1,\ldots,N\}$. Form the matrix $A_I$ with rows $p_i$ for $i\in I$ and put $h_I=|\det A_I|$. Check that $h_I>0$ and solve
+\[
+                    A_I w_I=h_I(1,\ldots,1)^t .
+\]
+The normal $w_I$ is integral by the adjugate formula. The decisive tests are
+\begin{equation}\label{strict}
+                 p_j\cdot w_I<h_I\qquad (j\notin I).
+\end{equation}
+Hence the indicated points alone form a simplex facet, and its cone from zero has normalized volume $h_I$. Distinct tested tuples give distinct facets by strictness. The cone interiors are disjoint since rays from zero through their interiors exit the hull in the relative interior of the given facet. We never require the list of facets to be complete.
+
+The table gives the number of checked cones and the floor of $10^6$ times the squared ratio of the resulting bound to the comparison with $\pi$ replaced by $3.14159$.
+\[
+ \begin{array}{c|r|r|r}
+ d&N&\text{cones}&\text{scaled squared ratio}\\\hline
+ 6&94&56670&1002134\\
+ 7&60&36266&1023415
+ \end{array}
+\]
+For reproduction, with $T_d=\sum_I h_I$ the exact sums are
+\begin{align*}
+ T_6&=54995430672498344352403704432014244609179524,\\
+ T_7&=16774198761857133480848843639519874397713700955946.
+\end{align*}
+The volume lower bound is $T_d/(10^6N)^d$. Writing $(a,b)=(8,15)$ or $(1,6)$ respectively, the squared ratio before taking the scaled floor is
+\[
+             \frac{(T_d b\,314159^3)^2d^d}
+                  {(a\,100000^3(10^6N)^d)^2}.
+\]
+Since $\pi>3.14159$ the true ratio is larger. Comparing with $1.001^2$ and $1.011^2$ proves Theorem~\ref{main}.
+
+Two independent integer implementations are included. Run \texttt{python3 verify.py} for fraction-free elimination with pivoting, checking \eqref{strict} and equality on the facet. Run \texttt{python3 exterior.py} for a division-free check. The latter wedges the $d-1$ differences from the first listed vertex, expanding minors by the new row, then takes signed complementary coordinates to form the normal. The absolute value of its pairing with the first vertex is the cone determinant by expansion. Both check for duplicate tuples and test every other point. Neither uses a numerical convex hull library.
+
+\section{Fine prescribed steps}
+\begin{corollary}
+For $d=6$ or $7$ consider any finite list of positive lengths with largest length at most $1/600000$ or $1/40000$ of the total, respectively. Some path of these lengths, in the given order, has greater hull volume than every convex arc supported by this list in any order.
+\end{corollary}
+\begin{proof}
+Normalize the total to one and let $\epsilon$ be the applicable mesh bound. Greedily form $N$ successive groups of length at least $1/N-\epsilon$, stopping each at the first crossing. Each uses at most $1/N$, so the process succeeds. Put any leftovers into the final group. Assign the steps in group $i$ parallel to $u_i$, shortening them proportionally so their sum as vectors equals $(1-N\epsilon)u_i/(10^6 N)$. The available length suffices. The scaled witness still exceeds $B_d$, since
+\[
+       1.001(1-94/600000)^6>1,\quad
+       1.011(1-60/40000)^7>1 .
+\]
+Restore each prescribed length without decreasing volume. Varying one signed step along its line translates the suffix of the path. On each parallel line through the hull the upper endpoint coordinate is the supremum of affine functions of this parameter, by considering convex combinations of the vertices with fixed perpendicular projection. The lower endpoint is the infimum, and the projection is fixed. Integrating gives convexity in the signed length. Thus one of the two signs at full length works. The traversal length of a competing injective arc is at most the sum of the supporting lengths, so the continuous comparison applies.
+\end{proof}
+
+The file \texttt{Item20Continuous.lean} checks both lists of squared lengths, the comparisons conditional on the displayed cone sums and the mesh arithmetic. The cone sums and supporting inequalities themselves are verified in Python. The volume arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Convex polygonal arcs with prescribed step lengths in arbitrary dimension, Paper 029 (2026).
+\bibitem{N} A. A. Nudel'man, Isoperimetric problems for the convex hulls of polygonal lines and curves in multidimensional spaces, \emph{Math. USSR-Sb.} \textbf{25} (1975), 276--294.
+\bibitem{Z} V. A. Zalgaller, Extremal problems concerning the convex hull of a space curve, \emph{St. Petersburg Math. J.} \textbf{8} (1997), 369--379.
+\bibitem{G} M. Gori, On a maximization problem for the convex hull of connected systems of segments, \emph{J. Convex Anal.} \textbf{14} (2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\end{thebibliography}
+\end{document}

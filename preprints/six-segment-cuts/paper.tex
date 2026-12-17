@@ -1,0 +1,355 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{44pt}
+\raggedbottom
+\emergencystretch=2em
+\begin{document}
+\title[Cut inequalities for six segments]{Cut inequalities and a finite list of three-forms
+for six connected segments}
+\begin{abstract}
+We reduce the spatial six-segment case of Gori's convex hull
+conjecture to 118 sufficient inequalities for three-forms on
+six coordinates. The weights in these inequalities are arbitrary
+positive real numbers. Moving a whole component of a maximizing
+tree imposes restrictions on the faces of its hull. We give
+integer certificates excluding all 112 lists with a coefficient
+of absolute value greater than one from a counterexample.
+A bound obtained by splitting off one coordinate treats 1,262
+of the remaining 1,382 classes. Two further classes admit
+direct comparisons. The last 118 inequalities are left as
+sufficient conditions.
+\end{abstract}
+\maketitle
+
+\section{A finite reduction}
+Let $M(l)$ denote the largest hull volume for a connected union
+of six segments of prescribed positive lengths $l$ in $\R^3$.
+Let $C(l)$ be the corresponding maximum for injective polygonal
+arcs whose increasing affine four-point determinants are
+nonnegative with at least one positive, allowing all orders.
+Gori \cite[Conjecture 1.9]{G} asks whether these quantities
+agree. See also \cite[II.4]{K}. Special length regimes
+are treated in \cite{Box,Short,Long,Pair}.
+
+Use labels $0,\ldots,5$. For a positive vector $w$ let $e_j$
+be its elementary symmetric functions and $w_I=\prod_{i\in I}w_i$.
+Put
+\[
+ E=e_3,\quad B=e_1e_5,\qquad
+ Y=\tfrac12(E+\sqrt{E^2-4B}).
+\]
+For a list $c$ indexed by the twenty increasing triples write
+$F_c=\sum_I c_I\sqrt{w_I}\,e^I$, using the standard exterior
+basis. The comass $\|F_c\|_*$ is the largest absolute evaluation
+on an orthonormal triple.
+
+\begin{theorem}\label{main}
+If $M(l)>C(l)$ for some positive six-tuple, then for one of
+the 118 arrays in \textnormal{\texttt{classes.json}} and some positive $w$,
+\[
+                      \|F_c\|_*^2>Y.
+\]
+The arrays have entries $0,1,-1$ in lexicographic triple order.
+\end{theorem}
+
+The theorem replaces the choice of a tree, its contacts and its
+hull faces by a list of unconditional analytic tests. It gives
+no converse. A large evaluation of one of these forms need
+not correspond to a geometric hull.
+
+We recall the comparison from \cite{Arc,Box}. For vectors $v_i$
+of lengths $l_i$ put $D_I=\det(v_i,v_j,v_k)$ for $I=(i,j,k)$.
+Then
+\[
+ 6C(l)=\max_v\sum_I D_I
+      =\min_{\sum_i l_i^2/w_i=3}\sqrt{Y(w)} .
+\]
+In particular signed permutations of the path sum are bounded
+by $6C(l)$. At minimizing weights the matrix with columns
+$v_i/\sqrt{w_i}$ has squared row norms summing to three, so
+its row volume is at most one. Evaluating $F_c$ on the rows
+shows that $c\cdot D>6C(l)$ implies the strict comass
+inequality in Theorem~\ref{main}. Permutations of the six
+coordinates permute the weights, and sign changes are orthogonal.
+
+\section{What a maximizing cut implies}
+As in \cite{Short}, one may move contacts to endpoints and work
+with an abstract tree. Indeed a spanning tree of contacts
+suffices for connectivity. Sliding a mark translates one
+component along the segment. More generally if the positions
+$p_x$ vary as $p_x+t a_x u$ with fixed scalars $a_x$ and
+common direction $u$, the hull volume is convex in $t$.
+The projection perpendicular to $u$ stays fixed. On each
+projected fiber the upper end is the maximum of affine
+functions of $t$ over the same barycentric representations,
+and the lower end a minimum. Integrate the lengths of the
+fibers. Sliding to one endpoint therefore suffices.
+A maximizing tree exists by finiteness and compactness.
+
+Assume henceforth that $M(l)>C(l)$ and take a maximizing tree.
+Orient the steps from parent to child. Approximate the positions
+by generic ones with a fixed oriented list $\mathcal F$ of
+triangular hull faces, passing to a subsequence. Genericity
+here requires no four coplanar vertices. It is enough to
+perturb the positions freely, retaining the same abstract
+edges. Six times volume on this open type is
+\[
+ L=\sum_{(a,b,c)\in\mathcal F}\det(p_a,p_b,p_c)
+   =c\cdot D,
+\]
+using outward orientations and the root as origin. The second
+identity follows by expanding positions in steps. At the
+limiting positions use this same polynomial and let $g_i$
+be its gradient with respect to step $i$.
+
+\begin{lemma}\label{support}
+For any modification $v_i\mapsto v_i+a_i u$, six times
+the modified volume is at least
+$L+\sum_i a_i g_i\cdot u$. Moreover $g_i=\lambda_i v_i$
+with $\lambda_i>0$.
+\end{lemma}
+\begin{proof}
+At the approximating positions convexity along the specified
+line gives the tangent inequality. Pass to the limit using
+continuity of the polynomial gradients and of volume. Vary
+one step on its sphere. Maximality now implies that $v_i$
+maximizes the linear functional $g_i$ there.
+
+If $g_i=0$, varying that step anywhere in its ball cannot
+decrease volume by the tangent inequality. Nor can it increase
+volume by convexity along chords with endpoints on the sphere.
+Contraction to zero would then give the same volume with five
+segments. For five segments the maximum is the arc value
+\cite{Gale}, which cannot exceed the six-step arc value since
+one can append the last step with nonnegative contribution
+to the signed sum. This contradicts the strict violation.
+\end{proof}
+
+Cut edge $i$ with parent $a$ and child $b$. Attach its parent
+end at any vertex $x$ in the parent component, translating
+the entire child component by $p_x-p_a$. Alternatively use
+$x$ in the child component as the new attachment on that side,
+translating that component by $p_b-p_x$. Both modifications
+preserve the lengths. Lemma~\ref{support} gives
+\begin{equation}\label{cuts}
+ g_i\cdot(p_a-p_x)\ge0\quad\text{or}\quad
+ g_i\cdot(p_x-p_b)\ge0
+\end{equation}
+on the respective sides. As $g_i\cdot(p_b-p_a)>0$, a plane
+strictly separates the two components, also for all late
+approximations. On each side the hull vertices induce a
+nonempty connected subgraph of the hull graph. Indeed a
+small generic tilt retains the strict separation, and from
+each vertex on the upper side one can ascend along edges to
+the unique highest vertex. The lower side follows by descent.
+This argument permits interior labels and degenerate limits.
+
+Write $G_{ij}=g_i\cdot v_j$. We have
+\begin{equation}\label{sign}
+ G_{ii}\ge0,\quad G_{ij}G_{ji}\ge0,\qquad
+ G_{ii}+G_{jj}\pm(G_{ij}+G_{ji})\ge0 .
+\end{equation}
+The first two follow from alignment. For the last inequalities
+interchange the two steps, with or without negating both.
+The changes are parallel, so Lemma~\ref{support} applies,
+and the length multiset is preserved.
+
+\section{Excluding doubled coefficients}
+\begin{lemma}\label{double}
+In the strict violation above, the limiting face polynomial
+has $|c_I|\le1$ for every triple.
+\end{lemma}
+\begin{proof}
+We give a finite certificate proof. The full integer check
+is in \texttt{verify.py}, with the nonnegative combinations
+in \texttt{proofs.json}. The following describes the inputs,
+the ordering of constraints and the check.
+
+Number vertices $0,\ldots,6$ with every parent preceding
+its children. Edge $i$ ends at $i+1$. Enumerate parent lists,
+identifying rooted trees by recursively sorting their child
+encodings and unrooted trees by the least encoding over all
+roots. This gives eleven trees. For the boundary use every
+triangulated sphere on subsets of the seven labels, up to
+overall orientation. The enumeration by face insertion and
+diagonal flips is proved complete in \cite[Section 5]{Pair}.
+Overall reversal is harmless since a reflection of space
+reverses every determinant. Keep just the lists for which
+both sides of every cut induce connected nonempty subgraphs,
+ignoring nonboundary labels in the connectivity tests.
+There are 40,097 tree and boundary pairs.
+
+Let $V_x$ be the zero-one row of edges on the root path to $x$.
+For each triple $I$, sum the three-column minors on $I$
+of the rows $V_a,V_b,V_c$ over all oriented faces.
+Exactly 112 pairs give some $|c_I|>1$. For each such pair
+we use the following linear inequalities on the twenty
+variables $D_I$. Write
+$[a,b,c,d]=\det(p_b-p_a,p_c-p_a,p_d-p_a)$.
+\begin{enumerate}
+\item For an outward face $(a,b,c)$ and any other label $d$,
+use $-[a,b,c,d]\ge0$.
+\item Use \eqref{cuts} for the other five labels per cut,
+in increasing order. Each $G_{ij}$ is computed by retaining
+the terms of $c\cdot D$ containing $i$ and substituting
+$v_j$ for $v_i$ there. Thus each row is linear in $D$.
+\item For $i<j$ in lexicographic order use the last two
+bounds in \eqref{sign}, plus before minus, then the six
+diagonal bounds.
+\item At vertex $a$ order its neighbors by the links
+$b\mapsto c$ of faces $(a,b,c)$ read cyclically. For any
+three neighbors $b,c,d$ in that cyclic order use
+$-[a,b,c,d]\ge0$. Indeed cutting off the vertex by a close
+plane gives a convex polygon in this order. The rays to its
+corners differ by positive factors from the rays to the
+neighbors. The sign agrees with that of consecutive neighbors
+by the orientation of the faces. Pass to the limit. Sort
+these rows lexicographically after removing duplicates.
+\end{enumerate}
+The face rows use the lexicographic order of faces rotated to
+start at their least label, with $d$ increasing. For the six
+pairs requiring case splits we also use the middle inequality
+of \eqref{sign}. A split on $(i,j)$ adds the two rows
+$G_{ij},G_{ji}$ or their two negatives, covering zero as well.
+
+For each signed permutation $s$ of the all-positive path
+coefficients we have $(c-s)\cdot D>0$ by strict violation.
+The verifier generates all 3,840 distinct such arrays.
+At each of 121 terminal cases it checks a positive integer
+combination of selected rows, including at least one strict
+row, whose twenty entries all vanish. This contradicts strict
+positivity. The arrays of certificates use sorted tree and
+face lists, with zero-based row indices for weak inequalities
+and explicit $s$ for strict ones. Linear programming was used
+to find the combinations. No solver or tolerance is used
+to verify them.
+\end{proof}
+
+\section{Splitting off a coordinate}
+Fix a ternary array $c$. Write $M_0=\sum_{c_I=0}w_I$ and
+$W_{ab}=w_a\prod_{k\ne b}w_k$, so $B=\sum_{a,b} W_{ab}$.
+For a coordinate $i$ let $H_i$ be the sum of $W_{ab}$ over
+ordered pairs $a\ne b$ with $i\in\{a,b\}$ such that
+\begin{equation}\label{complete}
+ c_I\ne0\quad\text{for all six triples containing $a$
+ and avoiding $b$}.
+\end{equation}
+
+\begin{lemma}\label{bound}
+If for some $i$ the polynomial
+\begin{equation}\label{poly}
+ (9E^2-10B)M_0+9E(H_i-B)
+\end{equation}
+has nonnegative coefficients, then $\|F_c\|_*^2\le Y$
+for every positive vector $w$.
+\end{lemma}
+\begin{proof}
+Write $F_c=e^i\wedge A+*_{5}D'$ with two-forms
+$A,D'$ on the other five coordinates. Put their squared
+skew frequencies in decreasing order $p,r$ and $q,s$,
+respectively. Thus $p+q+r+s=E-M_0$ by the Euclidean
+coefficient norm. Their comasses are $\sqrt p,\sqrt q$,
+and the Hodge star preserves comass by orthogonal
+complementation. On any three-plane choose two orthonormal
+vectors in the coordinate hyperplane. The third unit vector
+has components of lengths $a,b$ perpendicular and parallel
+to that hyperplane. The evaluation is at most
+$a\sqrt p+b\sqrt q$ in absolute value. Hence
+$\|F_c\|_*^2\le U=p+q$.
+
+The sum of the squared four-coordinate Pfaffians of $A$
+is $pr$, by evaluating $\|A\wedge A/2\|^2$ in skew normal
+form. Omitting coordinate $j$ from the five, each of the
+three products in that Pfaffian has magnitude
+$\sqrt{W_{ij}}$ if present. Under \eqref{complete} for
+$(i,j)$ all three occur, so their signed sum has magnitude
+at least $\sqrt{W_{ij}}$. For $D'$ the entries on a pair
+come from the complementary triple in the five coordinates.
+The three products now have magnitude $\sqrt{W_{ji}}$
+when present, since $j$ occurs twice and $i$ never occurs.
+This gives
+\[
+ H_i\le pr+qs\le U(E-M_0-U).
+\]
+
+Newton's inequalities give $(E/20)^2\ge B/36$, hence
+$Y\ge9E/10$ and $Y=E-B/Y\ge E-10B/(9E)$.
+Dividing \eqref{poly} by $9E$ gives $YM_0+H_i\ge B$.
+If $U>Y$, then
+\[
+ U(E-M_0-U)<Y(E-M_0-Y)=B-YM_0\le H_i,
+\]
+since $U+Y>E-M_0$. This is impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Lemma~\ref{double} only ternary arrays need be considered.
+Identify arrays by signed permutations. For a fixed order,
+read the nonzero entries as equations over $\mathbb F_2$
+for the sign flips on their three labels. Choose the flips
+making each independent row positive as it is encountered.
+Dependent rows then have forced signs. This gives a unique
+normalization for that order. Removing all normalized
+permutations of each representative leaves 1,382 classes.
+
+The unique full class is the signed path class. The unique
+class with nineteen terms is the path sum missing one
+consecutive triple, bounded by \cite[Lemma 2]{Pair}.
+For every other class try Lemma~\ref{bound} on all six
+coordinates. The program encodes a monomial of exponent
+vector $m$ by $\sum_i m_i4^i$. No exponent exceeds three
+in \eqref{poly}, so adding codes for factors gives a
+collision-free expansion. Exactly 1,262 additional classes
+pass. The remaining counts are
+\[
+\begin{array}{c|rrrrrrrrr}
+ \text{nonzero entries}&10&11&12&13&14&15&16&17&18\\\hline
+ \text{classes}&2&4&7&15&35&32&15&6&2 .
+\end{array}
+\]
+The verifier compares the sorted representatives entry by
+entry with \texttt{classes.json}. The initial comparison
+with the minimizing weights now gives the claim.
+\end{proof}
+
+\section{Scope}
+The module \texttt{Item20Cuts.lean} checks the scalar
+comparison in Lemma~\ref{bound}, the common sign implication
+under alignment, and positivity of a finite sum with one
+positive term. The geometric reduction, skew normal form and
+integer enumeration are outside Lean. Neither the list nor
+its size establishes that any of the residual classes is
+necessary.
+
+\begin{thebibliography}{9}
+\bibitem{Pair} P. Gaur, Two short segments in a spatial tree,
+manuscript (2026), Paper 057.
+\bibitem{Short} P. Gaur, Adding a short sixth segment to a spatial
+tree, manuscript (2026), Paper 055.
+\bibitem{Long} P. Gaur, A long sixth segment and two planar trees,
+manuscript (2026), Paper 056.
+\bibitem{Gale} P. Gaur, The largest convex hull of a connected
+system of $d+2$ segments, manuscript (2026), Paper 026.
+\bibitem{Arc} P. Gaur, Convex polygonal arcs with prescribed
+step lengths in arbitrary dimension, manuscript (2026), Paper 029.
+\bibitem{Box} P. Gaur, Six connected segments in space with
+independently varying lengths, manuscript (2026), Paper 049.
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, J. Convex Anal. \textbf{14}
+(2007), 49--68.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

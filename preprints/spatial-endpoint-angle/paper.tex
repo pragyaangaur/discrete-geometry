@@ -1,0 +1,282 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Endpoint angles and the helix]{An endpoint angle test for the one-turn helix}
+\begin{abstract}
+Among unit-length spatial paths maximizing convex hull
+volume, the cosine of the angle between either oriented
+terminal tangent and the oriented endpoint chord is
+bounded below by a universal positive constant and above
+by $1/\sqrt3$. We bound the uniform distance to a helix
+by a constant times the square root of the deficit in
+either upper bound. In particular a single sharp angle
+determines the entire path. The proof uses a projected
+area estimate for limiting endpoint forces and a planar
+estimate retaining the order of traversal.
+\end{abstract}
+\maketitle
+
+\section{An endpoint criterion}
+Use $M$ for the maximum of six times convex hull volume
+over paths in $\R^3$ of length at most one. Let
+$a=1/\sqrt3$, $b=\sqrt{2/3}$ and $r_*=b/(2\pi)$.
+Our reference curve is
+\[
+ h(s)=(r_*\cos 2\pi s,r_*\sin 2\pi s,as),\quad 0\le s\le1 .
+\]
+It has unit speed and gives $M\ge 1/(3\sqrt3\pi)$
+\cite{V}. The problem of determining $M$ is discussed
+in \cite[II.4]{K}.
+
+Let $\gamma$ be any maximizing path parametrized by
+arclength, with $\gamma(0)=0$, $\gamma(1)=D$.
+We use the conclusions of \cite{H}. The tangent $\tau$
+has bounded variation, $D\ne0$, and for $z=D/|D|$ we have
+\[
+       x=\tau\cdot z>0,\qquad \int_0^1\tau\tau^t\,ds=I/3
+\]
+almost everywhere for the first assertion, also with
+positive one-sided limits. Write $X$ for the orthogonal
+projection of the path on $z^\perp$ and $y=|X'|$.
+Then $X$ is a loop and
+$\int x^2=a^2$, $\int y^2=b^2$. Put $S=\int y$,
+$V=\int(y-S)^2$, and let $A,P$ be area and perimeter
+of $K=\conv X([0,1])$.
+
+\begin{theorem}\label{main}
+There are absolute constants $c_0>0$ and $C<\infty$
+such that, with $c$ either $\tau(0+)\cdot z$ or
+$\tau(1-)\cdot z$,
+\[
+ c_0\le c\le a,\qquad
+ \inf_Q\sup_{0\le s\le1}|\gamma(s)-Qh(s)|
+                 \le C\sqrt{1-\sqrt3 c},
+\]
+where $Q$ ranges over Euclidean isometries including
+reflections. Equality $c=a$ holds precisely for an
+isometric copy of $h$ within this class.
+\end{theorem}
+The last statement does not assert that $h$ maximizes.
+Together with the local result of \cite{L}, the theorem
+excludes a whole interval of endpoint cosines below $a$
+for nonhelical maximizers.
+
+\section{Projecting the pressure}
+Recall the sample construction of \cite{H}. Triangulate
+the boundaries of convex hulls of increasingly fine finite
+samples, including the endpoints, with extreme vertices.
+A triangle of area $F$ gives mass $2F$ at each vertex
+label paired with its outward unit normal $n$. Any weak
+limit $\mu$ is supported on contacts and satisfies
+\[
+ \int_{\{1\}\times S^2} n\,d\mu=3M\tau(1-).
+\]
+The initial formula has opposite sign. We claim
+\begin{equation}\label{area}
+                          3Mc\le 2A.
+\end{equation}
+By reversal take the final endpoint. Use a continuous
+cutoff between zero and one on labels, equal to one at
+$1$ and supported in $[1-\rho,1]$, $0<\rho<1$.
+All selected vertices project within distance $\rho$
+of zero. Integrate the cutoff times $(n\cdot z)_+$.
+The upper triangles project to triangles with disjoint
+interiors in $K$. Each contributes at most twice its
+projected area if only one vertex is selected.
+
+For the others, the edge between two selected vertices
+lies in the disk of radius $\rho$. The part with
+barycentric coordinate at the opposite vertex at most
+$\rho$ lies in the disk of radius $2\rho$, since the
+diameter is at most one. Its fraction of the projected
+area is $1-(1-\rho)^2\ge\rho$. Thus all the exceptional
+triangles together project to area at most $4\pi\rho$.
+The cutoff integral is at most $2A+16\pi\rho$. Take
+the weak limit and then let $\rho$ decrease to zero.
+Support at $D$ implies $n\cdot z\ge0$ there, proving
+\eqref{area}.
+
+The perimeter satisfies $P\le S$. Indeed the total
+variation of each scalar projection of the loop is
+at least twice its width, and integration over directions
+gives the inequality by Cauchy's perimeter formula.
+Now $S^2+V=b^2$ gives the identity
+\begin{align*}
+ 1-\sqrt3 c
+   &=\tfrac32 V+\tfrac32(S^2-4\pi A)\\
+   &\quad +3\pi(2A-3Mc)+(3\sqrt3\pi M-1)\sqrt3 c .
+\end{align*}
+All terms are nonnegative by \eqref{area}, planar
+isoperimetry and the reference example. This proves
+the upper bound.
+
+\section{Uniform positivity}
+Suppose a sequence of terminal cosines tends to zero.
+After extraction the anchored paths converge uniformly
+to a maximizing path. Indeed the limit is $1$-Lipschitz
+and has length one by volume continuity and dilation,
+so still has unit speed almost everywhere. The chord
+directions converge. Take simultaneous weak limits of
+the pressure measures $\mu_j$ and their restrictions
+to the terminal label. Total masses are bounded by the
+surface area bound in \cite{H}. The first limit $\mu$
+is again a sample limit for the limiting curve in the
+sense required for the contact calculation. More
+precisely one can choose a diagonal sequence of sample
+measures within $1/j$ in a metric for weak convergence
+to $\mu_j$, with mesh at most $1/j$. The labelled
+vertices converge uniformly to their prescribed curve
+locations and the hulls converge. These are the only
+convergence conditions used in the radial projection
+calculation of \cite[Lemma on endpoint positivity]{H}.
+
+The second limit $\nu$ is dominated by $\mu$, supported
+at label $1$, with vector integral of norm $3M$ and
+scalar product zero with $z$. Thus it is concentrated
+on normals perpendicular to $D$. For clarity, on this
+set the terminal part of $\mu$ comes from at most two
+triangular facets through $[0,D]$. Indeed in radial
+projection from an interior ball centre, a contact
+face containing this chord and of dimension one accounts
+for a null set of rays. The planar facets correspond
+to boundary segments through zero in $K$, and each
+has just three contact labels by \cite{H}. Integrating
+six times the terminal barycentric weight on the facet
+gives twice its area. This reasoning applies to the
+perpendicular part alone even when other contacts occur.
+
+Write $U_1,U_2$ for the corresponding area vectors with
+this factor two, using zero for a missing facet.
+Each of $U_1,U_2,U_1+U_2$ has norm at most $1/6$.
+Indeed each norm is $|D\times(\gamma(v)-\gamma(u))|$
+for suitable $u\le v$, using opposite edge orientations
+for the sum when both occur. For $l=v-u$ the centred
+difference $\gamma(v)-\gamma(u)-lD$ has norm at most
+$\sqrt{l(1-l)/3}$ by isotropy applied to the operator
+$f\mapsto\int f\tau$, and $|D|\le1/\sqrt3$.
+The vector integral of $\nu$ is in the convex hull of
+these three vectors and zero by domination. This
+contradicts $3M\ge1/(\sqrt3\pi)>1/6$. Reversal gives
+the same uniform lower bound at the other end.
+
+\section{Controlling the full traversal}
+Set $\epsilon=1-\sqrt3 c$. We can suppose $\epsilon$
+is sufficiently small since both paths have diameter
+at most one. The identity above gives
+\[
+ V=O(\epsilon),\quad S=b+O(\epsilon),\quad
+ S-P=O(\epsilon),\quad P^2-4\pi A=O(\epsilon).
+\]
+In particular $\int(y-b)^2=V+(S-b)^2\le2V$.
+Since $x\ge0$ and $(x-a)(x+a)=-(y-b)(y+b)$,
+$|x-a|\le 2|y-b|/a$. Integration gives
+$\gamma(s)\cdot z=as+O(\sqrt\epsilon)$ uniformly.
+
+Identify the horizontal plane with $\mathbb C$.
+Parametrize $\partial K$ positively on $[0,2\pi]$
+at speed $r=P/(2\pi)$, with complex Fourier coefficients
+$d_m$. Parseval and the oriented area formula give
+\[
+ r^2=\sum m^2|d_m|^2,\qquad A/\pi=\sum m|d_m|^2.
+\]
+These identities apply to the Lipschitz parametrization
+by $L^2$ convergence of Fourier sums and their derivatives.
+Consequently $\sum_{m\ne0,1}m^2|d_m|^2=O(\epsilon)$
+since $m^2\le2m(m-1)$ there. Cauchy--Schwarz gives an
+absolutely summable tail of size $O(\sqrt\epsilon)$
+and $|d_1|=r_*+O(\epsilon)$. Thus about $d_0$ the hull
+lies between disks of radii $r_*\pm O(\sqrt\epsilon)$,
+by comparison of support functions.
+
+\begin{lemma}
+For every $q$ on the projected loop,
+$\operatorname{dist}(q,\partial K)\le
+\tfrac12\sqrt{S^2-P^2}$.
+\end{lemma}
+\begin{proof}
+Take $q$ interior and approximate $K$ by hulls of
+finite samples containing $q$ in their interiors.
+For one polygon of perimeter $p$ let $d$ be the distance
+from $q$ to its boundary. The loop has length at least
+the shortest tour of its vertices and $q$. In a shortest
+tour the hull vertices can be taken in cyclic order.
+For points in general position a crossing shortens by
+uncrossing and a simple polygon meets its hull vertices
+in cyclic order by separation in a disk. Perturb $q$
+within the interior to avoid collinearities and pass to
+the limit using continuity of the finite minimum.
+Inserting $q$ into an edge of length $l$ costs at least
+$\sqrt{l^2+4d^2}-l$, by reflection across the line of
+the edge since the disk of radius $d$ fits in the polygon.
+This is decreasing in $l\le p$, so $S\ge\sqrt{p^2+4d^2}$.
+Perimeters and distances converge by uniform convergence
+of support functions, proving the lemma.
+\end{proof}
+
+It follows that $|X(s)-d_0|=r_*+O(\sqrt\epsilon)$
+everywhere. Choose a continuous lift $\theta$ of the
+polar angle about $d_0$. On each interval $I$,
+\[
+ \int_I|\theta'|\le\frac{\int_I y}{r_*-O(\sqrt\epsilon)}
+                         \le 2\pi |I|+O(\sqrt\epsilon).
+\]
+The loop winds once in absolute value. Indeed every
+direction has a point of the loop projecting, relative
+to $d_0$, to at least $r_*-O(\sqrt\epsilon)$, hence
+the angles are $o(1)$-dense as $\epsilon\to0$.
+Zero winding would require variation at least twice
+the range, hence at least $4\pi-o(1)$. Higher absolute
+windings also contradict the bound. For $\epsilon=0$
+all angles are attained and the same argument applies.
+Reflect if necessary to get positive winding. Applying
+the interval estimate on $[0,s]$ and $[s,1]$ gives
+$\theta(s)=\theta(0)+2\pi s+O(\sqrt\epsilon)$.
+Combining the radial, angular and height bounds proves
+Theorem~\ref{main}.
+
+\begin{corollary}
+Assuming the Hausdorff local theorem of \cite{L}, there
+is an absolute $\eta>0$ such that every maximizing path
+other than an isometric copy of $h$ has both cosines
+at most $a-\eta$.
+\end{corollary}
+\begin{proof}
+Uniform proximity implies proximity of the images in
+Hausdorff distance. In the neighborhood of \cite{L},
+maximality forces zero distance to the isometry orbit,
+which is closed. The path is injective by \cite{H} and
+traverses its image at unit speed, determining it up
+to reversal, itself realized by an isometry of the helix.
+\end{proof}
+
+\texttt{Item20TangentGap.lean} checks the deficit algebra,
+scalar bounds for the two facet contributions and speed
+estimates. The pressure, compactness and geometric
+arguments remain written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{H} P. Gaur, Strict increase of height along every
+spatial convex hull volume maximizing path, Paper 088 (2026).
+\bibitem{L} P. Gaur, Hausdorff stability of the helix among
+connected sets of fixed length, Paper 070 (2026).
+\bibitem{V} P. Gaur, First variations of convex hull volume at the
+helix with cuts and branches, manuscript (2026), Paper 064.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,407 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\title[Minimum hulls of octagon animals]{The minimum convex hull of a connected\\ arrangement of regular octagons}
+\begin{abstract}
+Let $m_8(n)$ denote the minimum area of the convex hull of $n$
+edge-connected regular octagons with disjoint interiors, measured
+in octagon areas. We prove
+\[
+ m_8(n)=\frac{3+\sqrt2}{4}\,n+O(n^{2/3})
+\]
+and give a lower bound with a positive term of order $\sqrt n$.
+The linear coefficient is the reciprocal of the optimal translative
+packing density. It is attained in the limit even when the entire
+contact graph is required to be a path. Two successive solutions
+of a Pell equation give strictly separated rows and an explicit
+chain joining their ends. A shear keeps the cost of connecting
+the rows sublinear.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+How much empty area must a connected arrangement of regular
+octagons enclose in its convex hull? The minimum problem for
+regular polygon animals occurs in \cite[II.10]{K}, following
+Harborth and J\"ager \cite{HJ} and the authors of the enumeration study \cite{KK}.
+Here a cell is a closed regular octagon. Interiors are disjoint,
+and the graph joining cells which share a whole side must be
+connected. The construction below also satisfies the stricter
+condition that any two cells which meet share a whole side.
+
+Normalize the apothem to $1/2$. We can take all the cells to be
+translates of
+\[
+ K=\tfrac12 B,\qquad
+ B=\{(x,y): |x|\le1,\ |y|\le1,\ |x|+|y|\le\sqrt2\}.
+\]
+Indeed, the position across a given side is unique, and the
+opposite side is parallel. Connectivity propagates the orientation.
+Write
+\[
+ A=|K|=2(\sqrt2-1),\qquad D=\sqrt2-\tfrac12 .
+\]
+The area notation $|\cdot|$ refers to Euclidean area on sets.
+The interiors of two translates intersect precisely when their
+centre difference lies in the interior of $B$. The eight unit
+vectors at multiples of $45^\circ$ are the steps across full sides.
+
+\begin{theorem}\label{main}
+For positive absolute constants $c,C$ and every $n\ge1$,
+\[
+ Dn+c\sqrt n-C\ \le\ A m_8(n)\ \le\ Dn+C n^{2/3}.
+\]
+The same bounds hold if we require a path of whole-side contacts
+with all other pairs disjoint.
+\end{theorem}
+
+The quotient $D/A=(3+\sqrt2)/4$ is about $1.10355$.
+The packing with generators $(1,0)$ and $(1/2,D)$ makes the
+constant plausible. Its successive horizontal rows have precisely
+the stagger needed to pack closely. But its graph of whole-side
+contacts consists of separate lines. There is a further arithmetic
+obstruction to simply joining two such rows around their ends.
+Every horizontal component of a sum of allowed steps belongs to
+$\mathbb Z+(\sqrt2/2)\mathbb Z$, which excludes the required
+half-integer. We shall perturb both coordinates, using different
+approximations for each. The resulting gap between rows is
+strictly positive. We make no priority claim concerning the
+results of \cite{HJ}, which we know through the discussion in
+\cite{K}.
+
+\section{The finite packing lower bound}
+We include a calculation of the lattice constant to fix the
+normalization in the application of Oler's inequality. A lattice
+is admissible for $B$ if no nonzero lattice vector belongs to the
+interior of $B$. Its determinant is the area of a fundamental
+parallelogram.
+
+\begin{lemma}\label{critical}
+The least determinant of an admissible lattice for $B$ is $D$.
+\end{lemma}
+\begin{proof}
+The two generators given above work. For consecutive rows the
+horizontal separation is at least $1/2$, and for more distant
+rows the vertical separation exceeds one.
+
+Suppose the determinant is less than $D$. Choose a shortest
+nonzero vector in the norm with unit ball $B$. By symmetry it is
+$u=s(1,t)$ where $s\ge1$ and $0\le t\le\sqrt2-1$. The Euclidean
+length of every nonzero lattice vector is at least $s$ since
+$B$ contains the Euclidean unit disk. Disks of radius $s/2$
+around the lattice points therefore have disjoint interiors,
+so $\pi s^2/4<D$ and $s<11/10$. The vector $u$ is primitive,
+hence extends to a basis $u,v$ of positive determinant $sd$.
+The points $v+\mathbb Zu$ lie on $y=d+tx$ with horizontal
+spacing $s$.
+
+Ignoring the right wall $x=1$, the chord extends from $x=0$
+through horizontal distances
+\[
+ L=\min\left(1,\frac{\sqrt2-d}{1-t}\right),\qquad
+ R=\min\left(\frac{\sqrt2-d}{1+t},\frac{1-d}{t}\right),
+\]
+where the last quotient is omitted for $t=0$. On the left, even
+if $y$ becomes negative, $|x|+|y|\le1+t\le\sqrt2$ there.
+On the right the first quotient can exceed one when $d$ is
+small. In that case the actual distance is one and the left
+distance is also one. Thus we may assume $R\le1$ in these
+formulas.
+
+We show $L+R>s$. If $L=1$, this follows from $R>1/10$ since
+$d<D<13/14$ and $t<3/7$. Otherwise put $\eta=D-d$. We have
+\[
+ \eta>D(1-1/s)\ge (s-1)/2.
+\]
+If the right end lies on a diagonal side, the sum is
+$2(\sqrt2-d)/(1-t^2)\ge1+2\eta>s$. In the remaining case,
+\[
+ L+R=\frac{1/2}{1-t}+\frac{1-D}{t}
+      +\frac{\eta}{t(1-t)}
+ \ \ge\ \left(\sqrt{1/2}+\sqrt{1-D}\right)^2+4\eta
+ =1+4\eta .
+\]
+In every case the open chord contains a lattice point, contrary
+to admissibility.
+\end{proof}
+
+Let $P$ be the hull of the centres, $p$ its Euclidean perimeter
+and $p_B$ its perimeter in the norm with unit ball $B$.
+Oler's inequality \cite[Theorem 1]{O}, with separation one and
+Lemma~\ref{critical}, gives
+\[
+ n\le |P|/D+p_B/2+1\le |P|/D+p/2+1 .
+\]
+For a segment use twice its length. The inequality then follows
+directly by ordering the centres along the segment, and a point
+causes no difficulty. The hull of the cells is $P+K$. In the
+mixed area formula each edge of $P$ contributes its length times
+the support function of $K$ in its outward unit normal, at least
+half its length. Equivalently, use monotonicity of mixed area
+and the disk of radius $1/2$ inside $K$. Hence
+\begin{equation}\label{finite}
+ |P+K|\ge |P|+p/2+A\ge D(n-1)+A+(1-D)p/2.
+\end{equation}
+Both coordinate widths of $P+K$ are at most $1+p/2$.
+As $|P+K|\ge nA$, we obtain the lower bound in
+Theorem~\ref{main} with $c=(1-D)\sqrt A$.
+
+\section{A stagger compatible with whole sides}
+For $j\ge1$ define positive integers $a_j,b_j$ by
+\[
+ a_j+2b_j\sqrt2=(3+2\sqrt2)^j,\qquad
+ e_j=\frac{a_j-2b_j\sqrt2}{2}=\frac{(3-2\sqrt2)^j}{2}.
+\]
+Thus $a_j$ is odd, $a_j^2-8b_j^2=1$ and $e_j=O(1/b_j)$.
+Fix $j\ge2$ and abbreviate
+\[
+ b=b_j,\quad m=b_{j+1},\quad p_0=(a_j-1)/2,\quad
+ h=D+e_j=p_0-(b-1)\sqrt2 .
+\]
+We have $D<h<1$, $m=a_j+3b=O(b)$ and
+$\{m\sqrt2\}=1/2-e_{j+1}$, where braces denote fractional part.
+
+\begin{lemma}\label{rows}
+Let $L$ be any positive number congruent to $m\sqrt2$ modulo
+one. The rows
+\[
+ \{(i-qL,qh):i\in\mathbb Z\},\qquad q\in\mathbb Z,
+\]
+give a packing in which distinct rows have no contacts.
+\end{lemma}
+\begin{proof}
+For consecutive rows, the sum of the absolute coordinate
+differences is at least
+\[
+ (1/2-e_{j+1})+h=\sqrt2+e_j-e_{j+1}>\sqrt2.
+\]
+Two rows further apart have vertical distance at least $2h>1$.
+\end{proof}
+
+The use of consecutive approximants leaves a small positive
+clearance while keeping the required connector short. For example
+$j=2$ gives $b=6$, $m=35$, $h=8-5\sqrt2$ and stagger
+$35\sqrt2-49$. The height exceeds $D$ by less than $0.015$.
+
+\section{Joining two rows}
+Write $E,N,S$ for unit steps east, north and south, and put
+$U=(r,r)$, $V=(r,-r)$ with $r=1/\sqrt2$. Words are read from
+left to right. Set
+\[
+ k=2b-2,\quad \ell=m-b+1,\quad
+ d_i=\lfloor ir\rfloor-\lfloor(i-1)r\rfloor\quad(1\le i\le k).
+\]
+Each $d_i$ is zero or one. We choose the following horizontal
+displacement and word:
+\begin{equation}\label{word}
+ L=m\sqrt2+2k,\qquad
+ N^2(UV)^\ell\left(\prod_{i=1}^{k} U E S^{d_i} E\right) S^3 .
+\end{equation}
+
+\begin{lemma}\label{join}
+Starting at $(0,h)$, the word \eqref{word} ends at $(L,0)$.
+Its intermediate centres satisfy $0\le x\le L$, $1\le y<5$.
+It joins the two horizontal rows ending at those points and
+extending left, with no contacts other than successive steps
+along the resulting path.
+\end{lemma}
+\begin{proof}
+There are $2\ell+k=2m$ diagonal steps, giving the required
+horizontal displacement. After the initial rise and each pair
+$UV$ the height is $h+2$. After the $i$th factor in the product
+the height is $h+2+\{ir\}$. Within a factor the extra rise is
+at most $r$. Since $kr=(b-1)\sqrt2=p_0-h$, the last height
+before $S^3$ is exactly three. This also proves the stated
+bounds on the intermediate centres.
+
+Any subword containing two steps with positive horizontal
+component has horizontal displacement at least $2r>1$.
+A purely vertical subword of length at least two has vertical
+displacement of magnitude at least two. If there is just one
+east step and otherwise vertical steps, those vertical steps
+all have the same sense by \eqref{word}, so for length at least
+two the sum of absolute components is at least two. For a lone
+diagonal step accompanied only by vertical steps, the only
+possibility is an initial northward rise followed by $U$.
+Its vertical displacement is greater than one. This exhausts
+the subwords of length at least two.
+
+Every intermediate centre has vertical distance at least one
+from the lower row, with equality only at $(L,1)$.
+The upper row extends left from zero. Centres on the initial
+vertical rise meet this row only at the intended first step.
+The first $U$ ends more than two units above the upper row,
+and all later centres have $x>1$. These observations together
+with Lemma~\ref{rows} prove the assertion.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.146cm,y=.146cm]
+\newcommand{\cell}[3]{\begin{scope}[shift={({#1},{#2})}]
+\draw[thin,fill=#3] (0.5,.2071)--(.2071,.5)--(-.2071,.5)--(-.5,.2071)--(-.5,-.2071)--(-.2071,-.5)--(.2071,-.5)--(.5,-.2071)--cycle;
+\end{scope}}
+\pgfmathsetmacro{\htop}{8-5*sqrt(2)}
+\pgfmathsetmacro{\dist}{35*sqrt(2)+20}
+\foreach \i in {-4,...,0}{\cell{\i}{\htop}{gray!25}}
+\foreach \i in {-74,...,0}{\cell{\dist+\i}{0}{gray!25}}
+\foreach \i in {1,2}{\cell{0}{\htop+\i}{blue!18}}
+\foreach \i in {1,...,60}{\cell{\i/sqrt(2)}{\htop+2+mod(\i,2)/sqrt(2)}{blue!18}}
+\foreach \i in {1,...,10}{
+\pgfmathsetmacro{\xx}{(60+\i)/sqrt(2)+2*\i-2}
+\pgfmathsetmacro{\yy}{\htop+2+\i/sqrt(2)-floor((\i-1)/sqrt(2))}
+\pgfmathsetmacro{\zz}{\htop+2+\i/sqrt(2)-floor(\i/sqrt(2))}
+\cell{\xx}{\yy}{blue!18}
+\cell{\xx+1}{\yy}{blue!18}
+\cell{\xx+1}{\zz}{blue!18}
+\cell{\xx+2}{\zz}{blue!18}}
+\foreach \i in {1,2}{\cell{\dist}{\i}{blue!18}}
+\end{tikzpicture}
+\caption{The right connector for $j=2$, drawn to scale. Thirty
+pairs $UV$ precede ten factors which keep the height bounded.
+The grey rows continue to the left.}
+\label{fig}
+\end{figure}
+
+\section{A single path and its hull}
+Choose integers $R\ge2$ and $w\ge1$. Take the $R$ rows
+\[
+ (i-qL,qh),\qquad 0\le i\le w,\quad 0\le q<R ,
+\]
+with integral indices. For every even $q<R-1$ join rows $q+1$
+and $q$ on the right by translating Lemma~\ref{join}.
+For odd $q<R-1$ join them on the left by a half-turn of the same
+connector. In each case the endpoints are already present.
+
+We check that this gives exactly a path when $w>14L+2$.
+Translate a right connector as in Lemma~\ref{join}. Rows above
+its two rows end at $x\le-L$, and rows below them have $y\le-h$.
+Neither group can meet its intermediate cells. Two different
+right connectors have horizontal intervals separated by at least
+$L$. A half-turn gives the same assertions on the left.
+For opposite sides, use the area-preserving coordinates
+\[
+ z=x+(L/h)y,\qquad y=y .
+\]
+The rows satisfy $0\le z\le w$. A right connector starts at
+$z=w$, and its centres lie within $7L$ of this value since
+$0\le x\le L$ and $0\le y<5$ in the local coordinates.
+In fact they have $z\ge w$ since intermediate heights exceed
+$h$. Likewise the left connectors have $-7L\le z\le0$.
+A vector in $B$ changes $z$ by at most $1+L/h$, so opposite
+connectors are disjoint. Each interior row now has one connector
+at each end. Following the rows in order visits every cell once.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{main}]
+Choose $R=\lceil n^{1/3}\rceil$, $w=\lceil n/R\rceil$ and
+take the least $j\ge2$ with $b_j\ge R$. Since $b_{j+1}/b_j$
+is bounded, $L=O(R)$, $e_j=O(1/R)$ and $w>14L+2$ for all
+sufficiently large $n$. The rows already contain at least $n$
+cells. Following the path up to its $n$th cell gives an animal
+of the required size, with no increase in hull area.
+
+In the sheared coordinates the centres lie between $z=-7L$
+and $z=w+7L$, and between $y=-5$ and $y=(R-1)h+5$.
+Adding $K$ increases the two widths by at most $1+L/h$ and
+one, respectively. The whole hull is therefore contained in
+a parallelogram of area at most
+\[
+ (w+O(L))(Rh+O(1))=Dn+O(n/R+w+LR)=Dn+O(n^{2/3}).
+\]
+Increasing the absolute constant covers the finitely many
+smaller $n$, for which a straight row suffices.
+\end{proof}
+
+\section{The cost of the shear}
+There is an obstruction to improving the exponent simply by
+choosing better approximants in this construction. We record it
+for a class of paths with straight rows. Measure the excess in
+Euclidean area by $F=|P+K|-Dn$.
+
+\begin{theorem}\label{restricted}
+Fix $J\ge1$. Suppose an animal contains the $R$ rows
+$(i-qL,qh)$ with $0\le i\le w$, $0\le q<R$, where $R\ge2$,
+$L\ge1$, $D\le h\le1$ and $w\ge L+1$. Assume it has at most
+$JRL$ additional cells and that the ends on the same side of
+some two consecutive rows are joined by at most $JL$ steps
+across whole sides. Then
+\[
+ F\ge c_J n^{2/3}-C_J
+\]
+for positive constants depending only on $J$.
+\end{theorem}
+\begin{proof}
+Put $T=F+1$. The two extreme rows show that the diameter of
+$P$ is at least $w+(R-1)L$. Thus \eqref{finite} gives
+\[
+ T\ge (1-D)(w+RL/2).
+\]
+The short joining path forces $h=u+v\sqrt2/2$ for integers $u,v$
+of absolute value at most $JL$. Consequently
+\[
+ 4(h-D)(u+1/2-(v-2)\sqrt2/2)=(2u+1)^2-2(v-2)^2
+\]
+is an odd integer. The second factor on the left, apart from
+the factor four, is $O_J(L)$ in absolute value. This gives
+$h-D\gg_J 1/L$.
+
+The rows span a parallelogram of area $w(R-1)h$ and
+$wR\le n\le wR+R+JRL$. Subtracting $Dn$ therefore gives
+\[
+ F\ge wR(h-D)-w-D(R+JRL).
+\]
+As $w+RL=O(T)$ we obtain $wR/L=O_J(T)$.
+Multiplication of the three bounds for $w$, $RL$ and $wR/L$
+gives $(wR)^2=O_J(T^3)$. Finally $n=O_J(wR)$, proving
+the result.
+\end{proof}
+
+Before taking a prefix, our construction satisfies the hypotheses
+with an absolute $J$, by counting letters in \eqref{word}.
+Thus the exponent is sharp for these complete arrangements.
+The theorem does not restrict animals with a different pattern
+of connections or with no such system of straight rows.
+
+The gap between the exponents $1/2$ and $2/3$ remains.
+Equation~\eqref{finite} shows that a construction with error
+$O(\sqrt n)$ must have centre diameter $O(\sqrt n)$. In our
+construction, decreasing the row spacing error forces a longer
+connector. The shear saves the area which a rectangular bounding
+box would lose at the two ends, but the enlargement by $K$ still
+costs order $LR$ in the estimate.
+
+\medskip
+\noindent\textit{Formal verification.}
+The file \texttt{Item21Packing.lean} verifies the chord
+inequalities before clipping the right endpoint at one, the
+boundary-term algebra, the Pell recurrence identities and
+the strict gap estimate between adjacent rows. The lattice,
+packing and path arguments are given here by hand.
+
+\begin{thebibliography}{9}
+\bibitem{HJ} H. Harborth and S. J\"ager, Konvexe H\"ullen von
+kantenbenachbarten regul\"aren Vielecken, Math. Semesterber.
+\textbf{38} (1991), 126--134.
+\bibitem{KK} Enumeration of generalized
+polyominoes, \href{https://arxiv.org/abs/math/0605144}{arXiv:math/0605144} (2006).
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\bibitem{O} N. Oler, An inequality in the geometry of numbers,
+\href{https://doi.org/10.1007/BF02559533}{Acta Math. \textbf{105}
+(1961), 19--48}.
+\end{thebibliography}
+\end{document}

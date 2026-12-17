@@ -1,0 +1,454 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{22pt}
+\raggedbottom
+\begin{document}
+\title[Ordering tangent lines]{Ordering tangent lines and the volume of a convex hull}
+\begin{abstract}
+We give a sufficient condition on the tangent lines of a connected
+set of finite length for the sharp convex-curve volume bound to hold.
+Each sample of $d+3$ lines must admit an ordering and choices of
+representatives for which the ordered maximal minors have one sign,
+almost surely. The order need have no relation to the way the set
+is traced. We estimate the error when some samples fail this test.
+We also prove that equality in the absolute determinant bound forces
+a path with minors of constant sign in its own order, provided the
+tangent distribution gives zero mass to every hyperplane.
+\end{abstract}
+\maketitle
+\section{The question}
+Which connected set of length one encloses the largest volume
+in its convex hull? Already for a path in space it is difficult
+to justify the restriction to convex curves. See \cite[II.4]{K}
+for the problems of Zalgaller and Gori, Nudel'man \cite{N} for
+convex curves and Tilli \cite{T} for the absolute determinant
+inequality. We study a condition which permits both branching
+and arbitrary rearrangement of the tangent directions.
+
+Let $d\ge3$. Call a finite list of lines through the origin
+\emph{orderable} if, after permuting them and choosing unit vectors
+on them, the determinants of all increasing $d$-tuples have
+the same nonzero sign. For a probability law $\mu$ on lines put
+\[
+ \beta=\Pr\{\text{a sample of size }d+3\text{ fails the test}\},
+ \qquad D=\mathbb E|\det(X_1,\ldots,X_d)|,
+\]
+where all samples are independent with law $\mu$ and the $X_i$ are unit representatives. We assume throughout
+that every linear hyperplane has $\mu$-measure zero. Equivalently
+the determinant is almost surely nonzero, by successive conditioning
+in one direction and sampling all $d$ lines in a hyperplane in the other.
+
+Put $m=\lfloor d/2\rfloor$ and set
+\[
+ \omega_j=\begin{cases}(2j-1)\pi&d=2m,\\2j\pi&d=2m+1,\end{cases}
+ \qquad C_d=\frac{d^{-d/2}}{d!}\prod_{j=1}^m\frac2{\omega_j}.
+\]
+Let $w$ have the successive coordinate pairs
+$\sqrt{2/d}(\cos\omega_j t,\sin\omega_j t)$ and, for odd $d$,
+one further coordinate $1/\sqrt d$. Define $H(t)=\int_0^t w(s)\,ds$
+on $[0,1]$.
+
+\begin{theorem}\label{main}
+Let $E\subset\R^d$ be compact and connected, of length
+$0<L=\mathcal H^1(E)<\infty$. Use the tangent line distribution
+for normalized length, subject to the hyperplane assumption above.
+Then
+\[
+ \frac{\vol_d(\conv E)}{L^d}\le\frac{D}{(d!)^2}
+ \le C_d+\frac{2d}{(d!)^2}\binom{3d-2}{d+3}\beta .
+\]
+If $\beta=0$, equality with $C_d$ holds precisely for isometric
+copies of $LH([0,1])$. The same assertions hold for rectifiable
+paths with parametrized length and its tangent law, with equality
+requiring a single traversal up to isometry and reparametrization.
+\end{theorem}
+
+For example, in space let almost every tangent line meet the
+boundary of a fixed strictly convex planar body in an affine
+plane missing the origin. Suppose its intersection point has
+an atomless law. Any three distinct points on the boundary
+are affinely independent and their orientations agree in boundary
+order. Thus the volume is at most $L^3/(18\sqrt3\pi)$, with
+equality only for the specified helix. The oval can have arbitrary
+shape. A circular section gives the familiar example of directions
+on a double cone.
+
+\section{An order from small samples}
+\begin{lemma}\label{glue}
+Let $n\ge d+3$ lines be in general position, meaning any $d$
+are independent. If every $d+3$ are orderable, so is the whole list.
+\end{lemma}
+\begin{proof}
+We regard circular orders as identical under reversal.
+Project four labels to the two-dimensional quotient by the span
+of any other $d-2$ labels. The resulting points on the projective
+line have a circular order. On an orderable list this is just
+the induced circular order. Indeed, move the quotient labels
+to the front of each determinant in their own order. Each
+remaining vector contributes one sign per quotient label that
+followed it. Absorb those signs in the representatives. All
+increasing two by two determinants now agree in sign, so the
+vectors after the first lie in one open half-plane in angular order.
+
+Exchanging one quotient label uses at most $d+3$ labels including
+the four in question. Thus the projected order is independent of
+the quotient labels, by successive exchanges. Any five labels
+have coherent four-point orders by adjoining $d-2$ others.
+
+Here are details of the gluing step. Cut at a fixed label $p$.
+Each triple of other labels now has a specified middle element,
+and on each four these specifications come from a linear order.
+Fix $a,b$ among the remaining labels and put $b$ to the right
+of $a$. Put $x$ to the left if $a$ lies between $x$ and $b$,
+and otherwise to the right. By considering $a,b,x,y$, two labels
+are on opposite sides exactly when $a$ is between them.
+On each side order by increasing distance in the order from $a$,
+placing $x$ nearer than $y$ if $x$ is between $a$ and $y$.
+Transitivity and agreement with every triple follow by considering
+$a,x,y,z$ in a realizing linear order. Reverse the nearer-first
+order on the left. Reinserting $p$ gives the required circular
+order also on fours omitting $p$, by coherence on five and the
+uniqueness of a linear order up to reversal from its middle elements.
+
+Cut this circle anywhere. On each $d+2$ labels the chosen order
+differs from an orderable one only by rotation and reversal,
+since the four-point projections determine the circle there.
+Reversal contributes a common sign, and moving the first label
+to the end contributes $(-1)^{d-1}$ on minors containing it.
+Consequently, writing $F(I)$ for the sign bit of the sorted
+minor in fixed representatives, on each such restriction
+\[
+                F(I)=c+\sum_{i\in I}u_i\pmod 2
+\]
+for some local bits. For distinct $i,j$, the sum
+$r_{ij}=F(A\cup\{i\})+F(A\cup\{j\})$ is independent of the
+$(d-1)$-set $A$ avoiding both. Indeed a single exchange is
+covered by the displayed formula on $d+2$ labels. Taking a common
+$A$ avoiding three labels gives $r_{ij}+r_{jk}=r_{ik}$.
+Fix $o$ and take $u_o=0$, $u_i=r_{io}$ for $i\ne o$.
+Now $F(I)+\sum_{i\in I}u_i$ is invariant under a single exchange
+and hence constant. These bits give the desired choices of signs.
+\end{proof}
+
+\section{The signed integral}
+For a measurable $v:[0,1]\to\R^d$ of norm at most one put
+\[
+ S(v)=\int_{0<t_1<\cdots<t_d<1}
+       \det(v(t_1),\ldots,v(t_d))\,dt_1\cdots dt_d.
+\]
+\begin{lemma}\label{signed}
+$|S(v)|\le d!C_d$, with equality exactly when $v=Qw$
+almost everywhere for a fixed orthogonal matrix $Q$.
+\end{lemma}
+\begin{proof}
+Let $f_i$ be the coordinate functions, regarded as vectors of
+real $L^2[0,1]$. Their Gram matrix has trace at most one.
+If dependent they give zero. Otherwise orthonormalizing the
+rows extracts from $S$ the square root of the Gram determinant,
+at most $d^{-d/2}$, with equality only for Gram matrix $I/d$.
+
+For the orthonormal rows $g_i$ put
+$Kf(s)=\int_0^1\operatorname{sgn}(t-s)f(t)\,dt$.
+The signed integral is the Pfaffian of
+$(\langle g_i,Kg_j\rangle)$, bordered in odd dimension by
+a first row with entries $\int g_i$ and the negative first column.
+Indeed expand the Pfaffian over matchings, assigning a time
+variable to each real row. The integrand is $\prod_i g_i(t_i)$
+times the Pfaffian of the sign matrix
+$(\operatorname{sgn}(t_j-t_i))$, with border of ones when needed.
+For increasing times this Pfaffian is one by expansion along
+the first row. Permuting times supplies the alternating signs
+of the determinant.
+
+In even dimension the singular planes of $K$ are spanned by
+the cosine and sine of frequency $(2j-1)\pi$, with singular
+value $2/((2j-1)\pi)$ for $j\ge1$. This follows by integration,
+and completeness follows by multiplying the complex Fourier
+basis by $e^{i\pi t}$. The determinant in absolute value of
+the compression to the row space is at most the product of
+the first $d$ singular values. Indeed the volume of the images
+of the rows can only decrease on projection, and its square
+before projection is a weighted sum of squared products of
+singular values by Cauchy--Binet in the singular basis. The
+weights are squared minors of the orthonormal frame and sum
+to one, by finite truncation and passage to the limit.
+The strict gap after $d$ forces the top subspace for equality,
+since its squared projection minor must be one. This invariant
+subspace attains equality. Taking the square root gives the claim.
+
+In odd dimension change the orthonormal frame to concentrate
+the means in its first member. Expansion at the border gives
+the length of the projection of the constant function $1$ onto
+the row space, at most one, times the absolute Pfaffian on
+the remaining mean-zero rows, in absolute value. On the mean-zero
+space the compression of $K$ has the same description with
+frequencies $2j\pi$, since projection removes the constant of
+integration. Equality therefore requires and suffices that the
+span contain $1$ and the first $m$ such planes. Restoring
+the Gram factor gives exactly the frames in the statement.
+\end{proof}
+
+\section{A measurable ordering and the exceptional samples}
+Choose $d-2$ independent reference lines $P$ for projection,
+then $d-1$ further independent lines $A$ for signs, all with
+law $\mu$. Use a measurable orthonormal frame in the quotient
+(for instance by Gram--Schmidt on projected coordinate vectors)
+and order the other lines by projected angle modulo $\pi$
+in $[0,\pi)$. Conditional on almost every $P$, the projected
+law is atomless by general position. Fix representatives of
+$A$ measurably, say with first nonzero entry positive. For a
+fresh line $x$ take the unique unit representative $u(x)$
+making the sorted determinant on $A\cup\{x\}$ positive.
+Null exceptional choices can be made arbitrarily.
+
+For fixed references let $Z$ be the determinant of the $u(x)$
+on a sorted fresh sample of size $d$, and let $p=\Pr(Z>0)$
+conditionally. Two independent such samples have disagreeing
+signs with conditional probability $2p(1-p)$. Change the samples
+one entry at a time, sorting again after each change. Each step
+uses $3d-2$ lines including the references. If these are orderable,
+the projected order on the labels outside $P$ agrees with a
+realizing order up to rotation and reversal. Thus there exist
+representatives giving constant sign in the projected order.
+Relative to these representatives, the rule with $A$ multiplies
+every fresh vector by the same sign, since the change on $A$
+is fixed. The two determinants therefore agree in sign.
+Lemma~\ref{glue} and the union bound give
+\[
+ \mathbb E_{P,A}\min(p,1-p)\le\mathbb E_{P,A}2p(1-p)
+             \le d\binom{3d-2}{d+3}\beta .
+\]
+
+For each admissible choice of references let $T$ be the projected
+angle transformed by its distribution function. It is uniform
+on $[0,1]$ and preserves the sample order almost surely. Put
+$v(t)=\mathbb E[u(x)\mid T=t]$. The conditional mean has norm
+at most one. Independence and multilinearity give
+$\mathbb E[Z\mid P,A]=d!S(v)$ by conditioning on the ranks
+$T$ of the individual samples. Since $|Z|\le1$, multiplying
+by the majority sign yields
+\[
+ D=\mathbb E[|Z|\mid P,A]\le d!|S(v)|+2\min(p,1-p).
+\]
+Averaging proves the second bound of Theorem~\ref{main}.
+In particular this argument needs no assumption that projecting
+the line determines it uniquely.
+
+\section{The geometric equality condition}
+We give details because even a perfect order on tangent lines
+does not determine the order of traversal. Normalize length to
+one. For a polygonal tree with edges $e_i$ (crossings in its
+realization are allowed) the elementary estimate is
+\begin{equation}\label{tree}
+ d!\vol_d(\conv E)\le\sum_{i_1<\cdots<i_d}
+                  |\det(e_{i_1},\ldots,e_{i_d})|.
+\end{equation}
+Indeed attaching a segment $e$ to a hull in dimension $k$
+increases volume by at most $|e|/k$ times the old hull's
+projection volume perpendicular to $e$. Sum the pyramids
+over visible facets, bounding each height by the outward
+normal component of $e$. The projected visible facets have
+disjoint interiors. In smaller affine dimension use the pyramid
+formula directly. Remove leaves successively, applying the
+same argument to the projected remaining tree at each term.
+At dimension one bound width by the sum of absolute increments.
+Every unordered subset occurs once, by taking its first removed
+member, then its first remaining member in the projection,
+and so on. Successive projected lengths multiply to the
+absolute determinant. In particular the removal order can
+depend on the dimension and previous selections.
+
+For a finite tree of rectifiable arcs take inscribed polygonal
+trees with mesh tending to zero on each arclength interval.
+The chord velocities are averages of unit tangents and converge
+almost everywhere. By dominated convergence the sum in
+\eqref{tree} tends to the integral of the absolute determinant
+over all ordered choices of parameters divided by $d!$
+(here all permutations are included). Repeated edges give
+zero. Hulls converge in Hausdorff distance, hence in volume.
+This also applies directly to a path with multiplicity.
+
+For a general continuum use nested finite trees in $E$. Join
+successive members of a countable dense set to the preceding
+tree by injective rectifiable arcs, stopping at first contact
+and splitting edges as necessary. Such arcs exist by
+Alberti and Ottolini \cite[Proposition 3.4]{AO}. The hulls
+converge to $\conv E$. The length measures of these trees
+are dominated by length on $E$, with agreeing tangent lines
+almost everywhere on each tree. For clarity, $E$ is itself
+rectifiable: traversing each tree twice gives uniformly
+$2$-Lipschitz surjections from $[0,1]$ onto the trees, and
+a uniformly convergent subsequence covers $E$. The tangent
+agreement follows by differentiation on rectifiable sets.
+This proves the first inequality of Theorem~\ref{main}.
+
+\begin{lemma}\label{rigid}
+Under the hyperplane hypothesis, equality in the first inequality
+of Theorem~\ref{main} implies that $E$ is traced by a path of
+length one. For such a path, or for a parametrized path attaining
+its own determinant bound, the velocity determinants have one
+sign almost everywhere on the increasing simplex.
+\end{lemma}
+\begin{proof}
+Suppose first that $E$ contains three simple arcs of positive
+length meeting only at their shared initial point. Start the
+tree construction with this triod. Keep a shorter closed inner
+triod $B$ and fix a positive-length outer subarc $J$ of one arm
+disjoint from $B$. For a linear functional $f$ put
+\[
+ b(f)=\int_B|f(\tau)|\,d\mathcal H^1-
+                (\max_B f-\min_B f),
+\]
+where $\tau$ is a unit tangent. For $f\ne0$ this is positive:
+the unique simple path between extrema uses at most two arms,
+and the third has positive variation by the hyperplane hypothesis.
+
+In the polygonal proof remove everything outside $B$ first,
+in the same order at every projection, marking the endpoints
+of $B,J$ in all subdivisions. Whenever the first $d-1$ selected
+edges belong to $J$, the final width is bounded by the width
+of the polygonal $B$ plus absolute increments of all remaining
+outside edges. Thus the saving in \eqref{tree} is at least
+the sum over these selections of the polygonal version of
+$b(f)$ for $f(z)=\det(e_{i_1},\ldots,e_{i_{d-1}},z)$.
+This expression incorporates the projected length factors.
+By homogeneity, dividing each chord by its parameter length
+provides the corresponding integration weights. In the limit
+the saving is at least
+\[
+ \frac1{(d-1)!}\int_{J^{d-1}}
+ b\big(\det(\tau(s_1),\ldots,\tau(s_{d-1}),\,\cdot\,)\big)
+                   \,ds_1\cdots ds_{d-1}>0.
+\]
+Indeed the width converges by uniform approximation, variation
+by convergence of chord velocities, and the integrands are
+bounded by the length of $B$. Independence of the sampled
+directions in the linear algebra sense holds almost everywhere.
+This saving is independent of later trees, excluding equality.
+
+Without a triod every finite tree in the construction is a
+path. Its extensions add only at the ends. Parametrize these
+paths consistently by arclength on nested intervals. The union
+has length at most one, and its map extends continuously to
+the closed limiting interval, covering $E$ by density. Since
+$\mathcal H^1(E)=1$, the interval and the path have length one.
+
+Write $v$ for the arclength velocity of a path attaining the
+bound. Fix $1\le j\le d$. At the first $j-1$ removal levels
+remove from the left, and at the next $d-j$ from the right.
+For any selected $d-1$ edges in increasing order this leaves
+the gap between the $(j-1)$st and $j$th selected edges, with
+the path ends used at the extremes. The saving at the width
+step is the variation minus the oscillation on tthe stated gap for
+the determinant functional of the selected edges. As above,
+pass to the limit. More explicitly, for $0<s_1<\cdots<s_{d-1}<1$,
+$s_0=0,s_d=1$, write $f_s=\det(v(s_1),\ldots,v(s_{d-1}),\,\cdot\,)$.
+The total deficit in the limiting \eqref{tree} is at least
+\[
+ \int_{s_1<\cdots<s_{d-1}}\left(
+ \int_{s_{j-1}}^{s_j}|f_s(v(t))|\,dt
+ -\operatorname{osc}_{[s_{j-1},s_j]}(f_s\circ\gamma)\right)ds ,
+\]
+where $\gamma$ is the path. Indeed distinct parameter cells
+eventually occur almost everywhere, the gap endpoints converge
+and the polygonal paths converge uniformly. Dominated convergence
+applies as before. Equality forces almost every such scalar
+path on its gap to be monotone, since variation equals oscillation
+only in that case. Thus determinant sign is almost everywhere
+constant on almost every section parallel to each coordinate
+axis of the increasing simplex. Zeros have measure zero.
+On any open product box inside the simplex, two independent
+uniform points therefore have equal signs almost surely by
+changing one coordinate at a time. The constants on intersecting
+boxes agree. A countable basis of boxes and connectedness finish
+the proof.
+\end{proof}
+
+\section{Attainment and the finite comparison}
+We record the elementary volume formula needed for attainment.
+Suppose steps $e_1,\ldots,e_n$, $n\ge d$, have all increasing
+maximal minors of the same nonzero sign. Write $q_i$ for the
+partial sums starting with $q_0=0$. All ordered affine determinants
+on $d+1$ vertices have this sign by expanding the differences
+over disjoint consecutive blocks. In particular the path is
+injective since any four vertices are affinely independent.
+Then
+\[
+ d!\vol_d(\conv\{q_0,\ldots,q_n\})=
+             \sum_{i_1<\cdots<i_d}|\det(e_{i_1},\ldots,e_{i_d})|.
+\]
+Indeed cone from $q_0$ to all facets missing it. A list of $d$
+other vertices gives such a facet exactly when every omitted
+vertex has an even number of listed vertices before it, by the
+affine signs and comparison with $q_0$. Thus the list is formed
+of successive adjacent pairs, with $q_n$ appended in odd dimension.
+Expand the simplex determinant using consecutive differences
+starting from $q_0$. Each increasing step tuple occurs once:
+the $k$th pair has vertex indices $i_{2k}-1,i_{2k}$, and each
+odd-indexed step lies in the corresponding intervening block.
+
+This gives a finite comparison for Gori's problem \cite{G}.
+Consider any connected system of $n\ge d+3$ segments in general
+linear position as regards their directions, passing the test
+of Lemma~\ref{glue} on every $d+3$. Subdivide at intersections
+and take a spanning tree on the subdivision vertices. Its hull
+is unchanged. In \eqref{tree} restore omitted pieces on the
+right and combine parallel pieces of each segment by additivity
+of absolute determinants along a ray. By Lemma~\ref{glue} the
+resulting bound is attained by a convex arc with exactly the
+original lengths, permuted and with suitable directions.
+This compares every passing system with a convex competitor.
+
+
+Finally suppose $\beta=0$ and equality holds with $C_d$.
+By Lemma~\ref{rigid} the actual velocity satisfies
+$D=d!|S(v)|$. Hence Lemma~\ref{signed} identifies the path
+up to isometry. Conversely the determinants of $w$ on distinct
+increasing times in $(0,1)$ never vanish. In complex exponential
+coordinates the frequencies, in units of $\pi$, run from
+$-(d-1)$ to $d-1$ in steps of two. Removing a nonzero factor
+in each column leaves a Vandermonde matrix in $e^{2\pi i t}$.
+The sign is constant by continuity. This proves general position
+almost surely and $\beta=0$. The path is injective by its last
+coordinate in odd dimension and by the first frequency pair in
+even dimension. All inscribed polygonal steps have the required
+signs by integration over successive intervals. Passing to the
+limit in the volume formula gives $|S(w)|/d!=C_d$, completing
+Theorem~\ref{main}.
+
+\medskip
+The accompanying Lean file \texttt{Item20Order.lean} verifies
+the exchange argument for the sign ratios, the correction by
+label bits given the ratios, and an absolute value identity.
+The ordering, analytic and geometric arguments are hand proofs.
+
+\begin{thebibliography}{9}
+\bibitem{AO} G. Alberti and M. Ottolini, On the structure of
+continua with finite length and Go\l\k{a}b's semicontinuity theorem,
+\href{https://arxiv.org/abs/1705.09941}{arXiv:1705.09941}.
+\bibitem{G} M. Gori, On a maximization problem for the
+convex hull of connected systems of segments,
+J. Convex Anal. \textbf{14} (2007), 49--68.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond,
+\href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\bibitem{N} A. A. Nudel'man, Isoperimetric problems for the convex hulls
+of polygonal lines and curves in multidimensional spaces,
+Math. USSR-Sb. \textbf{25} (1975), 276--294.
+\bibitem{T} P. Tilli, Isoperimetric inequalities for convex
+hulls and related questions, Trans. Amer. Math. Soc.
+\textbf{362} (2010), 4497--4509.
+\end{thebibliography}
+\end{document}

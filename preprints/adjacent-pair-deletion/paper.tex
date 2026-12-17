@@ -1,0 +1,213 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Deleting determinants through an adjacent pair]{Deleting a block of determinants through two consecutive steps}
+\begin{abstract}
+From the sum of ordered spatial step determinants delete the terms containing a given consecutive pair and a third index in a consecutive block immediately preceding the pair. We prove a strict comparison with the unmodified optimum for arbitrary positive step lengths if at least one other index remains. The proof compresses a three-form to a family of skew matrices. The spectral comparison uses a quartic and finite polynomial coefficient checks over the integers. A consequence excludes a single diagonal flip of the endpoint fans from improving the convex arc.
+\end{abstract}
+\maketitle
+
+\section{The comparison}
+Write $C(l)$ for the largest hull volume of a convex polygonal arc with given positive step lengths in space, with the ordering convention of \cite{Arc}. In increasing index order the sum of all step determinants has maximum $6C(l)$. We consider a cyclic order, since cyclic shifts preserve triple orientation.
+\begin{theorem}\label{main}
+Let the order be $x,y,\mathcal C,\mathcal A$, with both blocks nonempty. From the ordered sum delete exactly the determinants containing $x,y$ and one step in $\mathcal A$. For any vectors of the prescribed lengths the absolute value of the resulting sum is strictly less than $6C(l)$.
+\end{theorem}
+For example the omission of two consecutive terms through the same pair on seven indices is among the cases. This differs from varying signs by the last position as in \cite{Var}. The theorem concerns a partial determinant sum.
+
+Here is the geometric application. Suppose the steps trace a path through all hull vertices, closed by the chord to form a simple cycle in a boundary triangulation. The two fans from the path endpoints give the ordered sum as sixfold volume up to orientation. Indeed the fan from the initial point contributes zero with that point as origin, and the other contributes the displacement dotted with the vector area, giving the ordered sum. Change just one fan by flipping a single internal diagonal. In the initial fan the change replaces two triangles on labels $(0,i-1,i,i+1)$ by the other two. In the signed difference of the disks this subtracts
+\[
+ \det(P_{i-1}-P_0,P_i-P_{i-1},P_{i+1}-P_i),
+\]
+where $P_j$ are successive path points. This follows directly by taking the triangle with labels $(i-1,i,i+1)$ in the changed fan. The pair consists of steps $i,i+1$ and the omitted block consists of steps before them. Reversal treats the other fan. Thus whenever a nonempty block follows the pair, Theorem~\ref{main} gives strict inequality. A flip creating a common internal diagonal cannot give such a triangulated sphere.
+
+\section{Weighted forms}
+Give each step a positive weight $w_i$. We prove a strict comass bound for the alternating three-form with coefficient $\sqrt{w_iw_jw_k}$ on each retained increasing triple and zero elsewhere. Comass is maximum absolute evaluation on orthonormal triples. Normalize the weights by common scaling so that
+\[
+                 \sum_i\arctan w_i=\pi,\qquad S=\sum_i w_i .
+\]
+Then the unmodified comass is $\sqrt S$ by \cite{Arc}. Strict improvement at every normalized weight suffices. In fact take minimizing weights from the signed formula of \cite{Arc} before normalization, with $\sum l_i^2/w_i=3$. The three rows of the matrix of step columns divided by $\sqrt{w_i}$ have volume at most one by arithmetic-geometric means on the squared singular values. Evaluation on these rows gives the required comparison since both comasses scale with the same degree.
+
+Put $m=w_x+w_y$, $g=w_xw_y$, and let $A,C$ be the sums of the weights in $\mathcal A,\mathcal C$. Combine the first two coordinates along their weighted direction $(\sqrt{w_x},\sqrt{w_y})/\sqrt m$, calling the new unit coordinate $d$ and the orthogonal coordinate $e$. On the remaining space including $d$ let $r$ be the vector of square roots of weights in order $m,\mathcal C,\mathcal A$, and $c$ its restriction to $\mathcal C$ extended by zero. Let $K$ be skew with $K_{ij}=r_i r_j$ above the diagonal. Identify forms and vectors by the Euclidean metric. The modified form divided by $\sqrt S$ is
+\[
+           \widehat r\wedge K+\alpha e\wedge L,\qquad
+ \widehat r=r/\sqrt S,\quad L=d\wedge c,\quad\alpha=\sqrt{g/S},
+\]
+choosing the orientation of $e$ appropriately. Indeed the first term handles triples involving at most one member of the original pair, and the second handles precisely the retained triples through both.
+
+Write $P$ for projection to $r^\perp$ in the combined space, $J=PKP$, $T=PLP$, $b=L\widehat r$. Set
+\[
+ \eta=gAC/S^2,\qquad f=(1-\eta)^{-1}.
+\]
+We have $g(A+C)<S$ if $g>1$: the two block angles together are then less than $\pi/2$, with tangent $m/(g-1)$ strictly larger than $A+C$ by tangent addition. For $g\le1$ the inequality is immediate. Consequently $\eta<1/4$. Also $\|T\|^2=AC/S$ by the two-vector Gram determinant after projection, where the norm is the operator norm.
+
+\begin{lemma}\label{pencil}
+It suffices to prove for every real $t$ that the skew matrix
+\[
+ M_t=\begin{pmatrix}
+ J+t\alpha T&\sqrt f\,\alpha b\\
+ -\sqrt f\,\alpha b^t&0
+ \end{pmatrix}
+ \quad\text{has norm less than }\sqrt{1+t^2}.
+\]
+\end{lemma}
+\begin{proof}
+Any three-plane contains a unit vector $v$ perpendicular to $e,\widehat r$. Contract the normalized form by $v$. Put $a=|Jv|^2$, $c_0=\alpha^2|Tv|^2\le\eta$, $d_0=\alpha^2(b\cdot v)^2$, $h=\alpha Jv\cdot Tv$. The pencil estimate on $(v,0)$ gives
+\[
+ a+2th+t^2 c_0+f d_0<1+t^2 .
+\]
+Taking $t=h/(1-c_0)$ shows
+\[
+ h^2<(1-a-fd_0)(1-c_0)\le (1-a)(1-c_0)-d_0.
+\]
+The contracted two-form has at most two nonzero skew frequencies. Their squares have sum $a+c_0+d_0$ and product $ac_0-h^2$ by the squared norm and the squared norm of the exterior square divided by four. Indeed the form has two transverse vectors $Jv,\alpha Tv$ paired with $\widehat r,e$ and one additional entry of magnitude $\sqrt{d_0}$ between these axes. The characteristic quadratic is positive at one and the sum is less than two, since $a+d_0<1$ and $c_0<1$. Both squares are below one. Compactness gives the strict comass bound.
+\end{proof}
+
+\section{Computing the determinant}
+Set $U=1+t^2$, $\lambda=\sqrt U$, and for $\mathcal I=\mathcal A,\mathcal C$ put
+\[
+ Z_I=\prod_{j\in\mathcal I}(1+\mathrm i w_j/\lambda),\qquad
+ H_I(U)=\lambda\frac{\Re Z_I}{\Im Z_I}.
+\]
+The imaginary parts are positive since the argument sums lie in $(0,\pi)$. Put $N=S^2-gAC$, $j=\sqrt{mg/S}$. With $X'=H_A(U)$ and $Y'=H_C(U)$ we claim
+\begin{align}
+ \frac{US\det(I+\mathrm i M_t/\lambda)}{\Im Z_A\Im Z_C}
+ &=\left(U-\frac{g(m+C)^2}{N}\right)X'
+   +\left(U-\frac{g C^2}{N}\right)Y'+mX'Y'\notag\\
+ &\quad-U\left(m+\frac{gm}{N}+2jt+\frac gS t^2\right).
+ \label{det}
+\end{align}
+Here is a verification by principal minors. The coefficient of $(-1)^k/U^k$ in the determinant expansion is the squared norm of the $k$th exterior power of the skew form divided by $(k!)^2$, as is seen in skew normal form. Regard $K+t\alpha L$ as an unprojected form and append the row and column for $\sqrt f\,\alpha b$. Wedging each divided power with $\widehat r$ computes precisely its projected norm, since all components containing $\widehat r$ vanish.
+
+First omit the appended coordinate. On each odd subset the coefficient of $\widehat r\wedge K^k/k!$ is the product of the corresponding $r_i$ divided by $\sqrt S$, by the alternating expansion of the all-ones upper triangular Pfaffian. Adding $t\alpha L$ multiplies this by $1+t\alpha/\sqrt m$ if $d$ occurs and both blocks occur oddly, and otherwise leaves it unchanged. Indeed expansion at $d$ in the bordered Pfaffian selects the consecutive entries of $\mathcal C$ with alternating signs starting positive. The contribution to the determinant is therefore
+\[
+ \frac{\lambda}{S}\Im\big((1+\mathrm i m/\lambda)Z_A Z_C\big)
+ -\frac{2jt+gt^2/S}{S}\Im Z_A\Im Z_C .
+\]
+
+For the appended coordinate we use $\widehat r\wedge b\wedge K^{k-1}/(k-1)!$, since $b\wedge L=0$. In the remaining even subset, factor out the product of the $r_i$ divided by $S$. The residual coefficient up to sign is the alternating sum of the ratios $(Lr)_i/r_i$. These are $C/\sqrt m$ at $d$, $-\sqrt m$ on $\mathcal C$ and zero on $\mathcal A$. This follows by expanding at $b$, using the odd-subset identity. With no $d$ the squared factor is $m$ when both block counts are odd and zero otherwise. With $d$ it is $(m+C)^2/m$ for odd $\mathcal C$ count and $C^2/m$ for odd $\mathcal A$ count. Thus the additional determinant terms are
+\[
+ -\frac{f\alpha^2}{S^2}\left(
+ m\Im Z_A\Im Z_C+
+ \frac{(m+C)^2}{\lambda}\Re Z_A\Im Z_C+
+ \frac{C^2}{\lambda}\Im Z_A\Re Z_C\right).
+\]
+Combining gives \eqref{det}. It suffices to show positivity. Indeed for large $|t|$ the scaled norm tends to $\alpha\|T\|=\sqrt\eta<1$. It cannot reach one without a zero determinant by skew symmetry and continuity.
+
+\section{Replacing the block functions}
+Let $p,q,r_0$ denote respectively the sums of the original arctangents on $\mathcal A,\mathcal C$ and the pair, so $p+q+r_0=\pi$. Write
+\[
+ u=\sin p,\quad v=\sin q,\quad w=\sin r_0,\qquad
+\]
+\[
+ X=\cot p,\quad Y=\cot q,\quad K_0=X+Y=w/(uv).
+\]
+In particular $\cot r_0=(1-g)/m$, and
+\[
+ (1-g)(X+Y)+mXY=m,\qquad
+\]
+\[
+ 1-g+mY=mu/(wv),\quad 1-g+mX=mv/(wu).
+\]
+We have $H_A(U)\ge X+(U-1)/A$, and similarly for $C$. Indeed $H_A$ is rational in $U$, with affine polynomial part of slope $1/A$ at infinity. Its poles are positive, simple and have negative residues. To see this, for a block of $k$ weights the denominator after clearing powers is the alternating polynomial with coefficients $e_1,-e_3,e_5,\ldots$ in descending powers of $U$, where $e_i$ are the elementary symmetric functions of the block. Its degree is $\lfloor(k-1)/2\rfloor$. All these zeros are accounted for by the positive integer multiples of $\pi$ strictly below $k\pi/2$ reached by $\sum\arctan(w_j/\sqrt U)$. This sum decreases strictly with negative derivative, so cotangent gives negative residues. All poles are below one. The derivative bound follows by partial fractions.
+
+Both coefficients of $X',Y'$ in the first two terms of \eqref{det} are at least $1-g$, since $g(A+C)<S$ implies $N>(m+C)^2,C^2$. Hence the displayed positive identities allow the two affine lower replacements, as the expression is increasing on $X'\ge X,Y'\ge Y$. Substitution gives the quartic
+\[
+ P_0-2jt+P_2 t^2-2jt^3+P_4 t^4 ,
+\]
+where, setting $D=K_0A+mY$, $B=K_0 A(A+m)+mD-m$, $E=2D-gK_0A$,
+\begin{align*}
+ P_0&=g(B+CE)/N,\qquad P_4=N/(SAC),\\
+ P_2&= K_0-m+\frac{mu}{wvA}+\frac{mv}{wuC}
+                 +\frac gC+\frac{g(S-gC)}N .
+\end{align*}
+Since $mA<N$ by $mA\le S^2/4$ and $\eta<1/4$, we have $g/C>j^2/P_4$. The remaining comparison will follow from the next lemma.
+
+\begin{lemma}\label{coeff}
+With $L_0=K_0/m-1+u/(wvA)$ we have $B\ge0$, $L_0>0$,
+\[
+              E L_0\ge1,\qquad L_0 B+Ev/(wu)\ge A+m .
+\]
+\end{lemma}
+
+Assuming the lemma, $P_0>0$ and
+\[
+ (L_0+v/(wuC))(B+CE)\ge A+m+C=S .
+\]
+Thus $P_2>j^2/P_4+mS/(B+CE)>j^2/P_4+j^2/P_0$. Completing squares with constant and leading terms proves strict positivity of the quartic, also at zero. This proves Theorem~\ref{main} subject to the lemma.
+
+\section{Coefficient verification}
+We give details of the finite integer calculation proving Lemma~\ref{coeff}. Set $a=A/u\ge1$, since $\sin p\le p\le A$. Let $h=w/m$. If the pair angles are $\theta,\phi$, then $h=\cos\theta\cos\phi$, so
+\[
+ \cos^2(r_0/2)\ge h>\cos r_0,\qquad g=1-\cos r_0/h.
+\]
+For $r_0>\pi/2$ we can replace $E$ by $D$ in the two lower bounds. Indeed
+\[
+ E-D=\frac m v(a\cos r_0+\cos q)\ge0 .
+\]
+Here $p,q<\pi/2$ and $a\le1/\cos p$ by tangent addition within $\mathcal A$, so the bracket is at least $uv/\cos p$. Denote the replacement by $E_*$, using $E_*=E$ in the other cases.
+
+For reproducibility the following substitutions use nonnegative variables $x,y,z,b_0$. Write $\tan(p/2)=X_0/n$ and $\cot(r_0/2)=T_0/n$, where $X_0<T_0$. Use the row corresponding to the indicated region.
+\[
+\begin{array}{c|ccc}
+ &n&X_0&T_0\\\hline
+ p\ge\pi/2&1&1+x&1+x+y\\
+ p<\pi/2,\ r_0\le\pi/2&1+x&x&1+x+y\\
+ r_0>\pi/2&1+x+y&x&x+y
+\end{array}
+\]
+The last row is obtained by scaling the gap between $n$ and $T_0$ to one. Use the following polynomials (subscripts distinguish auxiliary denominators from the block data):
+\begin{align*}
+ A_0&=n^2+X_0^2,\quad E_0=n^2+T_0^2,\quad U_0=2X_0 n,\quad W_0=2T_0n,\\
+ V_0&=U_0(T_0^2-n^2)+W_0(n^2-X_0^2),\\
+ Q_0&=U_0W_0-(n^2-X_0^2)(T_0^2-n^2).
+\end{align*}
+Then $u=U_0/A_0$, $w=W_0/E_0$, $v=V_0/(A_0E_0)$ and $\cos q=Q_0/(A_0 E_0)$. Take $Z=1+z$, and put
+\[
+ H=\begin{cases}T_0^2 Z-n^2&\text{rows one and two},\\
+ T_0^2 z&\text{row three}.\end{cases}
+ \qquad h=\frac H{E_0 Z}.
+\]
+This covers the interval between $\max(0,\cos r_0)$ and $\cos^2(r_0/2)$ by limits, retaining only positive $h$. Use $a=(1+b_0)A_0/F$ with $F=A_0$ in row one and $F=A_0+b_0(n^2-X_0^2)$ otherwise. This covers $a\ge1$ in row one and $1\le a\le1/\cos p$ by limits in the remaining rows.
+
+After substitution the following table gives the total number of positive coefficients, with no negative coefficients, on clearing the indicated denominators. Write $d_0=HV_0 F$, $a_0=(1+b_0)A_0$ and $\ell_0=Z U_0 V_0 W_0 a_0 V_0$.
+\[
+\begin{array}{c|c|rrr}
+ \text{expression}&\text{multiplier}&1&2&3\\\hline
+ D&d_0&103&103&173\\
+ B&H d_0 F&436&484&784\\
+ E_* L_0-1& d_0\ell_0&1164&1487&2130\\
+ L_0 B+E_*v/(wu)-A-m&
+ \ell_0 H d_0 F W_0 U_0 A_0&3843&5022&7577
+\end{array}
+\]
+The accompanying \texttt{verify.py} expands with integer coefficients, adding exponent tuples for multiplication. For instance $L_0=h/(uv)-1+1/(wav)$ has numerator
+\[
+ (H A_0^2-ZU_0V_0)W_0 a_0 V_0+ZU_0V_0 A_0 E_0^2 F
+\]
+over $\ell_0$. Thus $D,B\ge0$ and the last two rows are nonnegative before clearing denominators. The inequalities persist at the indicated limits by continuity of the original expressions. Since $E_*\ge D$ and $E_* L_0\ge1$, both factors are positive. This proves the lemma.
+
+The file \texttt{Item20PairMask.lean} checks supporting scalar calculations including the scaled determinant implication, monotone substitution and quartic comparison. The spectral reduction and the angle parametrization are written proofs. The finite polynomial check is separate.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Var} P. Gaur, Sharp variation of signed spatial volume with prescribed step lengths, Paper 102 (2026).
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, \emph{J. Convex Anal.} \textbf{14}
+(2007), 49--68. \href{https://doi.org/10.68381/jca14005}{doi:10.68381/jca14005}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,170 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{14pt}
+\begin{document}
+\title[Paths and tripods in polyiamonds]{Paths and tripods in the equality case of the polyiamond hull bound}
+\begin{abstract}
+The monograph conjectured a gap of two in the tree potential for bimonotone equality pairs outside a family of polyiamonds with a straight middle row. We prove tthe stated gap for trees with at most three leaves. For at least 21 cells we use a restriction on the order of parallel crossings along a leg. It forces a path to have a three-block edge word and determines where a tripod can leave its middle row. A finite enumeration covers 13 through 20 cells.
+\end{abstract}
+\maketitle
+
+\section{The gap problem}
+
+Consider a finite set $S$ of $n$ unit triangles of the triangular lattice, connected across common sides. Measure area in triangles and let $T$ be a spanning tree of the cell graph. Label each tree edge by the parallel class of the side it crosses. Write $a,b,c$ for the three label counts and put $m=n-1=a+b+c$. If $\iota$ is the difference between the counts of up and down triangles, the tree bound of \cite[II.8]{source} reads
+\[
+ |\conv S|\le\Psi=n+Q-\frac{m^2-1+\iota^2}{4}
+ \le F(n)=\left\lfloor\frac{n^2+10n+4}{12}\right\rfloor.
+\]
+Here $Q=ab+ac+bc$. An equality pair satisfies the first inequality with equality. Its cell graph equals $T$ by Proposition E3 of \cite{source}. For label $i$ let $w_i$ count the strips between consecutive lattice lines of class $i$ occupied by cells. Put $b_i=a_i+1-w_i$, where $a_i$ is the label count. Bimonotonicity means that at least two $b_i$ vanish.
+
+The family $H$ of \cite[pp.~86--87]{source} consists of a straight row of at least four cells and four optional straight arms. Each end cell and its immediate neighbour can carry one arm across the side parallel to the row, leaning towards that end. We write $H^+$ for the family obtained by adding a single adjacent cell to such a figure. Congruences are allowed throughout.
+
+\begin{theorem}\label{main}
+Let $n\ge13$. If a bimonotone equality pair has at most three leaves and $S\notin H\cup H^+$, then $F(n)-\Psi\ge2$.
+\end{theorem}
+
+This is the path and tripod part of Conjecture C$'$ of \cite[p.~108]{source}. The hypotheses do not require extremality. In the extremal case the colour imbalance is minimal by Proposition E1 and bimonotonicity follows from \cite{mono}. Theorem L10 of \cite{source} then leaves only trees with four leaves to consider for the classification at these sizes.
+
+\section{Reading an equality tree}
+
+An edge word lists the labels on an oriented path. Consecutive letters differ. A straight strip alternates two letters. We will use the following explicit rule for reading $H$. Suppose the row alternates $x,y$ and the remaining letter is $k$. At an end with incident row edge $y$, the outer arm is a prefix of $kyky\cdots$, and the inner arm, one cell farther in, is a prefix of $kxkx\cdots$. For instance, in the coordinates of \cite[p.~87]{source} the row starts with the up and down cells at $(0,0)$. The outer arm starts with the down and up cells at $(0,-1)$, and the inner one with the up cell at $(0,1)$ and the down cell at $(-1,1)$. This gives the stated labels. Symmetry gives the rule at either end. Words determine actual cells once the initial triangle and labels are fixed.
+
+\begin{lemma}\label{cross}
+A label $i$ has $b_i=0$ precisely when on each path all occurrences of $i$ have the same parity of position. On legs oriented away from a branch, occurrences of such an $i$ in distinct legs must have opposite parities.
+\end{lemma}
+\begin{proof}
+Number the strips consecutively. Crossing an $i$-edge changes the strip number by one, with sign determined by the colour of the departing cell. Other edges leave the number fixed. The $a_i$ crossings cover all $w_i-1$ intervening lines. A reversal between consecutive $i$-crossings on a path repeats a line. Conversely, two edges on one line lie on a common path, whose strip numbers must reverse direction to cross that line twice. Colours alternate, proving the first assertion. Traversing one leg inwards reverses its crossing signs, giving the second.
+\end{proof}
+
+Call a label with $b_i=0$ monotone. A leg runs from a branch to a leaf without passing through another branch. Positions from the tip start at one.
+
+\begin{lemma}\label{trim}
+In an equality pair the following rules hold.
+\begin{enumerate}
+\item Removing a leaf of monotone label preserves equality and all $b_i$.
+\item Two successive cells may be trimmed from the tip of a leg of length at least two, preserving equality. The label missing from the two removed edges is monotone before trimming.
+\item Follow a leg from the tip and continue along any simple path. If an edge in the leg at an even position has label $i$, the next occurrence of $i$, if any, is at an even position.
+\end{enumerate}
+The last two rules also apply from either end of a path tree.
+\end{lemma}
+\begin{proof}
+For the first assertion, inequality (III$'$) of \cite[p.~83]{source} gives
+$0=b_i\ge d_c+1-\delta_p+\mathrm{sl}_p$
+for the leaf $p$ of colour $c$. All terms on the right are nonnegative. Thus $\delta_p=1$ and the one-leaf identity (Corollary III) gives zero remaining slack. Lemma II(c) gives the assertion on counts.
+
+The second assertion is Lemma IV(a) of \cite{source}. In its equality case the inner cell of the domino, after removal of the tip, has support increment one. Trim earlier pairs until the specified even edge is the inner edge. After the domino is removed no remaining cell can occupy the strip of its inner cell in direction $i$, since that would attain the same support. A next crossing of opposite sign would return to precisely this strip. This proves the third assertion.
+\end{proof}
+
+\begin{lemma}\label{count}
+If $m\ge20$ and $F(n)-\Psi\le1$, every label count satisfies $2a_i<m-3$.
+\end{lemma}
+\begin{proof}
+The maximum potential is obtained by balancing the three counts and minimizing $|\iota|$ subject to parity. Indeed substitution gives $F(n)$, with $Q=\lfloor m^2/3\rfloor$. Hence $3Q\ge m^2-4$. But
+\[
+ 4(m^2-3Q)=(3a-m)^2+3(b-c)^2.
+\]
+If $2a\ge m-3$ then $3a-m\ge(m-9)/2>4$, a contradiction.
+\end{proof}
+
+In particular no single letter can occupy at least $\lfloor d/2\rfloor$ positions on each of three legs of lengths $d$, since the sum of these lower bounds is at least $(m-3)/2$.
+
+\section{Paths}
+
+\begin{lemma}\label{path}
+In a bimonotone equality path with $b_k>0$, the word, up to naming the other letters, is
+\[
+ (ky)^u(xy)^t(xk)^v,\qquad u,v\ge1,\quad t\ge0.
+\]
+If $t\ge1$ this is $H(2t+3;2u-1,0,2v-1,0)$.
+\end{lemma}
+\begin{proof}
+The letter $k$ occurs in both parities. Both other letters occur, since a two-letter path alternates. They cannot occupy the same parity, for then every position of the other parity would be $k$, leaving no place for a further $k$ without a repetition. Let $x$ be odd and $y$ even.
+
+By Lemma~\ref{trim} every odd $k$ precedes every even $k$. The length is even, since reversing an odd length word preserves parities and would contradict this order. Group positions into successive pairs. Up to and including the pair of the last odd $k$, trimming from the left always starts with a remaining path containing both parities of $k$. Each such pair therefore contains $k$ and must be $ky$. From the right the same argument forces $xk$ down to the first even $k$. The intervening pairs are $xy$. Taking the initial $y$ immediately before the middle block and the first $x$ immediately after it into the row proves the formula.
+\end{proof}
+
+For $m\ge20$ under the gap hypothesis, the three letters cannot all be monotone on a path. One parity would be filled by a single letter, contrary to Lemma~\ref{count}. The same count excludes $t=0$ in Lemma~\ref{path}, since then half the edges are $k$.
+
+\section{Tripods}
+
+Assume henceforth $m\ge20$ and $F(n)-\Psi\le1$. A tree of maximum degree three with three leaves has exactly one branch. Name its three legs $X,Y,K$ by their first letters $x,y,k$ outwards, with $x,y$ monotone. By Lemma~\ref{cross}, $x$ occurs only at odd positions in $X$ and even positions in at most one of $Y,K$. The corresponding rule holds for $y$.
+
+If a monotone leg of length one is present (meaning its single label is monotone), remove it by Lemma~\ref{trim}. In the resulting path of length $m-1$ every count is still less than $(m-3)/2$. As in the path argument this excludes both the all-monotone case and $t=0$. Thus the original figure belongs to $H^+$.
+
+If all labels are monotone and all legs have length at least two, the even slots of each leg use one of the other two letters. No two legs can use the same even letter. Thus each uses exactly one, and the assignment is a three-cycle. After naming the letters suitably the legs are prefixes of
+\[
+ xyxy\cdots,\qquad ykyk\cdots,\qquad kxkx\cdots .
+\]
+Take all of $X$ and the first edge of $Y$ as row. The rest of $Y$ and all of $K$ are its outer and inner arms. This is $H$.
+
+It remains to treat $b_k>0$, with $X,Y$ both of length at least two. The following observation controls the ends of the legs.
+
+\begin{lemma}\label{tail}
+Suppose a leg $X$ contains $k$, and for each outward parity of $k$ occurring in $X$ there is another leg whose first $k$ has that outward parity. Then from the tip of $X$ the positions occupied by $k$ are exactly
+\[
+ 1,3,\ldots,2s-1
+\]
+for some $s\ge1$. The same holds with $Y$ in place of $X$.
+\end{lemma}
+\begin{proof}
+The innermost $k$ cannot be even from the tip. Continue through the branch to the first $k$ in a witnessing leg. The two signs are opposite along this path, contradicting Lemma~\ref{trim}(3) if the first position is even. Nor can any earlier $k$ from the tip be even, since the same lemma would propagate even parity up to the innermost one.
+
+Trim successive pairs from the tip while a $k$ remains on $X$. Before each trim this occurrence and its witness in another leg give opposite signs on a path, so $b_k>0$. The removed pair must contain $k$, necessarily in its odd slot. The initial letter of $X$ is $x$, so there are always two edges available for such a trim.
+\end{proof}
+
+Under Lemma~\ref{tail} the leg starts with an alternating $x,y$ prefix. From its first outward $k$ onwards it alternates $k$ and the last letter of that prefix. Indeed the intervening slots have fixed outward parity and therefore only one possible non-$k$ letter. Such a suffix is exactly an outer arm at the end of the prefix.
+
+\subsection{A leg $K$ of length at least two}
+Odd positions of $K$ must be $k$. If its even positions use both $x$ and $y$, neither can occur in an even position on $X$ or $Y$. This gives at least half rounded down of each leg in $k$, contradicting Lemma~\ref{count}. Thus, interchanging $x,y$ if needed, $K$ alternates $k,x$. On $Y$ all even positions are now $k$, forcing alternation $y,k$.
+
+Consequently $K,Y$ witness both parities in Lemma~\ref{tail}. Take the initial alternating $x,y$ part of $X$ (all of $X$ if there is no $k$) and the first edge of $Y$ as the row. The part from $X$ has at least two edges, since otherwise $X$ alternates $x,k$ and all three legs again have too many $k$'s. The rest of $Y$ and $K$ give the two arms at one end, and the possible suffix on $X$ gives the other outer arm. This proves membership in $H$.
+
+\subsection{A single edge $K$}
+Both $X$ and $Y$ contain $k$ by the tip pair rule. If each contains an outward odd $k$, then throughout trimming either one the other and $K$ force $b_k>0$. Every removed pair must contain $k$. This contradicts Lemma~\ref{count}.
+
+If only $X$ has an odd $k$, every pair trimmed from $Y$ contains $k$ by the same argument. All these occurrences are outward even. The pairs cover all even positions, forcing $Y$ to alternate $y,k$. Now $K,Y$ again witness both parities, and the preceding row construction works with an inner arm of length one. The case with $X,Y$ interchanged is identical.
+
+Finally suppose all $k$'s in $X,Y$ are outward even. Each leg witnesses the other in Lemma~\ref{tail}. Join their initial $x,y$ prefixes through the branch. They form a straight row with an outer arm at each end. If both prefixes had just one edge, both legs would alternate with $k$, violating Lemma~\ref{count}. Hence the row has at least four cells. The single edge $K$ adds one cell to this $H$. This finishes the proof for $n\ge21$.
+
+\section{The finite range}
+
+For completeness we give a separate check of the small sizes in the range already tested in \cite[II.13]{source}. Starting with the unique trees on one and two cells we extend a cell by a new neighbour and either one or both of its two forward neighbours. We reject cycles and keep precisely the figures whose integer hull area equals $\Psi$. By the corollary to Proposition E3 this generates every equality pair. We identify figures under translations and the twelve lattice symmetries.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & All equality pairs & Paths & Tripods & Four leaves\\
+\midrule
+13&278&4&32&36\\
+14&395&0&33&23\\
+15&500&4&29&41\\
+16&680&0&33&19\\
+17&826&4&28&51\\
+18&1083&0&43&28\\
+19&1276&4&38&70\\
+20&1631&0&47&29\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last three columns count bimonotone pairs with $F(n)-\Psi\le1$. For every entry we find either a match among the $H$ tuples with the given size or a match after deleting one leaf. This proves Theorem~\ref{main} in the remaining range. The four-leaf column is included as a check only.
+
+The computation is in \texttt{results/code/item14\_small.py}. The Lean module \texttt{Item14Paths} verifies the numerical count restriction and the parity and block deductions given the ordering and pair constraints. The geometric deductions, the tripod classification and the finite enumeration are outside that formalization.
+
+\begin{thebibliography}{9}
+\bibitem{mono} P. Gaur, \emph{Bimonotonicity of extremal polyiamonds by deletion of pendant dominoes}, manuscript, 2026.
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\end{thebibliography}
+\end{document}

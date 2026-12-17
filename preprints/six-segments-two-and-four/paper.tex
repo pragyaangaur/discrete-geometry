@@ -1,0 +1,386 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\title[Two distinguished segments in space]{Six connected segments in space\\ with two distinguished lengths}
+\begin{abstract}
+We determine the maximum convex hull volume of six connected
+segments in space with lengths $L,L,U,U,U,U$ for any positive
+$L,U$. It is attained by a convex polygonal arc. The same
+formula bounds arbitrary lengths in terms of the quadratic
+means of a pair and its complement. The proof uses a polynomial
+factorization peculiar to the split into two and four. Some
+of the resulting alternating forms fail the spectral comparison.
+We encode these failures by a graph and choose projection
+orders that force deletions outside every clique. The finite
+checks use integer arithmetic.
+\end{abstract}
+\maketitle
+
+\section{A sharp two-group bound}
+Write $M(l)$ for the maximum volume of the convex hull of a
+connected union of segments with specified positive lengths
+$l_0,\ldots,l_5$ in three-space. Let $C(l)$ denote the maximum
+for injective polygonal arcs with all increasing affine
+four-point determinants nonnegative. Gori \cite[Conjecture
+1.9]{G} proposes that such an arc can always be chosen as a
+maximizing system, allowing reordering. See \cite[II.4]{K}
+for the connection with the length-constrained curve problem.
+
+In this dimension the first case beyond the complementary
+pairs argument \cite{P} has six segments. Estimates at equal
+lengths and nearby are given in \cite{S}. The comparison in
+\cite{W} allows one segment to have arbitrary length when
+the other five are equal. Here we allow two copies of the
+exceptional length. This requires changing the geometric part
+of the argument as well as the spectral one.
+
+\begin{theorem}\label{main}
+Choose any two-element subset $H$ of $\{0,\ldots,5\}$ and put
+\[
+       L^2=\tfrac12\sum_{i\in H}l_i^2,\qquad
+       U^2=\tfrac14\sum_{i\notin H}l_i^2 .
+\]
+Let $x$ be the unique positive solution of
+\begin{equation}\label{stationary}
+          \frac{x^2(4x+5)}{x^2+5x+3}=\frac{L^2}{U^2}.
+\end{equation}
+Then
+\begin{equation}\label{result}
+ 6M(l)\le
+ \left(\frac{2L^2/x+4U^2}{3}\right)^{3/2}
+ \sqrt{4+10x+4x^2}=6C(L,L,U,U,U,U).
+\end{equation}
+In particular Gori's conjecture holds for the list on the right.
+\end{theorem}
+
+At $L=U$ the solution is $x=1$ and the volume bound is
+$2U^3$. For an example with unequal lengths take $U=1$ and
+$L^2=52/17$. Then $x=2$ and the maximum is
+$\sqrt{40}(40/17)^{3/2}/6$.
+For arbitrary lengths one can minimize the bound over the
+fifteen choices of pair. A split into three and three is not
+covered by the theorem.
+
+\section{Why the threshold is a polynomial}
+A three-form has comass equal to the largest absolute value
+it takes on an orthonormal triple. For $x>0$ put $w_i=x$ on
+$H$ and $w_i=1$ elsewhere, and $r_i=\sqrt{w_i}$. We use
+the convex arc theorem of \cite{A}. The comass of the form
+with increasing coefficients $r_i r_j r_k$ is $\|r\|\mu$
+where
+\[
+                       \sum_i\arctan(w_i/\mu)=\pi .
+\]
+The minimum of this comass over general positive scalings
+$r_i$ with $\sum l_i^2/r_i^2=3$ is $6C(l)$. The normalized
+minimizer is unique and the comass is symmetric in the weights.
+
+Taking the imaginary part of
+$(\mu+\mathrm i x)^2(\mu+\mathrm i)^4$ gives
+\[
+ (4+2x)\mu^4-(4+12x+4x^2)\mu^2+2x+4x^2=0 .
+\]
+The squared comass $y=(4+2x)\mu^2$ is the larger root since
+the smaller one corresponds to the phase $2\pi$. We have
+\begin{align*}
+ y^2-(4+12x+4x^2)y+(4+2x)(2x+4x^2)
+    &=(y-2x)(y-B(x)),\\
+ B(x)&=4+10x+4x^2 .
+\end{align*}
+Thus $y=B(x)$. By uniqueness and symmetry, for lengths
+$L,L,U,U,U,U$ the optimal scaling is constant on each group.
+After restoring a common factor the objective is the middle
+expression of \eqref{result}, minimized over $x>0$. Its
+logarithmic derivative has the sign of
+\[
+        U^2 x^2(4x+5)-L^2(x^2+5x+3).
+\]
+The left side of \eqref{stationary} increases strictly from
+zero to infinity by differentiation. This proves the equality
+in \eqref{result}.
+
+Let $D$ be a matrix of six oriented segment vectors, and
+$D_I$ the determinant on the three columns in an increasing
+triple $I$. For a coefficient list $c$ write $F$ for the form
+with increasing coefficients $c_I\prod_{i\in I}r_i$.
+Divide column $i$ of $D$ by $r_i$ and orthogonalize the
+resulting rows. The product of their singular values is at
+most the cube of their quadratic mean, so
+\begin{equation}\label{trace}
+ \left|\sum_I c_I D_I\right|
+ \le \left(\frac{2L^2/x+4U^2}{3}\right)^{3/2}\|F\|_* .
+\end{equation}
+Here $\|\cdot\|_*$ denotes comass. Dependent rows give zero.
+We will bound six times hull volume by such a sum with
+$\|F\|_*^2\le B(x)$ for every $x>0$.
+
+\section{Projection orders}
+We recall the geometric argument from \cite{S,W}. Choose a
+spanning tree in the intersection graph of a connected system,
+marking the two segment parameters at each chosen meeting.
+Changing one parameter translates one side of a cut rigidly.
+Hull volume is convex in this parameter. Project perpendicular
+to the translation. The admissible convex combinations of
+endpoints over each projected point are fixed, so upper and
+lower heights are respectively convex and concave as extrema
+of affine functions. Integrate their difference. Moving the
+marks to maximizing endpoints reduces the problem to an
+abstract tree of segments meeting at endpoints. Additional
+incidences are harmless. Perturb with fixed lengths and tree
+to make all triple determinants nonzero, and use continuity
+at the end.
+
+Removing a leaf $k$ and then adding it back increases volume
+by at most $l_k/3$ times the projected area of the remaining
+hull perpendicular to that edge. Indeed the visible facet
+pyramids have heights bounded by the positive components of
+the added step along the outward normals, and their projected
+bases have disjoint interiors. The analogous planar estimate
+has factor $1/2$ and uses projected width. Lower dimensional
+cases follow by continuity.
+
+Choose an order of spatial leaf removals. After each removal
+$k$, take a fresh planar leaf order on the remaining tree.
+When removing $j$ in this order let $R$ be the remaining
+edge set. The pairs $(k,j)$ give groups of triples
+$\{i,j,k\}$ for $i\in R$, partitioning the twenty triples
+according to the first removal in each order. The width is
+realized by the difference of two projected vertices, hence
+by a path $J$ in the remaining tree. The projection factors
+give the following upper bound on six times volume:
+\begin{equation}\label{groups}
+       \sum_{(k,j)}
+         \left|\sum_{i\in J}\epsilon_i\det(D_i,D_j,D_k)\right|.
+\end{equation}
+The signs orient the edges along $J$. In each group retain
+only the terms of the winning sign in the absolute sum.
+Every triple outside the path and every term of the opposite
+sign can be deleted from the sum of all absolute determinants.
+
+Call two indices $i,i'$ of one group incompatible if they
+cannot both occur with the same sign on any such path.
+At least one of the corresponding triples is then deleted.
+For a path tree with forward edges a group is read on an
+interval, and sorting the three determinant indices into
+path order has constant parity in the group. Thus opposite
+increasing signs in a group are incompatible. For three
+chains directed out from a branch point, two edges on one
+arm are traversed in the same sense. On different arms
+they are traversed in opposite senses. These give the two
+incompatibility tests used below.
+
+\section{Certifying one or two deletions}
+Let $S$ be the list of signs of the increasing $D_I$. The
+list $c$ in \eqref{trace} will be $S$ with one or two entries
+set to zero, or the full list if already equivalent to the
+positive pattern. We can permute and reverse the six columns,
+carrying the weight classes along. Number the triples from
+zero through nineteen in lexicographic order. Four
+representatives suffice, specified by the negative indices:
+\begin{equation}\label{reps}
+       \varnothing,\quad \{19\},\quad\{18,19\},
+                        \quad\{13,16,17\}.
+\end{equation}
+Indeed project along the first column and reverse and sort
+the other five projected vectors in an open half-plane to make
+the first ten signs positive. On the other ten signs use the
+following filter. For each $i$ write $S_{ijk}$ in alternating
+order. For $a<b<c<d$ distinct from $i$, the three signs
+\[
+         S_{iab}S_{icd},\quad -S_{iac}S_{ibd},
+                         \quad S_{iad}S_{ibc}
+\]
+cannot all agree by the planar minor relation. Of $1024$
+patterns, $62$ pass. The function \texttt{cover} in
+\texttt{verify.py} checks their inclusion in the signed
+permutation orbits of \eqref{reps}. For the first representative
+the absolute determinant sum is already bounded by
+\eqref{trace} with the arc comass. We treat the other three
+separately.
+
+\subsection*{The spectral test}
+Let $G$ be the Gram matrix of the six two-forms obtained by
+contracting $F$ with the coordinate vectors. Its third largest
+eigenvalue bounds $\|F\|_*^2$: in any three-space choose a
+unit vector perpendicular to the leading two eigenvectors,
+then pair its contraction with a unit simple bivector in
+that space. Diagonal similarity by $\operatorname{diag}(r_i)$
+gives the polynomial matrix
+\[
+              N_{ij}=w_i\sum_{p<q}w_pw_q c_{ipq}c_{jpq},
+\]
+using alternating subscripts. The characteristic test is on
+the polynomial
+\[
+                \det(XI+B(x)I-N(x)).
+\]
+If its coefficients in descending powers of $X$ have at most
+two sign changes after ignoring zeros, Descartes' rule shows
+that at most two eigenvalues exceed $B(x)$.
+
+\subsection*{Integer verification}
+The coefficients have degree at most twelve in $x$, because
+the three indices in each nonzero product $w_iw_pw_q$ are
+distinct and only two weights are $x$. Their full arrays are
+obtained by evaluating at $2^{64}$ and taking balanced
+base-$2^{64}$ digits. Indeed each entry of $B(x)I-N(x)$
+has sum of absolute coefficients at most $18+10<100$.
+The coefficient of $X^{6-j}$ is a sum of principal minors,
+with $\binom6j j!\le720$ products, so each digit has absolute
+value at most $720\cdot100^6<2^{63}$. Newton identities use
+exact divisions. The program also checks the reconstructed
+values at $x=1$.
+
+For a coefficient $p$ use $(1+v)^{12}p(v/(1+v))$ and
+$p(1+v)$ on $v>0$ to cover $0<x<1$ and $1<x$.
+A row with all nonzero coefficients of the same sign has
+that sign throughout. Otherwise allow either sign. Compute
+the maximum possible number of sign changes by storing the
+best count ending in each sign, starting with positive.
+Skipping any vanishing row cannot increase this maximum.
+If the count exceeds two, either leave the test uncertified
+or repeat the subdivision. The checks stop a branch if the
+values at $v=1$ already have more than two changes or the
+depth reaches seventeen. Uncertified cases are never used to
+bound a form. Continuity supplies omitted endpoints of certified
+intervals.
+
+The three nontrivial representatives, fifteen choices of
+$H$, $20+190$ possible single or double deletions and two
+intervals give $18\,900$ tests. The counts are:
+\[
+\begin{array}{c|rrrrrrrr|r}
+\text{depth}&0&1&2&3&4&5&6&8&\text{unused}\\\hline
+\text{tests}&17380&28&512&78&180&40&4&6&672
+\end{array}
+\]
+For indexing we record the set $R_+$ of the larger weights,
+equal to $H$ for $x>1$ and its complement for $x<1$.
+
+\section{Choosing the orders}
+Fix a representative and $R_+$. Make a graph whose vertices
+are triples with uncertified single deletion. Two such vertices
+are adjacent if the double deletion is also uncertified.
+Include the empty clique if there are no vertices. A set of
+deleted triples contains a certified singleton or pair unless
+it is contained in a maximal clique. Thus it suffices to find
+\emph{one} removal scheme which, for each maximal clique $K$,
+forces the loss of some triple outside $K$. Different groups
+of this scheme may witness the losses for different cliques.
+
+\subsection*{Paths}
+The function \texttt{probe} takes all $6!$ path orders and
+$2^5$ directions, fixing the first sign by simultaneous reversal.
+A first test takes two triples with opposite path signs sharing
+two indices, with both single deletions certified. If neither
+shared index lies between the two differing positions we can
+place them in a common group. Indeed peel to a shared index
+from the exterior, remove it in space, then peel to the
+other shared index in the plane without removing either
+differing position. At least one of the two triples is lost.
+
+For the other cases consider each sequence of end removals
+in space. For each spatial removal compute the possible sets
+of cliques witnessed by one complete end-removal order in the
+plane. A clique is witnessed if some group contains opposite
+signs outside it. Take unions over successive spatial removals,
+choosing just one planar option at each step. Accept if the
+full set of cliques occurs. Singleton groups cannot witness
+anything and may be skipped. Here are the numbers reaching
+this second test; all passed.
+\[
+\begin{array}{c|rr}
+\text{negative indices}& |R_+|=2 & |R_+|=4\\\hline
+\{19\}&0&0\\
+\{18,19\}&12&0\\
+\{13,16,17\}&16560&16560
+\end{array}
+\]
+
+\subsection*{Branches}
+Fix three incident edges $A$. In space prune the other three
+edges first. In each planar order likewise keep $A$ intact
+while pruning outside. Each pair of outside edges then gives
+a group with all of $A$ still present. A path cannot cover
+the three arms. Hence for each outside pair at least one of
+the three triples obtained by adjoining a member of $A$ is
+lost. A clique $K$ can escape this test only if it contains
+at least one such triple for every outside pair.
+
+The function \texttt{branch\_screen} checks all choices of
+$A$. The sixty exceptions $(S,R_+,K,A)$ all have the last
+representative, $|R_+|=2$ and $R_+\subset A$. Consequently
+a tree still requiring a test must have a single branch point
+of degree three with both large-weight edges incident there.
+Indeed at degree four we could choose a triple omitting one
+of the two, and two distinct vertices cannot both be incident
+to the same two edges of a tree.
+
+Orient the three chains outwards. Put the large-weight edges
+first on the first two chains in increasing index order.
+Permute the four other edges and split them into three
+successive lists of lengths $a,b,c$ with $a+b+c=4$, $c\ge1$.
+Append these to the first two chains and the empty third
+chain respectively. This covers every remaining tree. Again
+there are $2^5$ sign choices. The function \texttt{examine}
+takes all orders removing the outermost edge of a nonempty
+chain at each step, with the same union procedure as for
+paths. For a group $(k,j)$ and outward direction switches
+$\epsilon_i$, use the signs $\epsilon_i S_{ikj}$ for the
+remaining $i$. The reversal of $j,k$ and the switches on those
+two columns give only common factors. A clique is witnessed by
+two indices outside it with opposite signs on the same arm or
+equal signs on different arms. More precisely, the two
+\emph{triples} indexed by these indices must lie outside the
+clique. All $15\cdot24\cdot10\cdot32=115\,200$ cases passed.
+
+This proves that the deleted set from \eqref{groups} contains
+a certified singleton or pair in every nontrivial case.
+Restoring all other absolute determinants only increases the
+bound. Equations \eqref{trace} and \eqref{result} now give
+Theorem~\ref{main}.
+
+\section{Verification and limitations}
+The Python program \texttt{verify.py} performs the spectral
+and combinatorial checks with no external packages. The file
+\texttt{Item20TwoSix.lean} verifies the phase factorization,
+root selection, reciprocal identity, stationarity algebra,
+monotonicity, digit bound and a cancellation estimate.
+The geometric argument and the finite search are outside Lean.
+
+For three weights of each kind the factorization used here
+changes. Even the two-deletion comparison can then leave
+larger cliques. The method requires a new estimate or further
+geometric restrictions before it can give the general
+six-segment theorem.
+
+\begin{thebibliography}{9}
+\bibitem{P} P. Gaur, The largest convex hull of a connected
+system of $d+2$ segments, manuscript (2026), Paper 026.
+\bibitem{S} P. Gaur, The convex hull of six connected segments
+in space, manuscript (2026), Paper 027.
+\bibitem{A} P. Gaur, Convex polygonal arcs with prescribed step
+lengths in arbitrary dimension, manuscript (2026), Paper 029.
+\bibitem{W} P. Gaur, Six connected segments in space with one
+unrestricted length, manuscript (2026), Paper 037.
+\bibitem{G} M. Gori, On a maximization problem for the convex hull
+of connected systems of segments, J. Convex Anal. \textbf{14}
+(2007), 49--68.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

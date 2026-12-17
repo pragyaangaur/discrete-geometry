@@ -1,0 +1,249 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\begin{document}
+\title[The upper interval for polycubes]{Filling the interval between capped boxes and maximum-volume polycubes}
+\begin{abstract}
+The monograph constructs a long interval of convex hull volumes for three-dimensional polycubes by capping boxes. We show that every integer in the normalization by six from the upper endpoint of this interval to the maximum occurs for every $n\ge144$. A movable branch provides consecutive volumes for a fixed number of cells. We combine several such intervals by varying the widths, then add cells inside the hull to pass between sizes. The argument for $n\ge1280$ is uniform. The smaller sizes use a finite calculation with integer intervals.
+\end{abstract}
+\maketitle
+
+\section{The gap between two constructions}
+A polycube is a union of lattice translates of the unit cube connected by common faces. Write $C$ for the set of lower corners, $n=|C|$, $K=\conv C$ and
+\[
+ V=6\vol(K+[0,1]^3),\qquad m=V-6n.
+\]
+The maximum of $m$ is denoted by $M(n)$. Put $W(n)=M(n)+6n$.
+Writing $n-1=3q+r$ with $0\le r\le2$, the maximum formula of \cite[II.6]{source} gives
+\begin{equation}\label{max}
+ W(n)=(q+3)^{3-r}(q+4)^r-3(n-1)-21.
+\end{equation}
+For $s=\lfloor n/12\rfloor$, put $U(n)=6(s+1)^2(n-8s-10)-6n$. The capped boxes of \cite[pp.~64--65]{source} reach $U(n)$, with an explicit list of possible exceptions near zero. The leading terms of $U(n)$ and $M(n)$ are $n^3/72$ and $n^3/27$ respectively. Consequently the interval left between them has positive asymptotic proportion of the full range.
+
+\begin{theorem}\label{main}
+For every $n\ge144$ and every integer $U(n)\le m\le M(n)$ there exists a polycube of $n$ cells with normalized excess $m$.
+\end{theorem}
+
+Thus in this range of sizes the remaining exceptions in the spectrum question of the monograph are confined to the finite list in his long range theorem. We do not determine the occurrence of its individual members here. The proof uses the short upper interval from~\cite{top} for the last few values. The new step is to control the volume lost when the horizontal part of one branch is split at a second point.
+
+\section{A family with two adjustable lengths}
+Let $a,c\ge2$, $b\ge1$, $1\le u\le h<a$, $0\le t\le b$, and put $B=b-t$, $Y=c-1$. All lengths are integers. In the coordinate order $x,y,z$ define
+\[
+\begin{array}{lll}
+ p_1=(0,0,0), & p_2=(0,-B,0), & p_3=(0,-B,-Y),\\
+ p_4=(u,t,0), & p_5=(h,0,0), & p_6=(h,0,1),\\
+ p_7=(a,0,1), & p_0=(u,0,0).
+\end{array}
+\]
+Use all lattice points on the paths $3210567$ and $04$. Omitting zero steps, the paths meet only at $p_0$. There are $k=1+a+b+c$ points. Write
+\[
+ F_k(a,b,c)=(a+3)(b+3)(c+3)-3(k-1)-21.
+\]
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x={(.81cm,.12cm)},y={(-.49cm,.35cm)},z={(0cm,.8cm)}]
+\coordinate (a) at (0,0,0);
+\coordinate (b) at (0,-4,0);
+\coordinate (c) at (0,-4,-3);
+\coordinate (d) at (2,3,0);
+\coordinate (e) at (4,0,0);
+\coordinate (f) at (4,0,1);
+\coordinate (g) at (8,0,1);
+\coordinate (o) at (2,0,0);
+\fill[blue!12] (a)--(e)--(g)--(f)--cycle;
+\fill[orange!20] (a)--(b)--(c)--cycle;
+\draw[gray,dashed] (a)--(f) (e)--(g) (a)--(c);
+\draw[thick] (c)--(b)--(a)--(e)--(f)--(g);
+\draw[blue,very thick] (o)--(d);
+\foreach \p/\i/\pos in {a/1/left,b/2/right,c/3/below,d/4/above,e/5/below,f/6/above,g/7/right,o/0/below}
+ \fill (\p) circle(1.7pt) node[\pos] {$p_{\i}$};
+\end{tikzpicture}
+\caption{The path and its branch. The quadrilateral lies in $y=0$. The triangle in $x=0$ supplies extra cells without changing the hull.}
+\end{figure}
+
+\begin{lemma}\label{volume}
+If $(a-h)Y\ge h$, then
+\[
+ V=F_k(a,b,c)-3h-\min\{t(a-h)Y,(h-u)b+ut\}.
+\]
+Moreover, one may increase the number of cells by any integer from zero to $\lfloor B/2\rfloor\lfloor Y/2\rfloor$ without changing $V$.
+\end{lemma}
+\begin{proof}
+The doubled projection areas on the $xy$ and $yz$ planes are $ab$ and $bc$. In each case split along the coordinate segment at height zero, with opposite heights summing to the remaining width. In the $xz$ plane the hull has vertices $1,3,7,6$ in cyclic order. Indeed $p_5$ projects above the line $37$ by $(a-h)Y\ge h$. The doubled area is $ac-h$. The widths sum to $k-1$, so adding the three unit segments as in~\cite{top} gives
+\[
+ V=6k+3(ab+bc+ac-h)+6\vol K.
+\]
+
+To calculate the last term first remove $p_4$. The resulting hull $Q$ joins the trapezoid $R=1576$ in $y=0$ to the segment $23$ in $y=-B$. At $y=-\lambda B$ the section is the Minkowski sum of $(1-\lambda)R$ and $\lambda[2,3]$, using $xz$ coordinates. The area of $R$ is $a/2$ and its horizontal width is $a$. Integrating
+\[
+ (1-\lambda)^2 a/2+\lambda(1-\lambda)aY
+\]
+over $0\le\lambda\le1$ gives $6\vol Q=Bac$ after multiplying by $6B$.
+
+Suppose $B,t>0$. The facets of $Q$ are the base $1576$ and the triangles $123,126,135,237,267,357$. To check the list, the following inequalities hold at all six points. Each row is tight precisely on the indicated face.
+\[
+\begin{array}{cl}
+\toprule
+1576 & y\le0\\
+123 & x\ge0\\
+126 & x\ge hz\\
+135 & Yy\le Bz\\
+237 & Bx\le a(B+y)\\
+267 & Bz\le B+y\\
+357 & B(x-h)-(a-h)Bz\le (h-(a-h)Y)y\\
+\bottomrule
+\end{array}
+\]
+The list is complete by Euler's formula since there are six vertices and at least one quadrilateral facet. The apex $p_4$ sees the base and $135$, and it may also see $357$. The first two pyramids contribute $ta$ and $thY$ to normalized volume. For $357$ the positive part of the outward determinant is
+\[
+ \max\{0,t((a-h)Y-h)-B(h-u)\}.
+\]
+Adding all contributions gives
+\[
+ 6\vol K=abc-\min\{t(a-h)Y,(h-u)b+ut\}.
+\]
+The limiting cases follow by continuity of hull volume. Finally, in triangle $123$ add the points $(0,-B+i,-j)$ for $1\le i\le\lfloor B/2\rfloor$, $1\le j\le\lfloor Y/2\rfloor$, taking each column in increasing $j$. These points are new and each attaches to a point already present. Any initial segment of the list suffices.
+\end{proof}
+
+\begin{corollary}\label{branch}
+If $(a-h)(c-1)\ge (h-1)b+1$, every value
+\[
+ V=F_k(a,b,c)-h(b+3)+B,\qquad 0\le B\le b-1,
+\]
+occurs. If $B\ge12$ we can add up to $6\lfloor(c-1)/2\rfloor$ cells.
+\end{corollary}
+\begin{proof}
+Take $u=1$ and $t=b-B\ge1$. Multiplying the hypothesis by $t$ shows that the second term realizes the minimum in Lemma~\ref{volume}.
+\end{proof}
+
+\section{Consecutive intervals at fixed second width}
+Fix $q\ge256$ and write $L=q+3$. We will use sizes $k=3q+r+1$ with $r\in\{0,1,2,5\}$. Choose $y\in\{-1,0,1,3\}$, restricting to $y=0$ for $r=5$, and put
+\[
+ b=q+y,\qquad A=q+\lceil(r-y)/2\rceil,\qquad C=q+\lfloor(r-y)/2\rfloor.
+\]
+Thus $A+b+C=k-1$. Denote $F_k(A,b,C)$ by $G_y$ for this choice of $r$.
+
+\begin{lemma}\label{grid}
+For $1\le j\le10L$ and $0\le B\le b-1$ the value
+\begin{equation}\label{values}
+ V=G_y-j(L+y)+B
+\end{equation}
+occurs at size $k$. For $B\ge12$ the size can also be increased by up to $2q+3$.
+\end{lemma}
+\begin{proof}
+Take the largest nonnegative integer $i$ with $i(i+A-C)<j$ and put
+\[
+ a=A+i,\qquad c=C-i,\qquad h=j-i(i+A-C).
+\]
+Then $1\le h\le 2i+2$ and $i<\sqrt{10L}\le q/5$. In particular
+\[
+ a-h\ge 3q/5-3,\qquad c-1\ge 4q/5-3.
+\]
+The product of these lower bounds exceeds $(2q/5+1)(q+3)+1$ for $q\ge256$, by expansion. Thus Corollary~\ref{branch} applies. Since the change from $A,C$ to $a,c$ costs exactly $i(i+A-C)(L+y)$, it gives~\eqref{values}. Finally $6\lfloor(c-1)/2\rfloor\ge2q+3$ by the same bound on $c$.
+\end{proof}
+
+For a fixed $y$ the attainable losses from $G_y$ start at four and continue to $10L(L+y)$ with only the residues $1,2,3$ modulo $L+y$ omitted. This follows by listing the values for successive $j$ in Lemma~\ref{grid}. We next remove these omissions.
+
+\section{The upper interval without additional cells}
+\begin{lemma}\label{upper}
+For $n=3q+r+1$, $q\ge256$, $r\in\{0,1,2\}$, all losses $0\le d=W(n)-V\le9L^2$ occur.
+\end{lemma}
+\begin{proof}
+By~\cite[Theorem~1]{top} we already have the interval from zero through $2L+1$ for $r=0$, $3L+2$ for $r=1$, and $3L+4$ for $r=2$. The following extra value for $r=0$ will also be useful in the finite calculation. For $d=2L+2$ take $u=h$ in Lemma~\ref{volume} and choose
+\[
+ (a,b,c,h,t)=
+ \begin{cases}
+ (q,q,q,4,q/2-1)&q\text{ even},\\
+ (q+1,q,q-1,2,(q-1)/2)&q\text{ odd}.
+ \end{cases}
+\]
+Here the loss from $F_n(a,b,c)$ is $h(3+t)$. In the odd case the change of widths already costs $L$. These choices work for $q\ge 8$.
+
+Now $G_0=W(n)$. A loss still missing after $y=0$ must be $d=jL+s$ with $1\le s\le3$. Put $\delta=1$ for $r=0$ and $\delta=0$ otherwise. Since $W(n)-G_1=\delta L$, the loss relative to $G_1$ is positive and at least four for the outstanding cases. If $y=1$ also misses, then
+\[
+ j=m(L+1)+\delta+s-v,\qquad 1\le v\le3
+\]
+for an integer $m$ with $0\le m\le9$, by reducing $d-\delta L$ modulo $L+1$.
+
+When $m=0$, $j\le2$ for $r=1,2$, already covered. For $r=0$ only $(j,s)=(2,3),(3,3)$ remain. Here $W(n)-G_{-1}=L$, and $d-L$ has residue $j+2$ modulo $L-1$, so $y=-1$ supplies both values.
+
+Suppose $m\ge1$. For $y=3$, the loss $W(n)-G_3$ is respectively $7L-6,5L-3,4L$ for $r=0,1,2$, by multiplying the three factors in $F_n$. In particular $d-(W(n)-G_3)\ge4$. Modulo $L+3$ the product $L^{3-r}(L+1)^r$ is $-R$ with $R=27,18,12$ respectively. Hence the required loss from $G_3$ is congruent to
+\[
+ -3j+s+R\equiv 6m-3\delta-2s+3v+R\pmod{L+3}.
+\]
+The final expression lies between four and $L+2$. Thus the last choice succeeds. In all applications the required loss is at most $9L^2\le10L(L+y)$, as needed.
+\end{proof}
+
+\section{Joining the sizes}
+Let $P(q)=W(3q+1)=L^3-9q-21$.
+\begin{lemma}\label{join}
+Suppose $q\ge256$ and $3q+6\le n\le5q+4$. Every integer in
+\[
+ [P(q)-4L^2,\ P(q)-4]
+\]
+occurs as $V$ at size $n$.
+\end{lemma}
+\begin{proof}
+Write $P(q)-V=jL-B$ with $-3\le B\le L-4$. The endpoints imply $1\le j\le4L$. If $B\ge12$, take $r=0,y=0$ in Lemma~\ref{grid} and increase the size to $n$.
+
+Otherwise take $r=5,y=0$. The baseline changes by
+\[
+ L(L+3)(L+2)-L^3-15=5L^2+6L-15.
+\]
+So the same $V$ is obtained by replacing $j$ by $j+5L+6$ and $B$ by $B+15$. The new index is at most $10L$ and $12\le B+15\le26\le L-4$. We may again add the required cells. The shift by five was chosen so that the original three missing residues and all small values of $B$ move into the range with enough room in the triangle.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} for $n\ge1280$]
+Put $p=\lfloor(n-1)/3\rfloor$. Use Lemma~\ref{join} for every $q$ from $\lfloor n/5\rfloor$ through $p-2$. Its size conditions hold throughout. Successive intervals overlap because
+\[
+ P(q+1)-P(q)=3L^2+3L-8\le4(L+1)^2-4.
+\]
+At the lower end,
+\[
+ P(\lfloor n/5\rfloor)<(n/5+3)^3
+ <6(n/12)^2(n/3-10)\le U(n)+6n.
+\]
+The middle inequality follows on dividing by $n^3$ and checking $n=1280$, since the left side then decreases and the right side increases with $n$.
+
+At the upper end $W(n)-P(p-2)$ is a sum of at most eight increases of a balanced product, each less than $(p+4)^2$ by~\eqref{max}. Hence $W(n)-P(p-2)+4\le9(p+3)^2$. Lemma~\ref{upper} with $q=p$ finishes the proof.
+\end{proof}
+
+\section{The finite range}
+\begin{proof}[Proof of Theorem~\ref{main} for $144\le n<1280$]
+We give the interval calculation explicitly. It uses Corollary~\ref{branch} directly, avoiding estimates on the length of the intervals when $q$ is small. The accompanying file \texttt{check.py} uses only integer arithmetic.
+
+Start with the interval from~\cite[Theorem~1]{top} and the extra value for residue zero from Lemma~\ref{upper}. For each $k$ with $3n/5<k\le n$ and $W(k)\ge U(n)+6n$ put $q=\lfloor(k-1)/3\rfloor$. Use the following ranges, inclusive at both ends:
+\begin{align*}
+ q-3&\le b\le q+4,\\
+ q-3\lfloor\sqrt q\rfloor-3&\le c\le\lfloor(k-b-1)/2\rfloor,\\
+ a&=k-1-b-c,\\
+ 1&\le h\le\left\lfloor\frac{a(c-1)+b-1}{c-1+b}\right\rfloor .
+\end{align*}
+When $k<n$ skip any $c$ with $6\lfloor(c-1)/2\rfloor<\lfloor2k/3\rfloor$. Write $x=F_k(a,b,c)-h(b+3)$. Insert the integer interval
+\[
+ [x+\epsilon,x+b-1],\qquad
+ \epsilon=\begin{cases}0&k=n,\\12&k<n.\end{cases}
+\]
+The bound on $h$ is exactly the inequality of Corollary~\ref{branch}. When $k<n$, the triangle admits at least $\lfloor2k/3\rfloor\ge n-k$ additional cells.
+
+Sort by left endpoint. Starting at $p=U(n)+6n$, for each interval $[l,z]$ check $l\le p$ and replace $p$ by $\max(p,z+1)$. Equivalently one can merge adjacent or overlapping intervals for each $k$ before sorting. In all 1,136 cases the scan reaches $W(n)+1$ without a gap. The total number of pairs $(n,V)$ covered in this calculation is $16\,191\,610\,382$.
+\end{proof}
+
+This count comes from a union of intervals. A second program checks the volume formula and projected areas on 10,000 examples using exact hull arithmetic. \par The Lean module \texttt{Item17Bridge} verifies the arithmetic of the two volume expressions, the moving branch, the width changes, the five-cell shift and the last residue calculation. The geometry, the coverage argument and the finite scan are outside that formalization.
+
+\begin{thebibliography}{9}
+\bibitem{top} P. Gaur, \emph{Consecutive convex hull volumes near the maximum for three-dimensional polycubes}, accompanying manuscript, 2026.
+\bibitem{source}  \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\end{thebibliography}
+\end{document}

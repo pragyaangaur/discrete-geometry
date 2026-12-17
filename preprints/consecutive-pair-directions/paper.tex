@@ -1,0 +1,433 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{54pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Consecutive pair directions]{Consecutive pair directions and maximum hulls\\ of odd polygon animals with $n\ge4k$}
+\begin{abstract}
+For odd $k\ge1025$ and $n\ge4k$ we give an exact
+optimization by a bounded number of minimum cuts of
+polynomial size for the convex hull of $n$ edge-connected
+regular $k$-gons. It describes all maximizing animals.
+Compressing each decreasing step pair gives a list of
+single steps and pairs with increasing directions.
+The pair directions present form an interval. A missing
+level would give a large negative second difference in
+the gain from inserting a pair, incompatible with optimality
+at the two ends of the gap. At a parity obstruction we
+insert two increasing single steps instead.
+\end{abstract}
+\maketitle
+
+\section{Setting and result}
+Take $n$ regular $k$-gons of apothem $1/2$ with disjoint
+interiors and connected graph of common whole sides.
+ \cite[II.9]{K} asks for the maximum hull area
+$M_k(n)$ in cell units and all cases of equality.
+Throughout let $k$ be odd and take
+\[
+ k\ge1025,\; n\ge4k,\; N=n-1,\;
+ t=\pi/k,\quad c=\cos(t/2),\quad r=(2\cos t)^{-1}.
+\]
+Use $e(x)=(\cos x,\sin x)$. A letter $j$ means a centre
+step $e(jt)$. We use two kinds of tiles in a word of steps.
+A single $j$ has level $j$. A pair $(j+1,j)$ has level
+$j+1/2$, vector $2c\,e((j+1/2)t)$ and index $j$.
+The tiles are always in order of level, allowing repetitions
+of pairs only. Letters at positions $i=0,\ldots,N-1$
+must be congruent to $i$ modulo two.
+
+\begin{theorem}\label{main}
+Every maximizer up to isometry is a path with a word of
+the following form.
+\begin{enumerate}
+\item At most three initial singles, then positive runs
+of pairs at consecutive indices $a,\ldots,b$, with exactly
+one single $j$ between the runs at $j-1$ and $j$,
+then at most three final singles.
+\item The width satisfies $b-a\le k$. Both initial and
+final strings of singles, if present, increase by one.
+\end{enumerate}
+The maximum and all maximizing words are given by the
+minimum cut construction in Section~\ref{cuts}. The number
+of networks is bounded independently of $n,k$. Each has
+polynomial size in $n,k$ with real algebraic capacities.
+\end{theorem}
+
+This lowers the large-animal threshold of \cite{Large}
+in the stated range of $k$. The method relies on the path
+and angle estimates of \cite{Side,Step}. Together with
+\cite{Linear} it leaves the intermediate range
+$k/64<n<4k$ for such odd $k$ without this type of
+optimization. Throughout we count networks and algebraic
+operations, with no assertion about a small practical
+constant.
+
+\section{Ordered tiles and their exact area}
+By \cite{Step}, after an isometry every maximizing word
+has first letter zero and
+\begin{equation}\label{regular}
+ |h_i t-\phi-i\pi/n|\le24t,\qquad h_i\le h_j+1\quad(i<j)
+\end{equation}
+for some $\phi$. Every descent is by one and two descents
+cannot be consecutive. Compress them into pairs. Consecutive
+unpaired singles increase strictly. A single before a pair
+$(j+1,j)$ is at most $j$ and a single after it at least
+$j+1$, since neither boundary is a descent. Two pairs
+in order have nondecreasing indices by applying the second
+inequality to the first and last letters of the two pairs.
+This gives the asserted tile order.
+
+For the next calculation allow any ordered tiles with
+correct parities and the first bound in \eqref{regular}
+relaxed to $30t$, with no anchor. Let $v_i$ denote the
+successive tile vectors, $T=\sum v_i$, and write
+$u,v$ for the numbers of singles and pairs. Put
+\[
+ A=\tfrac k4\tan t,\qquad \delta=r^2\sin t(1-\cos t),
+ \quad C=2rc+(-1)^{(k-1)/2}\delta,\quad D=4c h ,
+\]
+where $h=r$ for $k\equiv1\pmod4$ and $h=1/2$ otherwise.
+For odd $n$ use auxiliary angles $\alpha=jt$ with $j$ odd,
+$B=2r$ and $\sigma=0$. For even $n$ use
+$\alpha=(j+1/2)t$ with integer $j$, $B=2rc$ and
+$\sigma=(-1)^j$. Define
+\begin{equation}\label{score}
+ F_\alpha=2A+\sum_{i<j}\det(v_i,v_j)+Cu+Dv
+                   +B\det(T,e(\alpha))+\sigma\delta .
+\end{equation}
+
+\begin{lemma}\label{area}
+Each such word gives an animal. Twice its hull area equals
+$\max_\alpha F_\alpha$. The initial cell has a normal at zero.
+\end{lemma}
+\begin{proof}
+The separation estimate of \cite{Step} still holds since
+$l(2/\pi-30t)>\sec t$ for $l\ge2$. The alternating
+grids fit the cells. The direction of $T$ differs from
+$\phi+(N-1)\pi/(2n)$ by at most $\arcsin(30t/(2/\pi))<0.15$.
+Thus the closing side and the ordered tile vectors form a
+convex polygon. In detail the first and last tile directions
+are within $0.1$ of $\phi$ and $\phi+\pi$ respectively.
+The closing turns are between zero and $\pi$, and the ordered
+directions make one circuit.
+
+We check the supporting cells. At a single step the
+translated supports agree exactly at the two perpendicular
+normals, since both are halfway between successive vertex
+grids. Their difference has the sign of the centre projection
+difference elsewhere. Indeed outside angular distance $t$
+of the two zeros the centre difference dominates
+$r-1/2$, and inside, its derivative in magnitude is at
+least $\cos t$ while centred support derivatives together
+are bounded by $\tan t$ almost everywhere. For a pair
+the endpoint cells have identical orientation, so the
+same sign rule holds for the tile vector.
+
+The intermediate cell of a pair cannot contribute.
+To beat both neighbours its normal must lie within $t/2$
+of the left normal of the pair vector, by the two single
+step comparisons. If the intermediate centre is $P_l$,
+take the longer of the subpaths to $P_0,P_N$, of length
+$L\ge N/2$. In the ideal regular list the displacement
+towards that end projects on the local left normal by at
+least
+\[
+          (2/\pi)L\sin(L\pi/(2n)).
+\]
+Here the ideal local direction is $\phi+(l-1/2)\pi/n$,
+so the ideal average step direction on that subpath differs
+by $L\pi/(2n)$, with traversal reversed on the initial
+subpath. Errors in the steps and normal together cost
+at most $61t L$. The difference still exceeds $r-1/2$.
+
+For the retained cells the successive support differences
+therefore have the signs of the projections of the tile
+vectors. In the closed convex polygon these signs have
+one positive and one negative interval cyclically, ignoring
+zeros. The closing comparison may change sign only within
+$t$ of a normal to the chord. If it does, the first and
+last tile projections have opposite signs there, since
+the closing turns are within $0.3$ of $\pi/2$. Either
+sign thus retains the single interval property. The
+supporting cell follows the polygon in order, switching
+on the right normals of the tiles and at the outward
+closing switch. For collinear runs one can include every
+intermediate contact with a zero angle interval.
+
+Apply the bridge formula of
+\cite[Section 4]{Many}. For precision, with contact radii
+$x,y$ at a transition along $v_i$, and signed radius jump
+$\gamma$, the shoelace contribution in addition to twice
+centre area and the overall $2A$ is
+\[
+ \det(x+y,v_i)+r^2\left(\sin\gamma-
+                       \frac{\gamma}{2t}\sin(2t)\right).
+\]
+This follows by telescoping the centre terms along cell
+arcs and using total angle $2\pi$ including jumps.
+A single gives $C$. At a pair the outward normal index
+is $j+(1-k)/2$ and the departure cell has normal parity
+$j+1$. The common support is $h$. Choose identical radii
+at the two ends, giving $D$, also at a tie.
+
+At the closing side use the comparison in \cite{Many}.
+For odd $n$ the nearest allowed vertex angle to the outward
+normal maximizes the closing contribution. For even $n$
+the candidate midpoint scores are $B\det(T,e(\alpha))+
+\sigma\delta$. Their consecutive difference at boundary
+$jt$ is $-2r\sin t$ times the translated support difference
+there, as in that calculation. Only the nearest midpoint
+of each parity needs to be tested, within $t$ of the
+normal modulo $2\pi$. The support difference is strictly
+increasing there and selects the interval containing
+the switch. This proves \eqref{score} with the stated
+maximization.
+\end{proof}
+
+\section{The gain from moving a pair}
+Fix a maximizing word obeying \eqref{regular} and one
+maximizing $\alpha$. Index each tile by its real level $x$,
+with length $l_x$ equal to one or $2c$, counting repetitions
+separately. For a prospective pair at index $j$ put
+$z=(j+1/2)t$ and
+\[
+ U_j=2c\left(\sum_x l_x\sin|xt-z|+B\sin(\alpha-z)\right).
+\]
+This is the interaction of an inserted pair with all
+existing tiles in sorted order and with the closing term.
+Here $\sin|u|$ means the sine of the absolute argument,
+which can be negative when the span exceeds $\pi$.
+
+\begin{lemma}\label{potential}
+Between the first and last occupied pair indices, inclusive,
+$U_j\ge1.1n$. At an unoccupied index strictly between them,
+\[
+                      U_{j-1}+U_{j+1}-2U_j<-9t.
+\]
+\end{lemma}
+\begin{proof}
+A pair contribution to the inner sum equals the sum of
+the two letter contributions $\sin|h_i t-z|$ unless its
+own index is $j$. In that case the sum over letters
+overcounts by $2\sin(t/2)$ per pair. We can avoid this
+error by replacing both letters by the midpoint angle and
+weighting each by $c$. Their midpoint errors against the
+ideal list are at most $24t+\pi/(2n)$. Consequently the
+loss per letter compared to the ideal list is at most
+$24.2t$, including $1-c$.
+
+The integral mean of $\sin|\phi+u-z|$ on $[0,\pi]$
+is at least $(2/\pi)\cos(24t)>0.6348$, since $z$
+lies between $\phi-24t$ and $\phi+\pi+24t$.
+The left sum on the regular mesh has error at most $\pi$
+in the unnormalized sum by the Lipschitz bound. Omit its
+last term and allow the closing term to cost $1.01$.
+We obtain
+\[
+ U_j\ge2c(0.634n-\pi-24nt-2.01)>1.1n.
+\]
+
+Apply the operator $U_{j-1}+U_{j+1}-2\cos t\,U_j$.
+The closing term and all tile terms with no interior
+change of sign in the absolute argument vanish. At an
+unoccupied level only the singles $j,j+1$ can remain,
+each contributing $2c(2\sin(t/2))=2\sin t$. Indeed
+$\sin(3t/2)+(1-2\cos t)\sin(t/2)=2\sin(t/2)$.
+The ordinary second difference is therefore at most
+\[
+      4\sin t-2(1-\cos t)U_j
+                    \le4t-0.99t^2(1.1n)<-9t
+\]
+by $nt\ge4\pi$.
+\end{proof}
+
+\begin{lemma}\label{interval}
+The occupied pair indices form a nonempty interval.
+\end{lemma}
+\begin{proof}
+If there are no pairs, all letters increase strictly,
+contradicting $N-1\le (N-1)k/n+48$ from \eqref{regular}.
+Suppose consecutive occupied indices $p<q$ have $q-p>1$.
+Remove one pair at $p$ and insert at $j=p+1$.
+After the single of level $j$, if present, and before
+the single of level $j+1$, if present, consider the
+parity of the next position. If it is $j+1$ modulo two,
+insert $(j+1,j)$. Otherwise neither of the two singles
+was present, since either would force this parity.
+Insert the two singles $j,j+1$ in increasing order.
+The latter choice has the same total vector and changes
+the internal and bridge contributions by
+\[
+                     \sin t+2C-D\ge0 .
+\]
+Indeed $C\ge1$ by $1-\cos t=2\sin^2(t/2)$ and the bound
+on $\delta$, while $D\le2\sec t\le2+\sin t$.
+
+All old letters move by at most two positions. The new
+letters differ from the removed ones by at most two
+indices. Between the old and new positions there are at
+most two singles, since the levels are consecutive and
+the new pair level was vacant. Thus the relaxed $30t$
+window in Lemma~\ref{area} holds, with the same $\phi$,
+also if the first letter changes. Evaluating at the old
+$\alpha$ gives a lower bound for the new doubled area.
+The gain is at least
+\[
+            U_{p+1}-U_p-4c^2\sin t ,
+\]
+where the last term removes the interaction with the
+deleted pair. Thus $U_{p+1}-U_p\le4t$.
+Moving from $q$ to $q-1$ similarly gives
+$U_q-U_{q-1}\ge-4t$. These inequalities contradict
+Lemma~\ref{potential}, since the successive differences
+decrease by more than $9t$ at each vacancy.
+\end{proof}
+
+\section{The two ends}
+Between pairs at consecutive indices $j-1,j$ there can
+be only the single $j$, and it must occur to change
+parity. The nearest-direction lemma of \cite{Step}
+gives a nondecreasing sequence of directions of span
+strictly below $\pi$ within $t$ of the step angles.
+Thus the difference from a letter $a$ in the first
+pair to a later letter $b+1$ in the last pair is less
+than $(k+2)t$, giving $b-a\le k$ when $a<b$.
+
+We give details bounding consecutive singles. For a
+single, the direction in that lemma is the angle of the
+ray from the midpoint of the closing bridge to the
+midpoint of the single's bridge, plus $\pi/2$.
+Indeed these are the actual transitions by
+Lemma~\ref{area}, since the adjacent tile directions
+are distinct at a single and the switch there is at
+a unique contact radius on each side. Each ray segment
+has length at least $0.27n$. To verify this, replace
+bridge midpoints by midpoints of the corresponding
+centre segments at cost at most $2r$. Replace the steps
+by the ideal list. For the vector from closing midpoint
+to step midpoint the coefficients on the steps are
+$\pm1/2$ or zero, so the cost is at most $12nt$.
+The ideal path lies on a circle of radius
+$1/(2\sin(\pi/(2n)))$. The ideal closing midpoint is
+at distance $1/2$ from its centre, and a step midpoint
+at distance $\tfrac12\cot(\pi/(2n))$. Hence the lower
+bound follows from $n\ge4100$.
+
+Consecutive single bridge midpoints are at distance
+at most $1.01$ if their letters differ by one. To avoid
+assuming that fact, first bound the distance by $1+2r$
+using the centre segments. The ray angle difference is
+then at most $2\arcsin((1+2r)/(0.54n))<t$.
+The letter difference is a positive odd integer below
+three and so equals one. Now the contact radii at
+the two transitions differ in angle by at most $3t$.
+The improved distance bound $1.01$ follows, giving
+an angle difference at most $2\arcsin(1.01/(0.54n))<t/3$.
+Four successive singles would have to span at least
+$3t-2t=t$ in ray angle, a contradiction.
+
+\section{Optimization by minimum cuts}\label{cuts}
+Normalize the first letter to zero. Enumerate the two end
+lengths from zero through three. The initial singles are
+determined. The first pair index $a$ is within $55$ of
+zero and the last $b$ within $55$ of $k$, by
+\eqref{regular}, $|\phi|\le24t$ and $k/n\le1/4$.
+Similarly all final singles are within $55$ of $k$.
+Enumerate these integers and retain only the order,
+width and parity patterns of Theorem~\ref{main}. The
+parities do not depend on positive run counts $p_j$
+because every pair consumes two steps. Check the first
+letter and require $\sum_{j=a}^b p_j$ to equal half
+the remaining number of steps after singles are removed.
+
+Enumerate a phase $\phi'$ on the $t$ mesh with
+$|\phi'|\le25t$. Require
+\begin{equation}\label{box}
+          |h_i t-\phi'-i\pi/n|\le25t
+\end{equation}
+throughout. Rounding the true phase includes every
+maximizer. Conversely every retained word is feasible by
+Lemma~\ref{area}. Enumerate the closing labels of the
+appropriate type within $70t$ of $\pi$.
+This suffices because the total direction differs from
+the middle ideal direction by at most
+$\arcsin(25t/(2/\pi))$. The window
+covers the phase, the shift $\\pi/n$ and the additional
+mesh unit to a maximizing label.
+
+For fixed choices let $Z_j=\sum_{l=a}^j p_l$ with
+$Z_{a-1}=0$ and $Z_b$ fixed. The position of each
+singleton depends affinely on a single prefix.
+For each of the two letter types of a run, test only
+its first and last position since the index increases
+and the letter stays constant. The former depends only
+on $Z_{j-1}$ and the latter only on $Z_j$. Thus
+\eqref{box} gives individual integer bounds on prefixes.
+The remaining constraints are $Z_j\ge Z_{j-1}+1$.
+
+The only quadratic terms of \eqref{score} are
+\[
+       4c^2\sum_{a\le i<j\le b}p_i p_j\sin((j-i)t).
+\]
+In the free prefixes the mixed coefficient at $i<j$,
+with $x=(j-i)t$, is
+\[
+ 4c^2(2\sin x-\sin(x+t)-\sin(x-t))
+             =8c^2(1-\cos t)\sin x\ge0
+\]
+by the width bound. This includes adjacent indices.
+Represent a prefix by threshold bits $[Z_i\ge h]$ for
+$1\le h\le N$. Use implications for nesting and the
+one-unit increments, with fixed truth values outside
+the bounds. Discard inconsistent systems by interval
+propagation. Expand each unary term by differences.
+In the negative objective each mixed product $-Cxy$
+on two bits with $C\ge0$ is $Cx(1-y)-Cx$, realized
+by an arc and a unary term. Unary terms are terminal
+arcs up to constants. Use a capacity exceeding the sum
+of finite capacities for hard implications. This gives
+$O(kn)$ vertices and $O(k^2 n^2)$ arcs. All weights are
+algebraic since all directions are rational multiples
+of $\pi$.
+
+Take the largest score obtained after restoring the
+constants, and divide by $2A$ for $M_k(n)$. All words
+from the attaining minimum cuts, with duplicates and
+isometric copies identified if desired, give precisely
+the maximizers. This completes the proof.
+
+The Lean file \texttt{Item21Tiles.lean} checks the
+trigonometric recurrence, scalar curvature and gap
+contradiction, integer bounds and prefix coefficient.
+The geometric reduction and network construction remain
+written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Many} P. Gaur, Maximum convex hulls of regular odd
+polygons with many sides, manuscript (2026), Paper 036.
+\bibitem{Large} P. Gaur, An effective bound and a counting theorem
+for maximum hulls of odd polygon animals, manuscript (2026), Paper 051.
+\bibitem{Linear} P. Gaur, Maximum hulls of odd polygon animals
+with at least $64n$ sides per cell, manuscript (2026), Paper 073.
+\bibitem{Side} P. Gaur, One long side and the path property for
+maximum hulls of polygon animals, manuscript (2026), Paper 074.
+\bibitem{Step} P. Gaur, Step directions in optimal chains of odd
+regular polygons, manuscript (2026), Paper 075.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,431 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{15 December 2026}
+\addtolength{\textheight}{36pt}
+\raggedbottom
+\begin{document}
+\title[Minimum hulls for $k=6h+5$]{Minimum hulls of regular polygon animals\\ with $6h+5$ sides}
+\newcommand{\area}{\operatorname{area}}
+\begin{abstract}
+We determine the first correction to the triangular packing
+term for the least hull area of a whole-side connected system
+of $n$ regular $k$-gons, as $k$ tends to infinity through
+integers congruent to five modulo six. At apothem one half
+the answer is $\sqrt3\,n/2+\pi n/(6k)+O(\sqrt n+n/k^2)$.
+The upper bound holds for a path with no extra contacts.
+The proof of the lower bound uses the angular gaps between
+consecutive edges of a spanning tree. A local compensation
+at the end of a gap permits the same estimate at a branch
+point as on a path.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Let $H_k(n)$ be the minimum area of the convex hull of $n$
+regular $k$-gons of apothem $1/2$, with disjoint interiors
+and connected through whole sides. Let $H_k^p(n)$ be the
+corresponding minimum for paths, where nonconsecutive cells
+are disjoint even on the boundary. See the authors of the enumeration study \cite{KK}
+for polygon animals and \cite[II.10 and II.11(6)]{K}
+for the minimum problem. Put $D=\sqrt3/2$ and $t=\pi/k$.
+
+\begin{theorem}\label{main}
+For $k=6h+5$ tending to infinity, uniformly for $n\ge1$,
+there is an absolute constant $C$ such that
+\[
+ n(D+t/6)-C(1+nt^2)\le H_k(n)\le H_k^p(n)
+                  \le n(D+t/6)+C(\sqrt n+nt^2).
+\]
+In particular, if also $n/k^2\to\infty$, then
+\[
+        k(H_k(n)/n-D)\longrightarrow \pi/6
+\]
+and the same limit holds for paths.
+\end{theorem}
+
+We previously obtained the order of the excess above $Dn$
+for all odd $k$ in \cite{O}, and the second-order coefficient
+for odd multiples of three in \cite{S}. Here the first-order
+term comes from the angle grid itself. At a centre with six
+near neighbours a whole-side contact fixes the orientation
+of the cell. A second contact cannot be at an exact multiple
+of $60^\circ$ from the first. We measure how much the surrounding
+distances must increase, taking care that an increase in one
+distance can compensate for several angular errors.
+The argument depends on the residue of $k$ and leaves the
+coefficient for $k=6h+1$ undetermined.
+
+\section{Local distances and area}
+We recall the estimates from \cite[Lemma 2]{S}. They use
+only unit separation and the presence of a unit neighbour
+at every centre, so apply to the present residue as well.
+Assume $n\ge2$. Cut the Voronoi cell of a centre $z$ by
+the disk of radius $1/\sqrt3$ about $z$. Write $D+\delta_z$
+for its area. Then $\delta_z\ge0$. The portion inside the
+convex hull of the polygons has area at least
+$D+\min(\delta_z,c_0)$ except at a bounded number of centres,
+where $c_0>0$ is absolute. When $\delta_z$ is small there
+are six neighbours at distances $1+O(\delta_z)$ with
+successive angles $\pi/3+O(\delta_z)$, including all unit
+neighbours, and
+\begin{equation}\label{area}
+ \delta_z\ge\frac1{2\sqrt3}\sum_{i=1}^6(l_i-1)-O(\delta_z^2),
+\end{equation}
+where $l_i$ are the six distances.
+
+For context, a neighbour at distance $l<2/\sqrt3$ removes
+a circular cap with half-angle $a=\arccos(\sqrt3\,l/2)$.
+The caps are disjoint in their interiors by unit separation.
+Their areas are $(a-\sin a\cos a)/3$, a strictly convex
+function up to $a=\pi/6$. Comparing with the chord from
+zero to $\pi/6$ gives the six directions in the small-deficit
+case, and differentiation at $l=1$ gives \eqref{area}.
+The boundary estimate in \cite{S} uses the hull of the
+inscribed disks. A supporting line cutting the truncated
+cell requires an angular gap in the neighbour caps. The
+unused gap compensates for the cut except possibly near
+a bounded number of corners.
+
+Fix $K=40$. Call $z$ good when $\delta_z\le Kt$, and
+write $b$ for the number of other centres. Call $z$ interior
+for this proof if every centre within distance two of $z$,
+including $z$ itself, is good. There are at most $25b$
+noninterior centres by packing disks of radius $1/2$.
+Let $\mathcal E$ consist of pairs of good centres at distance
+less than $2/\sqrt3$. For small $t$ these are mutual neighbours
+in their six-point lists, since a seventh centre within
+that distance is excluded by the cosine law between two
+successive directions. Give each edge $e$ of $\mathcal E$
+the weight
+\[
+ s_e=\frac{\sqrt3}{t}(l_e-1),\qquad S=\sum_{e\in\mathcal E}s_e.
+\]
+The weights are nonnegative and bounded by an absolute
+constant. Summing \eqref{area} and the boundary estimates
+gives for the area $H$ of the hull
+\begin{equation}\label{sumarea}
+           H\ge Dn+tS/3+Ktb-O(1+nt^2).
+\end{equation}
+In particular no perimeter error is needed.
+
+\section{A sector inequality}
+Choose a spanning tree of whole-side contacts. At each
+interior centre $Z$ the six neighbours in circular order
+give a fan of six triangles. Each side of these triangles
+belongs to $\mathcal E$, since successive neighbours have
+distance $1+O(t)$. Divide the fan into sectors between
+consecutive tree edges. At a leaf take a single sector of
+six triangles, starting and ending at its tree edge.
+For a sector let $m$ be its number of triangles, $W$ the
+sum of the weights of their outer edges opposite $Z$, and
+$I$ the sum on the internal rays from $Z$. Its bounding
+tree edges have zero weight.
+
+If the angle of the sector is $2at$, put $j=a-m(h+1)$.
+Here $a$ is an integer, since the bounding contacts occur
+at side normals of the central polygon. The cosine law in
+a triangle with radial weights $u,v$ and outer weight $w$
+gives an angle
+\[
+            \pi/3+(2w-u-v)t/3+O(t^2)
+\]
+at $Z$. The error is uniform since the weights are bounded.
+Adding, and using $k=6h+5$, gives
+\begin{equation}\label{angle}
+ W-I=\frac{3}{2t}(2at-m\pi/3)+O(t)
+                  =m/2+3j+O(t).
+\end{equation}
+Associate to this sector the number $1+j$. The sum of
+these numbers at a vertex of tree degree $d$ equals
+\begin{equation}\label{target}
+              d+k-6(h+1)=d-1.
+\end{equation}
+This identity also applies at a leaf.
+
+Call a sector active if $j\ge0$. An inactive one has
+$1+j\le0$. For an active sector with $m\ge2$ we have
+\begin{equation}\label{room}
+ W\ge 1+j+\tfrac12(m-2)+I-O(t).
+\end{equation}
+Thus besides its assigned number the sum covers $1/2$
+for each triangle except the two end triangles, and all
+the weights on internal rays.
+
+When $m=1$, the unique outer weight is
+$1/2+3j+O(t)$, so $j\ge0$ for small $t$. For $j\ge1$
+the weight covers $1+j$ on its own. Call the remaining
+case $m=1,j=0$ a \emph{short sector}. Its outer edge
+has weight $1/2+O(t)$ and the assigned number is one.
+We next show how to make up this difference.
+
+\begin{lemma}\label{compensation}
+For all sufficiently large $k=6h+5$,
+\[
+              2S\ge n-2-200b-O(nt).
+\]
+\end{lemma}
+\begin{proof}
+Let $W_*$ be the sum of $W$ over the active sectors of
+interior centres. Each outer edge occurs at most once on
+each side. Indeed for a base of length $1+O(t)$ the third
+vertex is within $O(t)$ of one of the two equilateral
+positions, and two centres cannot occupy one such region.
+Thus $2S$ allows two copies of each weight. Write $N$ for
+the number of short sectors. An outer edge of a short
+sector cannot be opposite another one-triangle sector,
+as four tree edges would then make a cycle. In particular
+the $N$ corresponding edges are distinct.
+
+If the opposite copy of a short sector's edge is unused
+in $W_*$, it supplies $1/2+O(t)$ from $2S-W_*$. If used,
+it belongs to an active sector of at least two triangles.
+For an occurrence away from its ends, the term $(m-2)/2$
+in \eqref{room} provides $1/2$, once per such triangle.
+It remains to consider the end triangles.
+
+\begin{figure}
+\centering
+\begin{tikzpicture}[scale=2.25]
+\coordinate (A) at (0,0);
+\coordinate (B) at (1,0);
+\coordinate (C) at (.5,.866);
+\coordinate (F) at (.5,-.866);
+\coordinate (E) at (1.5,-.866);
+\draw[very thick,blue!65!black] (B)--(C)--(A)--(F)--(E);
+\draw[dashed] (F)--(B)--(E);
+\draw[red!75!black,thick] (A)--(B);
+\foreach \p/\where in {A/left,B/right,C/above,F/below,E/right}{
+ \fill (\p) circle (.022);
+ \node[\where] at (\p) {$\p$};}
+\end{tikzpicture}
+\caption{The edge $AB$ of the short sector at $C$ occurs
+at an end of a sector at $F$. The tree edges $AC,AF$
+force a two-triangle sector at $A$ with internal ray $AB$.
+The continuation $FE$ illustrates one possible sector at $F$.}
+\end{figure}
+
+Write $AB$ for the edge, $C$ for the short sector centre
+and $F$ for the opposite centre. Suppose $AF$ is the
+bounding tree edge at this end. We have tree edges $AC,BC,AF$.
+The edge $AB$ is not in the tree. At $A$ the two rays
+$AC,AF$ enclose exactly two triangles on the side containing
+$AB$, as is seen from the two near-equilateral triangles
+on opposite sides. In particular, if $A$ is interior they
+bound a sector with $m=2$ and $I=s_{AB}=1/2+O(t)$.
+This sector must be active: otherwise \eqref{angle} gives
+$W\le I-2+O(t)<0$. Thus the term $I$ in \eqref{room}
+supplies the missing half up to $O(t)$. No such term is
+used twice because the edge $AB$ identifies the short
+sector uniquely and the two-triangle sector has only one
+internal ray.
+
+If $A$ is noninterior we allow a loss of $1/2$. There are
+at most $6\cdot25b$ such occurrences since $A$ is good,
+the edges are distinct and each good centre has at most
+six incident edges of $\mathcal E$.
+
+Explicitly, let $R_*$ be the sum of $(m-2)/2+I$ over
+active sectors with $m\ge2$. What we have shown is
+\[
+ \tfrac12 N\le(2S-W_*)+R_*+75b+O(nt).
+\]
+On the other hand \eqref{room} and the single-triangle
+estimates give
+\[
+ \sum_{Z\ {\rm interior}}(d_Z-1)+R_*
+                        \le W_*+\tfrac12 N+O(nt).
+\]
+Combining, the tree degree sum gives $n-2$ before
+discarding noninterior centres. At most $5\cdot25b$ is
+lost in that step by the degree bound six. This proves
+the lemma.
+\end{proof}
+
+Substitution in \eqref{sumarea} proves the lower bound of
+Theorem~\ref{main}, since $40>200/6$. The case $n=1$
+is covered by the absolute constant.
+
+\section{A connection with prescribed first variation}
+Put $\alpha=\pi/6-t/3=(h+1/2)t$, $c=\cos\alpha$ and
+$s=\sin\alpha$. Choose type $A$ with outward normals
+$-\alpha+2t\mathbb Z$, and type $B$ with the opposite
+normals. A step is a unit displacement at an outward normal
+of the current cell, with the next cell of the other type.
+Two steps at $-\alpha,\alpha$ from type $A$ give
+displacement $(2c,0)$. We will connect rows of such pairs
+at a relative height $1+O(t^2)$.
+
+\begin{lemma}\label{walk}
+There is a walk of $38$ steps from type $A$ to type $A$
+with displacement $V=(28c+x,y)$ such that
+\[
+ |x|\le 400000t^2,\qquad
+           1+600000t^2\le y\le1+1400000t^2.
+\]
+Its central thirty steps approach angles $-\pi/6$ for
+indices $0$ through $12$ except $3,9$, which approach
+$-\pi/2$, and $\pi/6$ for indices $13$ through $29$.
+The four initial and four final steps lie within $30^\circ$
+of downward and upward vertical, respectively.
+\end{lemma}
+\begin{proof}
+Round the thirty central angles to the nearest available
+directions for their positions. Their sum as vectors is
+$V_0$ within $30t$ of $(28D,1)$. Let
+\[
+        W=((28c,1+10^6t^2)-V_0)/t .
+\]
+Then $|W|\le41$ for small $t$. Take unit vectors $u_1,u_2$
+at angles $20^\circ$ on either side of the upward vertical.
+Write $W=\lambda_1u_1+\lambda_2u_2$. Each coefficient has
+modulus at most $41/\sin40^\circ<65$.
+
+Let $R_\theta$ denote rotation by $\theta$. For each $i$
+choose $\delta_i$ of modulus less than $5^\circ$ with
+$-800\sin\delta_i=\lambda_i$. Plan the four upward steps
+in two pairs, rounding $R_{\delta_i}u_i,R_{-\delta_i}u_i$
+to available directions. For the four downward steps use
+the negatives of this list in reverse order. The reversed
+positions have opposite parity, so this is legal. Now rotate
+the first upward step of each pair by $400t$ and the second
+by $-400t$, preserving the direction grid.
+
+Indeed with $J$ rotation by $\pi/2$,
+\[
+    400J(R_{\delta_i}u_i-R_{-\delta_i}u_i)=\lambda_i u_i .
+\]
+Thus the eight added steps contribute $tW$ to first order.
+In each rotated step the rounding contributes error at most
+$400t^2$ to the linear term. The remainder is at most
+$(400t)^2/2$ by Taylor's formula. The total error is below
+$400000t^2$. This proves the claimed bounds. Large absolute
+constants here simplify rounding and have no effect on
+the coefficient.
+\end{proof}
+
+\section{Joining the rows}
+We describe the arrangement to check that the connection
+lemma suffices even for the path restriction. The layout
+uses alternating ends as in \cite{O,S}. Set
+\[
+  M=\lceil\sqrt n\rceil,\qquad
+  L=\max(5000,\lceil n/(2M)\rceil),\qquad P_j=jV
+                         \quad(0\le j<M).
+\]
+In row $j$ take the centres of types $A,B$ in pairs
+\[
+              P_j+(-2ic,0),\qquad P_j+(-(2i+1)c,-s)
+                         \quad(0\le i\le L).
+\]
+For $j$ even with $j+1<M$ attach identical links of forty
+steps at $P_j,P_{j+1}$. Their first step is at $-\alpha$
+and the remaining steps are nearest the downward vertical,
+breaking ties identically. The two final centres have type
+$A$ and differ by $V$. Join them by Lemma~\ref{walk}.
+For odd $j$ connect the left ends after a half-turn.
+
+We verify that all unintended distances exceed $\sec t$,
+twice the circumradius. Extend each row to include the first
+step of its right link when present. Within a row two or
+more steps give horizontal separation at least $2c$. Rows
+at least two apart have vertical separation at least $2y-s$.
+For adjacent rows like types have vertical separation $y$
+and unlike types have squared distance at least
+\[
+ (c-|x|)^2+(y-s)^2
+       =1+y(y-2s)-2c|x|+x^2
+       =1+(2D/3)t+O(t^2)>\sec^2 t .
+\]
+Here $2s=1-(2D/3)t+O(t^2)$, which is the reason for the
+choice of residue.
+
+The remaining comparisons have strict margins in the limit.
+Relative to $P_j$, the extended end tends to $(D,-1/2)$
+and the vertical portion continues to $(D,-39.5)$.
+From its second step onward it is horizontally separated
+from all earlier rows by at least $28D$ in the limit and
+vertically separated from later rows by at least two.
+The second step ends at distance $\sqrt3$ from $P_j$,
+and the remaining points are farther from the original row.
+
+The initial and final groups of four steps below the links
+stay within two horizontal units of their respective vertical
+lines and advance at least $D$ vertically per step. Their
+strips are disjoint. In the central walk the first thirteen
+steps descend by at least $1/2$ each in the limit. Thus all
+points after the first step in this descending part lie at
+least $D+1/2$ below the points strictly above the starting
+point in the preceding group. The ascending part satisfies
+the reversed comparison at the other end. Horizontally the
+ascending part is separated from the initial group by at
+least $11D-2$, and the descending part from the final group
+by at least $17D-2$. Within the central walk two successive
+steps either advance $2D$ horizontally or have resultant
+length $\sqrt3$ when one is vertical. Every three advance
+at least $2D$ horizontally and the horizontal coordinate
+is nondecreasing in the limit.
+
+Different right connections start at least two indices
+apart. Their horizontal projections stay within four units
+of the intervals between their row ends. Thus they have
+a horizontal gap of at least $28D-8$ in the limit. The
+walks below the links stay far below their own and subsequent
+rows and to the right of earlier rows. All these comparisons
+are uniform: the horizontal increment between rows stays
+above $23$, the vertical increment above one, each connection
+has bounded size and the four-step groups satisfy the same
+bounds for every choice of rounding. No convergence of their
+individual angles is required.
+
+For the left ends put $U=(-(2L+1)c,-s)$. The half-turn
+$z\mapsto(M-1)V+U-z$ exchanges types and reverses the
+order of the unextended rows. Apply this to the right
+connections for the reversed pairs of indices. The preceding
+checks use only separation of the initial indices by at
+least two. The connecting paths lie within $78$ of their
+respective lines of row ends, and these lines have distance
+\[
+       |\det(V,U)|/|V|\ge ((2L+1)0.8-26)/26>160
+\]
+for small $t$. This excludes all remaining contacts.
+
+The result is a path. Its cells lie within bounded distance
+of the parallelogram spanned by $(-2Lc,0)$ and $(M-1)V$,
+which has perimeter $O(\sqrt n)$ and area
+\[
+       2Lc(M-1)y\le n(D+t/6)+O(\sqrt n+nt^2),
+\]
+since $c=D+t/6+O(t^2)$. Enlargement by a disk of fixed
+radius costs $O(\sqrt n)$. Truncate the path to $n$ cells
+to obtain the upper bound, completing Theorem~\ref{main}.
+
+\medskip
+The accompanying Lean file \texttt{Item21Fifth.lean}
+verifies the residue calculation, the sum at a vertex, the
+sector inequalities, the endpoint implication and the
+aggregation and area estimates under their stated hypotheses.
+The geometric compensation argument, analytic estimates and
+construction remain written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{S} P. Gaur, Minimum hulls of odd polygon animals to
+second order, companion manuscript (2026), Paper 046.
+\bibitem{O} P. Gaur, The cost of whole-side connectivity for
+odd regular polygons near the disk limit, companion manuscript
+(2026), Paper 045.
+\bibitem{KK} Enumeration of generalized
+polyominoes, \href{https://arxiv.org/abs/math/0605144}{arXiv:math/0605144} (2006).
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

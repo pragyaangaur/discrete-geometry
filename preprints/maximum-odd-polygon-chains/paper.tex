@@ -1,0 +1,1283 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\title[Maximum hulls with many sides]{Maximum convex hulls of regular odd polygons\\ with many sides}
+\begin{abstract}
+For $n\ge3$ and odd $k\ge64n^{3/2}$ we give an exact formula
+for the maximum convex hull area of an edge-connected arrangement
+of $n$ regular $k$-gons. All maximizers are convex chains.
+We recover their turns from at most two minimum cut problems
+on $O(n)$ vertices, independently of the number of sides.
+For odd $n$ a centered residue formula gives the unique
+maximizer up to isometry throughout this range.
+We also obtain equally spaced turns for even $n$ when
+$k\equiv n\pm1\pmod{2n}$.
+For even $n$ uniqueness up to isometry holds whenever
+$2\varphi(g)>g$ for $g=\gcd(n,k)$ or $g$ has at most three
+distinct prime factors. The latter result uses a finite
+calculation with rational intervals.
+In general the maximizing lists are nested, giving at most $n-1$
+isometry classes. For fixed $n$ the maximizing patterns stabilize
+on odd residue classes modulo $2n$. We give an explicit
+threshold and a polynomial time algorithm for the eventual
+patterns. The proof quantifies a
+plane-tree area and perimeter inequality and computes the change
+in exposed polygon arcs when the cell orientation reverses.
+\end{abstract}
+\maketitle
+
+\section{The problem and the answer}
+Let $n$ congruent regular $k$-gons have disjoint interiors and
+a connected graph of common whole sides. In the notation of
+ \cite[II.9]{K}, $M_k(n)$ is the largest area of their
+convex hull in units of a cell area. For even polygons one
+can express the answer by counts of directions \cite{E}.
+For odd polygons the cells on opposite sides of a shared edge
+have opposite orientations. Even for a path, sorting the
+directions may break the parity condition on its steps.
+We solve the problem in a range where the angular spacing
+forced by extremality is appreciably larger than the mesh.
+
+Throughout let $n\ge3$, $s=n-1$, and $k$ be odd. Use apothem
+$1/2$ and put
+\[
+ t=\pi/k,\qquad r=\frac{1}{2\cos t},\qquad
+ A=\frac k4\tan t,\qquad \delta=r^2\sin t(1-\cos t).
+\]
+Here $r$ is the circumradius and $A$ the cell area.
+The labels below are ordinary angles on the real line.
+Fix $\beta_0=0$. For $1\le i<s$ choose
+\begin{equation}\label{step}
+ \beta_i/t\in i+2\mathbb Z,\qquad
+ |\beta_i-i\pi/n|\le6\sqrt n\,t .
+\end{equation}
+One extra label $\alpha$ satisfies
+$|\alpha-s\pi/n|\le7\sqrt n\,t$. Its grid, multiplier $b$
+and correction sign $\sigma$ are as follows.
+\[
+\begin{array}{c|c|c|c}
+ &\alpha/t& b&\sigma\\\hline
+ n\ {\rm odd}&2\mathbb Z+1&2r&0\\
+ n\ {\rm even}&j+1/2,\ j\in\mathbb Z&2r\cos(t/2)&(-1)^j
+\end{array}
+\]
+Define
+\begin{align}
+ G={}& \sum_{0\le i<j<s}\sin(\beta_j-\beta_i)
+       + b\sum_{i=0}^{s-1}\sin(\alpha-\beta_i)
+       +\sigma\delta,\label{G}\\
+ C={}&2r\cos(t/2)+(-1)^{(k-1)/2}\delta .\notag
+\end{align}
+
+\begin{theorem}\label{main}
+If $k\ge64n^{3/2}$ then
+\[
+                M_k(n)=1+\frac{sC+\max G}{2A}.
+\]
+Every maximizing animal is a path of cells. Up to isometry,
+take successive unit steps at the angles $\beta_i$ of any
+maximizing list, starting with a cell having a side normal
+at angle zero. These give all maximizers. The label $\alpha$
+does not represent a step.
+\end{theorem}
+
+We prove the theorem in two parts. First we show that any
+optimal configuration is a convex chain with angles in
+\eqref{step}. Then we determine the exact area of every such
+chain. Section~\ref{cut} explains the optimization. No numerical
+search for a threshold or for a best pattern is used.
+
+\section{Quantitative stability for lines}
+Write $F_l=(l/2)\cot(\pi/(2l))$ for $l\ge2$. Take $n$ lines
+through the origin with angle representatives
+$\gamma_0\le\cdots\le\gamma_{n-1}<\gamma_0+\pi$. Set
+$z_i=\gamma_i-i\pi/n$, and let $\bar z$ be their mean.
+
+\begin{lemma}\label{lines}
+The determinant deficit satisfies
+\[
+ E=F_n-\sum_{i<j}\sin(\gamma_j-\gamma_i)
+ \ \ge\ \frac n6\sum_i(z_i-\bar z)^2.
+\]
+In particular $E\le3n^2t^2$ implies $|z_i-z_j|\le6\sqrt n\,t$
+for all pairs.
+\end{lemma}
+\begin{proof}
+For $x,d\in[0,\pi]$, Taylor's formula with integral remainder
+and concavity give
+\[
+ \begin{aligned}
+ \sin d+(x-d)\cos d-\sin x
+ &=(x-d)^2\int_0^1(1-u)\sin((1-u)d+ux)\,du
+ \\ &\ge \tfrac13(x-d)^2\sin d .
+ \end{aligned}
+\]
+Use $d=(j-i)\pi/n$. The regular sum is $F_n$ by summing
+sines, and the linear terms cancel since the gradient at the
+regular list is zero (pair complementary indices in the cosine
+sums). Put $W_{ij}=\sin(|i-j|\pi/n)$. This circulant matrix
+has row sum $\cot(\pi/(2n))$ and all other eigenvalues negative.
+Indeed its cyclic second difference with diagonal coefficient
+$-2\cos(\pi/n)$ is $2\sin(\pi/n)I$, and the difference
+operator has Fourier eigenvalues
+$2\cos(2\pi j/n)-2\cos(\pi/n)$.
+Thus the weighted sum of squared differences over $i<j$ is
+at least the row sum times $\sum_i(z_i-\bar z)^2$. The row
+sum is at least $n/2$ since $x\cot x$ is decreasing on
+$(0,\pi/2)$ and $n\ge3$. The final assertion follows by
+squaring the difference of two centred coordinates.
+\end{proof}
+
+\section{From a tree to one chain}
+Let $P$ be the centre hull, $p$ its perimeter (twice the
+length of a segment) and $J=2|P|+p$. We use the following
+consequence of the gap argument of \cite{E}. We include the
+reduction to specify the loss when the tree is not a path.
+
+\begin{lemma}\label{tree}
+Let $T$ be a plane tree with $s=n-1$ unit segments. If
+\[
+             s+F_n-J\le 3n^2t^2,\qquad k\ge64n^{3/2},
+\]
+then $T$ traverses a convex chain whose step angles, after
+an isometry, satisfy the bounds in \eqref{step} apart from
+the grid condition.
+\end{lemma}
+\begin{proof}
+The tree inequality of \cite[Corollary 6]{E} gives
+$J\le s+F_n$. In the present range $3n^2t^2<0.008/n$.
+Every edge must belong to the minimal subtree spanning the
+extreme vertices, since deleting even one other edge gives
+a loss of at least one.
+
+For each directed side of $P$ in positive order, take the
+tree path between its ends. Call its vector sum $g_i$.
+Each tree edge appears twice with opposite signs. Its removal
+splits the extreme vertices into circular intervals, since
+disjoint paths cannot join alternating boundary points. Draw
+a chord between the two indices where that edge occurs. These
+chords cannot interlace, as the cuts of a rooted tree have
+nested or disjoint descendant sets. The formal score is
+\[
+             \sum_{i<j}\det(g_i,g_j)+\sum_i|g_i|.
+\]
+Initially it equals $J$ by the shoelace formula. Give the steps
+nonnegative integer weights, initially one. If two chords have
+disjoint endpoints or the same endpoint pair, the determinant
+sum has zero mixed coefficient in their weights. For disjoint
+chords the two pairs of opposite increments cancel in cyclic
+order. For coincident chords the two affected gap sums receive
+opposite changes. The norm sum is convex. Hence one may
+concentrate the combined weight on one of the two chords
+without decreasing the score.
+
+Repeat to obtain distinct pairwise incident chords. These form
+a star or a triangle. In the triangle case the three gaps are
+differences of three vectors with lengths summing to $s$.
+By the three-arm estimate \cite[Lemma 4]{E} their score is
+at most $s^2/(2\sqrt3)+\sqrt3 s$ for $s\ge3$. This is more
+than $0.03$ below $s+F_n$: at three use $F_4=2+2\sqrt2$;
+for $s\ge4$ use $F_{s+1}\ge(s+1)^2/\pi-0.28$ and compare
+quadratics. A triangle requires at least three chords.
+
+In a star, read the increments outside the common gap,
+expanding weights into unit copies. Their norms contribute at
+most $s$. Their sum is opposite the common gap. Choose an
+extra unit vector $u$ with determinant against their sum equal
+to its length. Bounding all pair determinants by absolute
+values bounds the formal score by $s+F_n-E$ on the resulting
+$n$ lines. Lemma~\ref{lines} shows that all circular separations
+between consecutive lines are within $6\sqrt n\,t<\pi/(10n)$
+of $\pi/n$. In particular no line is repeated. Any concentration
+would leave at least one weight greater than one. Thus there
+were no concentrations and the original chords form a simple
+star.
+
+The common gap path now contains every edge of the tree. The
+other gaps read its steps in the opposite traversal. No
+determinant could have lost its sign in the absolute value
+bound, since that would cost at least $2\sin(0.9\pi/n)$.
+Thus the step angles increase within the open semicircle
+following $u$, and the closing side gives a convex polygon.
+Subtracting the first step angle in Lemma~\ref{lines} gives
+the required bounds.
+\end{proof}
+
+\begin{lemma}\label{round}
+Every list in \eqref{step} is feasible and gives a strictly
+convex chain closed by its chord. Every maximum satisfies
+\eqref{step} after a choice of traversal and isometry.
+\end{lemma}
+\begin{proof}
+The outward normals at the initial cell are even multiples
+of $t$. Crossing a side adds $\pi=kt$ to its normal and so
+reverses parity. This proves the grid rule in both directions.
+Put $w=6\sqrt n\,t<\pi/(10n)$. The step angles increase with
+successive differences at least $0.8\pi/n$ and span less than
+$\pi$. Every subchain of length $2\le l\le s$ in the ideal
+list has displacement of length
+$\sin(l\pi/(2n))/\sin(\pi/(2n))\ge\sqrt3$. Perturbing the
+angles changes this by at most $sw<0.3$, so the circumdisks
+of nonconsecutive cells are disjoint. The ordered chain is
+strictly convex on closing. The direction of its total vector
+is within $w$ of $(s-1)\pi/(2n)$: the projection in the
+perpendicular direction changes sign between the two bounds,
+by monotonicity of sine on $[-\pi/2,\pi/2]$ for the angles
+involved. Hence also the turns at the closing side exceed
+$0.8\pi/n$ (their ideal values are $\pi/2+\pi/n$).
+
+Round each ideal step angle to the nearest allowed grid point,
+with error at most $t$. Append the virtual angle $s\pi/n$
+to the direction list. The tangent terms for the sum of sines
+cancel at equal spacing. Its loss is at most $n^2t^2$ since
+each pair loses at most $2t^2$ beyond its tangent. The last
+direction supplies a projection no larger than the closing
+length. Thus this example has $J\ge s+F_n-n^2t^2$.
+The inscribed disks give a lower bound $J+\pi/2$ on twice
+the area of its cell hull.
+
+For any animal a spanning tree of centres is plane since
+each half-step lies inside its cell up to the shared midpoint.
+The circumscribed disks give an upper bound
+$J+(2r-1)p+2\pi r^2$ on twice its hull area.
+Here $p\le2s$ by the doubled tree walk. Since $t<0.01$,
+$2r-1\le0.51t^2$ and $2\pi r^2-\pi/2\le1.6t^2$.
+Comparison gives $s+F_n-J\le3n^2t^2$ at a maximizer.
+Lemma~\ref{tree} finishes the proof.
+\end{proof}
+
+\section{What happens at a change of cell}
+Follow the support line of the hull counterclockwise. We first
+locate the changes of supporting cell. Let $v$ be a side of
+the centre polygon, of length $L\ge1$, with outward normal
+angle $\psi_0$. Within $t$ of $\psi_0$ only its two endpoint
+cells can support. Indeed the projections of the centres onto
+any direction are monotone on each boundary chain between
+their minimum and maximum. The winning centre in this interval
+is one of the two endpoints. The neighbours of this pair on
+the outside of the pair fall below their adjacent endpoints
+by at least $\sin(0.3\pi/n-t)$. Indeed each turn and its
+supplement exceed $0.3\pi/n$, since the ideal interior turns
+are $\pi/n$, the ideal closing turns are $\pi/2+\pi/n$, and
+the perturbations are at most $2w$. This projection margin
+dominates the entire
+variation $r-1/2$ in the support of a centred cell. Outside
+all these intervals the winning centre beats both neighbours
+by at least $\sin t$, so its cell wins as well.
+
+Let $h_-,h_+$ denote the supports of the two centred cells,
+in order along $v$. In the interval the difference of the
+two translated supports is
+\[
+ f(\psi)=L\sin(\psi-\psi_0)+h_+(\psi)-h_-(\psi).
+\]
+It changes sign once, at $\psi_*$. Indeed it has opposite
+signs at the ends and increases strictly, since the absolute
+derivative of either centred support where defined is at
+most $r\sin t$. Moreover $|\psi_*-\psi_0|<t/4$ by
+$r-1/2<\sin(t/4)$. The intervals are disjoint, and each cell
+therefore contributes one arc of its boundary to the hull.
+
+Let $u,w'$ be the radius vectors to the contact vertices at
+this transition on the earlier and later cell respectively.
+Use a common maximizing radius for identical orientations.
+For opposite orientations these radii lie at the two ends of
+the angular mesh interval $[jt,(j+1)t]$ containing $\psi_*$,
+because the two vertex grids alternate. At a tie one may
+choose either adjacent interval, assigning the collinear edge
+accordingly. Write $\eta$ for the signed angle from $u$ to
+$w'$, thus $0$ or $\pm t$.
+
+\begin{lemma}\label{area}
+Twice the hull area is twice the centre area plus $2A$ and
+the sum, over all transitions, of
+\[
+ \det(u+w',v)+r^2\left(\sin\eta-\frac{\eta}{2t}\sin(2t)\right).
+\]
+\end{lemma}
+\begin{proof}
+An arc of $l$ sides about centre $x$, from radius $a$ to $b'$,
+contributes $\det(x,b'-a)+lr^2\sin(2t)$ in the shoelace sum.
+Add the bridge term $\det(x+u,x+v+w')$ and collect terms at
+each transition. The centre terms give the centre area twice,
+the cross terms give $\det(u+w',v)$, and the radius pair gives
+$r^2\sin\eta$. Unwrapping the vertex angles as the normal goes
+once round, the arc angles and the signed jumps sum to $2\pi$.
+Thus the total number of cell sides used is
+$k-\sum\eta/(2t)$. This proves the formula.
+\end{proof}
+
+At a whole-side step the normal $\psi_0=\beta_i-\pi/2$ lies
+halfway between consecutive vertex grids. The switch occurs
+there by symmetry. The earlier radius is the lower of the two
+angles if $k\equiv1\pmod4$, and the higher if $k\equiv3\pmod4$,
+since its angle differs from $\beta_i$ by an odd multiple of
+$t$. Lemma~\ref{area} gives exactly $C$.
+
+For the closing side $v=-\sum_i(\cos\beta_i,\sin\beta_i)$,
+the normal $\psi_0$ lies within $w$ of $s\pi/n$ by
+Lemma~\ref{round}. For odd $n$ the two endpoint cells have
+identical orientation, so take the nearest odd multiple of
+$t$ to $\psi_0$. This maximizes the last two terms of
+\eqref{G}. For even $n$ the earlier vertex grid consists of
+even indices. With $\alpha_j=(j+1/2)t$ the contribution for
+interval $j$ is
+\[
+ B_j=2r\cos(t/2)L\cos(\alpha_j-\psi_0)+(-1)^j\delta.
+\]
+In particular the correction can affect the choice at a near
+tie. At mesh points one has
+\[
+ B_j-B_{j-1}=-2r\sin t\, f(jt).
+\]
+Indeed the support difference there is
+$-(-1)^j r(1-\cos t)$. Throughout the label window enlarged
+by $2t$ at either end the formula defining $f$ is strictly
+increasing by the same derivative estimate as before, since
+$|\psi-\psi_0|\le13\sqrt n\,t+2t<\pi/3$ there.
+Hence the interval containing the switch maximizes $B_j$.
+Its midpoint is within $w+3t/4$ of $s\pi/n$, inside the
+allowed window, as is the odd multiple in the odd-$n$ case.
+
+Finally $\det((\cos\alpha,\sin\alpha),v)=
+\sum_i\sin(\alpha-\beta_i)$, and the centre area doubled is
+the first sum in \eqref{G}. This proves the area formula
+and Theorem~\ref{main}.
+
+\section{Finding all maximizers}\label{cut}
+\begin{theorem}
+One can determine the optimal lists in Theorem~\ref{main}
+by at most two minimum cut problems on $O(n)$ vertices
+and $O(n^2)$ arcs with real algebraic capacities. For fixed
+$n$ and each odd residue of $k$ modulo $2n$, the optimal
+offset lists
+\[
+ \left((\beta_i-i\pi/n)/t\right)_{0\le i<s},
+                 \qquad (\alpha-s\pi/n)/t
+\]
+form a chain under coordinatewise comparison, of size
+at most $n+1$. There are at most $n-1$ isometry classes.
+The offset lists are constant as a set once $k\ge2^{400n^2}$. All
+eventual maximizing lists can be computed in polynomial
+bit complexity from $n$ and the residue.
+\end{theorem}
+\begin{proof}
+\textit{A constant number of choices at each step.}
+Write the angles including the last one as
+$\theta_i=i\pi/n+tq_i$ for $0\le i<n$, with $q_0=0$.
+We first show that every maximizing list has
+\begin{equation}\label{diameter}
+                     \max q_i-\min q_i<20.
+\end{equation}
+The point is that the extremal offsets can be varied
+separately, even if one of them is the anchored angle.
+
+Put $W_{ij}=\sin(|i-j|\pi/n)$. Let $u=q_h$ be a largest
+offset and $l=q_a$ a smallest. Assume $u-l\ge2$.
+Consider decreasing $q_h$ by two. If $h=0$ then add two
+to every offset afterwards to restore the anchor.
+The result stays in the label windows. Indeed in the
+anchored case all other offsets were nonpositive, so
+adding two keeps them below two and cannot violate
+the lower bounds. Otherwise the changed offset was
+nonnegative and ends at least at minus two. The same
+reasoning permits increasing $q_a$ by two with the
+corresponding adjustment when $a=0$. In each case the
+parities and the correction $\sigma\delta$ are unchanged.
+A common shift does not affect the score.
+
+For the first move put $D_h=\sum_j W_{hj}(u-q_j)$.
+At the regular list the derivative of the unweighted
+sum of sines in $\theta_h$ vanishes. At the given list
+each term in this derivative has decreased by at least
+\[
+                    \tfrac34 t W_{hj}(u-q_j).
+\]
+Indeed along interpolation the difference of two angles
+changes from its regular value $d$ by at most
+$13\sqrt n\,t\le(13/64)\min(d,\pi-d)$. Concavity
+towards either endpoint bounds the sine below by
+$3\sin d/4$. Integration of the derivative of the cosine
+gives the claim, with the same sign for indices on
+either side of $h$. Restoring the weight $b$ changes
+the derivative by at most $nt^2$ since $1\le b\le1+t^2$.
+The pure second derivative has magnitude at most
+$1.001n$ everywhere. Thus maximality gives
+\[
+        0\ge 2t(3tD_h/4-nt^2)-2.002nt^2,
+             \qquad 3D_h/4\le1.02n.
+\]
+The other move gives $3D_a/4\le1.02n$ for
+$D_a=\sum_j W_{aj}(q_j-l)$.
+
+Each row sum is $\cot(\pi/(2n))\ge4n/7$, by the same
+monotonicity as in Lemma~\ref{lines}, using the value
+at three. Since both entries are at most one,
+\[
+ \sum_j\min(W_{hj},W_{aj})
+ \ge\sum_j(W_{hj}+W_{aj}-1)\ge n/7 .
+\]
+It follows that $D_h+D_a\ge(u-l)n/7$, proving
+\eqref{diameter}. In particular $|q_i|<20$.
+Intersecting each original window with this last
+condition leaves at most twenty labels on each grid
+of spacing two, without losing any optimum.
+
+\medskip\noindent\textit{The networks.}
+
+For even $n$ split the last grid by the parity of $j$. In
+each problem the correction is constant. All variables have
+ordered lists of at most twenty values. The angle
+differences in each pair term lie strictly between zero and
+$\pi$, since the maximum perturbation of a difference is
+$13\sqrt n\,t<\pi/n$. Consequently the cost table for the
+negative score on any pair is Monge. Indeed the mixed derivative
+of $-\sin(y-x)$ is $-\sin(y-x)<0$. Thus for any adjacent
+two-by-two block with rows $(a,b),(c,d)$ one has $a+d\le b+c$.
+
+For completeness introduce a binary variable for each threshold
+above the least label, equal to one on reaching the threshold.
+Enforce decreasing order by directed arcs from each higher
+threshold to the previous one, with capacity larger than the
+total finite capacities. Expand a pair table by telescoping
+its first row, first column and mixed differences. The mixed
+term is $(d-b-c+a)XY$ on two thresholds. Put an arc from $X$
+to $Y$ of capacity $b+c-a-d$ with ones on the source side.
+Its cost is $(b+c-a-d)X(1-Y)$, so a unary adjustment suffices.
+Unary costs are represented by source or sink arcs up to a
+constant. This constructs the stated networks. The minimum
+cuts, with constants restored and compared between the two
+problems, encode all optimal lists. The size bound counts
+vertices and arcs, not the bit cost of algebraic arithmetic.
+
+\medskip\noindent\textit{Counting the ties.}
+There is a further restriction on the set of optimal
+lists. Order offsets coordinatewise. Any two maximizing
+lists $x,y$ are comparable, even if their last labels
+are on different parity grids. Otherwise replace them
+by their coordinatewise minimum and maximum. All grids
+and windows are respected. Unary terms, including the
+two corrections on the last label, have the same total.
+Every pair contributes at least as much in sum by the
+Monge inequality. For indices where the two comparisons
+point in opposite strict directions there is a strict
+gain, since the mixed derivative of the pair reward
+is positive throughout the rectangle. This contradicts
+maximality.
+
+The same argument works with the second list translated
+by two in every coordinate. Indeed the translated score
+is unchanged. Take the minimum with $x$ as before and
+subtract two from the maximum to restore its anchor.
+The resulting coordinates are
+\[
+           \min(x_i,y_i+2),\qquad\max(x_i-2,y_i).
+\]
+Both lie between $x_i$ and $y_i$ and use allowed grids.
+The correction is invariant under shifting its argument
+by two. During the rectangle comparison the perturbation
+of any difference is bounded by
+$(13\sqrt n+2)t<\pi/n$, so strictness still holds.
+At the anchor $x_0=0<y_0+2$, forcing $x_i\le y_i+2$
+for every $i$. Interchanging the lists gives coordinate
+ranges of at most two.
+
+Each of the $n-2$ unanchored physical steps has at
+most two choices across all maximizers. The last
+coordinate has at most two choices for odd $n$ and
+three for even $n$. In a chain each strict advance
+uses up at least one coordinate increment. Thus there
+are at most $n$ optimal lists for odd $n$ and $n+1$
+for even $n$. Discarding the last coordinate leaves
+at most $n-1$ distinct step lists in either case.
+
+To count isometry classes, take the consecutive
+differences of the physical offsets and identify a
+sequence with its reversal. Indeed the turns are these
+differences times $t$ plus $\pi/n$. Nonconsecutive
+cells are disjoint, so the only change of traversal is
+reversal. Reversing and reflecting restores positive
+turns, and the first shared side fixes the orientation
+of the first cell. Equal turns then determine the rest
+of the animal. This proves the claimed counting rule.
+
+On a fixed progression the offset grids are independent
+of $k$, since increasing $k$ by $2n$ shifts the ideal
+indices by even integers. We give an explicit bound
+for stabilization. Compare any two lists remaining
+after the individual restrictions $|q_i|<20$. Put
+\[
+             z=\exp(\mathrm i t/(2n)),\qquad
+             \zeta=\exp(\mathrm i\pi/n).
+\]
+All $2nq_i$ are integers. Multiply the score difference
+by $16\mathrm i\cos^2 t$. It becomes a Laurent polynomial
+with coefficients in $\mathbb Z[\zeta]$, exponents of
+magnitude at most $84n$, and coefficient absolute sum
+at most $32n^2$ under every embedding. Indeed each sine
+uses a monomial $\zeta^{j-i}z^{2n(q_j-q_i)}$ and its
+inverse. The two cosines from clearing the denominator
+cost at most $4n$ additional powers and the coefficient
+absolute sum per pair is at most sixteen. For the last
+angle these cosines are replaced by $\cos t$ alone or
+$\cos t\cos(t/2)$. The correction after multiplication
+is $4\mathrm i\sigma\sin t(1-\cos t)$, of coefficient
+absolute sum at most eight. The factors of $\mathrm i$
+cancel on writing out the sines.
+
+Multiply by $z^{84n}$ and take the product of all
+coefficient conjugates of the resulting polynomial.
+Unless the difference vanishes identically, this is a
+nonzero integer polynomial of degree at most $336n^2$,
+since the field has degree at most $2n$. Substitute
+$z=1+y$. The sum of absolute coefficients is at most
+\[
+       2^{336n^2}(32n^2)^{2n}\le 2^{360n^2}.
+\]
+After removing the largest power of $y$ dividing this
+polynomial, its constant coefficient is a nonzero
+integer. At $0<|y|\le2^{-400n^2}$ the remaining terms
+have absolute sum less than one. Thus distinct scores
+cannot cross in this punctured neighbourhood. For
+$k\ge2^{400n^2}$ we have
+$|z-1|\le\pi/(2nk)\le2^{-400n^2}$. By continuity
+along the arc every comparison has stabilized, including
+the identically equal pairs. This proves the assertion.
+\end{proof}
+
+\subsection*{Computing the eventual list directly}
+The explicit threshold is large. To compute an eventual
+maximizer we can instead run the cut algorithm on functions
+of $t$ ordered by their values for sufficiently small
+positive $t$. The file \texttt{eventual.py} implements
+this algorithm. It uses no numerical tolerance.
+
+Scale all scores by $16\cos^2 t$. Each is now a sum
+with integer coefficients of
+\[
+                 \cos\left(\frac{a\pi+bt}{2n}\right),
+          \qquad a\bmod 4n,\quad |b|\le84n .
+\]
+For instance, for an ordinary pair the scaled sine is
+eight times that sine plus four times each of its two
+translates by $\pm2t$. The correction becomes
+$\sigma(4\sin t-2\sin(2t))$. Use the same scaling for
+the pair tables and choose the prohibitive capacity as
+one plus the sum of all finite capacities.
+
+Addition and subtraction preserve this representation.
+To compare two expressions subtract and inspect successive
+derivatives at zero. At derivative order $j$ a term has
+sign and relative magnitude given by
+\[
+                 b^j\cos((a+jn)\pi/(2n))
+\]
+after omitting the common positive denominator. If
+$B$ is the largest absolute frequency index present,
+orders zero through $2B$ suffice. Indeed multiplication
+by $z^B$ gives a polynomial of degree at most $2B$, and
+$z-1$ vanishes simply at zero.
+
+For a derivative value use twice the cosine, the sum of
+two conjugate powers of a primitive $4n$-th root. Reduction
+modulo the cyclotomic polynomial decides zero exactly.
+For a nonzero value compute rational intervals until zero
+is excluded. Explicitly, at precision $b_0$ the program
+uses Machin's formula for $\pi$ and alternating series,
+then rounds the argument of each cosine to a multiple
+of $2^{-b_0}$. The argument error is below $2^{-b_0}$.
+The cosine series is stopped before a term in the
+decreasing tail of size at most $2^{-b_0}/4$.
+Allowing for rounding the result, two units of the last
+place per unit of absolute coefficient suffice. Double
+the precision if necessary.
+
+To recover all ties after a maximum flow, start at the
+source and, in turn, one additional vertex. Take the
+vertices reachable by arcs of positive residual capacity
+from either starting point. If the sink is absent this
+is a minimum source set, in the sense of a source side
+of a minimum cut. Include the set reached from the source
+alone. These sets exhaust the possibilities. Indeed the
+minimum source sets are exactly the sets closed under
+residual arcs that contain the source and exclude the
+sink. They are nested by the preceding comparison, since
+each admissible threshold set corresponds to a unique
+list. Each nonminimal set therefore contains a vertex
+outside its immediate predecessor, and adjoining that
+vertex recovers the set. Keep only globally optimal
+scores when comparing the two parity networks.
+
+The shortest augmenting path algorithm uses only order,
+addition and subtraction. Any finite sequence of these
+comparisons is valid at all sufficiently small positive
+$t$. Its usual combinatorial bound on the number of
+augmentations therefore applies here too. In particular
+the coefficient bit lengths remain polynomial in $n$,
+since each addition increases the maximum by at most one.
+So does the precision needed for a nonzero sign. Indeed
+the integer norm of a nonzero derivative numerator has
+absolute value at least one, and each of its other
+conjugates is bounded by the sum of absolute coefficients.
+This sum has polynomial bit length also after reduction:
+the cyclotomic polynomial has degree at most $4n$,
+roots of modulus one and coefficients bounded by $2^{4n}$.
+Thus all eventual maximizers can be computed in polynomial
+bit complexity without evaluating a score at the
+stabilization threshold.
+
+\section{An explicit answer for an odd number of cells}
+For odd $n$ we can dispense with the cut calculation altogether.
+The extra direction plays a distinguished role. Measuring from it
+makes the best offsets just centered residues.
+
+\begin{theorem}\label{cyclic}
+Suppose $n$ and $k$ are odd and $k\ge64n^{3/2}$. Index the
+coordinates cyclically modulo $n$ and let $x_d$ be the representative
+of $d(1-k/n)$ modulo two in $[0,2)$. Set $u_s=0$ and, for $1\le d<n$,
+put
+\[
+ u_{s+d}=\begin{cases}
+ x_d-1 & x_d\ne0,\\
+ \varepsilon & x_d=0,
+ \end{cases}
+ \qquad \varepsilon\in\{-1,1\}.
+\]
+Use the same sign throughout. The complete set of maximizing lists
+is $q_i=u_i-u_0$. There is one list if $\gcd(n,k)=1$ and two
+otherwise. There is always exactly one maximizing animal up to
+isometry.
+\end{theorem}
+
+\begin{proof}
+Write $a=1-k/n$. Since $na$ is even, the congruences
+$q_i\equiv ia\pmod 2$ for $i\ne s$ and $q_s\equiv sa+1\pmod2$
+are well defined on the cycle. The proposed lists satisfy them
+and have $|q_i|\le2$, so are admissible.
+
+Fix a cyclic distance $d$ with $1\le d<n$. Put $D=d\pi/n$,
+$v_i=q_{i+d}-q_i$ and $f(v)=\sin(D+tv)$. In the sum
+\[
+             H_d=\sum_i c_i f(v_i)
+\]
+the two terms incident with $s$ have $c_i=\sec t$, and all others
+have $c_i=1$. We have $2G=\sum_{d=1}^{n-1}H_d$, because crossing
+the end of the list replaces the angle by its supplement.
+The ordinary differences belong to $x_d+2\mathbb Z$ and the two
+exceptional ones to $x_d-1+2\mathbb Z$. As $\sum_i v_i=0$, we can
+subtract $mv_i$ from each summand at no cost. We choose $m$ so
+that our list maximizes every resulting summand separately.
+
+Write $x=x_d$. All comparisons below take place in the interval
+$0<D+tv<\pi$, since $13\sqrt n\,t<\pi/n$ and the additional
+test points have magnitude at most three. On this interval chord
+slopes at spacing two strictly decrease. If $x\ne0$, set
+$B=D+t(x-1)$ and $m=\sin t\cos B$. This is the ordinary chord
+slope from $x-2$ to $x$, so exactly these two points maximize
+$f(v)-mv$. On the exceptional grid the adjacent slopes satisfy
+\[
+ \tan t\cos(B+t)<m<\tan t\cos(B-t)
+\]
+by expansion and $\sin B>0$. Hence $x-1$ is the unique exceptional
+maximizer. Our formula attains both exceptional equalities since
+$x_{n-d}=2-x$. Each ordinary difference is in $[-2,2]$ and has
+the required residue, so is either $x-2$ or $x$.
+
+If $x=0$, take $m=\tan t\cos D$. Now the exceptional points $-1,1$
+tie for the maximum. For the ordinary grid
+\[
+ \sin t\cos(D+t)<m<\sin t\cos(D-t)
+\]
+since $\sin(D\pm t)>0$. Thus zero is the unique ordinary maximizer.
+Translation by $d$ preserves residues, so the common sign convention
+achieves this equality too.
+
+The simultaneous attainment forces every maximizing list to give
+equality term by term for every $d$. The terms starting at $s$
+fix $q_{s+d}-q_s$ except for signs at zero residues. Any two
+ordinary indices with zero residue relative to $s$ are separated
+by a zero residue distance, so their offsets agree. This proves
+exhaustiveness. A nontrivial zero occurs exactly when
+$\gcd(n,(n-k)/2)=\gcd(n,k)>1$. Finally reversing the path and
+reflecting, then normalizing the first direction, replaces the
+relative offsets by $-u_{s-d}$ at $s+d$. Indeed the physical step
+$i$ corresponds to step $s-1-i$ and the extra index stays fixed.
+This interchanges the two sign choices.
+\end{proof}
+
+For example when $n=5$ and $k\equiv1\pmod{10}$, the relative
+offsets in physical order are $(-1,3,-3,1)/5$. Subtracting the
+first gives successive turns of $\pi/5+4t/5,\pi/5-6t/5,\pi/5+4t/5$.
+The computation uses $O(n)$ operations on residues once $k$ is
+reduced modulo $2n$.
+
+\section{Two progressions for even numbers of cells}
+
+For even $n$ the congruences on ordinary differences change
+when a pair crosses the end of the list. A useful alternative is
+to use the same linear adjustment for each distance as for a
+centered ordinary chord, and to compare all the exceptional
+terms together.
+
+\begin{theorem}\label{near}
+Let $n$ be even, $k\ge64n^{3/2}$ and
+$k\equiv n-e\pmod{2n}$ with $e\in\{-1,1\}$. The unique maximizing
+list is
+\[
+       q_i=ei/n\quad (0\le i<s),\qquad
+       q_s=e(n-2)/(2n).
+\]
+Thus the steps turn through the same angle $(k+e)t/n$ each time.
+\end{theorem}
+\begin{proof}
+The physical directions in units of $t$ are multiples of the odd
+integer $(k+e)/n$. The last direction in the same units is
+$s(k+e)/n-e/2$, a half integer. These labels meet the windows.
+
+For each $i<j$ put $D=(j-i)\pi/n$, $v=q_j-q_i$. Subtract
+$v\sin t\cos D$ from the corresponding summand of $G$.
+These adjustments sum to zero, since
+$\sum_{h=1}^i\cos(h\pi/n)=\sum_{h=1}^{n-1-i}\cos(h\pi/n)$
+by reflection. For an ordinary pair the proposed $|v|<1$
+is strictly best on its grid of spacing two. Indeed the adjacent
+chord slopes $\sin t\cos(D+t(v\pm1))$ straddle $\sin t\cos D$.
+
+For the pair ending at $s$, the proposed $|v|\le1/2-1/n$.
+A competing difference differs by an integer. Moving by one in
+direction $h=\pm1$ from $v$ costs, after the adjustment,
+\[
+ h\tan t\left(\cos t\cos D-\cos(D+t(v+h/2))\right)
+ \ \ge\ \tan t\left(\frac{3t}{4n}\sin D-\frac{t^2}2\right).
+\]
+Here $2b\sin(t/2)=\tan t$, and the integration interval has
+length at least $t/n$ with sine at least $3\sin D/4$, by the
+window estimate. A second step in the same direction costs at
+least $\tan t(3t\sin D/4-t^2/2)$, by the same argument with
+$v+3h/2$. Further costs increase by strict concavity. Since
+$\sin D\ge2/n$ and $nt<1/20$, every nonzero even displacement
+strictly loses.
+
+If the last grid parity is unchanged, all these displacements
+are even and the correction is unchanged. Equality then forces
+identical labels by the anchor. Otherwise every exceptional
+displacement is odd, and the total loss before the correction
+is at least
+\[
+ \tan t\left(\frac{3t}{4n}\cot\frac{\pi}{2n}
+                  -\frac{(n-1)t^2}2\right)
+ > t^2/3>2\delta,
+\]
+using $\cot(\pi/(2n))\ge4n/7$ and $r<1$. This covers either
+sign of the correction and proves uniqueness.
+\end{proof}
+
+\section{Rigidity of ties and coprime sizes}
+
+We next show that the uniqueness in the previous section extends
+to all coprime parameters, even when the turns need not be equal.
+
+\begin{theorem}\label{rigidity}
+Suppose $n$ is even and $k\ge64n^{3/2}$ is odd. Any two maximizing
+lists have the same correction sign and their scores agree
+identically as functions of $t$ with the offsets fixed. If
+$\gcd(n,k)=1$, there are at most two maximizing lists and exactly
+one maximizing animal up to isometry.
+\end{theorem}
+
+\begin{proof}
+\textit{Short differences.}
+We sharpen the overlap estimate to
+\[
+ \sum_j\min(W_{hj},W_{aj})\ge6n/25.
+\]
+For $n\ge6$ use the row sum divided by $n$, which is at least
+$(2+\sqrt3)/6>31/50$.
+For $n=4$ at least two shared entries have weight at least
+$1/\sqrt2$. Hence every optimal list has diameter less than
+$2.73\cdot25/6<12$. In particular reversing and reflecting the
+list preserves feasibility. Use coordinates relative to the last label,
+\[
+      u_d=q_{d-1}-q_s\quad(1\le d<n),\qquad
+      (Ru)_d=-u_{n-d}.
+\]
+To return to the anchored list set $q_s=-u_1$.
+The transformed physical offsets are $q_{s-1}-q_{s-1-i}$ and
+the new last offset is $q_{s-1}-q_s$. They lie within the
+windows since $6\sqrt n\ge12$. The physical grid parities are
+preserved, and the last offset changes by $q_{s-1}-2q_s$,
+an even integer since $s-1$ is even and $k$ is odd.
+The score is unchanged by reflection.
+
+\textit{Why a single equality is an identity.}
+Clear the denominators in a score difference by multiplying
+by $16\mathrm i\cos^2 t$. With $w=\exp(\mathrm i t/n)$ this
+gives a Laurent polynomial over $\mathbb Q(\exp(\mathrm i\pi/n))$.
+Indeed the half-integer shifts of the last grid cancel those
+of $\cos(t/2)$. The exponents have magnitude at most $14n$
+by the diameter estimate, including the shifts from the
+cosines. Multiplication by $w^{14n}$ gives degree at most $28n$.
+But at the prescribed $t$ the degree of $w$ over that field is
+\[
+  \frac{\varphi(2nk)}{\varphi(2n)}
+       \ge\varphi(k)>28n .
+\]
+For the last step $81\varphi(k)^5\ge32k^4$ for odd $k$,
+by the prime product formula. The factor at three costs at
+most $81/32$ in $k^4/\varphi(k)^5$, and $(p-1)^5\ge p^4$
+for $p\ge5$. Now $k^4\ge64^4 n^6$ and $n\ge4$ suffice.
+Consequently a tie forces the polynomial to vanish identically.
+Evaluating the cleared difference at $t=\pi/2$ kills every
+term except the correction, giving equality of signs.
+
+\textit{Reading off the changed coordinates.}
+Assume now that $\gcd(n,k)=1$. Compare two maximizing lists
+$u,u'$ and write $h_d=u'_d-u_d$. We claim that
+\[
+                     h_d=h_{n-d}\quad(1\le d<n).
+\]
+Here it matters that a physical difference which passes through
+the end of the cyclic list changes parity.
+
+Use the directed sum over gaps $d$ as in Theorem~\ref{cyclic},
+now with weight $b$ at the last index. The correction has
+cancelled. Write each sine as a difference of exponentials.
+The negative exponential at the opposite directed pair equals
+the negative of the positive exponential at this pair, because
+the angles are supplementary. Thus it suffices to sum the
+positive exponentials with weights $\cos^2 t$ for ordinary
+pairs and $\cos t\cos(t/2)$ for exceptional pairs.
+For gap $d$ the constant phase is $\exp(\mathrm i d\pi/n)$.
+Each frequency, in units of $t$, has fractional part
+$-dk/n$ modulo one. These parts are distinct for different
+gaps. Hence equality of the Laurent polynomials holds separately
+for each gap.
+
+For tthe stated gap retain only frequencies of the form
+$-dk/n+d+1+2\mathbb Z$. An ordinary pair that does not wrap
+around has step index difference of parity $d$, so contributes
+nothing. A wrapping ordinary pair adds $k$ to the step index
+difference and contributes its entire weight, since $\cos^2 t$
+shifts frequencies by even integers. For either exceptional
+pair, the half-integer difference is shifted by $\pm1/2$ and
+$\pm1$. Exactly half the weight at $t=0$ is retained. The same
+shifts are retained in both lists since the correction sign
+fixes the parity of the last index.
+
+Differentiate this restricted identity at zero and cancel the
+common phase and the factor $\mathrm i$. The shifts themselves
+cancel on subtraction. The wrapping ordinary pairs start at
+$s-i$ and end at $s+d-i$ modulo $n$ for $1\le i<d$.
+The two exceptional pairs start or end at $s$. We obtain
+\[
+       \sum_{i=1}^{d-1}(h_{d-i}-h_{n-i})
+                +\tfrac12(h_d-h_{n-d})=0.
+\]
+Induction on $d$ proves the claim.
+
+\textit{Reflection.}
+By nesting and the common parity, the anchored differences
+are all zero or two, after exchanging lists if necessary.
+Subtracting the difference at $s$ therefore still gives
+comparable relative lists with differences of magnitude at
+most two. Order them so that $h_d\in\{0,2\}$. The same
+comparability applies to each list and its reflection. Thus
+$u_d+u_{n-d}$ has one weak sign throughout and absolute value
+at most two, and similarly for $u'$.
+
+If the lists differ, at any changed index both members of the
+reflected pair increase by two. Their sum must go from $-2$
+to $2$. At every unchanged index the two sums coincide and
+must consequently be zero. In either case $u'_d=-u_{n-d}$,
+so every distinct pair of lists consists of reflections.
+\end{proof}
+
+\begin{corollary}\label{totient}
+Let $n$ be even, $k\ge64n^{3/2}$ odd and $g=\gcd(n,k)$.
+If $2\varphi(g)>g$, there is exactly one maximizing animal
+up to isometry. In particular the conclusion holds whenever
+$g$ has at most two distinct prime factors.
+\end{corollary}
+\begin{proof}
+We need only recover $h_d=h_{n-d}$ for two optimal lists.
+Write $N=n/g$ and $K=k/g$. In the exponential identity of the
+preceding proof the fractional parts of the frequencies now
+separate gaps modulo $N$. Fix one class $d=a+jN$,
+$0\le a<N$, $0\le j<g$, assigning zero contribution to $d=0$.
+Within this class divide the identity by the common factor
+$\cos t$ and evaluate at $t=\pi/2$ by continuity.
+The ordinary pairs disappear. After cancelling $\cos(t/2)$
+we are left with
+\[
+ \sum_d e^{\mathrm i d\pi/n}
+ \left(e^{\mathrm i\pi u'_d/2}-e^{\mathrm i\pi u_d/2}
+       +e^{-\mathrm i\pi u'_{n-d}/2}-e^{-\mathrm i\pi u_{n-d}/2}
+ \right)=0 .
+\]
+The two exceptional offsets $u_d,-u_{n-d}$ are congruent
+modulo two to $d-J-1/2-dk/n$, where $\alpha/t=J+1/2$.
+Indeed the step indices have the prescribed parity, and $k$
+is odd. The same congruence holds for the primed list by the
+common correction sign. Thus, cancelling a common nonzero
+factor and writing $\rho=e^{\mathrm i\pi/g}$, we get
+\[
+             \sum_{j=0}^{g-1} c_j \rho^j
+                      \mathrm i^{j(N-K)}=0,\qquad c_j\in\mathbb Z .
+\]
+If just one of the two exceptional offsets changes, it changes
+by two in absolute value, so $c_j=\pm2$. It suffices to show
+that every coefficient vanishes.
+
+Since $N$ is even and $K$ odd, the even and odd powers of
+$\mathrm i$ separate. Indeed $\mathrm i\notin\mathbb Q(\rho)$,
+as adjoining it doubles the degree from $\varphi(2g)$ to
+$\varphi(4g)$. After dividing the odd part by $\mathrm i\rho$,
+each part is a rational polynomial in $\rho^2$ of degree at most
+$(g-1)/2<\varphi(g)$. Both must vanish coefficientwise.
+Consequently the changed indices are invariant under reflection.
+Comparability gives the same increment at every changed index,
+so the last argument of Theorem~\ref{rigidity} applies.
+For the final assertion use $\varphi(g)/g\ge(2/3)(4/5)>1/2$
+for odd $g$ with at most two distinct prime factors.
+\end{proof}
+
+\section{Three common prime factors}
+
+The degree argument in Corollary~\ref{totient} can fail even
+at $g=105$. We now use the ordinary pairs as well as the two
+pairs incident with the last label.
+
+\begin{theorem}\label{three}
+Let $n\ge4$ be even and $k\ge64n^{3/2}$ odd. If $n$ and $k$
+have at most three distinct common prime factors, there is just
+one maximizing animal up to isometry.
+\end{theorem}
+
+The proof uses a finite calculation with rational intervals.
+We may suppose $2\varphi(g)\le g$, where $g=\gcd(n,k)$.
+The product formula for $\varphi(g)/g$ leaves only
+\[
+   r=\operatorname{rad}(g)\in\{105,165,195\}.
+\]
+Indeed the triples $(3,7,11)$ and $(3,5,17)$ already give
+products greater than one half. Write $n=gN$, $k=gK$, so $N$
+is even, $K$ odd, $n\ge210$ and $t=\pi/k<0.000017$.
+We first derive estimates valid for any $g\ge105$.
+
+Use relative labels $x_0=0$ and $x_d=q_{d-1}-q_s$ for
+$1\le d<n$. Set $S=\cot(\pi/(2n))\ge0.63n$ and
+$T_{ij}=W_{ij}/S$ where $W_{ij}=\sin(\pi|i-j|/n)$.
+Write $m(x)$ and $V(x)$ for the mean and variance with divisor $n$.
+
+\begin{lemma}\label{field}
+For every optimal list,
+\[
+      |(Tx)_i-m(x)|<0.12,\quad |m(x)|<0.626,\quad
+      |x_d-(Tx)_d|<1.003\;(1\le d<n).
+\]
+The first inequality includes $i=0$.
+\end{lemma}
+\begin{proof}
+Let $B$ be the averaging matrix minus $T$. Put
+\[
+ E(x)=\frac1{nS}\sum_{i<j} W_{ij}(x_i-x_j)^2
+       = V(x)+x^t Bx/n .
+\]
+The cyclic second difference of the first row of $W$ is
+$-4\sin^2(\pi/(2n))W_{0,\cdot}+2\sin(\pi/n)e_0$.
+Hence on the nonconstant Fourier modes $1\le h<n$ the
+eigenvalues of $W$ are
+\[
+ \frac{2\sin(\pi/n)}
+ {4\sin^2(\pi/(2n))-4\sin^2(\pi h/n)}<0.
+\]
+Thus $B$ is positive semidefinite and has diagonal $1/n$.
+Cauchy--Schwarz gives $|(Tx)_i-m(x)|^2\le E(x)-V(x)$.
+
+With $J$ as in Corollary~\ref{totient}, the grid reads
+\begin{equation}\label{relativegrid}
+ x_d\equiv d(1-K/N)-J-1/2\pmod 2\qquad (1\le d<n).
+\end{equation}
+Each period of $2N$ indices visits all multiples of $1/N$
+modulo two, since $N$ is even and $\gcd(N-K,2N)=1$.
+Let $A\le1/3$ be the variance of $2N$ consecutive multiples
+of $1/N$. In each full period the mean squared distance to
+any center is at least $A$, by taking the nearest representatives.
+There are $(g-1)/2$ full periods, so $V(x)\ge A_0=(1-1/g)A$.
+
+Choose the trial list $y_0=0$ with physical representatives
+from $-1+1/N$ through $1$. Subtracting $y_1$ restores
+the anchor, and \eqref{relativegrid} ensures the correct
+parities. The windows hold. The period center is $c=1/(2N)$,
+so $V(y)\le A_0+1/g$ by measuring from $c$.
+In each full period $y-c$ sums to zero with positive mass
+$N/2$. Starting with position zero, its prefix sums have
+magnitude at most $N/2+c$, including the final incomplete
+period. The prefix sums of $y-m(y)$ therefore have magnitude
+at most $N+2c\le1.25N$.
+Writing this centered vector as a cyclic first difference of
+the prefix sums replaces $B$ in its quadratic form by the
+cyclic second difference of $W$ divided by $S$. The absolute
+row sums are at most $4\sin(\pi/n)/S$, by the difference
+formula above. Consequently
+\[
+          y^tBy/n\le (4\pi/0.63)(1.25/g)^2<0.00283 .
+\]
+
+Subtract the score of a list from the score at zero offsets
+with the same correction sign, and multiply by $2/(nSt^2)$.
+For either $x$ or $y$ the result differs from its energy by
+at most
+\[
+          4t V/0.63+24t/S\le0.000108 V+0.0000031 .
+\]
+Indeed the linear terms cancel in the unweighted sum. For
+the cubic Taylor remainder use diameter at most twelve and
+$\sum_{i<j}(x_i-x_j)^2=n^2 V(x)$. The special weight differs
+from one by at most $t^2$.
+Optimality now gives
+\[
+ (1-0.000108) E(x)\le
+ (1+0.000108)(A_0+1/105+0.00283)+0.0000062.
+\]
+Subtracting the variance gives $E(x)-V(x)<0.12^2$ as required.
+
+Change one physical coordinate by $h=\pm2$ or the extra label
+by $h=\pm1$, then restore the anchor. The diameter bound
+leaves room in the windows for these moves. The change in
+score divided by $St^2$ is
+\[
+       -h(x_i-(Tx)_i)-h^2/2+\epsilon,\qquad |\epsilon|<0.006 .
+\]
+In fact the error in the linear expansion of each cosine
+along the move is at most $(14t)^2/2$. Integrating, including
+the weight error and allowing $2\delta\le t^3$ for the
+correction, gives $|\epsilon|\le 99|h|t/0.63+t/S$.
+The two moves at zero give $|(Tx)_0|<0.506$ and the others
+give the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{three}]
+Reflection acts by $(Rx)_d=-x_{n-d}$ on the physical indices.
+The relative lists form a chain by Theorem~\ref{rigidity} and
+its proof. Their differences have magnitude zero or two.
+If there are at least three lists, let $U$ be the least and
+choose an interior list $V\le RV$, possible since reflection
+reverses order. Write $V-U=2\mathbf1_P$ for a nonempty set
+$P$. Then $RU-RV=2\mathbf1_{R(P)}$, with $R(d)=n-d$ on
+indices. Hence $P$ and $R(P)$ are disjoint, both contained in
+the support $D$ of $RU-U$. On $D$ put $z_d=U_d+1$, so
+$z_{n-d}=-z_d$. Outside $D$ the offsets of $U$ are antisymmetric.
+
+\textit{The exceptional pairs.}
+For $d\in P$ we have $z_d=V_d-1$. Lemma~\ref{field} applied
+to both lists and $m(V)\le0$ give
+\[
+                     -0.749<z_d<0.123 .
+\]
+Fix a class $d=a+jN$, $0\le a<N$, $0\le j<g$, omitting
+zero. The $z_d$ for $d\in P$ in this class coincide, since
+their differences are integers of magnitude less than one.
+All such $j$ have the same parity by \eqref{relativegrid}.
+The same holds separately on $R(P)$ by reflection.
+
+Use the exceptional identity from Corollary~\ref{totient}
+with $\rho=\exp(\mathrm i\pi/g)$. After cancelling a factor
+$-2$ the equation in this class reads
+\[
+ \sum_{d\in P}\rho^j e^{\mathrm i\pi(z_d-1)/2}
+ +\sum_{d\in R(P)}\rho^j e^{\mathrm i\pi(z_d+1)/2}=0.
+\]
+The even and odd $j$ separate as in that corollary. A nonempty
+sum of one kind cannot vanish since the $\rho^j$ lie in an open
+semicircle. Hence in any occupied class both kinds occur
+with the same parity. Their two midpoint values differ by an
+even integer, of magnitude less than $1.498$, so they coincide.
+Reflection now gives $|z_d|<0.123$ on $P\cup R(P)$ and
+\begin{equation}\label{pattern}
+             \sum_j \rho^j(\mathbf1_P(d)-\mathbf1_{R(P)}(d))=0 .
+\end{equation}
+
+\textit{The ordinary pairs.}
+In the directed identity at a variable angle $v$ the change
+in the exceptional terms in this class, apart from common
+factors, is $2\mathrm i\sin(v)e^{\mathrm i v z_d}$ times
+\eqref{pattern}, with the common midpoint of the class.
+Thus these terms cancel identically. Removing the remaining
+cosine factor by continuity leaves equal ordinary scores for
+every $v$. Compare the coefficients of $\cos(2v)$ in
+\[
+ \sum_{1\le d<e<n}\sin((e-d)\pi/n+v(x_e-x_d)).
+\]
+These coefficients agree by independence of distinct
+exponential frequencies. In a changed pair call the index in
+$P$ now $d$, the other $e$, regardless of order.
+The coefficient change from $U$ to $V$ is
+\[
+ \begin{cases}
+ W_{de}&U_e=z_d-1,\\
+ -W_{de}&U_e=z_d+1,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+Indeed Lemma~\ref{field} and $m(U)\le0$ give
+$-1.749<U_e<1.123$, excluding $z_d\pm3$.
+The first two alternatives together are equivalent to
+$e\equiv d\pmod{2N}$ by \eqref{relativegrid}.
+Indices of $R(P)$ in this residue always give the positive sign.
+
+\textit{Prime powers.}
+Write $g=mr$ and $\omega=\exp(2\pi\mathrm i/g)$.
+In each residue modulo $2N$ read $\mathbf1_P-\mathbf1_{R(P)}$
+in order, beginning with the first physical index.
+Its coefficient polynomial vanishes at $\omega$ by
+\eqref{pattern}, since all occupied $j$ have one parity
+and $\rho^2=\omega$. The field degree
+$[\mathbb Q(\omega):\mathbb Q(\omega^m)]=\varphi(g)/\varphi(r)=m$
+makes $1,\omega,\ldots,\omega^{m-1}$ a basis.
+Thus in each finer residue modulo $2Nm$ the corresponding
+polynomial vanishes at $\omega^m$. Denote its coefficients
+by $h$, padding at the end with zeros to length $(r+1)/2$.
+
+Multiply the zero total change of the cosine coefficient by
+$2\mathrm i$. Each nonzero term becomes a signed difference
+$\omega^b-\omega^{-b}$ with $b=|e-d|/(2N)$. Projection onto
+the first basis coordinate retains just the pairs with $m\mid b$.
+Dividing back by $2\mathrm i$, the total within the finer
+residues must still vanish. In their consecutive numbering
+the weights are $w_{ab}=\sin(2\pi|a-b|/r)$.
+
+\textit{The finite test.}
+Let $I,L,Z$ be the positive, negative and zero positions of
+$h$. Add the retained contributions from one finer residue and
+its reflection, matching positions before padding. Each pair
+from $I$ and $L$ contributes twice positively. At a zero
+position in $D$ both signs are positive. Outside $D$ the
+two signs are opposite since the offsets and the midpoints
+both reverse sign. A lower bound on the sum is therefore
+\[
+  2\sum_{a\in I,b\in L} w_{ab}
+     -\sum_{b\in Z}\left|\sum_{a\in I} w_{ab}
+                             -\sum_{a\in L} w_{ab}\right|.
+\]
+Padding only reduces this bound. A self-reflected residue
+is counted twice, as required.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$r$ & $\varphi(r)$ & Nonzero patterns & Lower bound\\
+\midrule
+105&48&32&74\\
+165&80&6&456\\
+195&96&2&658\\
+\bottomrule
+\end{tabular}
+\end{center}
+The accompanying \texttt{certificate.py} enumerates all
+nonzero ternary multiples of $\Phi_r$ of degree at most
+$(r-1)/2$. Starting at degree zero, each choice of a product
+coefficient fixes the next quotient coefficient since
+$\Phi_r(0)=1$. After the last quotient coefficient the
+remaining product coefficients must also be ternary.
+For each weight the program uses the Taylor polynomial
+through degree fifteen at $x=2|a-b|(333/106)/r$ and an
+error bound $x^{16}/16!+355/113-333/106$, by the mean
+value theorem and $333/106<\pi<355/113$.
+The table rounds the minimum lower bounds down.
+Summing over residues counts each contribution twice and
+gives a strictly positive sum since $P$ is nonempty.
+This contradiction leaves at most two lists, which if
+distinct are reflections of one another.
+\end{proof}
+
+\section{The first correction to the disk value}
+The offset grids give a short way of extracting a coefficient
+without deciding all the analytic ties. Write $q_i$ for the
+offsets in the network theorem, with $q_s$ the extra offset. Let
+\[
+ D_*=\min_q\sum_{0\le i<j\le s}
+       \sin((j-i)\pi/n)(q_i-q_j)^2,\qquad
+ b_2=\begin{cases}1/2&n\text{ odd},\\3/8&n\text{ even}.\end{cases}
+\]
+The minimum is taken over the same grids on any fixed
+progression modulo $2n$.
+
+\begin{corollary}
+With $n$ fixed, on such a progression the maximum Euclidean
+area satisfies
+\begin{align*}
+ 2A M_k(n)={}&\pi/2+s+F_n\\
+ &+t^2\left(\pi/6+3s/8+b_2\cot(\pi/(2n))-D_*/2\right)
+   +O_n(t^3).
+\end{align*}
+\end{corollary}
+\begin{proof}
+For unit weights the linear terms vanish as in
+Lemma~\ref{lines}, and the quadratic term is minus one half
+the displayed energy. The terms involving the last angle have
+sum $\cot(\pi/(2n))$ at zero and multiplier
+$1+b_2t^2+O(t^4)$. Finally $C=1+3t^2/8+O(t^3)$,
+$\delta=O(t^3)$ and $2A=\pi/2+\pi t^2/6+O(t^4)$.
+The error is uniform over the finite grids for fixed $n$.
+\end{proof}
+
+For example let $n=3$. The three weights in the energy are all
+$\sqrt3/2$. If $k\equiv1\pmod6$ the best offsets are
+$(0,2/3,1/3)$, and for $k\equiv5\pmod6$ their negatives.
+Indeed each of the three pair differences then has the
+smallest possible magnitude in its residue class modulo two.
+For $k\equiv3\pmod6$ the middle offset is even and the final
+one odd, so $(0,0,\pm1)$ are the only minimizing lists.
+The two signs give the same chain. Thus for three cells and
+all sufficiently large odd $k$ the unique optimal turn is
+the odd multiple of $\pi/k$ nearest to $\pi/3$.
+
+The threshold in Theorem~1 is sufficient for the stability proof.
+
+
+\medskip
+\noindent\textit{Formal verification.}
+The file \texttt{Item21OddArc.lean} checks the scalar stability
+estimate from the quadratic deficit, a tangent inequality,
+the bridge difference and correction identities and the
+binary cost decomposition. The file \texttt{Item21Offsets.lean}
+checks the scalar move estimate and deduces the uniform
+diameter bound from two local inequalities and the row sums.
+It also checks implications of strict uncrossing and the
+coordinate range estimates used to count ties.
+The file \texttt{Item21OddSize.lean} checks both slope comparisons,
+the chord identity, an integer residue bound and the cancellation
+of the linear terms in the cyclic comparison.
+The file \texttt{Item21EqualTurns.lean} verifies the half chord
+identity and the loss estimates from the scalar inequalities.
+The file \texttt{Item21Reflection.lean} checks the numerical
+degree and overlap bounds, induction on the gap identities
+and the final implication from comparability to reversal.
+The file \texttt{Item21Midpoints.lean} checks the scalar
+energy and midpoint bounds under the estimates above,
+the separation of the two advances, the additive projection
+step and the reflected sum argument. The geometric reduction
+and cyclotomic arguments are written proofs. The rational
+interval test in Theorem~\ref{three} runs outside Lean.
+
+\begin{thebibliography}{9}
+\bibitem{E} P. Gaur, Maximum convex hulls of animals of even
+regular polygons, manuscript (2026), Paper 035.
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

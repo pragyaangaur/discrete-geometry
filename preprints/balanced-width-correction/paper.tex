@@ -1,0 +1,151 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Large coefficients at a balanced junction]{Unbounded determinant coefficients at a balanced spatial junction}
+\title[Eleven segments at a spatial maximum]{A width correction at a balanced junction and eleven segments at a spatial hull maximum}
+\begin{abstract}
+If a finite polygonal tree maximizes convex hull volume among all spatial continua of length one, it has at least eleven segments. We first rule out nine unoriented directions by a fourth moment estimate on the sphere. We then sharpen the sum of absolute determinants by charging the width lost in projection at one balanced junction. Two disjoint triples of incident edges suffice to exclude ten segments. The proof gives necessary conditions.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+Let $W$ denote six times convex hull volume. We consider either spatial paths of traversal length one or compact connected sets of one-dimensional Hausdorff measure one. Let $M$ denote the maximum in the relevant class and set $k=3M$. In either case $k\ge1/(\sqrt3\pi)$ by the one-turn helix. The following strengthens the direction count of \cite{Ends}.
+
+\begin{theorem}
+If a polygonal tree maximizes $W$ among all the connected sets, it has at least eleven segments. A minimal such tree therefore has at least seven segments in the chain joining its two junctions.
+\end{theorem}
+
+The second assertion uses the four straight terminal arms of Paper 085 \cite{Ends}. A polygonal path cannot attain the path maximum by Paper 089 \cite{Chord}. Our first estimate concerns the tangent measure more generally.
+
+\begin{theorem}
+The distribution of tangent lines under arclength on a maximizing path or on a maximizing embedded finite tree of rectifiable arcs in the connected problem cannot be supported on nine or fewer lines.
+\end{theorem}
+
+We write $l_i$ for masses and $u_i$ for chosen unit directions. In the polygonal part they are individual lengths and directions of edges. Write
+\[
+ S(z)=\sum_i l_i |z\times u_i|,\quad
+ D(z)=\sum_{i<j}l_i l_j|\det(z,u_i,u_j)|,\quad
+ \bar S=\sum_i l_i S(u_i).
+\]
+We use $\sum l_i=1$, the isotropy $\sum l_i u_i u_i^t=I/3$ and $D(u_i)\ge k$ from \cite{Strain}. Thus $S(z)^2\le2/3$ for each unit $z$ by Cauchy--Schwarz. If there are at most $m$ distinct nonzero projected directions modulo sign, $m\ge2$, then
+\[
+              D(z)\le\frac{S(z)^2}{2m\tan(\pi/(2m))}.
+\]
+Indeed the planar sum of projected segments has area $D(z)$, perimeter $2S(z)$ and at most $2m$ sides, so apply the polygonal isoperimetric inequality as in \cite{Ends}. A degenerate projection gives the inequality directly.
+
+\section{A fourth moment bound}
+For independent unit directions $U,V$ drawn with these masses set $t=(U\cdot V)^2$. Then $\mathbb E t=1/3$ and $\mathbb E t^2\ge1/5$. For the latter take $T=\mathbb E U^{\otimes4}$ and
+\[
+ A_{ijkl}=(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+
+             \delta_{il}\delta_{jk})/15 .
+\]
+Contracting gives $\langle A,T\rangle=1/5$ since $|U|=1$, and $\|A\|^2=(3\cdot9+6\cdot3)/225=1/5$. Hence $\mathbb E t^2=\|T\|^2\ge1/5$ by expanding $\|T-A\|^2$.
+
+For $y=\sqrt{1-t}$ one has
+\[
+ 1-\frac{35}{72}t-\frac{125}{648}t^2-y
+       =\frac{(1-y)(5y-4)^2(5y+13)}{648}\ge0.
+\]
+When the two sampled indices agree the difference is $26/81$. Keeping that contribution separately gives, with $d=\sum l_i^2$,
+\begin{equation}\label{upper}
+        \bar S\le U_0-\frac{26}{81}d,\qquad
+        U_0=1-\frac{35}{216}-\frac{125}{3240}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem 2]
+For at most nine directions $d\ge1/9$, so $\bar S\le2227/2916$. In projection at any support direction use $m=8$ and $x=\pi/16$. Since $\tan x\ge x+x^3/3$ by integration and $\pi>3$, we obtain
+\[
+       \sqrt3 S(u_i)^2\ge\tan x/x\ge1+3/256.
+\]
+This contradicts the bound on the average since $\sqrt3(2227/2916)^2<1+3/256$.
+\end{proof}
+
+\section{Charging a lost width}
+For a finite tree fix one junction whose three outgoing unit directions $a_1,a_2,a_3$ sum to zero. Let $J$ consist of the three incident edges, let $r$ be their least length and put
+\[
+     h_{ij}=\min_{\nu=1,2,3}|\det(u_i,u_j,a_\nu)|.
+\]
+In particular $h_{ij}=0$ if either edge lies in $J$.
+
+\begin{lemma}
+For any such embedded polygonal tree, with no optimality needed,
+\[
+ W\le \sum_{i<j<h} l_i l_j l_h|\det(u_i,u_j,u_h)|
+                -r\sum_{i<j}l_i l_j h_{ij}.
+\]
+\end{lemma}
+\begin{proof}
+Grow the tree from the chosen junction with the three incident edges first. At each step append one edge from a site already present. Its contribution to $W$ is at most twice its length times the old projected area perpendicular to the edge. Indeed sum the pyramids on visible facets, bounding their heights by the positive outward components of the edge. For a planar old hull the same statement follows from the pyramid formula, and for lower dimensions the gain is zero.
+
+For the step adding $j$, bound twice the old projected area by growing the preceding edges again in the same order in this plane. Each projected edge $i$ contributes at most its projected length times the old transverse width, by the analogous triangle argument. Equivalently its contribution is bounded by the range on earlier sites $p$ of
+\[
+                      p\longmapsto l_i\det(u_j,u_i,p).
+\]
+The range is bounded by the sum of absolute increments along all earlier edges. This gives the usual absolute triple sum after multiplication by $l_j$.
+
+When $i$ lies outside $J$, all three initial edges are already present. On them, before multiplication by $l_i$, the range falls short of the sum of absolute increments by at least $r h_{ij}$. Indeed the three scalar direction values sum to zero. If none vanishes, two have the same sign, and the smaller absolute increment of these two is lost in the range. Zero values give the trivial bound. Each subsequent edge increases the range by at most its own absolute increment, so this saving persists. Summing subtracts exactly the stated allowance, once per pair of edges outside $J$ in growth order.
+\end{proof}
+
+At a maximum increase the length of edge $i$ outside $J$ by $t>0$. The resulting hull has $W(t)\ge M+kt$ by the supporting slope in \cite{Strain}. The width estimate still applies to the resulting abstract tree even with self-intersections, since its proof uses only growth from an existing site. Divide by $t$ and pass to infinity. For $i\in J$ use the original directional inequality. Together these give
+\begin{equation}\label{improved}
+           D(u_i)\ge k+ e_i,\qquad
+           e_i=r\sum_j l_j h_{ij}.
+\end{equation}
+
+\section{Using both junctions}
+\begin{proof}[Proof of Theorem 1]
+Suppose a tree with at most ten segments suffices and minimize their number. By Theorem 2 there are ten. Paper 085 gives four terminal arms and two junctions with disjoint incident triples. Choose the junction with the larger minimum $r$, breaking ties arbitrarily.
+
+Let $z_1,z_2,z_3$ be the cyclic differences of the $a_\nu$ divided by $\sqrt3$. For three scalar values of sum zero the sum of absolute values minus the range is the smallest absolute value. The range is half the sum of the three absolute differences. Applying this to $\det(u_i,u_j,a_\nu)$ gives
+\[
+    \sum_{i<j}l_i l_j h_{ij}
+       =\sum_\nu D(a_\nu)-\frac{\sqrt3}{2}\sum_\nu D(z_\nu).
+\]
+For completeness $\sum_\nu S(z_\nu)^2\le47/24$ by the variance estimate of \cite{Pressure}. Indeed for a length-weighted direction $V$ put $X_\nu=z_\nu\cdot V$ and $Y_\nu=\sqrt{1-X_\nu^2}$. The sum of the $X_\nu$ vanishes, so $2\sum X_\nu^4=(\sum X_\nu^2)^2$. Isotropy gives $\mathbb E X_\nu^2=1/3$, hence $\sum\operatorname{Var}(X_\nu^2)\ge1/6$. Each variance equals $\operatorname{Var}(Y_\nu^2)\le4\operatorname{Var}(Y_\nu)$ by the independent-copy formula. This proves the estimate.
+
+Use $D(a_\nu)\ge k$ and the polygon bound with $m=10$ at $z_\nu$. Since $\tan(\pi/20)/(\pi/20)\ge1+3/400$, we obtain
+\[
+ \sum_{i<j}l_i l_j h_{ij}
+ \ge\frac{\sqrt3}{\pi}\left(1-\frac{47/48}{1+3/400}\right)>\frac3{200}.
+\]
+The last inequality uses $\sqrt3>1.73$ and $\pi<22/7$. Consequently $\sum l_i e_i\ge2r(3/200)$.
+
+Now use $m=9$ at $u_i$ in \eqref{improved}. Since $\tan(\pi/18)/(\pi/18)\ge1+1/108$,
+\[
+ S(u_i)^2\ge(1+1/108)/\sqrt3+3 e_i\ge(763/1000)^2+3e_i.
+\]
+The sum $S(u_i)+763/1000$ is at most $817/1000+763/1000$ by isotropy. Factoring the difference of squares gives $S(u_i)\ge763/1000+(37/20)e_i$, hence
+\[
+                 \bar S\ge763/1000+(11/200)r.
+\]
+For $r\ge1/10$ this contradicts \eqref{upper} with $d\ge1/10$. Otherwise two distinct edges have lengths $x,y\le r$, one at each junction. Thus
+\[
+ d\ge x^2+y^2+(1-x-y)^2/8\ge 1/10+(5/2)(1/10-r)^2
+\]
+by Cauchy--Schwarz and $x+y\le2r$. Subtracting the resulting upper bound in \eqref{upper} from our lower bound on $\bar S$ gives a quadratic with minimum $230519/842400000$ at $r=1709/26000$. This positive gap proves the contradiction.
+\end{proof}
+
+The accompanying \texttt{Item20Nine.lean} checks the scalar majorant, parts of the fourth moment estimate and the final inequalities. The file \texttt{verify.py} reproduces the rational margins. The geometric argument, including the growth order for the width correction, is a written proof.
+
+\begin{thebibliography}{9}
+\bibitem{Strain} P. Gaur, Length transfers and tangent directions at a spatial convex hull volume maximum, Paper 084 (2026).
+\bibitem{Ends} P. Gaur, Boundary segments and flat ends of spatial convex hull volume maximizers, Paper 085 (2026).
+\bibitem{Pressure} P. Gaur, A quantitative obstruction to branching at a spatial convex hull volume maximum, Paper 086 (2026).
+\bibitem{Chord} P. Gaur, The endpoint chord of a spatial hull volume maximizing path lies on the hull boundary, Paper 089 (2026).
+\end{thebibliography}
+\end{document}

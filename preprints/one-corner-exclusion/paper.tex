@@ -1,0 +1,315 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[One split and spatial rigidity]{A two-block volume bound and exclusion of a single corner on a maximizing spatial path}
+\begin{abstract}
+We extend the helix rigidity argument for spatial hull
+volume to maximizing paths on the hull boundary whose
+planar facets all contain the endpoint chord. A consequence
+is that a nonhelical maximizer has at least two distinct
+interior tangent jumps. We control a rooted triangulation
+with one large split by optimizing one of the two
+resulting blocks against the state supplied by the
+other. The argument uses total variation of a signed
+volume functional with nonzero initial data.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+In the unit-length spatial path problem of \cite{K}
+write $W$ for sixfold hull volume and $M$ for its
+unrestricted maximum. Let $B=1/(3\sqrt3\pi)$ be the
+value of $W$ on the one-turn helix with pitch angle
+$\arcsin(1/\sqrt3)$. We use arclength throughout.
+By \cite{H} every maximizer has a unit tangent of
+bounded variation. Call a point of the open parameter
+interval a corner if its two one-sided tangents differ.
+
+\begin{theorem}\label{main}
+Suppose a maximizing path lies on its hull boundary
+and every two-dimensional face of the hull contains
+both path endpoints. Then the path is the reference
+helix up to isometry and reversal.
+\end{theorem}
+\begin{corollary}\label{corner}
+Any nonhelical maximizing path has at least two corners.
+\end{corollary}
+\begin{proof}
+Every component of the path in the interior of the
+hull is straight by chord replacement, and no terminal
+interval is straight by \cite{E}. Both ends of such a
+component must be corners: at a continuous tangent the
+supporting plane there would contain the straight
+interval. If at most one corner occurs, the path
+therefore lies on the boundary. Each planar facet has
+exactly three contact labels by \cite{H}, and every
+interior label among them is a corner by the pressure
+atom argument of \cite{Smooth}. Thus any facet must
+contain both endpoints. Apply Theorem~\ref{main}.
+\end{proof}
+
+
+\section{One block against an external state}
+For a path from zero let $D$ be its displacement and
+$Y=\int x\times dx$ its area vector. Put $H=D\cdot Y$.
+For a polygon these quantities are the step sum,
+the sum of increasing cross products and the sum of
+increasing triple determinants. Write $V(t,z,w)$
+for the largest absolute terminal scalar from state
+$(z,w)$ in time $t$ at speed at most one, less
+$|z\cdot w|$. The terminal scalar for a continuation
+of data $(D,Y)$ is
+\[
+               z\cdot w+w\cdot D+z\cdot Y+H .
+\]
+From the drift inequality in \cite[Section 4]{Swept}
+we use
+\begin{equation}\label{drift}
+ \int_0^t |(w+z\times x+y)\cdot x'|\,ds\le V(t,z,w),
+ \qquad y=\int_0^s x\times dx ,
+\end{equation}
+for a unit-speed continuation starting at zero.
+Indeed the proof there is local in the state and
+remaining time and integrating gives \eqref{drift}
+for any initial data. For a state realized by a
+prefix of length at most $1-t$ the terminal bound
+gives
+\begin{equation}\label{prefix}
+                        |z\cdot w|+V(t,z,w)\le B .
+\end{equation}
+
+Consider a polygonal block with a removal order,
+each step removed from the left or right end. Give
+an increasing triple of physical steps the sign of
+the first removed among the three, right positive.
+Write $F$ for the resulting determinant sum, $D,Y$
+for the physical data, and $x$ for the path in removal
+order multiplying each removed vector by its side
+sign $\sigma$. Thus its velocity on a step is the
+physical velocity times $\sigma$. Then
+\begin{align*}
+ D&=\int\sigma\,dx,\qquad Y=-\int\sigma\,x\times dx,\\
+ F&=-\int\sigma\, y\cdot dx .
+\end{align*}
+The first identity is immediate. For a pair in removal
+order the permutation sign is minus the first side
+sign, leaving minus the second sign after reorientation.
+For a triple the formula follows as in \cite{Smooth},
+or directly: moving the first removed from the right
+end to the front crosses two positions, and the order
+of the remaining pair has sign minus the second side
+sign. Multiplying the triple sign and the three
+reorientations leaves minus the last side sign.
+In particular a block of length $t$ satisfies
+\begin{equation}\label{support}
+               |F+Y\cdot z-D\cdot w|\le V(t,z,w)
+\end{equation}
+by \eqref{drift}.
+
+\begin{lemma}\label{replace}
+For fixed $z,w,t$, either sign of the right side in
+\eqref{support} can be approached as a value of the
+expression inside the absolute value by blocks of
+length $t$ removing always from the same end. For
+these blocks $|F|=|H|$.
+\end{lemma}
+\begin{proof}
+Choose a continuation maximizing the absolute terminal
+scalar, available by compactness as in \cite{Swept}.
+It may be approximated by polygonal paths of length
+exactly $t$, using inscribed chords and adding an
+out-and-back pair for any slack. This pair changes
+neither displacement nor area. For these continuations
+the absolute scalar change has lower limit at least
+$V(t,z,w)$ by the reverse triangle inequality, and
+is at most $V(t,z,w)$ by \eqref{drift}. Use each
+continuation as the path $x$ in the removal identity,
+with either constant side sign, taking physical vectors
+in reverse order for right removal and negating them
+in forward order for left removal. The expression is
+minus the chosen sign times the scalar change.
+\end{proof}
+
+\section{Joining two blocks}
+For two such blocks $A,C$ of total length one put
+\[
+       J=F_A+F_C+Y_A\cdot D_C-D_A\cdot Y_C .
+\]
+\begin{theorem}\label{two}
+One has $|J|\le B$. If along a sequence $|J|\to B$
+and both lengths have positive limits, then each
+block separately, in any uniform limit of the
+arclength paths, is a subarc of a unit-length
+reference helix up to isometry and traversal reversal.
+\end{theorem}
+\begin{proof}
+Hold $A$ fixed. The terms involving $C$ are precisely
+the expression of \eqref{support} for $(-D_A,-Y_A)$.
+Replace $C$ by a constant-side block $C'$ using
+Lemma~\ref{replace}, choosing the sign to reinforce
+$F_A$. This gives $|J|\le |J'|+\epsilon$ with
+arbitrarily small $\epsilon>0$. Next hold $C'$ fixed
+and apply \eqref{support} to $A$. With $t$ the length
+of $A$,
+\[
+       |J'|\le |D_{C'}\cdot Y_{C'}|
+                    +V(t,D_{C'},Y_{C'})\le B .
+\]
+This proves the bound. The symmetric argument first
+replaces $A$ by $A'$ and uses the prefix state
+$(-D_{A'},-Y_{A'})$, realized by reversing step
+order and negating every step.
+
+For the limit claim take $\epsilon\to0$ and concatenate
+the physical prefix $C'$ with the removal path of $A$.
+The total variation of its signed scalar is at least
+$|J'|$: the prefix contributes at least its terminal
+magnitude and the remaining variation dominates the
+absolute signed integral in \eqref{support}.
+Thus the compactness lemma of \cite[Section 5]{Smooth}
+gives, along a subsequence, uniform convergence to
+a unit-speed helix and strong $L^2$ convergence of
+velocities. The signed integral on the second part
+must exhaust its variation up to $o(1)$ since the
+total variation is bounded by $B$. The limiting scalar
+derivative is continuous and of strict constant sign
+in the open unit interval by the tangent triple
+formula on the helix. It follows that the minority
+side of removal occupies length tending to zero:
+on any compact interior interval the derivative has
+absolute value bounded below and the densities converge
+in $L^1$. Deleting those steps changes images by
+vanishing distance, and the other steps recover the
+physical block in forward order with signs reversed
+or in reverse order, exactly as in \cite{Smooth}.
+Thus the limiting block image is a helical subarc.
+The limit traversal has speed at most one and duration
+equal to the arc length, forcing ordinary arclength
+order up to reversal. Replacing $A$ first proves the
+claim for $C$.
+\end{proof}
+
+\section{Facets through the chord}
+We now prove Theorem~\ref{main}. Use the ordered hull
+samples of \cite[Section 3]{Smooth}. We explain the
+modifications for possible facets. All path labels are
+extreme by the boundary contact lemma there and the
+path is injective by \cite{H}. Its endpoint chord
+lies on the boundary by \cite{E}. It is a face of
+dimension one: in a supporting plane containing it,
+either the face is already a segment or it is a
+triangle with the two ends as vertices. In either
+case any convex representation of the midpoint by
+path points uses only the ends. In fact a supporting
+line of the triangle in its plane through the edge
+suffices in the second case.
+
+The approximating paths with exposed successive steps
+converge uniformly in normalized arclength and their
+lengths converge to one, using only the boundary
+approximation in \cite{Smooth}. On the sampled hull
+boundary choose points tending to the chord midpoint
+by radial projection and triangulate. In a triangle
+containing such a point two vertices must approach
+the two different path endpoints along a subsequence,
+by passing to limits of barycentric representations.
+Trim to those labels, discarding vanishing length.
+The joining side lies in a supporting plane and can
+be retained as an edge of a boundary triangulation:
+even if it is a diagonal, triangulate the remaining
+convex face containing it with that diagonal.
+The exposed successive edges persist. Normalize total
+length to one.
+
+As in \cite[Section 4]{Smooth}, the two disks bounded
+by the resulting cycle have rooted triangulations
+$T_1,T_2$ with
+\[
+                         W=\tfrac12|F_{T_1}-F_{T_2}|.
+\]
+Here a triangle at the root divides the open list
+into two consecutive children, and each child is
+divided recursively. $F_T$ is the increasing triple
+determinant sum with sign positive if the first
+separating split puts two steps on the left and
+negative otherwise. At any split the recursion is
+exactly the expression $J$ above, with the two child
+functionals in place of $F_A,F_C$.
+
+For each disk choose a split maximizing the smaller
+child length and pass to limiting lengths and labels.
+If the smaller length tends to zero, then $F_T$ is
+within $o(1)$ of a single removal functional. Indeed
+follow larger children, removing the smaller sibling
+as a block from its side until only a single step
+remains. The sign formula is exact for triples in
+distinct removed blocks. The other triples cost at
+most twice the sum of squared block lengths, tending
+to zero. Hence $|F_T|\le B+o(1)$ with equality in
+the limit forcing the whole path to be a helix by
+\cite[Sections 5 and 6]{Smooth}.
+
+Otherwise the maximizing split triangle limits to
+three distinct contact labels in a supporting plane.
+They cannot be collinear by extremality. The limiting
+facet therefore contains the two endpoints by
+hypothesis, and has exactly three labels by \cite{H}.
+Thus the limiting times are $0,s,1$ with $0<s<1$.
+Steps outside this parent interval have length sum
+$o(1)$, and triples involving them have total absolute
+contribution $o(1)$. Within each child the maximum
+smaller length tends to zero: a further split with
+positive limiting smaller length would give a facet
+missing one endpoint. The same removal argument on
+each child now applies. Scaling their joint length
+to one costs $o(1)$ in the determinant sum. By
+Theorem~\ref{two}, $|F_T|\le B+o(1)$, and equality
+in the limit forces smooth helical subarcs on both
+sides of $s$.
+
+Since $M\ge B$, both disks must attain their bounds
+in the limit. If either has no positive limiting
+split the proof is finished. If both have such splits,
+the two limiting middle labels must differ. Otherwise
+the two triangles converge to the same nondegenerate
+triangle with opposite outward orientations because
+the two disk orientations are opposite in increasing
+order. This would put the full-dimensional limiting
+hull in a plane. But each of the two distinct middle
+labels must be a corner by the facet pressure argument.
+Each is interior to a smooth block given by the other
+disk, a contradiction. This completes the proof.
+
+\texttt{Item20OneSplit.lean} checks the block sign
+and scalar comparison inequalities. The continuation,
+limit and triangulation arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{H} P. Gaur, Strict increase of height along every
+spatial convex hull volume maximizing path, Paper 088 (2026).
+\bibitem{E} P. Gaur, The endpoint chord of a spatial hull
+volume maximizing path lies on the hull boundary, Paper 089 (2026).
+\bibitem{Swept} P. Gaur, Sharp total variation of the signed
+volume of initial spatial subarcs, Paper 098 (2026).
+\bibitem{Smooth} P. Gaur, Every continuously differentiable
+unit-speed spatial hull volume maximizer is a one-turn
+helix, Paper 099 (2026).
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

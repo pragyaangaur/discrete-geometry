@@ -1,0 +1,453 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{32pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Smooth spatial maximizers]{Every continuously differentiable unit-speed spatial hull volume maximizer is a one-turn helix}
+\begin{abstract}
+We prove that a spatial path maximizing convex hull
+volume among all unit-length paths, if continuously
+differentiable in arclength, must be the one-turn helix
+of pitch angle $\arcsin(1/\sqrt3)$. More generally we
+treat maximizers lying on their hull boundary without
+planar facets. A second difference argument excludes
+nonextreme boundary contacts. Each of two triangulations
+of an approximating hull then reduces in the limit to
+successive additions at the ends of a list. We control
+the resulting determinants by a variation inequality
+and prove rigidity under rapidly alternating choices
+of ends.
+\end{abstract}
+\maketitle
+
+\section{The result}
+Let $W$ be six times the volume of the convex hull
+and $M$ its maximum over rectifiable spatial paths of
+traversal length at most one, as in \cite[II.4]{K}.
+The reference unit-speed helix
+\[
+  r(s)=\left(\frac{\sqrt{2/3}}{2\pi}\cos 2\pi s,
+             \frac{\sqrt{2/3}}{2\pi}\sin 2\pi s,
+             \frac{s}{\sqrt3}\right),\qquad 0\le s\le1
+\]
+has $W=B=1/(3\sqrt3\pi)$ by \cite{Var}. Let $\gamma$
+be an unrestricted maximizer in arclength, and let
+$K$ be its hull.
+\begin{theorem}\label{main}
+If $\gamma$ lies on $\partial K$ and $K$ has no
+two-dimensional face, then $\gamma$ is congruent to
+$r$, allowing reflection and reversal. These hypotheses
+hold whenever $\gamma$ is continuously differentiable.
+\end{theorem}
+Thus $M>B$ would require a tangent jump on every
+maximizer. The theorem does not give the needed
+regularity and does not address an optimizer only
+within a smooth class. We use the height and pressure
+results of \cite{H}, the endpoint chord theorem of
+\cite{E}, boundary approximation from \cite{Trace}
+and the signed variation inequality of \cite{Swept}.
+
+\section{Every boundary contact is extreme}
+\begin{lemma}\label{extreme}
+No point of $\gamma$ lies in the relative interior
+of a nontrivial segment in $\partial K$.
+\end{lemma}
+\begin{proof}
+Suppose the point is $p$ and the segment has ends
+$A,C$. Take a supporting plane through the segment.
+We can assume $A,C$ extreme by extending in a face
+of dimension one. In a planar facet there are exactly
+three path contacts forming its vertices by \cite{H},
+which already excludes $p$. Thus $A,C$ are path
+points. Take a continuously differentiable scalar
+function $f$ on the parameter interval equal to one
+at the label of $p$ and zero at the two other labels.
+
+Use the transverse projection from \cite[Section 2]{Ends}.
+Project along $AC$, putting the segment at zero in
+the transverse plane. Zero is on the projected boundary.
+Choose a bounding ray of the closed tangent cone there,
+and coordinates $y,z$ with that ray the positive $y$
+axis and $K$ in $z\ge0$. Then there are points $P_j$
+of $K$ with transverse coordinates $(y_j,d_j)$,
+$y_j>0$, $y_j\to0$, $d_j=o(y_j)$. Indeed approximate
+the ray by projected directions and shrink towards zero.
+
+Move the path by adding $t f$ in the $z$ coordinate
+and denote its sixfold volume by $W(t)$. Projection
+along $z$ is unchanged. In each fibre the upper height
+and negative lower height are convex in $t$ by taking
+extrema over the fixed convex representations. Also
+\[
+                W(t)+W(-t)-2M=O(t^2)
+\]
+by the upper bounds from cubed length and the uniform
+second order expansion of the norm at unit velocities.
+
+On a fixed positive length subinterval of $[A,C]$
+about $p$, points have two convex representations with
+$f$ averages differing by at least $1/2$. Use $A,C$
+alone or use $p$ with one of these two endpoints.
+Mix both with a fixed representation of $P_j$ at
+fraction $\lambda\in[0,1/2]$. The projected base
+points sweep a strip of area at least a fixed positive
+multiple of $y_j$ since the longitudinal lengths
+are reduced by at most half. Both representations
+give height $\lambda d_j$ and their slopes differ
+by at least $1/4$. The original lower height is
+nonnegative. Thus on this strip the second difference
+of the negative lower height is at least $t/4-d_j$
+for $t>0$, by testing the two representations with
+opposite signs. Taking $t_j=8\max(d_j,y_j^2)$ yields
+a volume second difference at least $c t_j y_j$
+with $c>0$. This contradicts $t_j=o(y_j)$ and the
+quadratic bound.
+\end{proof}
+
+\begin{lemma}\label{smooth}
+If $\gamma$ is continuously differentiable then it
+lies on $\partial K$ and $K$ has no planar facet.
+\end{lemma}
+\begin{proof}
+Both ends are exposed by strict height \cite{H}.
+Any open component in the interior of $K$ is straight:
+a shorter chord replacement on a compact subinterval
+there would preserve all extreme points and permit
+scaling up. The initial endpoint of such a component
+has a supporting plane. If its parameter is interior
+to the path, the tangent lies in that plane, forcing
+the straight portion to lie in it too. A component
+beginning at a path end is excluded by the absence of
+straight terminal intervals in \cite{E}.
+
+A facet would have three contact labels by \cite{H},
+at least one interior. At that label it contributes
+twice its area to the positive pressure measure by
+barycentric integration over the facet as in \cite{H}.
+The resulting atom cannot have zero vector integral:
+all its normals have strictly positive scalar product
+with the vector from a fixed interior ball centre to
+the contact, uniformly by the radius. But the vector
+measure on interior labels is $-3M\,d\tau$, where
+$\tau$ is the unit tangent, and has no atom for a
+continuous tangent.
+\end{proof}
+
+\section{Closing the sampled path}
+Assume now the geometric hypotheses of Theorem~\ref{main}.
+By \cite{H} the path is injective and by
+Lemma~\ref{extreme} every label is extreme. Thus each
+supporting plane meets at most two labels. The endpoint
+chord is on the boundary by \cite{E}.
+
+We use polygonal approximations with vertices in path
+order, their successive steps exposed edges of their
+hull, and their total lengths tending to one. Here
+vertices may move off $K$. For clarity, the construction
+of \cite[Section 2]{Trace} gives these properties: smooth
+the convex gauge and move the path radially to its new
+unit level, with velocities converging in $L^1$. On
+that smooth positively curved surface use lifted short
+chords, erase loops and round corners to obtain a smooth
+simple regular arc. The total length bound follows
+exactly as for the projected lengths there since a
+lifted chord of displacement $v$ has derivative
+$v+O(|v|^2)$ in unit interval time. Loop deletion
+does not increase length and skips only intervals of
+vanishing diameter in parameter by injectivity of
+the limiting path. The ends converge to the original
+ends. Sufficiently dense ordered samples have exposed
+successive edges by tilting the normal to equalize
+the values at two adjacent samples, using strict local
+normal curvature. Thus the images converge to the
+path, the maximum step tends to zero and the upper
+limit of length is at most one.
+
+In fact after normalization to constant speed on
+$[0,1]$ the approximations converge uniformly to
+$\gamma$ and their lengths converge to one. Every
+subsequential limit is a $1$-Lipschitz traversal of
+the image with the prescribed ends. Between any two
+of its parameters its length is at least the length
+of the intervening simple subarc, by continuity of
+the inverse on the image and ordered intermediate
+visits. Its arclength coordinate along $\gamma$ is
+therefore $1$-Lipschitz from zero to one, hence the
+identity.
+
+We may trim a vanishing length at both ends to ensure
+an exposed closing edge. Take boundary points of the
+sample hulls approaching the midpoint of the endpoint
+chord, for example along a ray from a common interior
+point. Choose facets containing them. Every limiting
+support plane contains the two ends and no other
+path point. Thus all vertices of the chosen facets
+lie in shrinking neighborhoods of the two ends, with
+both neighborhoods represented since the midpoint
+is approached. Some edge of each facet crosses between
+the neighborhoods. Trim to the subpath between its
+end labels. By uniform convergence and injectivity
+this discards length tending to zero. Exposed edges
+between retained vertices persist and the new hulls
+still converge to $K$. Rescale by factors tending to
+one so the polygonal lengths are one.
+
+\section{Two triangulated disks}
+Triangulate the hull boundary using its vertices.
+The closed edge cycle through all vertices cuts the
+sphere into two disks, each a triangulation of the
+ordered polygon. Write the open steps $v_1,\ldots,v_n$
+and vertices $P_i=\sum_{j\le i}v_j$ with $P_0=0$,
+translating if needed. In either disk $T$ orient all
+triangles by increasing indices and let $A_T$ be the
+sum of the determinants of their three position vectors.
+These orientations agree within the disk. Thus
+$W=|A_{T_1}-A_{T_2}|$ by the oriented boundary formula.
+
+Root each disk at the closing edge. Its incident
+triangle splits the list into left and right blocks,
+and recursively each block of two or more steps has
+a triangle joining its ends to a splitting vertex.
+For any list put $D=\sum v_i$, $Y=\sum_{i<j}v_i\times v_j$,
+$H=D\cdot Y$. Define $F_T=H-2A_T$, measuring each
+subproblem from its first vertex. Then
+\[
+ F_T=F_{\rm left}+F_{\rm right}
+                 +Y_{\rm left}\cdot D_{\rm right}
+                 -D_{\rm left}\cdot Y_{\rm right}.
+\]
+Indeed $H$ adds the two mixed terms with plus signs.
+The root triangle has zero determinant and translating
+the right disk adds $D_{\rm left}\cdot Y_{\rm right}$
+to its sum by cancellation of internal edges.
+Consequently $F_T$ is an increasing triple determinant
+sum with coefficient $+1$ if the first split separating
+the triple puts two members on the left, and $-1$ if
+two on the right. Also
+\begin{equation}\label{difference}
+               W=\tfrac12|F_{T_1}-F_{T_2}|.
+\end{equation}
+
+Uniformly over all splits in both disks the smaller
+child length tends to zero. Otherwise a triangle of
+a subsequence would have three parameter labels with
+both successive gaps bounded below. Its limiting
+supporting plane would meet three distinct curve
+points, which was excluded above.
+
+Starting at the root, retain the longer child at
+each split and set the shorter aside. The resulting
+blocks, including the last single step, have maximum
+length $\delta\to0$. Starting with that single step,
+rebuild in reverse order, adding each set-aside block
+on its original side one step at a time. Use the triple
+coefficient $+1$ for a last insertion on the right,
+$-1$ on the left. On triples in three distinct blocks
+this exactly reproduces the original sign by the
+first separating split. The absolute error is at most
+twice the sum of length products of triples with two
+members in one block, bounded by a constant times
+$\sum_{\rm blocks}(\text{block length})^2\le\delta$.
+
+Read the steps in insertion order with signs $\sigma_i$
+for their insertion sides, right positive. On a triple
+$i<j<k$ in this order the permutation sign to original
+path order is $\sigma_j$: inserting $k$ on the left
+crosses two steps. Thus the coefficient on its determinant
+in insertion order is $\sigma_j\sigma_k$. Multiply
+each vector by its own $\sigma_i$, choosing either
+sign for the first insertion. The new coefficient is
+$\sigma_i$. Reverse the list, introducing a common
+minus sign. We obtain a unit-length polygon $x$ from
+zero in removal order, with the removed vectors negated
+for removal from the left and retained for removal
+from the right. Writing $\sigma(t)$ for that side sign
+on each step, we have
+\begin{equation}\label{removal}
+             F_T=-\int_0^1\sigma(t)y(t)\cdot x'(t)\,dt+o(1),
+             \qquad y(t)=\int_0^t x\times x' .
+\end{equation}
+Indeed a last-index coefficient weights the change
+of $x\cdot y$ along the corresponding step. The
+variation theorem of \cite{Swept} gives $|F_T|\le B+o(1)$.
+By \eqref{difference} and $M\ge B$, we obtain $M=B$
+and both disks must attain the variation bound in
+the limit.
+
+\section{Rigidity under rapid changes of direction}
+We prove the compactness statement needed for equality.
+\begin{lemma}\label{compact}
+Let $x_j$ start at zero with speed one on $[0,1]$,
+$y_j=\int_0^t x_j\times x_j'$, and
+$\int_0^1|y_j\cdot x_j'|\to B$. Along a subsequence
+$x_j$ converges uniformly to a unit-speed reference
+helix and $x_j'$ converges strongly in $L^2$ to its
+velocity.
+\end{lemma}
+\begin{proof}
+Pass to a uniform limit $x$ with weak $L^2$ limit
+$u=x'$ of the velocities. Then $y_j\to y=\int x\times u$
+uniformly by integration by parts and bounded lengths.
+Take a weak $L^2$ limit $g$ of $|y_j\cdot x_j'|$.
+Write $q=|y|$, $h=x\cdot y$ and $v=y\cdot u=h'$.
+We have $g\ge|v|$ almost everywhere. Where $q>0$
+write $u_\perp$ for the projection of $u$ perpendicular
+to $y$. Then
+\[
+                    |u_\perp|^2+g^2/q^2\le1 .
+\]
+Indeed on $q\ge1/m$ use weak closedness of the convex
+set of fields in the pointwise unit ball for the pair
+of the projected velocities and the absolute axial
+components relative to $y$. Uniform convergence permits
+replacing $y_j$ by $y$ before this step. Take the
+union over positive integers $m$. Where $q=0$, $g=0$.
+
+We recall the continuation function of \cite{Swept}.
+At state $(x,y)$ and remaining time $t$, let $V$ be
+the largest possible absolute terminal scalar minus
+$|h|$, with speed at most one. For suffix displacement
+$z$ and area vector $w$ relative to its own start put
+$a=|z|$, $b=|w|$, $c=|z\cdot w|$, $d=|z\times w|$.
+Then
+\[
+ V=\max\left\{ c+\sqrt{q^2a^2+|x|^2 b^2+2|h|c+
+                                      2|x\times y|d}\right\}
+\]
+over attainable suffix data, a compact set continuous
+under time scaling. This is the rotation formula of
+\cite{Swept}. The function is locally Lipschitz by
+the original terminal optimization.
+
+Along the limiting trajectory let
+$V_s=V(1-s,x(s),y(s))$. We show
+\begin{equation}\label{drift}
+                             V_s'\le-g(s)
+\end{equation}
+almost everywhere, strictly if $g>(|h|)'$ and every
+maximizing suffix has $c>0$. Work at differentiability
+points, with $v=0$ almost everywhere on $h=0$.
+When $q=0$ the continuation inequality suffices since
+$g=0$. Otherwise negate $x,u$ if necessary so $h\ge0$,
+leaving $y$ and $V_s$ unchanged. Now $v=(|h|)'$.
+Compare a short step of duration $\delta$ at velocity
+$u$ with one at
+\[
+                   u_*=u+(g-v)y/q^2 .
+\]
+The latter is admissible by the unit ball inequality
+and gives new scalar $h+\delta g$. The ordinary
+step gives $h+\delta v$ and approximates the actual
+next state up to $o(\delta)$.
+
+The reflected or adjusted state changes $|x|^2$
+relative to the ordinary step by
+$2\delta h(g-v)/q^2+O(\delta^2)$, and $q^2$ by
+$O(\delta^2)$ since $y\cdot(x\times y)=0$. Therefore
+$|x\times y|^2=|x|^2 q^2-h^2$ changes only to second
+order. The norm itself does too: at a parallel pair
+the new area vectors coincide and the new cross
+products differ by $O(\delta^2)$. The radicand change
+for the same suffix data is consequently
+\[
+               2\delta(g-v)(h b^2/q^2+c)+O(\delta^2).
+\]
+Here $h=0$ is allowed since then $v=0$. At any
+maximizing data the present radicand is positive:
+otherwise $a=0$, hence $c=0$, whereas straight
+continuation gives $q(1-s)>0$. By compactness the
+ordinary next maximizing data have radicands bounded
+below. Testing them at the adjusted state shows that
+its continuation value is at least the ordinary one
+minus $O(\delta^2)$, with a positive linear gain if
+$g>v$ and all present maximizers have $c>0$. The
+continuation principle pays $\delta g$ on the adjusted
+step. This proves \eqref{drift} and the strict assertion.
+
+Since $\int g=B=V_0$ and $V_1=0$, equality holds
+almost everywhere. If $g>(|h|)'$ on a set of positive
+measure, take its essential infimum $s_0<1$. By
+compactness along points of strict excess and equality
+in \eqref{drift}, some maximizing data at $s_0$ have
+$c=0$. But $V_{s_0}+|h(s_0)|=B$ since up to $s_0$
+the integral of $g$ is exactly $|h(s_0)|$. The prefix
+can thus be completed to a terminal signed extremizer
+with suffix scalar of magnitude zero. This contradicts
+the terminal equality case of \cite{Swept}: on every
+positive length part of the helix the terminal scalar
+has strictly positive magnitude. Indeed it is the
+integral of increasing tangent determinants over ordered
+time triples by Fubini. These determinants have a single
+strict sign for distinct interior times, since the
+horizontal components trace one circle in order and
+the axial component is constant nonzero.
+Consequently $g=(|h|)'$ almost everywhere, giving
+$|h(1)|=B$. Thus $x$ itself is a unit-speed helix.
+Equality of the limiting velocity norms upgrades weak
+convergence to strong convergence in $L^2$.
+\end{proof}
+
+\section{Returning to the path order}
+Use one of the two disks in \eqref{removal} and pass
+to the subsequence of Lemma~\ref{compact}. The scalar
+densities $y_j\cdot x_j'$ converge in $L^1$ to the
+helix density $y\cdot x'$, which has one strict sign
+on $(0,1)$: integrate the same tangent determinants
+with final time fixed. Since the signed integrals with
+$\sigma_j$ tend in magnitude to $B$ as well, after
+taking a further subsequence one sign accounts for
+all but a vanishing total length. Indeed the limiting
+absolute density has a positive minimum on each compact
+interior interval.
+
+Delete steps of the minority sign. In removal order
+the remaining steps are either the original vectors
+in reverse order or the negated original vectors in
+forward order, because each removal takes the current
+leftmost or rightmost step. Reversing list order alone
+gives an isometric copy of the reversed traversal by
+central inversion. The deleted length tends to zero
+in either list, so deletion changes each image by
+vanishing Hausdorff distance after anchoring: all
+surviving vertices move by at most that length and
+each deleted run has diameter at most that length.
+Thus the original limiting image is congruent to the
+helix, by compactness of isometries after bounding
+translations. Both parametrizations are injective and
+unit speed. This proves Theorem~\ref{main}.
+
+\texttt{Item20SmoothMax.lean} verifies scalar inequalities
+for the contact strip, triangulation recurrence, block
+and limiting velocity estimates. The boundary geometry,
+compactness and equality theorem are written arguments.
+
+\begin{thebibliography}{9}
+\bibitem{Var} P. Gaur, First variations of convex hull volume
+at the helix with cuts and branches, Paper 064 (2026).
+\bibitem{Ends} P. Gaur, Boundary segments and flat ends
+of spatial convex hull volume maximizers, Paper 085 (2026).
+\bibitem{Trace} P. Gaur, A return chord is necessary for a
+spatial volume maximizer with three leaves, Paper 087 (2026).
+\bibitem{H} P. Gaur, Strict increase of height along every
+spatial convex hull volume maximizing path, Paper 088 (2026).
+\bibitem{E} P. Gaur, The endpoint chord of a spatial hull
+volume maximizing path lies on the hull boundary, Paper 089 (2026).
+\bibitem{Swept} P. Gaur, Sharp total variation of the signed
+volume of initial spatial subarcs, Paper 098 (2026).
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}

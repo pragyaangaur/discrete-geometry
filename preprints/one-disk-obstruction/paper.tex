@@ -1,0 +1,118 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{16 December 2026}
+\addtolength{\textheight}{50pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Failure of a one-disk estimate]{A supporting triangulation exceeding the helix bound}
+\begin{abstract}
+An estimate for signed volumes of individual triangulated disks would give the conjectured sharp spatial path inequality by subtraction. We give integer examples showing that this estimate fails after two successive splits, even with strict progress along the chord and strict radial monotonicity from both ends. The opposite disk compensates for the excess in each example.
+\end{abstract}
+\maketitle
+\section{What the subtraction loses}
+Consider a spatial polygonal path $P_0=0,\ldots,P_n=D$ of length $L$ whose edges and closing chord trace a simple cycle on its convex hull through all the vertices. Assume all facets are triangles. Cutting along the cycle gives two triangulated disks. For each disk $T$ put
+\[
+ A_T=\sum_{(i,j,k)\in T}\det(P_i,P_j,P_k),\quad
+ H=\sum_{i=0}^{n-1}\det(D,P_i,P_{i+1}),\quad F_T=H-2A_T,
+\]
+where each triangle is listed in increasing order. This order induces the same boundary orientation on both disks, since each internal diagonal separates the other two labels of its incident triangles in cyclic order. Hence outward orientation requires reversing one disk. Summing signed pyramids from zero gives
+\[
+ W=6\vol(\conv\{P_i\})=|A_{T_1}-A_{T_2}|=\tfrac12|F_{T_1}-F_{T_2}|.
+\]
+The one-turn reference helix gives $W/L^3=B=1/(3\sqrt3\pi)$ in the spatial curve problem of \cite{K}. For example use $(\cos t,\sin t,t/\sqrt2)$ on $[0,2\pi]$. All ordered four-point determinants are constant, since a plane cuts this arc in at most three points by Rolle's theorem applied to the linear plus sinusoidal plane equation. Thus the fan formula follows by polygonal approximation and gives $W=2\sqrt2\pi^2$, $L=\sqrt6\pi$.
+
+It would suffice to have $|F_T|\le BL^3$ separately on each disk. Root a disk at $[0,n]$ and split the label interval at the third vertex of the incident triangle, continuing recursively. When each split removes a single step at one end, the estimate follows from the variation argument of \cite{Swept,Smooth}. Paper~100 \cite{Split} allows an arbitrary initial split followed by such removals in each child.
+\begin{theorem}
+For some $n=3m$ take the two triangles
+\[
+ (0,2m,3m),\qquad (0,m,2m)
+\]
+and fill the remaining three consecutive intervals of $m$ steps each by fans from $0,m,3m$, respectively. This disk can occur on a strictly supported convex hull with
+\[
+ F_T>BL^3,\qquad W<BL^3.
+\]
+One may simultaneously require that projection onto $D$ increases strictly and that distance from zero increases strictly while distance from $D$ decreases strictly along the whole path.
+\end{theorem}
+
+\section{Integer certificates}
+We give two witnesses, a shorter one with chord progress alone and a longer one for the full assertion. The short witness is shown in Table~\ref{pts}. Files \texttt{vertices.txt} and \texttt{graded.txt} list the two paths in order, one integer triple per line. The program \texttt{verify.py} uses only integer arithmetic and the Python standard library.
+\begin{table}[ht]
+\caption{The thirty steps. Read down each column of triples.}\label{pts}
+\centering\small
+\begin{tabular}{rrrr|rrrr|rrrr}
+\toprule
+$i$&$x$&$y$&$z$&$i$&$x$&$y$&$z$&$i$&$x$&$y$&$z$\\
+\midrule
+0&0&0&0&11&28&188&-429&22&248&513&-393\\
+1&18&-13&-45&12&64&220&-442&23&289&490&-409\\
+2&30&-20&-93&13&96&258&-450&24&333&469&-417\\
+3&37&-21&-143&14&123&300&-453&25&379&451&-418\\
+4&39&-15&-193&15&145&345&-450&26&426&437&-411\\
+5&36&-2&-241&16&161&391&-441&27&473&428&-398\\
+6&30&19&-286&17&172&437&-425&28&519&425&-379\\
+7&21&46&-327&18&178&481&-402&29&563&429&-355\\
+8&10&80&-362&19&180&522&-373&30&603&440&-328\\
+9&-1&119&-391&20&178&558&-338&&&&\\
+10&-12&163&-413&21&211&536&-369&&&&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For reproducibility, loop over all $i<j<k$ and compute
+\[
+ r_\ell=\det(P_j-P_i,P_k-P_i,P_\ell-P_i)
+ \qquad (\ell\notin\{i,j,k\}).
+\]
+Keep triples with every $r_\ell>0$ as $T_+$ and those with every $r_\ell<0$ as $T_-$. Both lists have $n-1$ entries. In each list the pairs occurring once are precisely the consecutive edges and the closing pair, and every other occurring pair occurs twice. The positive list is exactly the disk in the theorem. Each strict test gives a triangular facet. Since $2(n+1)-4$ is the Euler upper bound for the number of facets, these lists exhaust the boundary. In particular all listed points are vertices and the cycle is simple. The uniform signs identify the two disks by orientation.
+
+Write $e_i=P_{i+1}-P_i$, $q=\min_i|e_i|^2$ and $U=n\sum_i|e_i|^2$. The following are the integer results of the loops.
+\[
+\begin{array}{r|rr}
+ n&30&45\\\hline
+ \min_{\text{kept}}|r_\ell|&336&6274551\\
+ \min_i D\cdot e_i&3154&17400520\\
+ q&2441&3792590\\
+ U&2245770&8088359895\\
+ H&85098081&18967034475072\\
+ A_{T_+}&-60598400&-12811009447735\\
+ A_{T_-}&95312537&21305184492457
+\end{array}
+\]
+For either column substitution gives
+\begin{align*}
+ 27\cdot3141^2(H-2A_{T_+})^2&>1000^2 U^3,\\
+ 27\cdot22^2(A_{T_-}-A_{T_+})^2&<7^2(n^2q)^3.
+\end{align*}
+Since $n^2q\le L^2\le U$ by the minimum and Cauchy inequalities, and $3141/1000<\pi<22/7$, the claimed strict volume comparisons follow.
+
+For $n=45$ the minimum of $e_i\cdot P_i$ over $i>0$ is $3985363$ and the minimum of $e_i\cdot(D-P_{i+1})$ over $i<n-1$ is $3815$. The omitted products vanish. Along each open step the two products with the current position and remaining displacement are therefore strictly positive. Differentiating squared distances proves strict radial monotonicity. This completes the proof.
+
+\section{Scope}
+The radial tests strengthen the chord progress condition motivated by \cite{H}. They impose no stationarity with respect to vertex variations. The examples therefore obstruct an induction on one disk using only these conditions.
+
+For the short witness \texttt{Item20DiskLimit.lean} checks the two lists of strict supports, the squared step bounds and sum, chord progress, signed sums, integer comparisons and bounds on $\pi$. The incidence and geometric arguments are written proofs. The longer witness is checked computationally in Python.
+\begin{thebibliography}{9}
+\bibitem{H} P. Gaur, Strict increase of height along every
+spatial convex hull volume maximizing path, Paper 088 (2026).
+\bibitem{Swept} P. Gaur, Sharp total variation of the signed
+volume of initial spatial subarcs, Paper 098 (2026).
+\bibitem{Smooth} P. Gaur, Every continuously differentiable
+unit-speed spatial hull volume maximizer is a one-turn
+helix, Paper 099 (2026).
+\bibitem{Split} P. Gaur, A two-block volume bound and exclusion of a single corner on a maximizing spatial path, Paper 100 (2026).
+\bibitem{K}  Polyominoes with maximum convex hull:
+a diploma thesis and beyond, \href{https://arxiv.org/abs/2612.18485}{arXiv:2612.18485} (2026).
+\end{thebibliography}
+\end{document}
