@@ -1,0 +1,305 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\addtolength{\textheight}{36pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Eight spatial steps]{A defect bound for three-forms in eight dimensions and a volume inequality for spatial paths}
+\begin{abstract}
+We bound the comass of a three-form close to a simple form using a cubic trace and a tensor of seven-forms. In the five-dimensional complement of a maximizing plane a new four-form term occurs. A sum of squares controls its interaction with the trace. We apply the estimate to paths of eight steps of arbitrary prescribed lengths in space. The convex arc bound holds when the path closes by one edge to a Hamiltonian cycle on a triangulated hull with minimum degree at least four. Without a degree condition we prove the determinant inequality for $23,223$ of the $23,391$ unordered pairs of nonagon triangulations with disjoint diagonals. We reduce the remaining cases to $63$ ternary three-forms. The comparison holds for all cycles on $35$ of the $50$ graph types.
+\end{abstract}
+\maketitle
+
+\section{Paths on a triangulated sphere}
+Take a nonagon with vertices $0,\ldots,8$ in cyclic order. Use triangulations $D_1,D_2$ with no common diagonal. Each triangle is recorded in increasing order. For $p_0=0$ and $p_i=v_1+\cdots+v_i$ in $\R^3$, set
+\[
+ V(D)=\sum_{(a,b,c)\in D}\det(p_a,p_b,p_c).
+\]
+Let $l_i=|v_i|>0$ and write $6C(l)$ for the maximum of the sum of all increasing three-step determinants over steps of these lengths. By \cite{Arc} this is six times the maximum hull volume of a convex polygonal arc of these lengths.
+
+\begin{theorem}\label{main}
+If at least two diagonals of the union are incident to each vertex, then
+\[
+                 |V(D_1)-V(D_2)|\le 6C(l).
+\]
+\end{theorem}
+\begin{corollary}
+Suppose the nine distinct vertices of a spatial path are the vertices of its three-dimensional convex hull. Suppose a triangulation of its boundary on these vertices has minimum degree at least four and contains all eight path edges and the closing edge. Then the hull has volume at most $C(l)$.
+\end{corollary}
+\begin{proof}
+The cycle separates the triangulated sphere into two disks without interior vertices. Each disk gives a triangulation of the nonagon, since its interior edges are noncrossing in cyclic order. They share no diagonal. Their boundary orientations are opposite. The signed tetrahedron formula with apex the origin gives six times the volume as the absolute difference in Theorem~\ref{main}.
+\end{proof}
+The closing edge adds no prescribed length. The assumptions permit a separating triangle. The theorem does not settle arbitrary eight-step paths or branching trees. The earlier quadratic mean bound of \cite{Eight} concerns all connected systems but gives the prescribed-length comparison only in a restricted range.
+
+\section{A trace estimate}
+For a three-form $F$ on Euclidean eight-space let $N=|F|^2$ in coefficient norm and $U$ be the square of its maximum absolute evaluation on orthonormal triples. Use the real Clifford algebra with $e_i^2=-1$ and distinct orthonormal generators anticommuting. Put
+\begin{align*}
+ G_{ij}&=\langle\iota_iF,\iota_jF\rangle,\quad Q=(F^2-N)/2,\quad
+ D=(3N^2-\operatorname{tr}(G^2)+2|Q|^2)/6,\\
+ b_{ij}(F)&=\tfrac13(\iota_i F)\wedge(\iota_j F)\wedge F,\qquad
+ \|b\|^2=\sum_{i,j}|b_{ij}(F)|^2 .
+\end{align*}
+Here $\iota_i$ contracts with the $i$th basis vector. The entries of $b$ are seven-forms. Denote scalar part by $\tau$. This is normalized trace in the left regular representation, as every nonempty blade acts by a signed permutation without fixed points. Vectors act by skew-adjoint operators. Degrees three and four are self-adjoint, and the coefficient norm equals normalized Hilbert--Schmidt norm. In the square of a three-form only degrees zero and four occur, by cancellation of anticommuting pairs. All displayed scalar quantities are orthogonally invariant.
+
+\begin{theorem}\label{defect}
+If $9(N-U)\le 2U$, then
+\[
+ \Delta:=U\big(D-U(N-U)\big)-\tau(Q^3)/3
+ \ \le\ 11\|b\|^2/12 .
+\]
+\end{theorem}
+
+\subsection{Adapted coordinates}
+Choose a maximizing triple with evaluation $a=\sqrt U$. Rotating one of its vectors toward any complementary vector shows that terms with exactly two indices in the triple vanish. With $K=e_1e_2e_3$, write
+\[
+ F=aK+A+B,\qquad A=\sum_{i=1}^3 e_i\wedge\alpha_i,\qquad
+ B=h e_4e_5e_6+k e_4e_7e_8 .
+\]
+The $\alpha_i$ are two-forms on the five remaining axes. The expression for $B$ follows by putting its five-dimensional Hodge dual into skew normal form. Define
+\begin{align*}
+ S&=|A|^2,\quad P=KA,\quad R=(A^2-S)/2,\quad L=(B^2-|B|^2)/2,\\
+ M&=R+L,\quad H=(AB+BA)/2,\quad W_{ij}=\alpha_i\wedge\alpha_j,\\
+ T&=\sum_i W_{ii},\quad Z=\sum_i|\alpha_i\wedge B|^2 .
+\end{align*}
+Use $\|W\|^2=\sum_{i,j}|W_{ij}|^2$. With one more complementary dimension than in \cite{Seven}, $L$ can be nonzero. It is a single four-blade times $\pm hk$.
+
+\begin{lemma}\label{id}
+The following expansions hold for all coefficients in the adapted form.
+\begin{align*}
+ \Delta={}&U\left((\|W\|^2-|T|^2)/2+2|L|^2+Z+\langle T,L\rangle\right)\\
+ &-\tau((U+aP+M/3)M^2)+\tau((U-aP-M)H^2),\\
+ \|b(F)\|^2={}&\|b(A+B)\|^2\\
+ &+U\left(\|W\|^2+4|L|^2+2|H|^2+4Z+4\langle T,L\rangle\right),\\
+ 0\le{}&Z+|H|^2/2+2\langle T,L\rangle .
+\end{align*}
+\end{lemma}
+\begin{proof}
+We give a finite polynomial verification of the identities in \texttt{frame.py}. In detail, put an independent variable in each of the thirty positions of $A$ and use three more for $a,h,k$. For increasing blades with index sets $I,J$ multiply to the symmetric difference with sign
+\[
+ (-1)^{|I\cap J|+\#\{(i,j)\in I\times J:i>j\}}.
+\]
+For exterior products omit intersecting pairs. For contraction remove the index with sign given by the parity of the number of earlier entries. Compute $6D$ by summing squares of the 64 contraction inner products with a minus sign and adding $3N^2+2|Q|^2$. Form $6\Delta$ directly, using $\tau(Q^3)=\langle Q,Q^2\rangle$. Subtraction of six times the first right side gives zero at every monomial. The left side before subtraction has $18,181$ nonzero terms. The second identity is computed after multiplication by nine, summing squared coefficients of the triple exterior products. The verifier uses integer coefficients and encodes monomial exponents in base 32, sufficient since total degrees are at most six.
+
+For the last line write the ten entries of each $\alpha_i$ in lexicographic pair order as $p,q,r,s,t,u,v,w,y,z$. Twice the expression on the right is the sum over $i$ of
+\begin{align*}
+ &2(hz-kt)^2+(hy+ku)^2+(ky+hu)^2\\
+ &\qquad +(hw-kv)^2+(kw-hv)^2+h^2(s^2+r^2)+k^2(q^2+p^2).
+\end{align*}
+Expansion is checked in the same ring.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{defect}]
+Since $K$ commutes with $A$ and $K^2=1$, we have $R=(P^2-S)/2$. Each $\alpha_i$ is the sum of at most two orthogonal plane terms in suitable coordinates, so its operator norm is at most $\sqrt2|\alpha_i|$. Consequently $\|P\|_{\rm op}\le\sqrt{6S}$. Put $\ell=|hk|=\|L\|_{\rm op}$. Then $9(S+2\ell)\le 2U$. At an eigenvalue $x$ of $P$,
+\[
+ U+ax+(x^2-S)/6-\ell/3
+ \ge 26U/27+ax+x^2/6\ge0 .
+\]
+Indeed $x^2\le4U/3$ and $ax\ge-3U/5-5x^2/12$ by squaring $6a+5x$. Also
+\[
+ U-ax-(x^2-S)/2+\ell
+ =(3U+S+2\ell-(a+x)^2)/2\le29U/18.
+\]
+Thus $U+aP+M/3$ is positive semidefinite and $U-aP-M\le29U/18$ as operators, without any commutation assumption on $L$. Take traces against the positive semidefinite squares in Lemma~\ref{id}. Dropping $\|b(A+B)\|^2$, we find that $11\|b\|^2/12-\Delta$ is at least $U$ times
+\begin{align*}
+ &\tfrac5{12}\|W\|^2+\tfrac{20}9 Z+
+ \tfrac49(Z+|H|^2/2+2\langle T,L\rangle)\\
+ &\hspace{25mm}+\tfrac12|T+16L/9|^2+\tfrac7{81}|L|^2 .
+\end{align*}
+Every term is nonnegative.
+\end{proof}
+
+\section{From the trace estimate to polynomial certificates}
+For positive weights $w_i$ take a ternary array $c_{ijk}\in\{-1,0,1\}$ on increasing triples and put
+\[
+ F=\sum_{i<j<k}c_{ijk}\sqrt{w_iw_jw_k}\,e_i\wedge e_j\wedge e_k .
+\]
+Write $e_j(w)$ for elementary symmetric polynomials and set
+\[
+ E=e_3(w),\quad B=e_1(w)e_5(w),\quad C_0=e_1(w)^2e_7(w).
+\]
+Here $B$ has a new meaning. By \cite{Arc} the all-ones form has squared comass $Y=e_1(w)\mu^2$, where $\sum_i\arctan(w_i/\mu)=\pi$. Taking imaginary parts in $\prod_i(\mu+\mathrm i w_i)$ and dividing by $\mu$ gives
+\[
+ Y^3-EY^2+BY-C_0=0.
+\]
+This is the largest root, since any positive root gives a positive multiple of $\pi$ for the strictly decreasing angle sum. Newton's inequalities for the binomially normalized elementary symmetric functions give $B/E^2\le 8\cdot56/56^2=1/7<18/121$. The cubic is negative at $9E/11$. Thus
+\[
+ 9E/11<Y\le E,\qquad Y(E-Y)\le B ,
+\]
+using coefficient norm for the upper bound.
+
+Set $m=E-N\ge0$, $p=D+Em-B$, $J=\tau(Q^3)/3+11\|b\|^2/12$. Denote by $p_+$ the sum of terms with positive coefficients in the collected polynomial $p$. These invariants are polynomials in the weights because each is unchanged under any coordinate reflection acting on the square roots. Form
+\[
+ Z_0=24(Ep+C_0-mB-J),\quad P_9=11Z_0-48Ep_+,\quad
+ P_{12}=9EZ_0-264Bp_+ .
+\]
+\begin{lemma}
+If either polynomial is nonnegative at the given weights then $U\le Y$.
+\end{lemma}
+\begin{proof}
+If $U>Y$ then $9(N-U)<2U$. The Gram matrix $G$ is positive semidefinite with trace $3N$ and all eigenvalues at most $N$ by contraction with a unit vector. Hence $D\ge0$. The function $x(D-x(N-x))$ is strictly increasing for $x\ge Y>2N/3$. By Theorem~\ref{defect} and the cubic,
+\[
+ J>Y(D-Y(N-Y))=Yp+C_0-mY(E-Y)\ge Yp+C_0-mB.
+\]
+Therefore $Z_0<24(E-Y)p_+$. Using $E-Y<2E/11$ and $E-Y\le 11B/(9E)$ gives strict negativity of both tests.
+\end{proof}
+
+To apply $U\le Y$ for all positive weights, choose weights minimizing $\sqrt Y$ subject to $\sum l_i^2/w_i=3$. The arc formula of \cite{Arc} gives this minimum as $6C(l)$. The matrix with columns $v_i/\sqrt{w_i}$ has squared row lengths summing to three. Its row parallelepiped has volume at most one by the arithmetic--geometric mean inequality. Evaluation on these rows now gives
+\[
+ \left|\sum_{i<j<k} c_{ijk}\det(v_i,v_j,v_k)\right|\le 6C(l).
+\]
+
+\section{Checking the disks}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use step indices $0,\ldots,7$ in the computation, with step $i$ ending at vertex $i+1$. For a face $(a,b,c)$ write its determinant as $\det(p_a,p_b-p_a,p_c-p_b)$. Thus the contribution at $i<j<k$ is one if
+\[
+                       i<a\le j<b\le k<c
+\]
+and zero otherwise. There is at most one such face in each disk. Indeed for fixed $j,k$ the vertex $b$ lies in the interval $(j,k]$, and the other two vertices lie in the other two cyclic intervals $(k,8]\cup[0,i]$ and $(i,j]$, with $a$ in the latter. Two different such triangles are impossible. The complementary regions of the first triangle each lie on one of the three boundary arcs between consecutive triangle vertices and miss an entire interval. The difference of the two arrays is therefore ternary.
+
+For an interval $[a,c]$ of length at least two, choose $a<b<c$ and include $(a,b,c)$, then recurse on $[a,b]$ and $[b,c]$. This lists all triangulations by the unique triangle at the base edge. Of the unordered pairs of the 429 triangulations, 1,308 have disjoint diagonal sets and meet the degree condition. Changing the overall sign or reversing the step list preserves the desired bound, since the arc formula is symmetric in the lengths. Taking the least word under these operations leaves 666 representatives. We encode each coefficient by adding one, reading triples lexicographically.
+
+The exact checks in \texttt{verify.py} give the following distribution.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Certificate & Representatives\\
+\midrule
+$P_9$, squared differences and positive terms &550\\
+$P_{12}$, squared differences and positive terms &69\\
+$P_{12}$, weighted arithmetic--geometric means &2\\
+Convex combinations of binary sums &45\\
+\bottomrule
+\end{tabular}
+\end{center}
+For polynomial arithmetic the checker uses generators squaring to $-w_i$ and coefficients $c_{ijk}$ without radicals. Each common blade index contributes one factor $w_i$ in addition to the usual sign. Coordinate contractions omit a factor $\sqrt{w_i}$, restored in the squared norms. In particular the coefficient on a seven-index set $I$ of $3b_{ij}$ at unit weights contributes its square times
+$w_iw_j\prod_{r\in I}w_r$ to $9\|b\|^2$.
+
+For a negative term at exponent $u$ the square procedure takes opposite shifts $u\pm(e_i-e_j)$ with positive coefficients. Subtracting $n$ times the corresponding difference
+\[
+ w^{u+e_i-e_j}+w^{u-e_i+e_j}-2w^u
+\]
+uses only available coefficients and leaves a polynomial lower bound. This difference is a monomial times $(w_i-w_j)^2$. For the two mean certificates use $5P_{12}$. At $u$ the stored positive integers $n_t$ satisfy $\sum_t n_t(t-u)=0$. Subtract $\sum_t n_t(w^t-w^u)$, nonnegative by weighted arithmetic--geometric means. Both procedures finish with nonnegative coefficients.
+
+For each remaining representative the data give a positive integer combination of signed, permuted binary sums, divided by the sum of the integers. Each sum recursively splits a list into two consecutive blocks. At the first split separating a triple assign coefficient $s$ for two entries on the left and $t$ for two on the right, with $s,t\in\{-1,0,1\}$ and $st\ge0$. The checker restores signs and alternating order, then verifies the average in all 56 positions. By \cite[Theorem 1]{Compression} each sum has absolute value at most $6C(l)$, since the allowed coefficient pairs belong to the region of that theorem. Sign reversals preserve lengths. This proves the same bound for the average and completes the proof.
+\end{proof}
+
+\section{Removing the degree assumption}\label{allpairs}
+
+We now allow vertices of degree three. Keep the requirement of disjoint diagonal sets. Use the encoding of the preceding section and the same comparison $U\le Y$ at all positive weights.
+
+\begin{theorem}\label{reduction}
+Of the $23,391$ unordered disk pairs, $23,223$ satisfy the comparison by the tests below. For the remaining $168$ pairs it suffices to prove the comparison for the $63$ ternary words in \textnormal{\texttt{open.txt}}. For each of these it suffices to rule out a violating maximum at positive weights.
+\end{theorem}
+
+\begin{corollary}\label{classes}
+The volume bound in the first corollary also holds without its minimum degree hypothesis if any of the following conditions holds:
+\begin{enumerate}
+\item the maximum degree is five or eight,
+\item at least four vertices have degree three,
+\item both endpoints of the path have degree at most four.
+\end{enumerate}
+More generally, among the $50$ isomorphism classes of graphs of these disk pairs, $35$ satisfy the comparison for every choice of the Hamiltonian cycle and closing edge. The other fifteen graph codes are in \textnormal{\texttt{graphs.txt}}.
+\end{corollary}
+
+\begin{proof}[Proof of Theorem~\ref{reduction}]
+The full enumeration gives $11,727$ representatives. We first obtain global comass bounds for a subset by the earlier tests. A prescribed-length determinant bound valid for all steps implies this weighted bound as well. Indeed on an orthonormal frame with columns scaled by $\sqrt{w_i}$ we have $\sum l_i^2/w_i=3$, so $6C(l)\le\sqrt Y$ by the variational formula. Zero columns follow by continuity. This permits all the binary estimates and their convex combinations in either formulation.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Method & Representatives\\
+\midrule
+$P_9$ with squares & 9205\\
+$P_{12}$ with squares & 318\\
+$P_{12}$ with weighted means & 33\\
+Averages of binary sums in signed orders & 1543\\
+Binary splits in the original order & 151\\
+One or two signed copies of the two-flip forms & 41\\
+At most two contributors to a paired link & 337\\
+Three contributors and four substitutions & 10\\
+Weight split and link derivative & 4\\
+Averages of other disk words & 22\\
+Retained words & 63\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first four rows give $11,099$ words. For the mean test the multipliers of $P_{12}$ are $1,5,7,10,30$ according to the certificate. The fifth row checks possible first splits recursively, requiring each of the two mixed coefficient lists to be constant when nonempty and excluding opposite nonzero signs. In the sixth row take consecutive blocks $A,B,C,D,E$ of sizes $p,1,1,1,5-p$ with $p=1,2$. Start with all coefficients one. Omit either all $iCD,BCj$ or all $iBC,CDj$ for $i\in A,j\in E$. Allow either sign at $BCD$ and binary splits within $E$. These are the two patterns of \cite[Corollary 12]{Compression}. Check the indicated single copy or half sum after signed permutations, coefficient by coefficient.
+
+\paragraph{The boundary of the weight simplex.}
+Normalize $\sum w_i=1$. For every word outside the first four rows, delete any one index. Up to reversal and overall sign, all but seven resulting seven-index words are restrictions of words in the first four rows. In fact those rows give $3356$ distinct restrictions. Such a restriction inherits the comass bound by setting a weight to zero. The unrestricted axes then carry the entire form, and the unused coordinate does not increase comass, by orthogonal projection. Of the seven additional words, one vanishes and the other six pass the $P_9$ coefficient test without squares after adjoining a zero coefficient slice on a fresh axis. This proves the comparison on every boundary face, including all intersections.
+
+For clarity about the quotient near zero denominator, order the weights temporarily as $w_1\ge\cdots\ge w_8$. On any weighted frame, the sum of absolute determinants through index one is at most $\sqrt Y$. Indeed project the other steps perpendicular to the first, flip their signs into a half-plane and sort by angle. In the increasing determinant sum with the first step first, all terms through it now have a common sign. Negating the seven other steps together if needed makes the remaining sum have the same sign. Signed permutations preserve row orthonormality with weights carried along, and $Y$ is symmetric. The claim is immediate if the first step vanishes. The other $35$ determinants are bounded individually by $\sqrt{w_2w_3w_4}$. Testing the first three axes gives $Y\ge w_1w_2w_3$. Hence
+\[
+                    \sqrt{U/Y}\le 1+35\sqrt{w_4/w_1}.
+\]
+If a strict violation occurs, a maximizing sequence therefore has a subsequence with $w_4$ bounded away from zero. Continuity, compactness and the face comparisons place an attaining maximum in the interior.
+
+\paragraph{Paired links.}
+Use the alternating extension of the coefficients. For some pair $i,j$, after a possible sign change of one axis we have $c_{iab}=c_{jab}$ off that pair. Put $M=\{a:c_{ija}\ne0\}$ and let $R$ be the other outside indices. At the interior maximum the argument of \cite[Sections 7 and 10]{Seven} applies to this fixed form. In detail, the evaluation with sign chosen positive touches its comass times the row parallelepiped volume. Differentiating in the steps gives the gradient relations there. Differentiating in the weights with the row frame fixed gives the logarithmic derivatives of $Y$ as in that paper. The parallel variation in the angular estimate is affine by alternation, and exchanging two weights preserves $Y$. Thus neither a geometric realization nor an assumption about maximizing over other words is needed.
+
+In particular $|M|\ge3$, excluding the seventh row. For the eighth row $|M|=3$. Put $r=\sum_{j\in R} w_j$ and let $z$ be the smallest weight on $M$. For each other weight $y$ on $M$, Theorem 7 of \cite{Seven} gives $3r^2<8z(y+z)$. Use new nonnegative variables $a_i$, and write $b=\sum_{j\in R}a_j$. Leave the two paired weights equal to their variables throughout.
+\begin{itemize}
+\item If $3z\ge r$, set $w_j=3a_j$ on $R$ and $w_j=a_j+b$ on $M$.
+\item Otherwise let $l$ be an index attaining $z$ and put $v=3+a_l$. Set
+\[
+ w_j=8va_j\quad(j\in R),\qquad w_l=8b,\qquad
+ w_j=a_j+(3v^2-8)b\quad(j\in M\setminus\{l\}).
+\]
+\end{itemize}
+For the second substitution take $v=r/z$ and $a_j=w_j/(8v)$ on $R$. Then $b=z/8$ and the two remaining variables are positive by the displayed weight inequality. The first substitution is inverted directly. All four substitutions pass the square test, using $P_9$ for nine representatives and $P_{12}$ for one.
+
+\paragraph{A large coordinate and a link derivative.}
+Four further words admit a split at $w_h=\sum_{i\ne h}w_i=:b$. For $w_h\le b$, substitute $w_h=bt/(1+t)$ into $P_{12}$ and multiply by $(1+t)^4$. The degree in $w_h$ is at most four in each case. The square test succeeds for the resulting polynomial and the endpoint follows by continuity.
+
+For $w_h\ge b$ use the derivative in a different coordinate $j$ at a hypothetical interior maximum. Put
+\[
+ Q=\partial_j E,\quad V=\partial_j B,\quad T=\partial_j C_0,\quad
+ R=\sum_{a<k,\ a,k\ne j,\ c_{jak}=0} w_aw_k.
+\]
+Let $L=\sqrt U$ at the maximum and write $v_j$ for the weighted step. Its gradient $g_j=Lv_j/w_j$ has squared length $U\partial_j Y/Y>\partial_jY$ by stationarity and the positive derivative of the arc formula. Rotate the frame to put $v_j$ in the third direction. The component of $g_j$ in this direction is the evaluation on the first two frame rows of the two-form with entries $c_{jab}\sqrt{w_aw_b}$. Its squared coefficient norm is $Q-R$. Hence $R-Q+\partial_jY<0$.
+
+Write $D_0=3Y^2-2EY+B>0$. Differentiate the cubic, multiply the strict inequality by $YD_0$ and reduce $Y^3$. This gives
+\[
+ (RE-V)Y^2+(T+(Q-2R)B)Y+(3R-2Q)C_0<0 .
+\]
+Multiplying by $81E^2/Y^2$ and bounding $E/Y$ between $1$ and $11/9$ shows that $K_j<0$, where
+\begin{align*}
+ K_j={}&81\big((RE-V)E^2+(T+(Q-2R)B)E\big)\\
+ &+18(Q-2R)_- BE+\big(121(3R-2Q)-40(3R-2Q)_+\big)C_0 .
+\end{align*}
+The subscripts retain only coefficients of the indicated sign, including their signs. After $w_h=b+t$ the square test gives $K_j\ge0$ in all four cases, a contradiction. The pairs $(h,j)$ are $(3,2),(6,7),(5,6),(1,0)$ in the computational indexing.
+
+\paragraph{Dependencies.}
+The last averaging row uses two signed permutations of already listed disk words with equal weights. Starting with the other rows, including the retained words as hypotheses, accept a dependency only when both of its sources have been accepted. The process terminates. Exactly $21$ of the $22$ averages depend on retained words. Thus $84$ representatives, accounting for $168$ unordered pairs, still depend on the $63$ comparisons. This gives the stated reduction.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{classes}]
+The computation checks the degrees in each union of the two disks. Each conditional pair has maximum degree six or seven, between one and three vertices of degree three, and an endpoint of degree at least five. For the graph count start with the degree as vertex color. Five times replace a color by the rank, starting at zero, of the pair consisting of the old color and the sorted list of neighbor colors among the distinct such pairs in lexicographic order. Order vertices by final color and minimize the upper triangle of the adjacency matrix in row order over all ties. Isomorphisms preserve the available orders and equal strings exhibit an isomorphism. The $50$ strings obtained include $15$ among conditional pairs. The volume conclusion follows as for Theorem~\ref{main}.
+\end{proof}
+
+\section{Verification}
+For the full reduction run \texttt{python3 -B reduction.py} with Python-FLINT and assertions enabled. The archive \texttt{disks.json.gz} gives the method for each word, including the marked exceptions. The program reconstructs the complete domain, verifies the certificate identities and compares both exception lists. The following shorter checks concern the original minimum degree result.
+
+
+Run \texttt{python3 -B verify.py} with Python-FLINT and assertions enabled. The program includes the adapted-frame check and reconstructs the representatives independently of the certificate archive. The supplementary \texttt{crosscheck.py} generates disks by ear insertion, expands face determinants directly and compares the test polynomials after replacing each weight by a square. The Lean file \texttt{Item20EightDefect.lean} checks scalar steps in the spectral bounds, trace estimate and polynomial reduction. The geometric and Clifford arguments and the finite checks remain outside Lean. Independent review is pending.
+
+\begin{thebibliography}{4}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Eight} P. Gaur, The maximum hull volume of eight connected unit segments in space, Paper 031 (2026).
+\bibitem{Seven} P. Gaur, Seven spatial segments of prescribed lengths and the last exceptional three-form, Paper 147 (2026).
+\bibitem{Compression} P. Gaur, Compression of binary determinant sums and a stronger variation bound for spatial paths, Paper 148 (2026).
+\end{thebibliography}
+\end{document}

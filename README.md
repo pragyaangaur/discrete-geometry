@@ -3,8 +3,8 @@
 <p align="center">How much space can a handful of tiles, cubes or line segments enclose?</p>
 
 <p align="center">
-  <a href="PAPERS.md"><img src="https://img.shields.io/badge/manuscripts-137-1554a3?style=for-the-badge" alt="137 manuscripts"></a>
-  <a href="PAPERS.md"><img src="https://img.shields.io/badge/pages-794-157f79?style=for-the-badge" alt="794 pages"></a>
+  <a href="PAPERS.md"><img src="https://img.shields.io/badge/manuscripts-154-1554a3?style=for-the-badge" alt="154 manuscripts"></a>
+  <a href="PAPERS.md"><img src="https://img.shields.io/badge/pages-918-157f79?style=for-the-badge" alt="918 pages"></a>
   <a href="lean/theorems.json"><img src="https://img.shields.io/badge/Lean-4.36.0-553f91?style=for-the-badge" alt="Lean 4.36.0"></a>
 </p>
 
@@ -29,6 +29,12 @@ I’m Pragyaan Gaur. This collection began when a mathematician shared a [monogr
 | Segments | Seven segments in four dimensions give a counterexample to Gori’s convex arc conjecture. The construction extends to every dimension $d\\geq4$ and every $n\\geq d+3$. | [061](preprints/gori-counterexample/paper.pdf) |
 | Paths | An explicit path in seven dimensions beats the convex-curve volume benchmark by more than 1.1% at the same length. | [122](preprints/paths-beyond-convex-curves/paper.pdf) |
 
+## Spatial paths
+
+[Paper 147](preprints/final-array/paper.pdf) proposes a computer-assisted proof for seven spatial segments of arbitrary positive lengths. The [verification record](docs/SEVEN_AUDIT.md) explains how to replay the computations and which geometric arguments still need independent review.
+
+For eight segments, [Paper 154](preprints/six-suffix/paper.pdf) brings the disk comparison to 23,357 of 23,391 unordered pairs. The remaining 34 pairs reduce to [nine direct comparisons](preprints/six-suffix/remaining.txt) and eight dependent averages. The general eight-segment problem remains open.
+
 ## Verification
 
 These are research manuscripts awaiting independent review. Several develop parts of the same argument. The count of papers does not measure the number of independent discoveries.
@@ -36,7 +42,7 @@ These are research manuscripts awaiting independent review. Several develop part
 | Coverage | Papers | What Lean checks |
 |---|---:|---|
 | Principal statements | 001–007 | The main statements within each paper’s specified mathematical model |
-| Supporting results | 008–137 | Individual lemmas, estimates and finite calculations identified in the papers |
+| Supporting results | 008–154 | Individual lemmas, estimates and finite calculations identified in the papers |
 
 The [catalogue](PAPERS.md) links each PDF to its source directory. Each directory includes a BibTeX entry. The [Lean index](lean/theorems.json) maps paper numbers to declarations. The term “Source” in the Lean comments refers to the [monograph](https://arxiv.org/abs/2612.18485).
 

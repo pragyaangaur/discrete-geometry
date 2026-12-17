@@ -1,0 +1,144 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Paired links]{Paired links and a two-weight variation for seven connected segments}
+\begin{abstract}
+At a worst violation of the convex arc bound, suppose two step indices have equal alternating links after deletion of one another and a possible change of sign. We show that at least three nonzero triples contain both indices. The proof fixes the sum of two weights and varies their product in a rotated frame. An angle inequality compares the resulting derivative bound with every weight outside the pair. This removes 474 ternary classes from the seven-segment search.
+\end{abstract}
+\maketitle
+
+\section{The volume comparison}
+For seven prescribed positive lengths $l_i$, write $M(l)$ for the greatest convex hull volume of a connected union of seven segments of these lengths in three dimensions. The convex arc comparison asks whether $M(l)\le C(l)$ for all such lists, where \cite{Arc} gives
+\[
+ 6C(l)=\max_{|v_i|=l_i}\sum_{i<j<k}\det(v_i,v_j,v_k).
+\]
+We use the reduction of \cite{Cuts,Frame,Links}. A failure gives a violation, possibly at different lengths, on an endpoint tree with a simplicial hull. Locally six times its volume is
+\[
+ L=\sum_{i<j<k}c_{ijk}\det(v_i,v_j,v_k)
+\]
+in the oriented tree steps $v_i$. The coefficients come from the outward triangular faces. They belong to $\{-1,0,1\}$ and we extend them by alternation.
+
+More precisely, we may take a maximum of $L/\sqrt Y>1$ over trees, positive weights $w_i$ and step matrices $V$ such that $U=V\operatorname{diag}(1/\sqrt{w_i})$ has orthonormal rows. Here $Y$ is the squared comass of the alternating form with increasing entries $\sqrt{w_iw_jw_k}$, that is, the square of its maximum on orthonormal triples. Denoting the columns of $U$ by $u_i$, we have by \cite{Frame}
+\[
+ g_i=\nabla_{v_i}L=L v_i/w_i,\qquad d_i=|u_i|^2=w_iY_i/Y,\qquad Y_i=\partial_{w_i}Y.
+\]
+Put $S=\sum w_i$. Then $Y=S\mu^2$ where $\sum_i\arctan(w_i/\mu)=\pi$ and $\mu>0$ by \cite{Arc}. We can scale all weights together and keep $U$ fixed, preserving the ratio. At $\mu=1$ implicit differentiation gives
+\[
+ f_x=(1+x^2)^{-1},\qquad T=\sum_i w_i f_{w_i},\qquad Y_i=1+2S f_{w_i}/T.
+\]
+
+\begin{theorem}\label{pair}
+At such a maximum suppose $i\ne j$ and $c_{ikl}=\epsilon c_{jkl}$ for every $k,l$ outside the pair, with a single $\epsilon\in\{1,-1\}$. Then $\epsilon v_i\cdot v_j>0$ and at least three indices $k$ satisfy $c_{ijk}\ne0$.
+\end{theorem}
+The next two sections prove Theorem~\ref{pair}. The first gives a bound on the total weight of those $k$. The second shows that no two outside indices can supply it.
+\section{Variation of a pair of weights}
+Suppose that after possibly reversing one step the alternating array satisfies
+$c_{ikl}=c_{jkl}$ for every $k,l$ outside $\{i,j\}$. Orient both columns accordingly and put
+\[
+ a=w_i,\quad b=w_j,\quad p=a+b,\quad
+ t=\sum_{k\ne i,j} c_{ijk}v_k,\qquad m=\sum_{k\ne i,j}c_{ijk}^2w_k .
+\]
+The determinant polynomial is a function of the other steps and $v_i+v_j$, plus $\det(v_i,v_j,t)$. Consequently
+\[
+ g_i-g_j=(v_i+v_j)\times t,\qquad |t|^2\le m,
+\]
+where the inequality follows from the operator norm of $U$.
+
+First, $v_i\cdot v_j>0$ in this orientation. Indeed, put $K=v_i\cdot v_j$. Taking the scalar product with the sum of the steps gives
+$b|v_i|^2-a|v_j|^2=(a-b)K$ by stationarity. Hence
+\[
+ ab|g_i-g_j|^2/L^2=|v_i+v_j|^2-p^2K/(ab).
+\]
+Testing the full form on the two coordinate axes and the normalized contraction on the remaining axes gives $Y\ge ab\sum_{k\ne i,j}w_k\ge abm$. Thus the left side is strictly smaller than $|v_i+v_j|^2$, since a zero sum would force equal gradients and then zero steps.
+
+Now rescale the weights and corresponding steps to $\mu=1$, and write $f_x=(1+x^2)^{-1}$.
+Replace the two columns of $U$ by the orthogonal combinations
+\[
+ q_+=(\sqrt a\,u_i+\sqrt b\,u_j)/\sqrt p,\qquad
+ q_-=(\sqrt b\,u_i-\sqrt a\,u_j)/\sqrt p .
+\]
+Write $d_\pm=|q_\pm|^2$. Then
+\[
+ v_i+v_j=\sqrt p\,q_+,\quad
+ d_-=\frac{ab}{pL^2}|g_i-g_j|^2,\quad
+ \det(v_i,v_j,t)=-\sqrt{ab}\det(q_+,q_-,t).
+\]
+At the maximum the gradient in the $q_-$ column is $Lq_-$ by the chain rule. Since only the determinant term involves this column, its value is $Ld_-$.
+
+Vary the weights of this pair at fixed sum $p$ by decreasing their product $z$ from $ab$, holding the rotated frame fixed and undoing the rotation with the new weights. Choose the roots continuously. The resulting frame is admissible and the same face polynomial applies locally. Maximality gives
+\[
+ L(1-d_-+d_-\sqrt{z/(ab)})\le (L/\sqrt{Y})\sqrt{Y(z)}
+\]
+with equality at $ab$, where unadorned quantities refer to the original point. For distinct weights the derivative of $Y(z)$ at this point is
+\[
+ Z=\frac{Y_i-Y_j}{b-a}=\frac{2Sp f_a f_b}{T}.
+\]
+At equal weights the same formula holds for the left derivative. Indeed at nearby unequal weights one has $Y_i=\mu^2+2S\mu f_{w_i/\mu}/\sum_k (w_k/\mu) f_{w_k/\mu}$. Thus the divided difference has this continuous limit, and the mean value theorem applies. Differentiating the comparison from the left gives $d_-\ge abZ/Y$. Therefore
+\[
+ d_+=d_i+d_j-d_-\le \frac pS+\frac{2p f_a f_b}{T}
+\]
+by $a f_a+b f_b=p(1+ab)f_a f_b$. Combining with the cross product identity yields
+\[
+ p(L^2/Y) Z\le |g_i-g_j|^2\le p d_+m,\qquad
+ m>\frac{2S^2}{2S+(1+a^2)(1+b^2)T}.
+\]
+
+\section{A scalar comparison}
+Choose any two distinct indices outside the pair with weights $x,y$. We show that the last fraction exceeds $c=x+y$. Put $\alpha=\arctan a$, $\beta=\arctan b$, $\gamma=\arctan x+\arctan y$, $h=\sin\gamma$ and $v=\cos\gamma$. The angle $\gamma$ may exceed $\pi/2$. Addition of angles gives $h>0$ and
+\[
+ cv=h(1-xy),\qquad x f_x+y f_y=\frac{c(1+xy)}{(1+x^2)(1+y^2)}
+ =\frac{2h^2}{c}-hv .
+\]
+Let $\delta,r,\tau$ be the contributions of the other three indices to the angle sum, $S$ and $T$, respectively. Then $r\ge\delta\ge\tau$ and $\delta>0$. Put
+\[
+ \phi=\gamma+\delta=\pi-\alpha-\beta,\quad s=\sin\phi,\quad u=\cos\phi .
+\]
+We have $s>0$, $ab=1+pu/s$ and $D=(1+a^2)(1+b^2)=p^2/s^2$. Thus
+\[
+ DT=2p+D(su+2h^2/c-hv+\tau).
+\]
+After canceling $2cp$ and dividing by $D$, the desired inequality $2S(S-c)>cDT$ becomes
+\[
+ 2s^2(1+r/p)^2+2crs^2/p^2>c(su+2h^2/c-hv+\tau).
+\]
+Replace $\tau$ by $\delta$ on the right. For $u\ge0$ use $2s^2$ as a lower bound on the left. Its difference from the enlarged right side vanishes at $\delta=0$ and has derivative $2u(2s-cu)$ with $\gamma$ fixed. When $\phi\le\pi/2$, $s-cu$ starts at $hxy>0$ and has derivative $u+cs>0$. Thus the difference increases strictly up to $\phi=\pi/2$.
+
+For $u<0$, positivity of $ab$ gives $1/p>-u/s$, so the left side exceeds $2(s-\delta u)^2+2c\delta u^2$. Consider the difference of this expression and the enlarged right side on the whole interval $0\le\delta<\pi-\gamma$. It vanishes at zero and its derivative is
+\[
+ 4\delta s\bigl(s-(\delta+c)u\bigr).
+\]
+The bracket starts at $h-cv=hxy>0$ and has derivative $(\delta+c)s>0$. This proves the comparison in both cases. Since the array is ternary, a sum $m$ supported on at most two indices cannot exceed the sum of a suitable pair of outside weights. Hence at least three of the coefficients $c_{ijk}$ must be nonzero.
+
+\section{Application to the remaining arrays}
+\begin{corollary}
+If the comparison fails, a worst weighted violation occurs among the accompanying 2,235 tree and sphere pairs in 1,470 ternary classes.
+\end{corollary}
+\begin{proof}
+Start with the 3,072 pairs in 1,944 classes from \cite{Links}. Permuting indices preserves the test with the pair carried along. Reversal of either paired step can be absorbed into $\epsilon$, and reversal of an outside step changes both links in the same entries. The number of nonzero common triples is invariant. We may thus test one array per class.
+
+For each of the 21 pairs count its nonzero common triples. If there are fewer than three, compare the two lists of ten coefficients indexed by increasing outside pairs, moving the distinguished index to the front with its permutation sign. Reject the class if these lists agree or are negatives. The accompanying integer check finds 474 rejected classes accounting for 837 pairs. Retaining the original indices gives the claim.
+\end{proof}
+
+These exclusions concern a maximum over weights. The comparison for all prescribed lengths remains open. The file \texttt{Item20PairedLinks.lean} checks algebraic identities, the scalar threshold implication and the two derivative identities in the negative cosine case (up to an additive constant in the differentiated function). The frame variation, angle estimates and enumeration require separate verification.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Cuts} P. Gaur, Seven connected segments in space. A reduction by cuts and weighted three-forms, Paper 136 (2026).
+\bibitem{Frame} P. Gaur, Weighted frames and changes of attachment for seven connected segments, Paper 142 (2026).
+\bibitem{Links} P. Gaur, Link derivatives at a worst ratio for seven connected segments, Paper 143 (2026).
+\end{thebibliography}
+\end{document}

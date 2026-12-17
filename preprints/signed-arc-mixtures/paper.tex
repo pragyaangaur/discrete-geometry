@@ -1,0 +1,89 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Signed arc mixtures]{Signed arc mixtures and quadratic certificates for seven spatial segments}
+\begin{abstract}
+For seven connected segments of prescribed lengths, we test two necessary lists for a violation of the spatial arc bound. Convex combinations of signed orders exclude 539 ternary coefficient classes. Integer quadratic identities exclude 34 further doubled cases. The lists now contain 21,590 classes and 105 pairs respectively. The general comparison remains open.
+\end{abstract}
+\maketitle
+
+\section{Two lists}
+
+Let $M(l)$ denote the largest volume of the convex hull of a connected union of seven segments in three dimensions with prescribed positive lengths $l_i$. Write $D_{ijk}=\det(v_i,v_j,v_k)$ for step vectors of these lengths, indexed here from one through seven. Put
+\[
+ 6C(l)=\max_{\|v_i\|=l_i}\sum_{i<j<k}D_{ijk}.
+\]
+We use the symmetry of $C$ in the lengths from \cite{Arc}. If $M(l)>C(l)$, the reduction in \cite{Cuts,Strict} supplies a maximizing tree whose sixfold volume is $L=c\cdot D$. Here the coordinates are the 35 increasing triples in lexicographic order. Up to signed permutations, either $c$ belongs to an archive of 22,129 ternary words or the tree and oriented sphere belong to a list of 139 remaining pairs with a coefficient of magnitude two. We retain the zero-based archive indices in both lists.
+
+\begin{theorem}
+Under these reductions a maximizing violation must occur among the 21,590 remaining ternary classes or the 105 remaining doubled pairs specified below.
+\end{theorem}
+
+\section{The ternary test}
+A signed order $p$ lists the numbers from one to seven in some order with arbitrary signs attached. Read steps in this order, negating those marked negative. Denote the coefficients of their increasing determinant sum in the original coordinates by $s(p)$. For an ordered subsequence $x,y,z$ of three entries the coefficient on the sorted absolute labels is
+\[
+ \operatorname{sgn}\big(xyz(|y|-|x|)(|z|-|x|)(|z|-|y|)\big).
+\]
+Indeed the last three factors give the parity of sorting. Hence $s(p)\cdot D\le 6C(l)$ for every $p$.
+
+Suppose positive integers $k_r$ satisfy
+\[
+             \Big(\sum_r k_r\Big)c=\sum_r k_r s(p_r)
+\]
+for a nonempty list. Taking the scalar product with $D$ proves $L\le 6C(l)$. This test is invariant under signed permutations because composing two signed orders gives another. At every nonzero coordinate of a ternary $c$, all selected orders must agree with $c$, since an average of signs can attain an endpoint only in this way. At each zero coordinate the two signs must have equal total weight.
+
+For example, class 59 has the word
+\[
+ \texttt{11111111111111211221222221220000000},
+\]
+where digit $d$ means coefficient $d-1$. It is the midpoint of the orders
+\[
+ (-1,5,3,4,-2,7,6),\qquad (-1,-2,4,3,5,-7,-6).
+\]
+The orders disagree on the first fourteen triples. Both give $+1$ on the fifteenth triple $(1,6,7)$, and the same rule checks the remaining twenty positions.
+
+For the search we put label one first by a cyclic shift. Every affected triple undergoes a cyclic permutation. Reversing the entire list and changing all signs also preserves its coefficients, so we may require label two to precede label seven after restoring label one to first place. We obtained 46,080 distinct words. Intersecting the sets of orders that agree at the nonzero entries leaves a small linear feasibility problem for the weights. We retained only exact integer solutions. The following counts refer to the particular witnesses saved. A class may have shorter representations.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Orders in witness & 1 & 2 & 4 & 6 & 8 & 11\\
+Classes & 1 & 73 & 427 & 1 & 36 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The doubled test}
+An average of signs cannot account for a doubled entry. For these pairs we retain the quadratic system of \cite{Strict}. In tree coordinates let $G_{ij}=\nabla_{v_i}L\cdot v_j$. The strict linear rows consist of $G_{ii}$ and $L-G_{ii}$ together with $L$ and the oriented face and link tests. The weak rows express attachment and interchange comparisons. Write all rows as $r_u$. A certificate is an identity in formal determinant variables of the form
+\[
+ \sum_{u\le v} k_{uv} r_u r_v
+ +\sum_{i<j} h_{ij}G_{ij}G_{ji}
+ +\sum_t b_t P_t=0,
+\]
+where $P_t$ are quadratic Pl\"ucker relations. The integers $k_{uv},h_{ij}$ are nonnegative and some positive $k_{uv}$ multiplies two strict rows. The integers $b_t$ may have either sign. On a maximizing violation the relations vanish and the reciprocal products are nonnegative by positive gradient alignment. The remaining sum is strictly positive, a contradiction.
+
+The previous reconstruction failed on 34 numerical supports. We kept the total weight on strict products equal to one and varied the positive objective coefficients on the nonnegative variables to obtain other supports. Solving on these supports and clearing denominators gave integer identities in all 34 cases. The checker recomputes the rows from the original tree and faces and checks cancellation in all 630 unordered products. No solver status is used in the proof.
+
+\section{Verification and scope}
+Run the checkers of \cite{Cuts,Strict} first. The accompanying \texttt{verify.py} reads \texttt{additional.json.gz} and verifies the mixtures by the sorting formula. It checks that every additional doubled certificate lies at a previously unresolved index and invokes the integer identity checker of \cite{Strict}. Thus the reductions leave $22129-539=21590$ and $139-34=105$ entries, proving the theorem. Neither list asserts realizability.
+
+The Lean file \texttt{Item20ArcMixtures.lean} verifies the weighted evaluation and bound as well as the forced positive endpoint rule. Negating signs gives the negative endpoint rule. The geometric reductions and the archive computations lie outside this formalization.
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Cuts} P. Gaur, Seven connected segments in space. A reduction by cuts and weighted three-forms, Paper 136 (2026).
+\bibitem{Strict} P. Gaur, Strict supporting planes and doubled coefficients for seven connected segments, Paper 137 (2026).
+\end{thebibliography}
+\end{document}

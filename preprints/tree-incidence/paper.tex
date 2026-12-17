@@ -1,0 +1,89 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Tree incidence and ternary forms]{Tree incidence and ternary determinant forms for seven spatial segments}
+\begin{abstract}
+Different endpoint trees can give equivalent determinant forms while imposing different inequalities on a maximizing configuration. We reconstruct the tree and sphere pairs over 16,638 ternary classes in a spatial volume comparison. We give a local obstruction involving a leaf of hull degree five and use exact linear identities to test the pairs. The reduction leaves 18,863 pairs over 9,276 classes.
+\end{abstract}
+\maketitle
+
+\section{The incidence problem}
+For prescribed positive segment lengths $l_i$ let $M(l)$ be the greatest hull volume of a connected system of seven segments in three dimensions. Put $6C(l)=\max\sum_{i<j<k}\det(v_i,v_j,v_k)$ over steps of the given lengths. We use the reduction of \cite{Cuts,Strict} for a hypothetical violation $M(l)>C(l)$. It gives a maximizing endpoint tree on eight labels with simplicial hull and an oriented list of triangular faces. The vertex positions are denoted by $p_x$. An interior junction may be absent from the face list. Use step indices zero through six, with step $i$ ending at label $i+1$.
+
+Write $D$ for the 35 increasing step determinants. Six times the volume is the polynomial
+\[
+       L=\sum_{(a,b,c)}\det(p_a,p_b,p_c)=c^tD
+\]
+with the sum taken over outward faces. We consider the alternative $c_I\in\{-1,0,1\}$ for all triples. The reductions of \cite{Cuts,Mixtures,Subdivision} leave 16,638 such classes up to signed permutations. Their common indexing is that of the 22,129 ternary words of \cite{Cuts}, starting at zero.
+
+A single word can arise from different trees or face lists. The form alone suffices for a comparison valid for arbitrary step directions. A condition involving the cut made by an individual tree edge needs the incidence information as well. We recover this information and test every pair separately.
+
+\begin{theorem}
+Under the preceding reductions a maximizing violation in the ternary alternative must occur among 18,863 tree and sphere pairs up to tree automorphisms and overall orientation. These pairs belong to 9,276 ternary classes.
+\end{theorem}
+
+\section{A local obstruction}
+Use $[a,b,c,d]=\det(p_b-p_a,p_c-p_a,p_d-p_a)$. For the link at a hull vertex $a$, an outward face $(a,b,c)$ gives the arrow $b\to c$. By the strict link test of \cite{Strict}, for any three neighbors $b,c,d$ in this cyclic order one has $[a,b,c,d]<0$. Also, if $y$ is a tree leaf attached to $p$, the gradient $g$ of $L$ for the step directed from $p$ to $y$ satisfies
+\[
+                     g\cdot(p_p-p_a)\ge0
+\]
+for every other label $a$ on the parent side. Indeed reattaching the leaf at $a$ translates it by $p_a-p_p$, and the tangent lower bound for volume cannot exceed the maximum.
+
+\begin{lemma}
+Suppose a leaf $y$ has five hull neighbors in the cyclic order $(a,b,p,c,d)$, with $p$ its tree neighbor. Then $a,c,p$ cannot occur in this cyclic order in the link of $d$.
+\end{lemma}
+\begin{proof}
+Only the leaf moves on varying its incident step. Consequently $g$ is the sum of cross products of consecutive neighbor positions. Translate the origin to $a$ and denote the resulting vectors by the corresponding capitals. Translation does not change the cyclic sum, by telescoping. As $A=0$,
+\[
+  g\cdot P=(B\times P+P\times C+C\times D)\cdot P
+           =\det(C,D,P)=[d,a,c,p].
+\]
+The last equality follows by an even permutation of the four labels. The link condition would make this negative, contrary to reattachment.
+\end{proof}
+
+For example, index 265 of the incidence list has parent sequence $(0,0,0,0,1,2,5)$ for the labels one through seven. The link at leaf 7 is $(1,2,5,3,6)$, and the link at 6 is $(1,7,3,4,5,2)$. The lemma applies with $a=1$, $p=5$ and $d=6$. In the checker this is the cancellation of rows 40 and 128 with unit weights. The same ternary class 7554 also occurs at incidence index 36074 with parent sequence $(0,0,0,1,2,4,4)$. The first contradiction by itself says nothing about this second pair.
+
+\section{Recovering the pairs}
+Use the 23 tree representatives and the labelled triangulated spheres of \cite{Cuts}. Each tree cut must induce a connected subgraph of the hull graph on the active labels of each side. Every omitted hull label must have tree degree at least three. The calculation repeats these tests on the 275,226 labelled spheres and retains 2,151,249 pairs before quotienting. Of these, 25,584 have a doubled coefficient and are outside this calculation.
+
+For a ternary coefficient vector retain the canonical word of \cite{Cuts}. To recall the procedure, order the seven coordinates by their incidences with the support. The signature at $i$ consists of its degree and the sorted list of the seven pairs of codegree with $j$ and degree at $j$, using the degree for self-codegree. Try every order within tied blocks. At each order take the signed normalization obtained by processing nonzero triples lexicographically, making a sign positive whenever it is still free. This is elimination over $\mathbb F_2$ with three ones per equation. A dependent equation has a forced sign given the earlier choices. Take the least resulting word. Thus the word is invariant under signed permutations, including a simultaneous reversal of all signs.
+
+For a fixed tree $T$ let $G=\Aut(T)$. Encode the hull graph by the integer whose bit $8i+j$ is one exactly for adjacent labels $i,j$. Keep the least integer in each $G$-orbit. We use the sphere determination by the graph up to orientation as in \cite{Cuts}. A relabelling preserving $T$ permutes steps, possibly reversing some, and a global orientation change negates the word before normalization. Realizability for some prescribed length list is preserved under this relabelling since one can permute the length list as well. We use symmetry of the arc comparison in the lengths.
+
+As a check, for each requested word count the labelled occurrences directly. Independently sum $|G|/|G_F|$ over its retained representatives $(T,F)$, where $G_F$ stabilizes the hull graph. The two counts must agree by orbit-stabilizer. The program verifies equality word by word. We keep the list order obtained just after \cite{Mixtures} to make the indices independent of which later proofs are available. There are 56,593 pairs there, of which 20,178 are covered by \cite{Subdivision}. The remaining 36,415 pairs are the input to the geometric tests.
+
+\section{Linear exclusions}
+\begin{proof}[Proof of the theorem]
+Set $g_i=\nabla_{v_i}L$ and $G_{ij}=g_i\cdot v_j$. Each $G_{ij}$ is a linear expression in $D$ by replacing the occurrence of $v_i$ by $v_j$ in terms containing $v_i$. Apply the following tests of \cite{Strict} in the original tree coordinates.
+
+The strict rows include $L$, $G_{ii}$ and $L-G_{ii}$, the negatives of the face determinants against other labels, and the negatives of the link determinants above. A signed ordering $s$ of the full determinant sum gives $L-s^tD>0$ by the arc bound for that sum. For a step from $a$ to $b$ the weak rows are $g_i\cdot(p_a-p_x)$ and $g_i\cdot(p_y-p_b)$ on the respective sides of the cut, excluding the endpoints themselves. We also use $G_{ii}+G_{jj}\pm(G_{ij}+G_{ji})\ge0$. Since $g_i$ is a positive multiple of $v_i$, one can split into two cases in which $G_{ij}$ and $G_{ji}$ are both nonnegative or both nonpositive.
+
+A proof tree records such splits. Each terminal node specifies a positive integer combination of the available rows, including a strict row, whose coefficients on all 35 determinants vanish. A realization would make the combination positive. Checking both children at every split covers zeros as well. The checker verifies 17,367 pairs this way.
+
+Among the others 185 pairs have a path tree with every step an edge of the hull. Distinct labels give distinct positions by the cut separation. Nonincident edges of a convex polytope are disjoint, so this is a simple boundary path. The theorem of \cite{Boundary} excludes it without any condition on the closing chord. This leaves 18,863 pairs. Taking the set of their word indices gives 9,276 classes, since a word is discarded only when every pair above it is excluded.
+\end{proof}
+
+The accompanying checker regenerates the incidence list and checks the two indices for every survivor against the archive. A surviving pair need not have a geometric realization. The Lean file \texttt{Item20Incidence.lean} checks the determinant identity in the leaf obstruction and the resulting sign contradiction. It also verifies passage to representatives and the counting formulas. The geometric inputs and enumeration are outside the formalization.
+
+\begin{thebibliography}{9}
+\bibitem{Boundary} P. Gaur, Seven spatial steps on a hull boundary without a closing edge, Paper 135 (2026).
+\bibitem{Cuts} P. Gaur, Seven connected segments in space. A reduction by cuts and weighted three-forms, Paper 136 (2026).
+\bibitem{Strict} P. Gaur, Strict supporting planes and doubled coefficients for seven connected segments, Paper 137 (2026).
+\bibitem{Mixtures} P. Gaur, Signed arc mixtures and quadratic certificates for seven spatial segments, Paper 138 (2026).
+\bibitem{Subdivision} P. Gaur, Convex combinations of binary subdivisions for seven spatial segments, Paper 139 (2026).
+\end{thebibliography}
+\end{document}

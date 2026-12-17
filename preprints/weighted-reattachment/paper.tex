@@ -1,0 +1,234 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Weighted reattachment]{Weighted frames and changes of attachment for seven connected segments}
+\begin{abstract}
+We consider the comparison of the volume of a connected system of segments in space with the convex arc bound for its lengths. If a seven-step violation exists, one can choose a violation maximizing volume under a weighted second moment constraint. We vary the heights of the labels after changing the attachment of a branch. This gives a restriction on every path between attachments and a linear inequality in the step determinants for each ordered pair of incident edges. We also prove an order property of the diagonal entries of the complementary projection at a worst ratio. Degree bounds, orientations across branches and exact linear certificates exclude 10,121 of the 18,863 remaining tree and sphere pairs from consideration at a weighted maximum.
+\end{abstract}
+\maketitle
+
+\section{The choice of lengths}
+For a positive list $l=(l_0,\dots,l_6)$ let $M(l)$ be the greatest volume of the convex hull of a connected union of seven straight segments of these lengths in three dimensions. Put
+\[
+     6C(l)=\max_{|v_i|=l_i}\sum_{i<j<k}\det(v_i,v_j,v_k).
+\]
+The comparison asks whether $M(l)\le C(l)$ for every list. We use the symmetry of $C$ in the lengths from \cite{Arc}.
+
+By \cite{Cuts,Strict} a maximizing violation at given lengths can be sought among endpoint trees on eight labels with a simplicial hull. The oriented triangular faces form a sphere on a subset of the labels. With $D$ the vector of the 35 increasing step determinants, six times the volume is locally $c^tD$, obtained by summing determinants of the three vertex positions over outward faces. The reduction in \cite{Products,Incidence} leaves 18,863 pairs of a tree and a sphere, belonging to 9,276 classes of ternary vectors $c$ up to signed permutations.
+
+\begin{theorem}\label{main}
+If the comparison fails for some list of seven lengths, there is a maximizing violation among the 8,742 pairs in the accompanying list, belonging to 5,118 ternary classes.
+\end{theorem}
+
+The conclusion allows a change of lengths. Our test of an individual pair applies to a maximum with a special choice of weights. Exclusion of a pair from this search need not exclude it at a prescribed list.
+
+\section{Degrees at extreme and interior labels}
+The following restrictions already hold at a maximizing violation for fixed lengths. They do not require a choice of weights.
+
+\begin{theorem}\label{degree}
+An extreme label has tree degree at most three. An interior label has tree degree at most four.
+\end{theorem}
+\begin{proof}
+Put the label at the origin, orient its incident steps $v_i$ outward and write $g_i=\lambda_i v_i$ for their gradients with $\lambda_i>0$ by \cite{Cuts}. Each step leads to a branch of the tree. For every label $p$ of a different branch the attachment test gives $g_i\cdot p\le0$. In particular the gradients make pairwise angles of at least a right angle.
+
+At an extreme label all these vectors lie in a common open half-space through zero. They are linearly independent. Indeed a dependence would give equal positive combinations on disjoint nonempty index sets, since the exposing functional rules out a one-sided relation. The two combinations have nonpositive inner product, so their common value vanishes, again impossible.
+
+There is also a matrix proof used in the formalization. The derivative in the position of the label alone is $-\sum_i g_i$, by holding all other positions fixed. At an extreme label this derivative is a positive combination of the outward normals to its incident facets. Indeed differentiating the sum of face determinants at the origin gives the sum of cross products of consecutive link positions. Each incident step ends on the inner side of at least one of these planes, since their intersection consists of the vertex alone. Thus $\sum_i g_i\cdot v_j>0$ for every incident step $j$. The matrix $(g_i\cdot v_j)_{ij}$ has nonpositive off-diagonal entries and positive column sums, hence is strictly column diagonally dominant. Its rank is the degree and is at most three by factorization through three-space.
+
+At an interior label the sum of these gradients vanishes. Translating every branch by the same small vector translates the hull while leaving the label interior. Join two indices in an auxiliary graph when $g_i\cdot g_j<0$. The Gram matrix $K$ has zero row sums, so
+\[
+       z^t Kz=\sum_{i<j}(-g_i\cdot g_j)(z_i-z_j)^2.
+\]
+Its kernel consists of vectors constant on components. The gradients in each component sum to zero, and different components span orthogonal spaces. In particular a component of size $m$ has dimension $m-1\ge1$.
+
+Suppose the degree is at least five. Since the sum of dimensions is at most three, the dimensions must be $1,2$ or $1,1,1$. Choose a one-dimensional component spanning a line $E$. For a label in one of its branches the gradients in every other component have nonpositive scalar products with the label. These products sum to zero, so each vanishes. Thus the label belongs to $E$. The same argument places all labels of the other branches in $E^\perp$.
+
+Let the hull on the line have length $h$ and the planar hull have area $A$. Both contain the origin, and the two opposite axial steps straddle it. The whole hull is the union of two pyramids, giving six times volume $2Ah$. The line length is at most the sum of its step lengths. The planar estimate in \cite{Cuts} bounds $2A$ by the sum of absolute two-step determinants in that plane. Orient the axial steps alike, place them first, and flip the planar steps into one half-plane in angular order. The full signed sum is the product of the two upper bounds, with positive orientation chosen for the plane. This contradicts the strict violation by \cite{Arc}.
+\end{proof}
+
+The component argument also shows that a trivalent interior label has coplanar incident steps, and an interior label of degree four has either three-dimensional span or two perpendicular opposite pairs.
+
+\begin{lemma}\label{transverse}
+At an extreme label each branch contains a hull neighbor. For three branches the orientation at that label of a triple drawn one from each branch is strict and independent of the choices in a fixed branch order.
+\end{lemma}
+\begin{proof}
+For branch $i$ the linear functional given by $g_i$ is positive at the first step endpoint and nonpositive at all other branches. Since the tangent cone at a polytope vertex is generated by its edge rays, some neighbor must give a positive value. This proves the first assertion.
+
+Choose a position $p_j$ in each of the three branches, again taking the label as origin. The matrix $(g_i\cdot p_j)_{ij}$ has nonpositive off-diagonal entries by attachment and positive column sums by the point derivative argument above. Thus its determinant is positive, since scaling the off-diagonal entries continuously to zero preserves strict column dominance. Factoring the matrix into gradient rows and position columns proves the orientation assertion. To fix its sign choose the three hull neighbors in their cyclic order and apply the strict link test of \cite{Strict}.
+\end{proof}
+
+\section{Choosing a weighted maximum}
+Write $L(V,T)$ for six times the volume of the hull of an endpoint tree $T$ with steps the columns of $V$. Write $H(w)$ for the comass of the alternating three-form with increasing entries $\sqrt{w_iw_jw_k}$. We use positive weights. In the notation of \cite{Arc} the parameters $r_i$ there equal $\sqrt{w_i}$.
+
+\begin{lemma}
+If the seven-step comparison fails, then for some $w$ the maximum $L$ of $L(V,T)$ subject to
+\[
+                  V\operatorname{diag}(1/w_i)V^t=I_3
+\]
+exceeds $H(w)$. Every such maximizer is a maximizing violation for its own lengths. For any step matrix $B$ and endpoint tree $T'$ one has
+\begin{equation}\label{frame}
+ L(B,T')\le L\sqrt{\det(B\operatorname{diag}(1/w_i)B^t)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For arbitrary positive weights the maximum exists by compactness and finiteness. Equation \eqref{frame} follows by applying the inverse square root of the matrix inside the determinant to the ambient space. A singular matrix gives zero volume. When the matrix has trace three the determinant is at most one.
+
+Take violating lengths and minimize $H(w)$ under $\sum_i l_i^2/w_i=3$. By \cite{Arc} this minimum equals $6C(l)$. The endpoint reduction of \cite{Cuts} and the trace bound imply $L>H(w)$ for these weights. At a frame maximum no step vanishes. Otherwise contract zero steps and use the six-step comparison of \cite{Six} with zero padding. The signed sum for steps with these lengths is bounded by $H(w)$ by the trace bound applied to the alternating form. This also follows for fewer than six steps by continuity. Thus the lengths at the frame maximum are positive. Their squared weighted sum is three, so the same comass bound gives a violation, and the trace bound with the endpoint reduction proves maximality at those lengths.
+\end{proof}
+
+Use a frame maximum as in the lemma. By \cite{Strict} its volume polynomial has gradients $g_i$ in the steps. Differentiating the contact in \eqref{frame} at $V$ gives
+\[
+             g_i=L v_i/w_i,\qquad G_{ij}=g_i\cdot v_j .
+\]
+In particular $\sum_i w_i g_i g_i^t=L^2 I_3$.
+
+\section{A change of attachment}
+Let $v$ be the step of weight $b$ whose initial endpoint is moved to another label on the same side of its cut. Denote the old initial position minus the new one by $t$. The new step representing the old positions is $v+t$. Let $R$ be the sum of the weights along the path between the two initial labels. Set $k=t\cdot v$, $x=|t|^2$, $y=|v|^2$ and $r=R/b$.
+
+\begin{theorem}\label{reattach}
+For distinct initial labels,
+\[
+                         2x+4k\ge r(2y+k).
+\]
+\end{theorem}
+\begin{proof}
+We have $k\ge0$ by the cut test. Choose a plane containing $t,v$, an orthonormal basis $u,q$ of the plane and a unit normal $n$. Keep the projections of all labels onto $u^\perp$ fixed. On the new tree use arbitrary step heights $h_i$ in direction $u$. Root positions are immaterial. By convexity along parallel motions the volume multiplied by six is bounded below by its tangent linear form $\sum f_i h_i$ at the original positions. There is no constant term because scaling all heights by a positive scalar scales volume by that factor.
+
+Write $t=\sum \sigma_i v_i$ along the old path with coefficients $\pm1$ there and zero elsewhere. The old step heights in these coordinates agree with the new ones except that the changed edge has old height equal to its new height minus $\sum\sigma_i h_i$. Thus $f_i=u\cdot(g_i-\sigma_i Lv/b)$. Using the frame identity and the gradient formula gives
+\[
+ L^{-2}\sum_i w_i f_i^2
+ =1+\frac{-2(u\cdot t)(u\cdot v)+r(u\cdot v)^2}{b}.
+\]
+On the other hand the weighted Gram matrix in coordinates $q,n$ of the fixed projections is diagonal with entries
+\[
+      1+\frac{2(q\cdot t)(q\cdot v)+(q\cdot t)^2}{b},\qquad 1 .
+\]
+The full Gram determinant is bounded by the product of these entries times $\sum_i h_i^2/w_i$. Apply \eqref{frame} with $h_i=w_i f_i$. After cancellation, including the immediate case of zero slopes, the preceding expression for the squared slopes is at most the first diagonal entry. Equivalently
+\[
+        (u\cdot t)^2+r(u\cdot v)^2\le 2k+x .
+\]
+This holds for every unit $u$ in the plane. If $k=0$, take $u$ parallel to $v$ to get $ry\le x$. If $k>0$, the positive semidefinite matrix $(2k+x)I_2-tt^t-rvv^t$ in that plane has determinant
+\[
+ (2k+x)^2-(2k+x)(x+ry)+r(xy-k^2)
+       = k\big(2x+4k-r(2y+k)\big).
+\]
+This proves the assertion.
+\end{proof}
+
+\begin{corollary}
+For incident steps $i,j$, choose $s=1$ if one enters and the other leaves their shared label and $s=-1$ otherwise. Then
+\[
+             2(G_{ii}-G_{jj})+s(4G_{ij}-G_{ji})\ge0 .
+\]
+\end{corollary}
+\begin{proof}
+Orient step $j$ outward from the shared label and move its attachment across $i$. Then $R=w_i$, $b=w_j$ and $k=s v_i\cdot v_j$ in the original orientations. Multiply Theorem~\ref{reattach} by $L/w_i$.
+\end{proof}
+
+\section{Exchanging projected steps}
+\begin{corollary}
+At the same frame maximum, for every pair of indices,
+\[
+        (G_{ii}-G_{jj})^2\ge (G_{ij}-G_{ji})^2 .
+\]
+\end{corollary}
+\begin{proof}
+Assume $a=w_i\ge b=w_j$. Equality of weights gives equality of the off-diagonal entries, so suppose $a>b$. Reverse step orientations if necessary to make $v_i\cdot v_j\ge0$. This preserves the claimed inequality. Take $u$ in the direction $v_i+v_j$, which is nonzero. The projections of the two steps on $u^\perp$ are negatives of one another. Thus interchanging their weights leaves the projected frame matrix equal to the identity. The full bound \eqref{frame} holds with these exchanged weights since the maximization includes all assignments of indices to tree edges.
+
+Apply the same height argument with unchanged tree and exchanged weights. The slopes $f_k=u\cdot g_k$ have squared weighted sum $L^2$ before the exchange and at most $L^2$ after it. Consequently $(a-b)(f_i^2-f_j^2)\ge0$. Both slopes are positive, whence $G_{ii}+G_{ij}\ge G_{jj}+G_{ji}$. Since $G_{ji}\ge G_{ij}$, squaring gives the claim.
+\end{proof}
+
+\section{Simultaneous order at a worst ratio}
+Write $L(w)$ for the weighted frame maximum. Normalize the weights to have sum one. If there is any violation, the ratio $L(w)/H(w)$ has an interior maximum greater than one. Indeed both numerator and denominator are continuous on the closed simplex, using steps $v_i=\sqrt{w_i}u_i$ with $U$ ranging over orthonormal row frames. If some weight vanishes and at least three remain positive, contraction and the six-step comparison give $L\le H$ and $H>0$.
+
+For a sequence tending to a boundary point with at most two positive weights, restrict to ratios greater than one and order the weights decreasingly, temporarily numbered from one. For a maximizing frame the terms containing step one sum to $G_{11}\le 6C(l)\le H(w)$ by \cite{Cuts}. All other terms together have absolute value at most $20\sqrt{w_2w_3w_4}$ by the ternary reduction and the unit bound on column norms in $U$. Since $H\ge\sqrt{w_1w_2w_3}$, the upper limit of the ratio is at most one. This proves the assertion by compactness.
+
+At a maximum put $d_i=G_{ii}/L$. Fix its tree and step matrix while varying the weights. The frame inequality gives a lower support for $L(w')$ equal to the original volume times six divided by $\sqrt{\det(V\operatorname{diag}(1/w'_i)V^t)}$. It touches the upper support $L(w)H(w')/H(w)$, also off the simplex by homogeneity. Differentiating logarithmically yields
+\[
+ d_i=\partial_{\log w_i}\log H^2=\frac{w_i}{\sum w_k}
+ +\frac{2z_i}{(1+z_i^2)T},\qquad
+ z_i=w_i/\mu,\quad T=\sum_k \frac{z_k}{1+z_k^2}.
+\]
+Here $H^2=(\sum w_k)\mu^2$ and $\sum\arctan z_i=\pi$ by \cite{Arc}. In particular $d_i/w_i$ decreases strictly with $w_i$.
+
+\begin{lemma}
+For seven positive weights the quantities $w_i(1-d_i)$ increase strictly with $w_i$.
+\end{lemma}
+\begin{proof}
+Let $a=z_i>b=z_j$ and call the five remaining variables $x_1,\ldots,x_5$. Write $t=\sum x_k$ and $\gamma=\sum\arctan x_k$. The difference $[a(1-d_i)-b(1-d_j)]/(a-b)$ equals
+\[
+ \frac{t}{a+b+t}-\frac{2(a+b)}{(1+a^2)(1+b^2)T}.
+\]
+Since $\arctan a+\arctan b=\pi-\gamma$, its positivity is equivalent to
+\[
+ t\left(\sum_k\frac{x_k}{1+x_k^2}+\sin\gamma\cos\gamma\right)>2\sin^2\gamma .
+\]
+Put $A+\mathrm i B=\prod_k(1+\mathrm i x_k)$ and denote the derivative under simultaneous scaling at scale one by a dot. Multiplying the difference of the two sides by $(A^2+B^2)/2$ gives
+\[
+ \frac t2(A\dot B-B\dot A+AB)-B^2 .
+\]
+With $e_j$ elementary symmetric in the five variables, $A=1-e_2+e_4$ and $B=t-e_3+e_5$. Expansion gives
+\[
+ te_2e_3-t^2e_4-e_3^2+te_5
+ -2e_5(te_2-e_3)+e_5(te_4-e_5).
+\]
+Write $m_\alpha$ for the sum of distinct monomials with exponent pattern $\alpha$, omitting trailing zeros. The expression is
+\begin{align*}
+ &m_{321}+2m_{3111}+4m_{2211}+8m_{21111}+2m_{222}\\
+ &\qquad-2m_{32111}-4m_{22211}+m_{32221}+4m_{22222}.
+\end{align*}
+Write $[\alpha]$ for the average instead of the sum. Weighted squares give
+\[
+ 2[32111]\le 2[321]+\tfrac12[32221],\qquad
+ 4[22211]\le 4[2211]+[32221].
+\]
+Indeed average the monomial inequalities with endpoint exponents $(3,2,0,0,1)$ and $(3,2,2,2,1)$ in the first case, $(1,2,2,0,1)$ and $(3,2,2,2,1)$ in the second. Multiply the two inequalities by 20 and 10 respectively. They consume 40 of the available 60 copies of $[321]$, 40 of 120 copies of $[2211]$, and all 20 copies of $[32221]$. The remainder is strictly positive.
+\end{proof}
+
+\begin{corollary}
+At this maximum $|G_{ji}|\le\min(G_{ii}, L-G_{jj})$ for distinct indices. Both bounds are strict for unequal weights.
+\end{corollary}
+\begin{proof}
+Take $a=w_i>b=w_j$, $D=|G_{ji}|/L$, $C=|G_{ij}|/L$. Then $C=bD/a$. The exchange argument gives $D-C\le d_i-d_j$. The two strict order comparisons give
+\[
+ d_i-d_j <(1-b/a)d_i,\qquad
+ d_i-d_j <(1-b/a)(1-d_j).
+\]
+Consequently $D<\min(d_i,1-d_j)$, and multiplying by $b/a$ gives $C<\min(d_j,1-d_i)$. Equal weights give equal diagonals and equal off-diagonal magnitudes, so the two projection minors suffice. Indeed with $U=V\operatorname{diag}(1/\sqrt{w_i})$, the matrix $G/L$ is diagonally similar to $U^t U$. The two principal minors on $i,j$ of $U^tU$ and $I-U^tU$ are nonnegative since both are orthogonal projections. Diagonal similarity preserves these determinants.
+\end{proof}
+
+
+\section{Exact exclusions}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose the weighted maximum above. Its pair occurs in the list of \cite{Incidence}, up to relabelling and global orientation. All tests apply in those coordinates since the weights may be relabelled with the steps. First apply Theorem~\ref{degree}. The check finds 2,011 pairs with an extreme label of degree at least four and six further pairs with an interior label of degree at least five. Lemma~\ref{transverse} excludes a further 5,317 pairs for a missing neighbor. For each remaining trivalent extreme label choose the first representative of each branch encountered in a traversal of its link. Require the negative orientation for all triples in this branch order. Recording the sign on the increasing permutation of each quadruple gives 1,102 further pairs with conflicting requirements from these tests and the face and link signs. To express $G_{ij}$ in $D$, replace $v_i$ by $v_j$ in the terms of $c^tD$ containing $v_i$ and sum just these terms. Thus the incident inequalities are linear and have integer coefficients.
+
+We recall the other tests from \cite{Incidence}. Write $[a,b,c,d]$ for the determinant of the last three positions relative to the first. The strict rows are $L,G_{ii},L-G_{ii}$, the negatives of $[a,b,c,d]$ for an outward face $abc$ and another label $d$, and the negatives for three neighbors $b,c,d$ in positive cyclic order in the oriented link of $a$. The arc rows $L-s^tD$ are strict for the full determinant sum $s^tD$ of any signed ordering of the steps. Weak rows include the two cut comparisons at each edge, namely $g_i\cdot(p_a-p_x)$ and $g_i\cdot(p_y-p_b)$ for a step from $a$ to $b$ with $x,y$ on the respective sides of its cut. Here $p_x$ denotes the position of label $x$. We also retain $G_{ii}+G_{jj}\pm(G_{ij}+G_{ji})$ and add the ordered incident inequalities. Neither the quadratic exchange condition nor the worst ratio assumption is needed in this calculation.
+
+For a pair of indices we can split into two cases according as $G_{ij}$ and $G_{ji}$ are both nonnegative or both nonpositive, by the gradient formula. Each terminal certificate gives a sum of rows with positive integer multipliers, containing at least one strict term, that vanishes in every coefficient. The verifier reconstructs the tree and face data, checks both children of every split and performs these sums in the original 35 coordinates. The 1,685 linear exclusions bring the total to 10,121. This leaves 8,742 pairs. Taking the set of class indices of these pairs gives 5,118 classes.
+\end{proof}
+
+The list gives necessary candidates only. The general seven-step comparison remains open. The Lean file \texttt{Item20Reattachment.lean} verifies the rank bound under the indicated column conditions, the scalar height estimate, expansion of the squared slopes, planar matrix argument, incident inequality and exchange arithmetic. It also checks polynomial identities, two weighted squares and the final order implication. The choice of frame, geometric variation and finite calculation are outside this formalization.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Six} P. Gaur, The convex hull of six connected segments of arbitrary prescribed lengths in space, Paper 059 (2026).
+\bibitem{Cuts} P. Gaur, Seven connected segments in space. A reduction by cuts and weighted three-forms, Paper 136 (2026).
+\bibitem{Strict} P. Gaur, Strict supporting planes and doubled coefficients for seven connected segments, Paper 137 (2026).
+\bibitem{Products} P. Gaur, Quadratic products of signed arc comparisons for seven spatial segments, Paper 140 (2026).
+\bibitem{Incidence} P. Gaur, Tree incidence and ternary determinant forms for seven spatial segments, Paper 141 (2026).
+\end{thebibliography}
+\end{document}

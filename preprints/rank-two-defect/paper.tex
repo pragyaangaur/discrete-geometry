@@ -1,0 +1,164 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[One remaining tree and sphere]{A rank-two defect estimate and one remaining tree and sphere for seven spatial segments}
+\begin{abstract}
+For seven connected segments of prescribed lengths we reduce the search for a worst violation of the convex arc bound from 259 pairs to one. We sharpen a Clifford algebra inequality for three-forms whose associated symmetric form has two nonzero eigenvalues of opposite signs. Rational arithmetic verifies the resulting polynomial inequalities by weighted arithmetic and geometric means and three explicit square subtractions. The remaining tree is a six-step path with a single extra leaf.
+\end{abstract}
+\maketitle
+
+\section{The reduction}
+For positive $l_i$, write $M(l)$ for the greatest hull volume of a connected union of seven segments of those lengths in three-space. Write $6C(l)$ for the maximum of $\sum_{i<j<k}\det(v_i,v_j,v_k)$ over $|v_i|=l_i$. The convex arc comparison asks whether $M(l)\le C(l)$ always holds \cite{Arc}.
+
+\begin{theorem}\label{one}
+If the comparison fails, a violation maximizing the weighted ratio of \cite{Frame} occurs, up to relabelling and orientation, on pair $28530$ of \cite{Incidence}, with ternary class $13005$ of \cite{Cuts}.
+\end{theorem}
+We use the list in \cite{Clifford}. At a worst weighted violation, which can have different lengths from the initial violation, the squared comass $U$ of
+\[
+ F=\sum_{i<j<k}c_{ijk}\sqrt{w_iw_jw_k}\,e^{ijk}
+\]
+exceeds the squared comass $Y$ for the full increasing array. Here the weights are positive, comass is the maximum evaluation on an orthonormal triple and $c_{ijk}\in\{-1,0,1\}$. This list has 259 pairs of tree and oriented face sphere in 173 classes of arrays under signed permutations. Permuting the weights and changing coordinate signs preserves the test.
+
+\section{Notation for the defect}
+Use the real Clifford algebra with orthonormal generators squaring to $-1$, identify increasing monomials with exterior forms, and denote the scalar part by $\tau$. This is also normalized trace for left multiplication. Write $|\,\cdot\,|$ for coefficient norm and $\|\,\cdot\,\|$ for Frobenius norm. The former is the normalized Hilbert--Schmidt norm for left multiplication. Put
+\[
+ N=|F|^2,\qquad Q=(F^2-N)/2,\qquad
+ M_{ij}=\langle\iota_i F,\iota_j F\rangle ,
+\]
+\[
+ b_{ij}\,\mathrm{vol}=(\iota_i F)\wedge(\iota_j F)\wedge F/3,\qquad
+ D=(3N^2-\operatorname{tr}(M^2)+2|Q|^2)/6.
+\]
+If $6(N-U)\le U$, Paper~145 \cite{Clifford} gives
+\[
+ U(D-U(N-U))\le J,\qquad J=\tau(Q^3)/3+19\|b\|^2/24.
+\]
+For clarity we recall its adapted frame. Use indices one through seven here. At a maximizing triple one has
+\[
+ F=aK+A+B,\quad K=e^{123},\quad A=\sum_{i=1}^3e_i\alpha_i,\quad B=h e^{456}
+\]
+where $a=\sqrt U$ and the $\alpha_i$ are two-forms on the last four coordinates. Define $S=|A|^2$, $P=KA$, $R=(A^2-S)/2$, $C=(AB+BA)/2$. Then $Q=aP+R+C$ and $P^2=S+2R$. Write $W_{ij}$ for the coefficient of $e^{4567}$ in $\alpha_i\wedge\alpha_j$.
+\section{A sharper defect bound in the case of two opposite signs}
+Assume $6(N-U)\le U$ and suppose that the symmetric matrix $b$ has rank two with one eigenvalue of each sign. Write
+\[
+ X=\tfrac12(\|b\|_{\rm F}^2-(\operatorname{tr}b)^2).
+\]
+We claim that the defect inequality still holds with the right side replaced by
+\[
+ J_*=\tfrac13\tau(Q^3)+2X-\tfrac14(\operatorname{tr}b)^2 .
+\]
+Indeed $X$ is the absolute value of the product of the two nonzero eigenvalues. The matrix of two-row, two-column minors is the second exterior power of $b$. It is negative semidefinite of rank one and Frobenius norm $X$.
+
+Work in the adapted frame of Paper 145. Write $V=e_4e_5e_6e_7$, $w=\operatorname{tr}W$, $R=rV+T$, and decompose $b$ into blocks according to the two spaces.
+\[
+ b=\begin{pmatrix}aW&aH\\aH^t&N_0\end{pmatrix},
+ \qquad n=\operatorname{tr}N_0.
+\]
+Here $a=\sqrt U>0$. The following identities are used:
+\[
+ \begin{gathered} r=-w/2,\quad \tau(PVT)=-3n/2,\quad
+ \\ |C|^2=\|H\|_{\rm F}^2,\quad \tau(VC^2)=0,\quad
+ \big|C^2-|C|^2\big|^2=4\|\wedge^2 H\|_{\rm F}^2 .\end{gathered}
+\]
+The verifier checks these identities and the upper blocks of $b$ by expanding in the twenty variables of the adapted frame as in \cite{Clifford}. It extracts $H$ by dividing the mixed block entrywise by $a$ after checking divisibility. Here $V$ commutes with $P,R,T$ and $V^2=1$, since $P$ has two indices in the complement and $R=(P^2-S)/2$.
+
+Subtract $\tau(Q^3)/3$ from $U(D-U(N-U))$ and add $(\operatorname{tr}b)^2/4$. Using the trace expansion in \cite{Clifford}, the result is
+\begin{align*}
+ &\tfrac U2(\|W\|^2-w^2)+U|C|^2-aw n\\
+ &\quad -\tau((U+aP+R/3+2rV/3)T^2)
+ +n^2/4-\tau((aP+T)C^2).
+\end{align*}
+Here $\tau(V)=\tau(T)=\tau(VT)=\tau(P)=0$ by the monomial supports. The terms from $-U r^2$ and $Uw^2/4$ cancel, while $-2ar\tau(PVT)$ combines with $awn/2$ to give $-awn$. The first line is the negative sum of the principal two-row minors meeting the first three indices, so it is at most $X$.
+
+Since $|r|\le S/2$ by $|\alpha_i\wedge\alpha_i|\le|\alpha_i|^2$, the spectral estimates of Paper 145 give
+\[
+ U+aP+R/3+2rV/3\ \ge\ ((U-S)/6-S/3)I\ge (U/12)I .
+\]
+Cauchy--Schwarz gives $n^2/4\le S|T|^2/9$ from $\tau(PVT)$. This absorbs $n^2/4$ since $T^2$ is positive semidefinite. Finally $|R|^2=(\tau(P^4)-S^2)/4\le 5S^2/4$ by the bound on $P$. Since $U\wedge^2 H$ is an off-diagonal block between disjoint coordinate sets of a symmetric matrix of Frobenius norm $X$, its Frobenius norm is at most $X/\sqrt2$ by counting it and its transpose. Thus
+\[
+ |\tau((aP+T)C^2)|\le 2|aP+T|\|\wedge^2H\|_{\rm F}
+ \le \sqrt2(\sqrt{US}+\sqrt5 S/2)\,X/U\le X .
+\]
+The first inequality pairs $aP+T$ with $C^2-|C|^2$ since both $P$ and $T$ have zero trace. For the last inequality use $S\le U/6$. This proves the claim.
+\section{Exact certificates}
+Return to the weights with indices zero through six. Write $e_j$ for elementary symmetric polynomials and put
+\[
+ E=e_3,\quad B=e_1e_5,\quad C=e_1^2e_7,\quad
+ m=E-N,\quad p=D+Em-B .
+\]
+Let $p_+$ denote its positive terms after collection. With $J'$ equal to $J$ or, when applicable, $J_*$, put
+\[
+ Z=24(Ep+C-mB-J').
+\]
+The argument of \cite{Clifford} applies to either upper bound. In detail, suppose $U>Y$. We have $6E/7<Y\le E$ and $Y^3-EY^2+BY-C=0$ by \cite{Cuts}. Thus $6(N-U)<U$. As $D\ge0$ by \cite{Clifford}, the function $x(D-x(N-x))$ increases strictly for $x\ge Y$. Hence
+\[
+ J'>Y(D-Y(N-Y))=Yp+C-mY(E-Y)\ge Yp+C-mB.
+\]
+Using $E-Y\le\min(E/7,7B/(6E))$ gives two strictly negative polynomials
+\[
+ P_9=7Z-24Ep_+,\qquad P_{12}=6EZ-168Bp_+ .
+\]
+For the sharper test the matrix $b$ at unit weights has all three-row minors zero and a negative principal two-row minor. These checks suffice because, with $L=\operatorname{diag}(\sqrt{w_i})$, exterior multiplication gives $b(w)=(\det L)Lb(1)L$.
+
+\begin{proof}[Proof of Theorem~\ref{one}]
+We verify nonnegativity of one of the two polynomials for each of 172 classes. For a deficit $-d<0$ at exponent $k$ choose positive rationals $q_u$ from the available coefficients with
+\[
+ \sum_u q_u=d,\qquad \sum_u q_u u=dk.
+\]
+The weighted arithmetic--geometric mean inequality gives $\sum q_u w^u\ge d w^k$. We subtract this nonnegative difference and track the remaining coefficients. Linear programming searches for such allocations simultaneously for all deficits, imposing one capacity constraint per source exponent. All submitted allocations are checked as exact fractions.
+
+Three classes instead use a single square each. Write $(a,b,c,d,e,f,g)$ for the seven weights in order. Subtract $36af^2g^3x^2$ from $P_{12}$ with the sharper bound. In class $13004$ take
+\[
+ x=2(c+d+e)(bf-cd-ce-de)+cde .
+\]
+In classes $11956$ and $21148$ take $x=2(d+e)((b+c)f-de)$. All remaining coefficients are nonnegative.
+
+The verifier expands in square roots of the weights. It uses 2,273 allocations and the three squares, with the following counts by class.
+\[
+\begin{array}{lrr}
+\toprule
+ &P_9&P_{12}\\
+\midrule
+ J\text{ with allocations}&99&64\\
+ J_*\text{ with allocations}&2&4\\
+ J_*\text{ with squares}&0&3\\
+\bottomrule
+\end{array}
+\]
+Filtering the 259 pairs by the surviving class leaves precisely the stated pair.
+\end{proof}
+
+\section{The remaining determinant form}
+The parent labels for vertices $1$ through $7$ are $(0,0,0,1,2,4,6)$. The oriented triangles, written as strings of labels, are
+\[
+ 647,\ 675,\ 654,\ 451,\ 417,\ 713,\ 725,\ 732,\ 523,\ 530,\ 501,\ 103.
+\]
+In this paragraph letters denote step vectors. Read the path $7,6,4,1,0,2,5$ as $d,c,e,f,g,b$ and the step from $0$ to $3$ as $a$. Write $\mathcal A$ for the sum of determinants of increasing triples in path order. Summing the oriented face determinants gives
+\[
+ -\mathcal A+\det(a,d+c+e,f+g)+\det(a,f,g)+\det(a,b,g).
+\]
+Thus removing the extra leaf leaves a full signed path polynomial. The comparison for this final case remains open.
+
+The supporting file \texttt{Item20RankTwo.lean} checks the scalar cancellation, block arithmetic, spectral estimates and final implication. The Clifford expansion, geometry and finite enumeration lie outside that formalization.
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Cuts} P. Gaur, Seven connected segments in space. A reduction by cuts and weighted three-forms, Paper 136 (2026).
+\bibitem{Incidence} P. Gaur, Tree incidence and ternary determinant forms for seven spatial segments, Paper 141 (2026).
+\bibitem{Frame} P. Gaur, Weighted frames and changes of attachment for seven connected segments, Paper 142 (2026).
+\bibitem{Clifford} P. Gaur, A Clifford algebra bound for three-forms in seven dimensions and the convex arc comparison, Paper 145 (2026).
+\end{thebibliography}
+\end{document}

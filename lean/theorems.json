@@ -547,5 +547,73 @@
   "137": {
     "paper": "preprints/strict-spatial-cuts/paper.pdf",
     "supporting_declarations": "DiscreteGeometry.DoubleCuts.plucker, DiscreteGeometry.DoubleCuts.cut_normal, DiscreteGeometry.DoubleCuts.switch_contradiction, DiscreteGeometry.DoubleCuts.split, DiscreteGeometry.DoubleCuts.mixed, DiscreteGeometry.DoubleCuts.certificate"
+  },
+  "138": {
+    "paper": "preprints/signed-arc-mixtures/paper.pdf",
+    "supporting_declarations": "DiscreteGeometry.ArcMixtures.evaluate, DiscreteGeometry.ArcMixtures.bound, DiscreteGeometry.ArcMixtures.forced"
+  },
+  "139": {
+    "paper": "preprints/subdivision-mixtures/paper.pdf",
+    "supporting_declarations": "DiscreteGeometry.SubdivisionMixtures.domination, DiscreteGeometry.SubdivisionMixtures.mixture, DiscreteGeometry.SubdivisionMixtures.support"
+  },
+  "140": {
+    "paper": "preprints/quadratic-arc-products/paper.pdf",
+    "supporting_declarations": "DiscreteGeometry.ArcProducts.outer, DiscreteGeometry.ArcProducts.strict_arc, DiscreteGeometry.ArcProducts.cancellation, DiscreteGeometry.ArcProducts.aggregate, DiscreteGeometry.ArcProducts.impossible"
+  },
+  "141": {
+    "paper": "preprints/tree-incidence/paper.pdf",
+    "supporting_declarations": "DiscreteGeometry.Incidence.reduce, DiscreteGeometry.Incidence.all_fibers, DiscreteGeometry.Incidence.mass, DiscreteGeometry.Incidence.orbit_size, DiscreteGeometry.Incidence.leaf_identity, DiscreteGeometry.Incidence.leaf_obstruction"
+  },
+  "142": {
+    "paper": "preprints/weighted-reattachment/paper.pdf",
+    "supporting_declarations": "DiscreteGeometry.Reattachment.height_bound, DiscreteGeometry.Reattachment.planar, DiscreteGeometry.Reattachment.det_expansion, DiscreteGeometry.Reattachment.determinant, DiscreteGeometry.Reattachment.incident, DiscreteGeometry.Reattachment.exchange, DiscreteGeometry.Reattachment.psd_det, DiscreteGeometry.Reattachment.attachment, DiscreteGeometry.Reattachment.slope_sum, DiscreteGeometry.Reattachment.elementary, DiscreteGeometry.Reattachment.first_square, DiscreteGeometry.Reattachment.second_square, DiscreteGeometry.Reattachment.order_bounds, DiscreteGeometry.Reattachment.extreme_degree"
+  },
+  "143": {
+    "paper": "preprints/link-derivatives/paper.pdf",
+    "supporting_declarations": "DiscreteGeometry.LinkDerivatives.slope, DiscreteGeometry.LinkDerivatives.link, DiscreteGeometry.LinkDerivatives.derivative_positive, DiscreteGeometry.LinkDerivatives.reduction, DiscreteGeometry.LinkDerivatives.lower, DiscreteGeometry.LinkDerivatives.transfer"
+  },
+  "144": {
+    "paper": "preprints/paired-links/paper.pdf",
+    "supporting_declarations": "DiscreteGeometry.PairedLinks.alignment, DiscreteGeometry.PairedLinks.sum_bound, DiscreteGeometry.PairedLinks.split, DiscreteGeometry.PairedLinks.threshold, DiscreteGeometry.PairedLinks.bracket, DiscreteGeometry.PairedLinks.difference"
+  },
+  "145": {
+    "paper": "preprints/clifford-defect/paper.pdf",
+    "supporting_declarations": "DiscreteGeometry.CliffordDefect.first_spectral, DiscreteGeometry.CliffordDefect.second_spectral, DiscreteGeometry.CliffordDefect.trace_expansion, DiscreteGeometry.CliffordDefect.defect, DiscreteGeometry.CliffordDefect.increasing, DiscreteGeometry.CliffordDefect.criterion"
+  },
+  "146": {
+    "paper": "preprints/rank-two-defect/paper.pdf",
+    "supporting_declarations": "DiscreteGeometry.RankTwo.block_minors, DiscreteGeometry.RankTwo.cancellation, DiscreteGeometry.RankTwo.spectral, DiscreteGeometry.RankTwo.absorption, DiscreteGeometry.RankTwo.norm_bound, DiscreteGeometry.RankTwo.conclusion"
+  },
+  "147": {
+    "paper": "preprints/final-array/paper.pdf",
+    "supporting_declarations": "DiscreteGeometry.FinalArray.localization, DiscreteGeometry.FinalArray.interval, DiscreteGeometry.FinalArray.minimum, DiscreteGeometry.FinalArray.radial, DiscreteGeometry.FinalArray.tangent, DiscreteGeometry.FinalArray.skew, DiscreteGeometry.FinalArray.tail, DiscreteGeometry.FinalArray.boundary_ratio, DiscreteGeometry.FinalArray.interior_maximum, DiscreteGeometry.FinalArray.no_kink, DiscreteGeometry.FinalArray.projected_transfer, DiscreteGeometry.FinalArray.angular_exchange, DiscreteGeometry.FinalArray.angular_diagonal, DiscreteGeometry.FinalArray.angular_minor, DiscreteGeometry.FinalArray.collapse_limit, DiscreteGeometry.FinalArray.six_newton, DiscreteGeometry.FinalArray.mixed_absorb, DiscreteGeometry.FinalArray.sharpen_defect, DiscreteGeometry.FinalArray.paired_angles, DiscreteGeometry.FinalArray.majority_gap, DiscreteGeometry.FinalArray.majority_angle, DiscreteGeometry.FinalArray.majority_chord, DiscreteGeometry.FinalArray.majority_acute, DiscreteGeometry.FinalArray.majority_obtuse, DiscreteGeometry.FinalArray.majority_diagonal, DiscreteGeometry.FinalArray.chain_secant, DiscreteGeometry.FinalArray.chain_order, DiscreteGeometry.FinalArray.pole_rate, DiscreteGeometry.FinalArray.pole_residue, DiscreteGeometry.FinalArray.paired_gap, DiscreteGeometry.FinalArray.pole_finish, DiscreteGeometry.FinalArray.pole_scale, DiscreteGeometry.FinalArray.tail_chart, DiscreteGeometry.FinalArray.schur_gradient, DiscreteGeometry.FinalArray.pole_product"
+  },
+  "148": {
+    "paper": "preprints/binary-compression/paper.pdf",
+    "supporting_declarations": "DiscreteGeometry.BinaryCompression.angle_delta, DiscreteGeometry.BinaryCompression.gap, DiscreteGeometry.BinaryCompression.loss_identity, DiscreteGeometry.BinaryCompression.loss_nonneg, DiscreteGeometry.BinaryCompression.cost, DiscreteGeometry.BinaryCompression.projection, DiscreteGeometry.BinaryCompression.contraction, DiscreteGeometry.BinaryCompression.mixed_gap, DiscreteGeometry.BinaryCompression.symmetric_gap, DiscreteGeometry.BinaryCompression.sharp_gap, DiscreteGeometry.BinaryCompression.weighted_loss_nonneg, DiscreteGeometry.BinaryCompression.pair_gap, DiscreteGeometry.BinaryCompression.pair_loss, DiscreteGeometry.BinaryCompression.pair_sum, DiscreteGeometry.BinaryCompression.pair_support, DiscreteGeometry.BinaryCompression.outer_identity, DiscreteGeometry.BinaryCompression.outer_ellipse, DiscreteGeometry.BinaryCompression.finite_obstruction, DiscreteGeometry.BinaryCompression.four_energy, DiscreteGeometry.BinaryCompression.four_gap, DiscreteGeometry.BinaryCompression.four_split, DiscreteGeometry.BinaryCompression.four_factor, DiscreteGeometry.BinaryCompression.two_slope, DiscreteGeometry.BinaryCompression.two_argument, DiscreteGeometry.BinaryCompression.two_envelope, DiscreteGeometry.BinaryCompression.two_denominator, DiscreteGeometry.BinaryCompression.two_remainder, DiscreteGeometry.BinaryCompression.two_root_gap, DiscreteGeometry.BinaryCompression.two_lower"
+  },
+  "149": {
+    "paper": "preprints/eight-step-disks/paper.pdf",
+    "supporting_declarations": "DiscreteGeometry.EightDefect.cubic_bound, DiscreteGeometry.EightDefect.spectral_lower, DiscreteGeometry.EightDefect.spectral_upper, DiscreteGeometry.EightDefect.trace_square, DiscreteGeometry.EightDefect.defect, DiscreteGeometry.EightDefect.monotone, DiscreteGeometry.EightDefect.reduce, DiscreteGeometry.EightDefect.certificates, DiscreteGeometry.EightDefect.link_cubic, DiscreteGeometry.EightDefect.link_lower"
+  },
+  "150": {
+    "paper": "preprints/axial-trace/paper.pdf",
+    "supporting_declarations": "DiscreteGeometry.Axis.spectral, DiscreteGeometry.Axis.trace_cost, DiscreteGeometry.Axis.absorb, DiscreteGeometry.Axis.finish, DiscreteGeometry.Axis.transfer, DiscreteGeometry.Axis.cubic, DiscreteGeometry.Axis.wide_spectral, DiscreteGeometry.Axis.wide_absorb, DiscreteGeometry.Axis.wide_finish, DiscreteGeometry.Axis.newton_ratio, DiscreteGeometry.Axis.wide_cubic, DiscreteGeometry.Axis.three_cost, DiscreteGeometry.Axis.sharp_finish, DiscreteGeometry.Axis.rotated_loss, DiscreteGeometry.Axis.rotated_transfer, DiscreteGeometry.Axis.star_weight, DiscreteGeometry.Axis.star_projection, DiscreteGeometry.Axis.star_transfer, DiscreteGeometry.Axis.residual_cost, DiscreteGeometry.Axis.residual_transfer, DiscreteGeometry.Axis.ratio_step, DiscreteGeometry.Axis.ratio_second, DiscreteGeometry.Axis.exterior_threshold"
+  },
+  "151": {
+    "paper": "preprints/virtual-block/paper.pdf",
+    "supporting_declarations": "DiscreteGeometry.Virtual.phase, DiscreteGeometry.Virtual.cap, DiscreteGeometry.Virtual.upper, DiscreteGeometry.Virtual.cubic, DiscreteGeometry.Virtual.spectral, DiscreteGeometry.Virtual.mixed"
+  },
+  "152": {
+    "paper": "preprints/trace-limit/paper.pdf",
+    "supporting_declarations": "DiscreteGeometry.TraceLimit.principal, DiscreteGeometry.TraceLimit.small, DiscreteGeometry.TraceLimit.cross, DiscreteGeometry.TraceLimit.trace_bound, DiscreteGeometry.TraceLimit.cost, DiscreteGeometry.TraceLimit.sharp, DiscreteGeometry.TraceLimit.gap, DiscreteGeometry.TraceLimit.optimal, DiscreteGeometry.TraceLimit.spectral, DiscreteGeometry.TraceLimit.jacobi_cost, DiscreteGeometry.TraceLimit.absorb, DiscreteGeometry.TraceLimit.quadratic, DiscreteGeometry.TraceLimit.profile, DiscreteGeometry.TraceLimit.endpoint, DiscreteGeometry.TraceLimit.leading_trace"
+  },
+  "153": {
+    "paper": "preprints/simple-restriction/paper.pdf",
+    "supporting_declarations": "DiscreteGeometry.SimpleRemainder.scalar, DiscreteGeometry.SimpleRemainder.low, DiscreteGeometry.SimpleRemainder.high, DiscreteGeometry.SimpleRemainder.join, DiscreteGeometry.SimpleRemainder.radius"
+  },
+  "154": {
+    "paper": "preprints/six-suffix/paper.pdf",
+    "supporting_declarations": "DiscreteGeometry.SixSuffix.absorb, DiscreteGeometry.SixSuffix.threshold, DiscreteGeometry.SixSuffix.lower, DiscreteGeometry.SixSuffix.quadratic"
   }
 }

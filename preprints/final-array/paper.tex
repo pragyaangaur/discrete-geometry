@@ -1,0 +1,854 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\addtolength{\textheight}{36pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Seven spatial segments]{Seven spatial segments of prescribed lengths and the last exceptional three-form}
+\begin{abstract}
+We give a computer-assisted proof that among connected systems of seven spatial segments of prescribed lengths the greatest convex hull volume is attained by a convex polygonal arc. The direct proof checks all $22,129$ ternary arrays remaining after the cut tests. For the last exceptional array a rank-two estimate reduces the comparison to one squared polynomial and $4,351$ positive coefficients. We also give a separate determinant certificate. For any number of steps we bound the angles between steps at an interior maximum of the weighted volume ratio, including pairs of equal weights. For paired links we show that the contributing weights still outweigh the omissions after the largest contributor is discarded.
+\end{abstract}
+\maketitle
+\section{The comparison}
+For seven prescribed lengths $l_i>0$ in $\R^3$, write $M(l)$ for the largest hull volume of a connected union of straight segments of those lengths. Let
+\[
+ 6C(l)=\max_{|v_i|=l_i}\sum_{i<j<k}\det(v_i,v_j,v_k).
+\]
+By \cite{Arc}, $C(l)$ is the volume attained by an injective convex polygonal arc in the prescribed order. For clarity, the maximizing steps constructed there have strictly positive increasing determinants. Hence their partial sums $p_0=0,p_1,\ldots,p_7$ have positive orientation on every increasing quadruple by expanding the three successive differences. A triangle $p_i,p_j,p_k$ with $0<i<j<k$ supports the hull precisely when $j=i+1$ and $k=7$, by the alternating signs of the other vertices relative to its plane. Coning those facets to $p_0$ gives six times the volume as
+\[
+ \sum_{i=1}^5 \det(p_i,v_{i+1},p_7)
+ =\sum_{a<b<c}\det(v_a,v_b,v_c).
+\]
+Thus $C(l)\le M(l)$.
+\begin{theorem}
+For every such list, $M(l)=C(l)$.
+\end{theorem}
+We explain the dependence on earlier computations. For an array of coefficients $c_{ijk}$ and positive weights $w_i$, form the alternating three-form
+\[
+ \sum_{i<j<k} c_{ijk}\sqrt{w_iw_jw_k}\,e^i\wedge e^j\wedge e^k
+\]
+in an orthonormal coframe. Its comass is the maximum absolute evaluation on an orthonormal triple. The full increasing array has all $c_{ijk}=1$. By the worst-ratio reduction of \cite{Frame} and the eliminations culminating in \cite[Theorem 1]{Rank}, if $M(l)>C(l)$ for any list, then some positive weights give strictly greater comass than the full array for the word
+\[
+ \mathrm{11112112212222220000000002220000000}.
+\]
+Read triples in lexicographic order and subtract one from each digit. This is class 13005 of \cite{Cuts}, pair 28530 of \cite{Incidence}. The new argument excludes this word for \emph{every} positive weight vector. The weights need not be the original lengths. Section~\ref{direct} also derives this implication directly from the initial ternary list, bypassing the incidence classification.
+
+For a short route through the proof, start with the weighted formulation in Section~\ref{direct}. Section~\ref{geometry} supplies the geometric reduction and Section~\ref{sixdirect} its six-step input. Use Section~6 for the enumeration and the first exclusions, then Sections~\ref{shortcut} and~\ref{linkproofs} for the defect and link tests in the table of Section~\ref{direct}. This route uses the arc formula of \cite{Arc} and the binary subdivision estimate proved in \cite{Compression}. Sections~2--4 give an alternative check of the last class.
+\section{The last array}
+Use lower-case $a,b,c,d,e,f,g$ for the seven positive weights in order, and upper-case $\mathrm A,\ldots,\mathrm G$ for the corresponding orthogonal covectors, each of norm the square root of its weight. Normalize $c+d+e=1$ by homogeneity and put
+\[
+ t=cd+ce+de,\; q=cde,\; p=t-q,\;
+ F=1/f,\; G=1/g,\; x=af,\; y=bf .
+\]
+Write $Y$ for the squared comass of the full increasing array and $\lambda=FGY$. Write $e_i$ for elementary symmetric polynomials of all seven weights. Testing the last two coordinate axes and their normalized contraction gives $\lambda\ge1$. We prove that the exceptional form $\Phi$ has squared comass at most $Y$.
+
+First suppose otherwise. The matrix of Paper 146 for this array, at unit weights, is $-X\otimes Z-Z\otimes X$ with $X=(0,1,1,1,1,1,1)$ and $Z=(-1,1,0,0,0,0,1)$. It therefore has two nonzero eigenvalues of opposite signs. By the degree-twelve test there, $P_{12}<0$ with the sharper defect bound. Direct expansion gives
+\[
+ \frac{P_{12}}{144af^2g^3}\ge
+ (1+G/F)(t^2-tq)+y(q-2t)+y^2+xy+Fy^2 .
+\]
+The verifier restores homogeneity by writing $s=c+d+e$ and replacing $t^2-tq$ by $s^2t^2-stq$, $q-2t$ by $sq-2s^2t$, the next two terms by $s^2(y^2+xy)$ and the last by $s^3Fy^2$. Subtraction after clearing denominators leaves 4,319 positive coefficients and no negative ones.
+
+Set $\rho=q/t$, $z=y/t$, $u=G/F$. Then $t\le1/3$ and $\rho\le1/9$ by the reciprocal sum inequality. Completing a square gives
+\[
+ (z-1+\rho/2)^2 + (x/t)z + u(1-\rho)+Fz^2<\rho^2/4.
+\]
+In particular $8/9<z<1$, and
+\[
+ 0<\max\{x/t,u\}<9\rho^2/32<1/200,\qquad 0<F<81\rho^2/256<1/250 .
+\]
+
+\section{Contraction on a five-dimensional space}
+With wedge signs suppressed, put
+\[
+ R=\mathrm C+\mathrm D+\mathrm E,\quad V=R+\mathrm F,\quad
+ X=V+\mathrm B+\mathrm G,\]
+\[Z=-\mathrm A+\mathrm B+\mathrm G,\quad
+ A=\mathrm C\mathrm D-\mathrm C\mathrm E-\mathrm D\mathrm E .
+\]
+Expansion of the word in Paper 146 gives
+\[
+ \Phi=XA-ZRV+XZ\mathrm G .
+\]
+Since $|A|^2=t$, $|RA|^2=q$ and $|R|=1$, there are orthonormal $H_1,H_2$ completing $R$ in the middle three coordinates such that
+\[
+ A=\sqrt p\, RH_1+\sqrt q\,H_1H_2 .
+\]
+Every three-plane meets $\ker X\cap\ker Z$ in at least a line. Thus it suffices to bound the squared comass of the two-form $\iota_w\Phi$ by $Y|w|^2$ for every nonzero $w$ in this intersection.
+
+Use coordinates
+\[
+ R(w)=r,\; V(w)=v,\; \mathrm G(w)=j-v,\;
+ H_1(w)=\sqrt p\,h,\; H_2(w)=\sqrt{p/q}\,k.
+\]
+Then $\mathrm B(w)=-j$ and $\mathrm A(w)=-v$. Write
+\[
+ n=|w|^2=r^2+F(v-r)^2+v^2/a+j^2/b+G(j-v)^2+ph^2+(p/q)k^2 .
+\]
+The contraction is
+\[
+ -X\beta+Z(rV-vR)+(j-v)XZ,\qquad
+ \beta=\sqrt p(r-k)H_1+\sqrt{pq}h H_2-phR .
+\]
+It has rank at most four. Let $M$ be its squared coefficient norm and $P$ the squared norm of half its exterior square. The two squared skew block parameters, allowing zeros, have sum $M$ and product $P$. Put $L=b+g$, $J=a+L$, $I=1+f+L$. Taking inner products gives
+\begin{align*}
+ M={}& Ip(r-k)^2+p(It-p)h^2+2phL(r-j)\\
+ &+J\big((r-j)^2+f(r-j+v)^2\big)+aL(j-v)^2 .
+\end{align*}
+Indeed $|X|^2=I$, $|Z|^2=J$ and $\langle X,Z\rangle=L$. Half the exterior square is, up to sign, $XZ\beta(rV-vR)$. Keeping the component with $H_1$ yields
+\[
+ P\ge p(r-k)^2\bigl\{aL[(r-v)^2+fr^2]+Jfv^2\bigr\}.
+\]
+Here the expression in braces is $|XZ(rV-vR)|^2$, computed in the mutually orthogonal directions $R,\mathrm F,\mathrm A,\mathrm B+\mathrm G$. Minimizing the terms in $v$ after replacing $J$ by $L$ gives
+\[
+ P\ge p(r-k)^2r^2\,ag\bigl(f+f/(a+f)\bigr)
+ \ge p(r-k)^2r^2\,\frac{ag(f+1)}{1+aF^2}.
+\]
+Apply $d^2\ge 2d\eta-\eta^2$ with $d=r(r-k)$ and $\eta=Yn/(g(f+1))$. It follows that $Yn-M+P/(Yn)$ is bounded below by the quadratic form
+\[
+ Y\left(1-\frac{ap}{g(f+1)(1+aF^2)}\right)n-M
+       +\frac{2ap}{1+aF^2}r(r-k).
+\]
+We prove it positive definite. This suffices because $M\le |\Phi|^2 n\le e_3 n<2Yn$ by the comparison estimate of Paper 136. A positive value of the quadratic with roots the two block parameters at $Yn$ thus puts $Yn$ above both.
+
+\section{The determinant certificate}
+Set $D=(1+F)(1+aF^2)$, $K=\lambda(D-apFG)$, $T=apFG(1+F)$ and
+\[
+ L'=GL,\quad J'=GJ,\quad I'=FGI,\qquad W=KG-aL'FD.
+\]
+Multiply the form by $FGD$. In the order $r,v,j,h,k$ scale the rows of its symmetric matrix by $1,a,b,1/p,q/p$, respectively. Abbreviate $J'D=U_0$, $U_0(1+F)=U_1$, $L'FD=U_2$ and $I'D=U_3$. The resulting matrix has rows
+\begin{align*}
+ &(K(1+F)-U_3p-U_1+2T,\ -KF-U_0,\ U_1,\ -pU_2,\ U_3p-T),\\
+ &(a(-KF-U_0),\ K(1+aF)+a(W-U_0),\ a(U_0-W),\ 0,\ 0),\\
+ &(bU_1,\ b(U_0-W),\ K+b(W-U_1),\ bpU_2,\ 0),\\
+ &(-U_2,\ 0,\ U_2,\ K-(I't-pFG)D,\ 0),\\
+ &(q(U_3-aFG(1+F)),\ 0,\ 0,\ 0,\ K-I'qD).
+\end{align*}
+The last four rows and columns give a positive definite block before row scaling. Indeed $a,b<1/100$, $L',J',D<2$, $I'<1/50$, $K>9/10$ and $|W|<1/10$. For the last estimate use $\lambda\le FG e_3<2$, obtained by expanding $e_3$ and using $a+b+c+d+e<1.02$. Strict row diagonal dominance with positive diagonal follows on this block. The original block is symmetric and is congruent to a matrix similar to the scaled block by using square roots of the row factors. It remains to prove positivity of the determinant.
+
+Write $h_i$ for the elementary symmetric polynomials in $a,b,c,d,e$, so their generating polynomial is
+\[
+ (1+aT)(1+bT)(1+T+tT^2+qT^3)
+\]
+with a formal variable $T$. With $S=F+G+FGh_1$, the cubic for $Y$ in Paper 136 gives
+\[
+ \lambda^3=(h_1+(F+G)h_2+FGh_3)\lambda^2
+ -S(h_3+(F+G)h_4+FGh_5)\lambda+S^2h_5 .
+\]
+The verifier substitutes $a=xF$, $b=yF$ and eliminates powers of $\lambda$ of degree at least three from the determinant. In the seven variables $\lambda,F,G,x,y,t,q$ it has 45,126 terms before reduction and 166,687 afterwards. Substitute $G=uF$ and divide by $xF^4u\lambda^2t^2$. The constant term in $F$ becomes
+\[
+ (z-1+\rho)^2+2\rho(1-\rho)+(x/t)(z-1+\rho)+u(1-\rho^2).
+\]
+This is at least $16\rho/9$ since $z>1-\rho$.
+
+For a term with coefficient $m$ and exponents $(l,f',g',i,j,k,n)$ in the reduced determinant put $d=f'+g'-4$. In the remaining terms $d\ge1$, $i,g'\ge1$, $i-1+j+k+n\ge2$, and $0\le l\le2$. The magnitude after substitution and division is bounded by
+\[
+ \frac{F|m|}{250^{d-1}\,200^{g'+i-2}\,3^{i-1+j+k+n-2}\,9^n}
+\]
+using $\lambda\ge1$, $z<1$, $t\le1/3$ and the bounds on $u,x/t,\rho,F$. Summing these rational bounds for negative coefficients only gives less than $13F$. Finally $13F<13\cdot81\rho^2/256<16\rho/9$. This proves determinant positivity and excludes the final array.
+
+\section{A direct reduction on the ternary words}\label{direct}
+We now give a second route to the theorem. It requires no reconstruction of the incidence orbits in \cite{Incidence} and none of the degree, attachment or ordering exclusions of \cite{Frame}. It uses the original reduction \cite{Cuts} and the doubled-coefficient exclusions of \cite{Strict,Mixtures,Products}. We recall the necessary variational argument to specify exactly which hypotheses the new computation uses.
+
+Let $H(w)=\sqrt{Y(w)}$ and let $L(w)$ maximize six times the hull volume over endpoint trees with step matrices $V$ satisfying
+\[
+ V\operatorname{diag}(1/w_i)V^t=I_3.
+\]
+Equivalently $v_i=\sqrt{w_i}u_i$ for the columns of a matrix with orthonormal rows. For an arbitrary step matrix $B$ on any tree, six times its hull volume is at most
+\[
+ L(w)\sqrt{\det(B\operatorname{diag}(1/w_i)B^t)}.
+\]
+Indeed normalize the rows by the inverse square root of the Gram matrix. In the singular case the volume vanishes. The same argument bounds the absolute increasing determinant sum by this expression with $H$ replacing $L$. A Gram matrix of trace three has determinant at most one.
+
+Suppose the comparison fails. Take minimizing weights in the formula $6C(l)=\min H(w)$ under $\sum l_i^2/w_i=3$ from \cite{Arc}. The endpoint reduction in \cite{Cuts}, reviewed in Section~\ref{geometry}, now gives $L(w)>H(w)$. Whenever this strict inequality holds, a maximizing frame has no zero step. Otherwise collapse zero steps and use the comparison for at most six steps \cite{Six}, padding the increasing sum by zeros and applying the trace bound. The same trace bound gives $6C(|v_i|)\le H(w)$ and shows that the maximizing tree maximizes volume for its own lengths. Thus the restrictions on maximizing violations in \cite{Cuts,Strict} apply to this tree. In particular the hull has a locally fixed triangular face list, and the volume polynomial has only ternary coefficients after the doubled cases have been excluded.
+
+Normalize $\sum w_i=1$. Maximizing over a compact space of row frames and finitely many trees gives continuous extensions of $L,H$ to this closed simplex. At boundary points with at least three positive weights, $H>0$ and $L\le H$ by the six-step argument. Section~\ref{sixdirect} gives a direct proof of this input. At the other boundary points, consider a sequence with $L>H$, numbering weights in descending order from one. For each maximizing frame the terms containing index one sum to at most $6C(|v_i|)$ by the directional estimate in \cite{Cuts}. Each of the other twenty terms has magnitude at most $\sqrt{w_2w_3w_4}$ since each column of a row frame has length at most one. Hence
+\[
+ \frac{L}{H}\le 1+20\sqrt{w_4/w_1}
+\]
+by testing the first three axes in the full form. The right side tends to one. More explicitly, starting from any ratio $1+\delta>1$, restrict to the compact set where the continuous quantity $20\sqrt{w_4/w_1}$ is at least $\delta$, using the ordered weights. There $H$ is positive. This set contains every positive weight vector with ratio at least $1+\delta$. Consequently the maximum ratio is attained at positive weights.
+
+At this maximum write $L=L(w)$, and $g_i$ for the step gradients of the local sixfold volume polynomial. The Gram determinant bound touches the polynomial at $V$, giving $g_i=Lv_i/w_i$ by differentiation. Hold the row frame fixed and vary $w_i$, dropping the normalization by homogeneity. Stationarity of the ratio gives
+\[
+ \frac{|v_i|^2}{w_i}=\frac{w_i\,\partial_i Y}{Y}.
+\]
+These are the hypotheses for the link tests in \cite{Links,Pairs}. In particular the two-weight variation is allowed since the same triangular faces persist locally. Also evaluation on the frame shows that the squared comass of the word is at least $L^2>Y$.
+
+We recall why the same cubic and lower bound for $Y$ hold throughout these tests. Write $S=e_1$, $E=e_3$, $B=e_1e_5$ and $C_0=e_1^2e_7$. By \cite{Arc}, $Y=S\mu^2$ for $\sum_i\arctan(w_i/\mu)=\pi$. The imaginary part of $\prod_i(\mu+\mathrm i w_i)$ vanishes, giving
+\[
+ Y^3-EY^2+BY-C_0=0.
+\]
+Every positive root corresponds to an integral multiple of $\pi$ in the angle sum. The angle sum decreases strictly with $\mu$, so $Y$ is the largest root. Newton's inequalities give $B/E^2\le 7\cdot21/35^2=3/25<6/49$. The cubic is negative at $6E/7$, whence $Y>6E/7$.
+
+The archive \texttt{direct.json.gz} assigns exactly one certificate to each of the $22,129$ words of \cite{Cuts}, in their original order. All tests are invariant under signed permutations when weights and selected indices are carried along. We obtain the following partition.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Reason for exclusion & Words\\
+\midrule
+Link derivatives \cite{Links} & 3,222\\
+Proportional restricted links \cite{Pairs} & 4,972\\
+Defect polynomial with square transfers \cite{Clifford,Rank} & 13,696\\
+Defect polynomial with weighted means \cite{Rank} & 231\\
+Convex combinations of comparison rows & 7\\
+Single square in Section~\ref{shortcut} & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the seven words treated by convex combinations the zero-based indices $11301,22123,22127$ use signed orderings of the increasing sum. The indices $19008,19011,19120,20407$ use binary subdivisions as in \cite{Binary}. At the first split separating a triple, give it the left or right coefficient according to which child contains two of its indices, and include the sign of the ordered steps. The two coefficients belong to $\{-1,0,1\}$ with nonnegative product. If the mixed sums are $p,q$, the contribution is at most $\max(|p|,|q|,|p+q|)$. The variation bound in \cite{Binary} therefore bounds each row by $6C(l)$, and the checker verifies the convex combinations in all 35 entries. The last index is $13005$, labelled \texttt{contraction} in the archive. Either Section~\ref{shortcut} or Sections~2--4 exclude it. This exhausts all words at a hypothetical worst ratio and proves the theorem by the second route.
+
+\section{A second enumeration of the cut cases}
+We detail an independent coverage check for the input of Section~\ref{direct}. We reuse the proposed parent lists, ternary representatives and doubled cases from \cite{Cuts}. Their coverage can be tested without the flip search, the first canonicalization or the quadratic relation table.
+
+\subsection{Labelled disks and trees}
+All permutations of the 23 parent trees give $262,144=8^6$ distinct labelled trees, which proves coverage by Cayley's formula. For the boundary start from the tetrahedron. In a labelled triangulated sphere replace a triangulated disk of one, two or three faces on respectively three, four or five boundary vertices by the cone on its boundary from a new label. Allow the new label in every position.
+
+This suffices by induction. For more than four vertices choose a vertex of degree at most five by Euler's formula. Its link is a polygon bounding the complementary disk. At degree three the link triangle is absent as a face, since otherwise the entire sphere would be a tetrahedron. At degree four at most one diagonal occurs in the complementary disk. At degree five at most two diagonals occur there, and some vertex is incident to neither. In both cases we can triangulate the hole using absent diagonals, taking a fan at such a vertex in the pentagon. Removing the chosen vertex and filling the hole thus gives a smaller simplicial sphere. Conversely the patches tested in the generation have $k$ triangles and a simple boundary of $k+2$ edges on $k+2$ vertices. There are $k-1$ shared edges. For $k\le3$ the triangle adjacency graph must be a tree, and adjoining each triangle along its shared edge adds one new vertex. Hence these patches are disks.
+
+The numbers of labelled spheres on fixed sets of four through eight labels are
+\[
+                 1,\quad 10,\quad 195,\quad 5,712,\quad 223,440 .
+\]
+Summing over active subsets gives $275,226$. Requiring every tree label of degree at most two to be active and both sides of every cut to induce nonempty connected graphs on their active vertices leaves $2,151,249$ pairs. Orient triangles by propagation across shared edges. The orientation is immaterial to coverage since a spatial reflection exchanges the two choices. Expand each face determinant by selecting one edge on each of the three root paths, giving zero on repetitions and the alternating sign on distinct selections.
+
+\subsection{Matching the lists}
+For each ternary representative attach to an index the sorted counts of supported triples through it and each other index, including the diagonal count through itself. Order by these signatures and try all orders within ties. For each order record the support and the least negative-entry mask under the $128$ choices of sign reversals. Every computed ternary array matches a stored key after just one order respecting the signatures. Keys from distinct representatives never collide, and all $108,759$ representatives occur. Of these, $86,630$ pass the degree-nine test of \cite{Cuts}. In the second check we recover the Pfaffians from the second and third divided exterior powers of the coordinate link and recheck all $4,568$ square subtractions. The other $22,129$ are precisely the input to Section~\ref{direct}.
+
+There are $25,584$ pairs with a doubled coefficient. Expand the $10,272$ proposed representatives under all automorphisms of the corresponding trees, comparing unordered sets of triangles. The resulting orbits are disjoint and each labelled case occurs exactly once in their union. For each input sphere we check consistent orientation by requiring every directed edge to occur once in each direction on the incident faces. The second verifier reconstructs the inequalities of \cite{Strict} for each representative. Of the exclusions, $9,634$ use linear contradictions, with $775$ binary splits and $10,409$ terminal sums. The remaining $638$ use products, including the additional certificates of \cite{Mixtures,Products}. We discard every proposed Pl\"ucker correction. Instead substitute
+\[
+ D_{ijk}=\sum_{\sigma\in S_3}\operatorname{sgn}(\sigma)
+       X_{1,t_{\sigma(1)}}X_{2,t_{\sigma(2)}}X_{3,t_{\sigma(3)}},
+ \qquad t=(i,j,k)
+\]
+in the remaining products. Their positive integer combination vanishes coefficient by coefficient as a polynomial in the 21 independent entries of $X$. Each product is nonnegative and at least one is strictly positive under the necessary inequalities. This excludes every doubled case.
+
+The $6,782$ subdivision rows in the linear certificates and the four subdivision mixtures in Section~\ref{direct} can all use the direct variation bound of \cite{Compression}, which requires only the weighted arc formula.
+
+\subsection{Why the first polynomial test suffices}
+For completeness we give the argument behind the $86,630$ exclusions. Use $E,B,C_0,Y$ as in Section~\ref{direct}. Let $Z$ be the squared comass of the weighted ternary form and $R$ the sum of the products of weights over missing triples. In a coordinate contraction let $a\ge b\ge d\ge0$ be the squared skew block parameters, and put $P=ab+ad+bd$, $Q=abd$. Then
+\[
+ a\le Z\le E-R-b-d.
+\]
+For the first inequality test through the chosen axis. For the second split a simple unit trivector into its component containing the axis and its orthogonal remainder. The first component pairs with the contraction through a simple bivector, as is seen by choosing two vectors of the plane perpendicular to the axis. Cauchy--Schwarz therefore bounds the square by $a+(E-R-a-b-d)$. We may also use $a=b=d=0$ for the coefficient norm alone.
+
+Suppose $Z>Y$. The polynomial tested in \cite{Cuts} is
+\[
+ H=R(6E^2-7B)-6EB+6C_0+6EP-7Q .
+\]
+If $H\ge0$, then $RE+P-B\ge (BR+Q-C_0)/Y$ by $6E/7<Y\le E$. Since $EY-B=Y^2-C_0/Y$ by the cubic,
+\[
+ PY-Q\ge Y^2(E-Y-R)+RC_0/Y
+       \ge Y^2(b+d+Z-Y).
+\]
+But $b+d<E-Y<Y$ and
+\[
+ PY-Q-Y^2(b+d)=(a-Y)\big(Y(b+d)-bd\big)<(Z-Y)Y^2 ,
+\]
+as the parenthesis is nonnegative and strictly below $Y^2$. This contradiction proves sufficiency. In the computation $P,Q$ are the squared norms of the second and third exterior powers of the contraction divided by $2!$ and $3!$ respectively before squaring. All polynomial tests use exact integer coefficients. The verifier subtracts the proposed squares from $2H$ and requires every remaining coefficient to be nonnegative.
+
+\section{Geometry of a maximizing frame}\label{geometry}
+We give another way to obtain the geometric hypotheses for Section~\ref{direct}. It also gives an angular restriction for any number of steps, with the same bound as for two consecutive steps of the maximizing arc. The argument includes ties among the weights.
+
+Use the definitions of $L,H$ in Section~\ref{direct} for $n\ge3$ steps and positive weights. In particular the maximum defining $L$ includes all assignments of the weights to the edges of each tree. Write $V=(v_i)$ for a maximizing step matrix and put $p_i=v_i/w_i$ in this section. Thus
+\[
+ \sum_i w_i p_i p_i^t=I_3 .
+\]
+The notation $p_i$ for scaled steps is local to this section.
+
+\subsection{Supporting planes}
+\begin{lemma}\label{simple}
+Every step is nonzero. Every supporting plane contains at most three labels. The local sixfold volume has step gradients $L p_i$. For a step from $A$ to $B$ the labels on the two sides of its cut satisfy
+\[
+ p_i\cdot X\le p_i\cdot A<p_i\cdot B\le p_i\cdot Z
+\]
+for $X$ on the side of $A$ and $Z$ on the side of $B$.
+\end{lemma}
+\begin{proof}
+We use the smooth upper bound $L\sqrt{\det(B'\operatorname{diag}(1/w_i)(B')^t)}$ for six times volume at any step matrix $B'$. It touches at $V$ and its derivative in step $i$ is $Lp_i$ by differentiating at the identity.
+
+If a step vanishes, contract it and use its weight for a zero leaf at an extreme vertex. The frame and hull are unchanged. Move that leaf a distance $t>0$ along the outer normal to an incident facet. The cone over the facet adds volume at least proportional to $t$, whereas the upper bound increases only by $O(t^2)$.
+
+If four labels lie on a supporting plane, choose a facet containing them and three noncollinear labels of that facet. Such a facet exists also when the supporting face is an edge or vertex. Remove another label on the facet. The remaining hull $D$ is full dimensional, since there is a label off the plane. With the removed label at $X$, the volume is
+\[
+ |D|+\tfrac13\sum_F |F|\max(0,\nu_F\cdot X-h_F),
+\]
+summing pyramids over visible facets of $D$, with unit outer normals $\nu_F$ and support values $h_F$. Moving $X$ by $\pm t$ times the chosen normal produces a symmetric second difference at least $t$ times the surviving facet area divided by three. The other terms are convex. The incident steps vary affinely, so the touching upper bound gives a second difference at most $O(t^2)$, a contradiction.
+
+Consequently every facet is a triangle and all unused labels are strictly interior. The strict face tests persist locally. Differentiation of the resulting volume polynomial gives the stated gradients by contact.
+
+Under parallel displacements of the labels, volume is convex in the displacement parameter. Each fiber parallel to the motion has upper and lower heights given by a maximum and a minimum of affine functions over fixed barycentric representations of its projection. Integrate their difference. Thus translating the $B$ component by $X-A$ gives sixfold volume at least $L+Lp_i\cdot(X-A)$. Reattach the edge at $X$ instead of $A$. The new tree has the original steps and so its volume is bounded by $L/6$. This gives the first inequality. Reverse the edge for the last, and use $p_i\cdot(B-A)>0$ for the middle one.
+\end{proof}
+
+\subsection{Angular separation}
+Suppose $w$ is a local maximum of $L/H$ in the positive cone. Normalize by common scaling so $\sum_i\arctan w_i=\pi$, scaling steps by the square root of the same factor. Set
+\[
+ S=\sum_i w_i,\qquad f_a=(1+a^2)^{-1},\qquad T=\sum_i w_i f_{w_i}.
+\]
+\begin{theorem}\label{angular}
+For $i\ne j$ with $a=w_i$, $b=w_j$,
+\[
+ |p_i|^2=\frac1S+\frac{2f_a}{T},\qquad
+ |p_i\cdot p_j|\le B_{ab}:=\frac1S+\frac{2(1-ab)f_a f_b}{T}.
+\]
+In particular no two steps are parallel, and every label of tree degree one or two is extreme.
+\end{theorem}
+\begin{proof}
+Use $Y=H^2=S\mu^2$, where $\sum_i\arctan(w_i/\mu)=\pi$ and $\mu=1$ at our point. The stationarity calculation of Section~\ref{direct} gives $|p_i|^2=\partial_i\log Y$. Implicit differentiation gives $\partial_i\mu=f_a/T$, proving the first formula.
+
+Choose any plane containing $p_i,p_j$, with orthonormal basis $u,q$. Let
+\[
+ x=(q\cdot p_i)^2,\quad y=(q\cdot p_j)^2,\quad P=|p_i|^2,\quad Q=|p_j|^2 .
+\]
+Change $a,b$ to $a+t,b-t$ and denote the resulting weights by $w'$. We use either small $t$ or $t=b-a$. In both cases $L(w')/L(w)\le H(w')/H(w)$ by local maximality or symmetry. Keep all projections perpendicular to $u$ fixed and choose new step heights $h_k=w'_k(u\cdot p_k)$ along $u$. By the parallel motion argument of Lemma~\ref{simple} the new sixfold volume is at least $LN$, where
+\[
+ N=\sum_k w'_k(u\cdot p_k)^2=1+t(P-x-Q+y)>0 .
+\]
+The new weighted Gram matrix has height entry $N$. Its perpendicular block in the directions $q$ and the plane normal is diagonal with entries
+\[
+ D=1+\left(\frac{a^2}{a+t}-a\right)x+
+       \left(\frac{b^2}{b-t}-b\right)y,\qquad 1.
+\]
+The determinant is at most $ND$. Comparing with the volume upper bound at $w'$ gives
+\begin{equation}\label{transfer}
+ D-N=t(Q-P)+t^2\left(\frac{x}{a+t}+\frac{y}{b-t}\right)
+ \ge (1-Y(w')/Y(w))D .
+\end{equation}
+We claim that for every such $q$,
+\[
+ ax+by\ge K:=2ab(a+b)f_a f_b/T.
+\]
+For $a\ne b$ put $t=b-a$ in \eqref{transfer}. The right side vanishes, while the left is $(b-a)^2(ax+by-K)/(ab)$. This uses the projected exchange of \cite{Frame} in all directions in the plane.
+
+For $a=b$ a swap gives no information. Instead the two changed angles at fixed $\mu=1$ have sum $2\arctan a-2af_a^2t^2+o(t^2)$. The derivative of the full angle sum with respect to $\mu$ is $-T$. Since $S$ stays fixed,
+\[
+ \mu(w')=1-2af_a^2t^2/T+o(t^2),\qquad
+ 1-Y(w')/Y(w)=4af_a^2t^2/T+o(t^2).
+\]
+Divide \eqref{transfer} by $t^2$ and pass to zero using $P=Q$ and $D\to1$. This gives the same claim.
+
+The matrix with columns $\sqrt a\,p_i,\sqrt b\,p_j$ in the plane therefore has both squared singular values at least $K>0$. Its column Gram matrix minus $KI_2$ is positive semidefinite, with diagonal entries $aP-K=aB_{ab}$ and $bQ-K=bB_{ab}$. Its determinant proves the asserted bound. Positive $K$ rules out parallelism. An interior label has zero point derivative, so the outward scaled steps there sum to zero. Nonvanishing and nonparallelism rule this out in degrees one and two.
+\end{proof}
+
+The angle estimate is attained by neighbors in the arc frame whenever $L=H$ throughout a neighborhood. Indeed the maximizing frame of \cite{Arc} has scaled steps with constant axial coordinate $1/\sqrt S$ and transverse coordinates of length $\sqrt{2f_a/T}$ at the midpoint angles of successive circular intervals of width $2\arctan a$. Adjacent angles differ by $\arctan a+\arctan b$, giving exactly $B_{ab}$. For equal weights the bound on the absolute cosine is $(1+2\cos(2\pi/n))/3$.
+
+\subsection{Application to the seven-step reduction}
+Here is the order in which the hypotheses may be obtained. For fixed lengths, choose a spanning tree of segment contacts. Slide a contact to an endpoint along one incident segment by translating all segments on the other side together. Convexity under parallel motion allows a choice of endpoint without loss. Repeat on the other incident segment and at each contact, retaining the previously chosen contacts within each moving or fixed part. The endpoint identifications along this spanning tree give an abstract endpoint tree.
+
+If $L>H$ at positive weights, the trace bound gives a maximizing violation for its own lengths. Lemma~\ref{simple} gives strict supporting planes and cut separation. The extreme labels on each side of a cut form a nonempty connected graph on the hull. Indeed tilt the separating functional slightly to preserve separation and make vertex values distinct. Every vertex other than the highest has an ascending edge by the tangent cone description, and similarly for descent. The boundary estimate below allows us to pass to an interior maximum before checking any face list. At that maximum Theorem~\ref{angular} gives the required low-degree restriction. Thus both the cut enumeration and the strict supporting-plane tests apply independently of the fixed-length simplicity argument.
+
+\subsection{A boundary estimate before enumeration}
+The following argument obtains compactness in Section~\ref{direct} without any hypotheses on the face coefficients. On a seven-step tree in a row frame, replace $v_1$ by $t v_1$. Denote six times volume by $F(t)$. Convexity under parallel motion gives
+\[
+ F(1)\le F(0)+\lim_{t\to\infty} F(t)/t .
+\]
+At zero, collapse the edge. By the six-step comparison, with zero steps handled by continuity, $F(0)$ is at most the sum of the twenty products of three remaining lengths. For weights in decreasing order this is at most $20\sqrt{w_2w_3w_4}$.
+
+For the limit use the directional argument of \cite{Cuts}. We give the details since the proof uses only the two component trees. Assume $v_1\ne0$ and let $A,B$ be their projected hulls in $v_1^\perp$. Contracting the coordinate along $v_1$ by $1/t$ gives in the limit a hull with sections $(1-h)A+hB$, up to translations, at heights $h|v_1|$, $0\le h\le1$. Thus
+\[
+ \lim_{t\to\infty}F(t)/t
+ = |v_1|\big(2|A|+[A,B]+2|B|\big)
+ \le \sum_{1<j<k}|\det(v_1,v_j,v_k)| .
+\]
+Here $[A,B]$ is the linear coefficient in $|A+sB|$ for $s\ge0$. The area is quadratic with leading coefficient $|B|$, by merging the cyclic edge lists and using the polygon area formula, with degenerate cases by continuity. Comparing at zero gives monotonicity of the linear coefficient in $B$, hence also in $A$ by symmetry. Each hull lies in a translate of the sum of its projected edge segments. For these sums the linear coefficient is the sum of absolute planar determinants of cross pairs, since adding a segment increases area by its length times the perpendicular width.
+
+For the within-component terms, append leaf edges one at a time. An edge of projected length $l$ increases area by at most $l$ times half the previous perpendicular width. Indeed in each fiber along the edge, replacing the new tip by its base moves a convex combination by $l$ times the coefficient of the tip. That coefficient is at most the piecewise linear tent of height one at the tip projection, descending to zero at each distinct endpoint of the projection interval. This follows by projecting the other terms of the combination into the interval. The integral of the tent is half the width, also for a one-sided tent. Zero width gives zero area gain. Bounding the width by the sum of the preceding perpendicular edge projections in absolute value proves the required estimate by induction.
+
+Flip the other steps into one projected half-plane and sort them by projected angle so the triples through $v_1$ are nonnegative. Negating all the others together preserves those triples and can make the rest of the increasing sum nonnegative. This gives an upper bound of $H(w)$ on the limit by the row frame property, carrying the weights along in the permutation. A zero first step gives limit zero. Testing the first three axes for $H$ now yields
+\[
+ L(w)/H(w)\le1+20\sqrt{w_4/w_1}.
+\]
+The same directional argument for any step $i$ bounds the derivative of sixfold volume when scaling just that step, since a derivative of a convex function cannot exceed its limiting slope. In particular $0<L|v_i|^2/w_i\le H(w)<L$ at a violating maximum. This supplies both strict diagonal rows used for doubled cases.
+\section{Starting the computation at six steps}\label{sixdirect}
+The six-step input to Section~\ref{direct} can itself be obtained without assuming any comparison for shorter lists. We use Lemma~\ref{simple} at fixed weights, the linear certificates of \cite{SixCuts} and the invariant bound of \cite{Six}. We give the details so the proof can be checked from the three data files alone, with the arc formula of \cite{Arc}.
+
+\subsection{The finite reduction}
+Take six positive weights and suppose $L>H$. The labels are distinct by cut separation. The oriented sphere on the extreme labels passes the cut connectivity tests by ascent and descent. In this enumeration a label of degree two is allowed to be interior.
+
+The verifier \texttt{check\_six\_direct.py} generates eleven trees by increasing parent lists, checking that their relabellings yield $7^5$ distinct trees. For each fixed set of $v$ active labels, $4\le v\le7$, it tests every graph with $3v-6$ edges. Every vertex must have degree at least three and each adjacent pair at least two common neighbors. The faces are the triangles whose deletion leaves a connected graph. Indeed a nonfacial triangle separates vertices on opposite sides. For a face, its complementary disk has connected interior vertex graph. One can move between any two triangles of the disk by crossing internal edges, and each such edge meets an interior vertex since the boundary has just three vertices. We check the face count, two faces per edge, cyclic links and consistent orientation. The counts on a fixed label set are $1,10,195,5712$. Testing both sides of every tree cut for nonempty connected active sets gives $40,097$ pairs.
+
+For the $112$ pairs with a doubled coefficient use the following rows in the twenty step determinants. Outward faces have all other labels strictly on the inner side. Truncation close to an extreme vertex gives a convex polygon with a vertex on each incident ray. Every triple in cyclic order has the orientation of a consecutive triple, unchanged by positive rescaling along the rays. A consecutive pair lies in an outward face and fixes the sign against the third neighbor. These are the face and neighbor rows. Write $G_{ij}=Lp_i\cdot v_j$ with $p_i=v_i/w_i$. These entries are linear in the determinants by replacing $v_i$ by $v_j$ in the terms involving $i$. The attachment inequalities follow from Lemma~\ref{simple}, and $G_{ii}>0$, $G_{ij}G_{ji}\ge0$. Interchange two steps, optionally reversing both. These are parallel changes, and the new steps are feasible after permuting the weights. Thus
+\[
+ G_{ii}+G_{jj}\pm(G_{ij}+G_{ji})\ge0 .
+\]
+Every signed ordering of the increasing sum is at most $H<L$ by the frame bound and symmetry. The verifier reads \texttt{proofs.json} of \cite{SixCuts}, allowing a split into both signs for $G_{ij},G_{ji}$ together. At each of $121$ leaves a positive integer combination vanishes in all twenty coordinates and includes a strict signed ordering comparison.
+
+The other arrays match the $1,382$ representatives in \texttt{classes.json} of \cite{Six}. As in Section~6 we order by sorted pair counts, retain all tied orders of the representatives and compare the support and least sign mask. Here all $64$ reversals are tested. The keys of distinct representatives are disjoint and all representatives occur.
+
+\subsection{A direct check of the invariant bound}
+We detail the argument of \cite{Six} in the notation used by this replay. Write $E=e_3$, $B=e_1e_5$. Now $Y=H^2$ is the larger root of $Y(E-Y)=B$, by the angle equation as in Section~\ref{direct}. For clarity the sharp bound $100B\le9E^2$ can be checked by the identity
+\[
+ 9E^2-100B=\sum_{i<j}(w_i-w_j)^2
+    P\big((w_k)_{k\ne i,j}\big),
+\]
+\[
+ P(z)=\sum_{i<j}z_i^2z_j^2+5\sum_i z_i^2
+ \sum_{\substack{j<k\\j,k\ne i}}z_jz_k+14\prod_i z_i ,
+\]
+where $z$ has four entries. On either side the coefficients at exponent partitions $222,2211,21111,111111$ are $9,18,-46,-420$ respectively, with all others zero. Consequently
+\[
+ Y\ge E-10B/(9E)\ge9E/10 ,
+\]
+using first $Y\ge9E/10$ from the quadratic and then $E-Y=B/Y$.
+
+For a weighted ternary three-form $F$ let $U$ be its squared comass and $N=E-m$ its squared coefficient norm. Thus $m$ is the sum of weight products on missing triples. In an oriented orthonormal basis put
+\[
+ (\iota_i F)F=\sum_j K_{ij}\iota_j\mathrm{vol},\qquad
+ W=\sum_{i<j}(K_{ij}-K_{ji})e^i e^j .
+\]
+Products of forms here are exterior products. Define
+\[
+ 4D=\|K\|_{\rm F}^2-\tfrac13\operatorname{tr}(K^2),
+ \qquad 8T\,\mathrm{vol}=W^3/6 .
+\]
+Both are invariant under oriented orthogonal basis changes by conjugation of $K$. We need
+\[
+ U\ge N-U\quad\Longrightarrow\quad U(D-U(N-U))\le2|T|.
+\]
+Start with a maximizing oriented triple of evaluation $a\ge0$. Rotating one vector toward a perpendicular vector shows that terms with exactly two indices in the triple vanish. Identify two-forms on its orthogonal complement with vectors there by Hodge duality. A singular value decomposition of the remaining mixed matrix, using rotations in both spaces and allowing signed diagonal entries, gives
+\[
+ F=a e^{123}+b e^{156}-c e^{246}+d e^{345}+h e^{456}.
+\]
+With $S=b^2+c^2+d^2$, $J=b^2c^2+b^2d^2+c^2d^2$ and $X=abcd$, exterior multiplication gives
+\[
+ U=a^2,\quad D=U(N-U)+J-2X,\quad
+ T=(U+S)X-UJ-(bcd)^2.
+\]
+If $J\le2X$ the claim follows. Otherwise $S\le N-U\le U$ and
+\[
+ -2T-U(J-2X)=(U-S)J+S(J-2X)+2(bcd)^2\ge0 .
+\]
+
+The verifier expands the invariants in the six independent variables $r_i=\sqrt{w_i}$, including all weights in the original form. It also checks the two identities for $D,T$ on the symbolic normal form. Put
+\[
+ R=4(D+Em-B),\qquad Q=4mB+[8T]_{\rm abs}
+\]
+where the last operation takes absolute values of coefficients after collecting monomials. Either of
+\[
+ 9ER-10Q\ge0,\qquad (9E^2-10B)R-9EQ\ge0
+\]
+gives $YR\ge Q$, since $Q\ge0$ and both lower bounds for $Y$ are positive. Hence $2|T|\le Y(D-Y(N-Y))$. If $U>Y$, then $2U>N$ and
+\[
+ Y(N-Y)-U(N-U)=(U-Y)(U+Y-N)>0.
+\]
+It follows that $U(D-U(N-U))>2|T|$, a contradiction.
+
+Of the $1,382$ classes, $1,362$ pass the first inequality coefficientwise and another $17$ pass the second. For the last three, \texttt{direct.json} of \cite{Six} supplies $42$ terms in total of the form $(p/q)(r^\alpha-r^\beta)^2$ with positive integers $p,q$. After subtracting them from the specified polynomial and clearing denominators all coefficients are nonnegative. Thus every ternary class has $U\le Y$, contradicting $L>H$ on its maximizing frame.
+
+This proves $L\le H$ for six positive weights. Vanishing weights follow by continuity on row frames. The endpoint reduction and the minimizing weights of \cite{Arc} give the prescribed-length comparison used in Section~\ref{direct}. No assumption about the seven-step comparison enters this argument.
+
+\section{A single square for the last array}\label{shortcut}
+We now exclude class 13005 without a contraction determinant. We give the defect estimates used in the direct computation, including the stronger rank-two bound responsible for the short certificate. The key is to retain the principal minors supported entirely on the four-dimensional complement.
+
+\subsection{The two trace identities}
+For a real three-form $F$ on oriented Euclidean seven-space write $N=|F|^2$ in coefficient norm and $U=\|F\|_*^2$ in comass. Following \cite{Clifford,Rank}, use the Clifford product with $e_i^2=-1$ and distinct generators anticommuting. Write $\tau$ for scalar part. This is the normalized trace of left multiplication on the algebra, since every nonempty blade permutes increasing blades up to sign without fixed points. The increasing blades are orthonormal, and left multiplication by a vector is skew-adjoint. Thus degrees three and four act by self-adjoint matrices, with normalized Hilbert--Schmidt norm equal to coefficient norm. Set
+\[
+ Q=(F^2-N)/2,\qquad M_{ij}=\langle\iota_i F,\iota_j F\rangle,\qquad
+ D=(3N^2-\operatorname{tr}(M^2)+2|Q|^2)/6,
+\]
+\[
+ b_{ij}\,\mathrm{vol}=(\iota_i F)\wedge(\iota_j F)\wedge F/3,\qquad
+ \Delta=U(D-U(N-U))-\tau(Q^3)/3 .
+\]
+The cross terms in $F^2$ survive only for triples sharing one index, so $Q$ is a four-form. The matrix $b$ is symmetric.
+
+Take a maximizing triple as the first three axes. As in Section~\ref{sixdirect}, terms with exactly two indices there vanish. Rotate the last four axes to put their three-form along $e_{456}$, using subscripts for products of generators. Write
+\[
+ F=aK+A+B,\qquad a=\sqrt U,\quad K=e_{123},\quad
+ A=\sum_{i=1}^3 e_i\alpha_i,\quad B=h e_{456},
+\]
+where $\alpha_i$ are two-forms on the complement. Put
+\[
+ S=|A|^2,\qquad P=KA,\quad R=(A^2-S)/2,\quad C=(AB+BA)/2 .
+\]
+Then $N-U=S+h^2$, $P^2=S+2R$ and $Q=aP+R+C$. Let $V=e_{4567}$ and $\alpha_i\wedge\alpha_j=W_{ij}V$. Use the block notation
+\[
+ b=\begin{pmatrix}aW&aH\\aH^t&N_0\end{pmatrix},
+ \qquad n=\operatorname{tr}N_0,\qquad R=rV+T,\quad T\perp V.
+\]
+In this subsection $\|\cdot\|$ denotes Frobenius norm on ordinary matrices. Write $m_0$ for the negative sum of the principal two-row minors of $b$ whose index pair meets the first triple. The identities needed are
+\begin{align*}
+ \Delta={}&\tfrac U2\big(\|W\|^2-(\operatorname{tr}W)^2\big)
+ -\tau((U+aP+R/3)R^2)\\
+ &+\tau((U-aP-R)C^2),\\
+ \Delta+\tfrac14(\operatorname{tr}b)^2={}&m_0
+ -\tau((U+aP+R/3+2rV/3)T^2)\\
+ &+n^2/4-\tau((aP+T)C^2).
+\end{align*}
+Also $r=-\operatorname{tr}W/2$, $2\tau(PVT)=-3n$, $|C|^2=\|H\|^2$ and
+\[
+ \big|C^2-|C|^2\big|^2=4\|\bigwedge^2 H\|^2 .
+\]
+These polynomial identities, including the block entries, are checked by the function \texttt{frame} in \texttt{check\_seven\_defects.py}. It uses all eighteen coefficients of the $\alpha_i$ and $a,h$ as independent variables. Products of blades retain the symmetric difference, with sign given by the parity of the inversion count plus intersection size. Exterior products instead vanish on intersection. The checker expands both sides directly, without any rank assumption on the twenty variables.
+
+\subsection{Using the rank-one exterior square}
+\begin{theorem}\label{improved}
+Assume $6(N-U)\le U$. Then $\Delta\le19\|b\|^2/24$. If $b$ has rank two with eigenvalues of opposite signs, then with
+$X=(\|b\|^2-(\operatorname{tr}b)^2)/2$ we have
+\[
+ \Delta\le\tfrac32 X-\tfrac14(\operatorname{tr}b)^2 .
+\]
+\end{theorem}
+\begin{proof}
+Assume $U>0$, the zero case being immediate. Each $\alpha_i$ is a sum of two orthogonal plane terms in suitable coordinates, so its operator norm is at most $\sqrt2|\alpha_i|$. Thus $\|P\|_{\rm op}\le\sqrt{6S}\le a$. At an eigenvalue $x$ of $P$, the eigenvalue of $U+aP+R/3$ is
+\[
+ U+ax+(x^2-S)/6\ge(U-S)/6
+\]
+by monotonicity on $[-a,a]$. Likewise $U-aP-R$ has eigenvalues $(3U+S-(a+x)^2)/2\le19U/12$. Taking traces against the positive semidefinite squares in the first identity gives
+\[
+ \Delta\le U\|W\|^2/2+(19U/12)\|H\|^2\le19\|b\|^2/24 .
+\]
+
+For the second identity, $|r|\le S/2$ by $|\alpha_i\wedge\alpha_i|\le|\alpha_i|^2$. Since $V$ is an isometric involution, the operator multiplying $T^2$ is bounded below by $(U-S)/6-S/3\ge U/12$. Also $n^2/4\le S|T|^2/9$ by Cauchy--Schwarz applied to $\tau(PVT)$. Thus this positive term is absorbed by the subtracted trace. Both $P$ and $T$ have zero scalar part. Pairing $aP+T$ with $C^2-|C|^2$ gives
+\[
+ \Delta+\tfrac14(\operatorname{tr}b)^2
+ \le m_0+2|aP+T|\,\|\bigwedge^2 H\|.
+\]
+Since $|P|^2=S$ and $|T|^2\le |R|^2=(\tau(P^4)-S^2)/4\le5S^2/4$, we have
+$2|aP+T|^2\le4US+5S^2\le U^2$.
+
+Now $\bigwedge^2 b=-Xzz^t$ for a unit bivector $z$, by the spectral theorem. Let $x,y$ be the lengths of its projections onto pairs entirely in the triple and pairs entirely in its complement, respectively. Thus $x^2+y^2\le1$. The diagonal entries outside the second set and the rectangular block between these sets give, respectively,
+\[
+ m_0=X(1-y^2),\qquad U\|\bigwedge^2 H\|=Xxy.
+\]
+Writing $\eta=|aP+T|/U$ gives
+\[
+ \Delta+\tfrac14(\operatorname{tr}b)^2
+ \le X(1-y^2+2\eta xy)
+ =X(1+\eta^2x^2-(y-\eta x)^2)\le 3X/2 .
+\]
+\end{proof}
+
+\subsection{The polynomial and the square}
+Return to the notation $E=e_3$, $B=e_1e_5$, $C_0=e_1^2e_7$ of Section~\ref{direct}. For a ternary array put $m=E-N$, $p=D+Em-B$. Let $p_+$ retain only the positive coefficients after collection. Let $J$ denote $\tau(Q^3)/3$ plus either applicable upper bound for $\Delta$ in Theorem~\ref{improved}. For the earlier rank-two certificates one may still use the weaker $2X$ in place of $3X/2$. Set
+\[
+ Z=24(Ep+C_0-mB-J),\quad P_9=7Z-24Ep_+,\quad
+ P_{12}=6EZ-168Bp_+ .
+\]
+If $U>Y$ then $6(N-U)<U$ since $N\le E$ and $Y>6E/7$. Also $D\ge0$ since $M$ is positive semidefinite of trace $3N$ with eigenvalues at most $N$ by unit contraction. Thus $x(D-x(N-x))$ is strictly increasing for $x\ge Y$. The cubic yields
+\[
+ J>Y(D-Y(N-Y))=Yp+C_0-mY(E-Y)\ge Yp+C_0-mB .
+\]
+As $E-Y\le\min(E/7,7B/(6E))$, both $P_9$ and $P_{12}$ must be strictly negative. The direct verifier tests nonnegativity by subtracting squared differences of monomials or weighted arithmetic--geometric mean differences. For the latter, a deficit $d$ at exponent $k$ is covered by subtracting $\sum q_u w^u-dw^k$ with $q_u>0$, $\sum q_u=d$ and $\sum q_u u=dk$. All remaining coefficients must be nonnegative.
+
+Finally use the weights $a,\ldots,g$ without normalization and write $X_b$ for the scalar $X$ above. Under diagonal scaling $L=\operatorname{diag}(\sqrt{w_i})$ the exterior product definition gives $b(w)=(\det L)Lb(1)L$. The matrix at unit weights for class 13005 from Section~2 has rank two with opposite signs, and the negative sum of the principal two-row minors after scaling is
+\[
+ X_b=abcdefg\big((b+c+d+e+f+g)(a+b+g)-(b+g)^2\big).
+\]
+Write $P_{12}^{\rm old}$ for the polynomial in \cite{Rank}. The new bound decreases $J$ by $X_b/2$, hence increases $P_{12}$ by $72EX_b$. With $s=c+d+e$, $t=cd+ce+de$ and $q=cde$, the polynomial
+\[
+ P_{12}^{\rm old}+72EX_b-9af^2g^3\big(4s(bf-t)+3q\big)^2
+\]
+has $4,351$ nonzero coefficients, all positive, with minimum $72$. The two verifiers expand it in weights and in their square roots respectively. This contradicts the required sign. Thus the single square suffices in place of the localization and determinant calculations in Sections~2--4.
+
+\section{The two link tests at the maximum}\label{linkproofs}
+We finish the details of the direct route by giving the link tests of \cite{Links,Pairs}. The angular estimate yields the paired test directly, with the same proof for equal and unequal weights. Write $g_i=Lp_i$ as in Section~\ref{geometry} and extend the ternary coefficients by alternation.
+
+\subsection{Paired links}
+Suppose that after a possible reversal $c_{ikl}=c_{jkl}$ whenever $k,l$ lie outside $i,j$. The common terms depend only on $v_i+v_j$. Therefore
+\[
+ g_i-g_j=(v_i+v_j)\times t,\quad
+ t=\sum_{k\ne i,j}c_{ijk}v_k,\quad |t|^2\le m:=\sum_{k\ne i,j}c_{ijk}^2w_k ,
+\]
+by the row frame bound. Normalize to $\mu=1$, using $S,T,f_a$ of Theorem~\ref{angular}. For $a=w_i,b=w_j,p=a+b$ that theorem gives
+\[
+ |p_i-p_j|^2\ge 2p^2 f_a f_b/T,\qquad
+ |v_i+v_j|^2\le p^2(1/S+2f_a f_b/T).
+\]
+These follow by expanding the squares and using $p_i\cdot p_j\le B_{ab}$. Since $L^2>Y=S$ we obtain
+\[
+ m>\frac{2S^2}{2S+DT},\qquad D=(1+a^2)(1+b^2).
+\]
+
+We recall why this threshold exceeds the sum $c=x+y$ of any two outside weights. Put $\gamma=\arctan x+\arctan y$, $h=\sin\gamma$, $v=\cos\gamma$. Let $\delta,r,\tau$ be the contributions of the remaining outside weights to the angle sum, $S,T$ respectively. Then $r\ge\delta\ge\tau$ and $\delta>0$. Write $\phi=\gamma+\delta$, $s=\sin\phi$, $u=\cos\phi$. Addition of angles gives
+\[
+ cv=h(1-xy),\quad ab=1+pu/s,\quad D=p^2/s^2,
+\]
+\[
+ DT=2p+D(su+2h^2/c-hv+\tau).
+\]
+Substituting $S=p+c+r$, it suffices for $2S(S-c)>cDT$ to show
+\[
+ 2s^2(1+r/p)^2+2crs^2/p^2>c(su+2h^2/c-hv+\delta).
+\]
+For $u\ge0$ replace the left side by $2s^2$. Holding $\gamma,c$ fixed, the difference vanishes at zero and has derivative $2u(2s-cu)$ with respect to $\delta$. Until $\phi=\pi/2$, $s-cu$ starts at $hxy>0$ and increases since its derivative is $u+cs$. Thus the inequality is strict even at that endpoint.
+
+For $u<0$ use $1/p>-u/s$ and $r\ge\delta$ to bound the left side below by $2(s-\delta u)^2+2c\delta u^2$. The difference using this expression vanishes at zero and has derivative $4\delta s(s-(\delta+c)u)$ throughout $0<\delta<\pi-\gamma$. The parenthesis starts at $hxy$ and has derivative $(\delta+c)s>0$. This proves the threshold claim. Hence at least three outside indices must have $c_{ijk}\ne0$.
+
+\subsection{An estimate using only the outside weights}
+
+The two weights of the paired link can be removed simultaneously. This gives a bound for any number of indices under the same gradient and angular hypotheses, with $L^2>S$ and $\mu=1$.
+
+\begin{theorem}\label{majority}
+Let $M$ be the set of indices outside the pair with $c_{ijk}\ne0$. Let $m$ be their total weight and $r$ the omitted outside weight. Put $u=m+r$. For the list $W$ of all outside weights, define $\nu>0$ by $\sum_{w\in W}\arctan(w/\nu)=\pi$. Then
+\[
+ \frac{ur}{m}<\frac12\sum_{w\in W}\frac{w\nu^2}{\nu^2+w^2}=:J .
+\]
+In particular $2r<m$, and $r<m-x$ for every contributing weight $x$. More precisely, for the two paired weights $a,b$ with $p=a+b$, let $Y$ and $Y_W$ be the squared comasses of the increasing forms on the full list and on $W$. At any common scale,
+\[
+ \frac{ur}{m}<J\left(1-\frac{uab}{Y}\right)^2,\qquad
+ rY^2<Y_W\big((p+r)Y-mpab\big).
+\]
+\end{theorem}
+\begin{proof}
+Take at least three outside indices. The paired test above still gives at least three contributors, since its proof uses only $\delta>0$ and $r\ge\delta\ge\tau$ for the residual list. For $t>0$ write
+\[
+ \phi(t)=\sum_{w\in W}\arctan(w/\sqrt t),\qquad
+ F(t)=\sqrt t\cot\phi(t),\qquad H_0(t)=t/u-F(t).
+\]
+The largest pole is $\lambda=\nu^2<1$. At $t=1$ put $s=\sin\phi(1)$, $v=\cos\phi(1)$ and $T_o=\sum_{w\in W}w/(1+w^2)$. With $p=a+b$ as above, the angle sum gives
+\[
+ ab=1+pF(1),\qquad D=p^2/s^2,\qquad
+ DT=2p+D(sv+T_o)=2p(1+pF'(1)).
+\]
+Indeed $2F'(1)=v/s+T_o/s^2$. Thus $m(2S+DT)>2S^2$ becomes
+\[
+ mp(1+pF'(1))>(p+r)S,\qquad
+ \frac{r}{m\,u}<\frac{p^2}{S^2}\big(F'(1)-1/u\big),
+\]
+where $S=p+u$.
+
+By partial fractions,
+\[
+ H_0(t)=H_0(0)+\sum_j\frac{c_j}{\lambda_j}\frac{t}{t-\lambda_j},
+ \qquad c_j=\frac{-\sqrt{\lambda_j}}{\phi'(\lambda_j)}>0,
+\]
+where $\phi(\lambda_j)=j\pi$ for integers $1\le j<|W|/2$. To see completeness, take the real part of $\prod_{w\in W}(\sqrt t+\mathrm i w)$ times $\sqrt t$ divided by its imaginary part. Cancelling a common $\sqrt t$ for even list size gives $F$ with denominator of degree $\lfloor(|W|-1)/2\rfloor$. The listed poles are simple and exhaust this degree. At infinity $F(t)=t/u+O(1)$, while $H_0(0)$ by continuity is zero for odd size and $1/\sum_{w\in W}w^{-1}$ for even size. This proves the expansion.
+
+For $t=1$ put $H=H_0(1)$, $A_j=c_j/(\lambda_j(1-\lambda_j))$ and $D_1=F'(1)-1/u$. Differentiating the finite expansion and comparing each pole with the largest gives
+\[
+ D_1=\sum_j A_j\frac{\lambda_j}{1-\lambda_j}
+ \le H\frac{\lambda}{1-\lambda}\le JH^2 .
+\]
+Indeed $H\ge\sum_j A_j$, and $JA_1=\lambda/(1-\lambda)$ since $J=\lambda^2/c_1$ by differentiation of $\phi$. Now $upH=S-uab>0$ by the formula for $ab$ and positivity of $H$. Multiplying the strict inequality for $r/(m\,u)$ by $u^2$ gives
+\[
+             \frac{ur}{m}<\left(\frac{up}{S}\right)^2 D_1
+              \le J\left(1-\frac{uab}{S}\right)^2 < J.
+\]
+
+There is also a comparison with the squared comass $Y_W=u\lambda$ of the increasing form after deleting the paired axes. Using only the first bound on $D_1$ gives
+\[
+ r S^2(1-\lambda)<mp\lambda(S-uab).
+\]
+Since $rS+mp=u(p+r)$, this gives $rS^2<Y_W((p+r)S-mpab)$. In particular $rS<(p+r)Y_W$. The same calculation without normalizing the weights gives the two bounds in the statement, since the normalized product $uab/S$ becomes $uab/Y$.
+
+Clearly $2J<u$. To discard $x$, write $b_0=u-x$, $A=\arctan(x/\nu)$ and $d=b_0/\nu\ge\pi-A$. We have
+\[
+ 2\sin^2 A+d\sin A\cos A\le 2+d(d-\pi/2)<d^2,
+\]
+since $\sin A\cos A\le\pi/2-A$. Equivalently $x\nu^2/(\nu^2+x^2)<b_0^2/(u+x)$. Bounding the other summands by their weights gives $J<ub_0/(u+x)$. Thus $r/(u-r)<b_0/(u+x)$, or $2r<b_0$, as required.
+\end{proof}
+
+\subsection{Chains of paired links}
+
+\begin{theorem}\label{chain}
+Assume in addition that the frame and weights maximize the ratio of a fixed ternary form to the arc bound over all frames and positive weights. Suppose three indices $i,j,k$ have paired links for $i,j$ and $j,k$, with the two equalities of links holding in the same signing. Suppose $c_{ijk}=\pm1$. Then the largest of the three weights occurs at least twice.
+\end{theorem}
+\begin{proof}
+For a fixed form the gradient and angular arguments apply verbatim. The parallel variation is affine in the common displacement parameter by alternation, and exchanging weights preserves the comparison function $H$. Thus these arguments also apply at any other maximizing frame and weights for the same form.
+
+Write $\sigma=c_{ijk}$. The two link equalities imply
+$c_{ij\ell}=c_{ik\ell}=c_{jk\ell}$ for $\ell$ outside the triple. Put
+\[
+ \Omega=\frac{\sigma(v_i+v_j+v_k)+\sum_{\ell\notin\{i,j,k\}}c_{ij\ell}v_\ell}{L},
+ \qquad t=|\Omega|^2\le S/L^2<1.
+\]
+For the first pair we have $p_i-p_j=(a p_i+b p_j)\times\Omega$ with $a=w_i,b=w_j$, and likewise for the second pair. Thus $q=p_i\cdot\Omega$ is common to all three indices. Equating the squared norms of $p_i-a p_i\times\Omega$ and $p_j+b p_j\times\Omega$ shows that
+\[
+             (1+tX)\left(\frac1S+\frac{2}{T(1+X)}\right)-Xq^2
+\]
+has the same value at all three squared weights $X$. This function is strictly convex since $t<1$, so at most two weights are distinct.
+
+We may place equal weights first. In fact exchanging the weights of a paired link preserves the maximum of the form on row frames. In the two column coordinates a rotation matches the weighted sum direction before and after exchange, and preserves the oriented area factor $\sqrt{ab}$. These are the only appearances of the pair in the form. Consequently a maximizing frame exists for the exchanged weights, with the same gradient and angular estimates by the same maximization argument. The two adjacent exchanges generate all permutations of the three weights.
+
+Let the weights now be $a,a,c$ with $c\ne a$. Subtracting the displayed values at $a^2,c^2$ gives
+\[
+             t/S-q^2=2(1-t)f_a f_c/T.
+\]
+For the equal pair the vector equation gives
+\[
+ (1+ta^2)|p_i-p_j|^2=4a^2(t|p_i|^2-q^2).
+\]
+Using $|p_i-p_j|^2\ge8a^2 f_a^2/T$ gives $t/S-q^2\ge2(1-t)f_a^2/T$. Hence $f_c\ge f_a$, proving $c\le a$.
+\end{proof}
+\subsection{Discarding two contributors}
+
+\begin{theorem}\label{doubletail}
+In Theorem~\ref{majority} take any two contributing weights $x,y$, and put $k=m-x$, $z=k-y$, $n=|W|-2$. Then
+\[
+                     r^2<\frac{3n^2}{n^2+2}kz .
+\]
+The uniform constant three is optimal as a consequence of $ur/m<J$ alone.
+\end{theorem}
+\begin{proof}
+It suffices to discard the largest weight first and the second largest next since this minimizes both factors. If $r=0$ the conclusion follows from $z>0$. Otherwise $n\ge2$. By homogeneity put $\nu=1$. Write
+\[
+ \alpha=\arctan(1/x),\quad \beta=\arctan(1/y),\quad
+ \delta=\alpha+\beta,\quad q=z+r,\quad h=1/n^2.
+\]
+The remaining $n$ angles sum to $\delta$. Jensen's inequality for $\tan\theta$ and $\sin(2\theta)$ on $(0,\pi/2)$ gives
+\[
+ q\ge n\tan(\delta/n),\qquad
+ 2J\le \sin\delta\cos(\beta-\alpha)+\tfrac n2\sin(2\delta/n).
+\]
+Set $t=\tan(\delta/4)$, $s=\tan((\beta-\alpha)/2)$ and
+\[
+ p=4(t-t^3/3),\quad b=p+4t^5/5,\quad
+ l=p+hp^3/3,\quad g=b-2hp^3/3+2h^2 b^5/15 .
+\]
+Then $p\le\delta\le b$ by integrating the first alternating bounds for $1/(1+t^2)$. Use $\tan a\ge a+a^3/3$ by differentiation and $\sin a\le a-a^3/6+a^5/120$ by repeated integration for $a\ge0$ in the respective ranges. Thus
+\[
+ q\ge l,\qquad J\le j:=\tfrac12(\sin\delta\cos(\beta-\alpha)+g).
+\]
+For $v=x+y+l$ put $R_0=vj/(v+j)$. We check below that
+\begin{equation}\label{twochecks}
+ l\ge j,\qquad 3(y+l-R_0)(l-R_0)\ge(1+2h)R_0^2 .
+\end{equation}
+These suffice. Indeed $r<uj/(u+j)$, and if $q$ increases from $l$ with $u=x+y+q$, both $uj/((u+j)q)$ and $uj/((u+j)(y+q))$ decrease. This follows by writing each as the product of $j/(u+j)$ and a decreasing ratio. Therefore
+\[
+ \frac{r^2}{kz}=\frac r{y+q-r}\frac r{q-r}
+ <\frac{R_0}{y+l-R_0}\frac{R_0}{l-R_0}\le\frac3{1+2h}.
+\]
+
+\paragraph{Coefficient check.}
+Write $d=2t$, $e=1-t^2$, $A=d-es$, $B=d+es$, $X=e+ds$, $Y=e-ds$, $H=(1+t^2)^2(1+s^2)$. Then $x=X/A$, $y=Y/B$, $j=de(1-s^2)/H+g/2$. Put $R=15^6$, $L=Rl$, $J_0=2RHj$ and
+\[
+ U=R(XB+YA)+LAB,\qquad N=UJ_0,\qquad D=2RHU+RABJ_0 .
+\]
+Thus $R_0=N/D$. The two polynomials for \eqref{twochecks} are
+\begin{align*}
+ &2LH-J_0,\\
+ &3\big((RY+BL)D-RBN\big)(LD-RN)-(1+2h)R^2BN^2.
+\end{align*}
+Since $(\beta-\alpha)/2\le\min(\delta/2,\pi/2-\delta/2)$, we have $0\le s\le\min(d/e,e/d)$. Use the following substitutions from left to right, clearing the denominator to the degree in the replaced variable at each step. The new variables $a,b',c$ are nonnegative.
+\[
+\begin{array}{c|ccc}
+ &s&h&t\\ \hline
+ 0<t\le1/2& da/(e(1+a))& b'/(4(1+b'))&c/(2(1+c))\\
+ 1/3\le t<1& ea/(d(1+a))& b'/(4(1+b'))&(1+3c)/(3(1+c))
+\end{array}
+\]
+Endpoints follow by continuity. The integer calculation in \texttt{residual.py} gives only positive nonzero coefficients. Their counts in the two rows are $279,306$ for the first polynomial and $7584,8400$ for the second.
+
+\paragraph{Sharpness for the outside test.}
+Fix $a\ge1$ an integer and $c>(1+2/a^2)/3$. Take $\alpha=\delta^2$, $\beta=\delta-\alpha$ for small positive $\delta$. Use one more contributing angle $c\delta^3$ and $a$ omitted angles each equal to $(\delta-c\delta^3)/a$. The first two contributing angles are $\pi/2-\alpha,\pi/2-\beta$, so the calibration is $\nu=1$. Expanding the tangent and the sine gives
+\[
+ r=\delta+(1/(3a^2)-c)\delta^3+O(\delta^5),\quad
+ J=\delta-(1+1/a^2)\delta^3/3+O(\delta^4).
+\]
+Thus $ur/m=r+O(\delta^4)<J$ and $r^2/(kz)\to1/c$. Taking $a$ arbitrarily large and $c$ arbitrarily close to its lower limit proves the assertion. This construction makes no claim of a realizing maximizing frame.
+\end{proof}
+
+\subsection{Averaging the outside weights}
+
+\begin{theorem}\label{smooth}
+The function $J$ in Theorem~\ref{majority} is strictly Schur-concave. For six outside weights, every contributing weight $x$ satisfies $6r<5(m-x)$. If exactly three weights contribute, then $100r<31m$.
+\end{theorem}
+\begin{proof}
+Set $\theta_i=\arctan(w_i/\nu)$, $f_i=\cos^2\theta_i$ and
+\[
+ \gamma=\frac{\sum_i\sin(2\theta_i)\sin^2\theta_i}{\sum_i\sin(2\theta_i)} .
+\]
+Differentiating the angle sum and then $J$ gives
+$\partial_i J=f_i(f_i+\gamma-1/2)$. For distinct indices put $b=f_i+f_j$. We show $b+\gamma>1/2$. Only $b<1/2$ needs proof. Write $\theta_i=\pi/2-A$, $\theta_j=\pi/2-B$. Then $0<A,B<\pi/4$. The other angles sum to $A+B$. Each of them satisfies
+\[
+ \sin(4\theta)-4b\sin(2\theta)\le4(1-2b)\theta .
+\]
+On the other hand
+\[
+ 4(1-2b)A<\sin(4A)+4b\sin(2A),
+\]
+since it suffices to set $b=\sin^2 A$, when this reduces to $2A<\tan(2A)$. The analogous bound for $B$ gives $\sum\sin(4\theta_i)<4b\sum\sin(2\theta_i)$ as desired. Hence $w_i>w_j$ implies $\partial_iJ<\partial_jJ$. Transferring mass from the larger to the smaller up to equality strictly increases $J$, proving the claim.
+
+First keep $x$ fixed and average the five other weights. This preserves $u$ and increases $J$ weakly. Use the new scale $\nu=1$ and denote the five equal angles by $B$, the remaining angle by $A=\pi-5B$. Put $v=u-x=5\tan B$, $t=\tan^2 B$,
+\[
+ P=5-10t+t^2,\quad Q=10t-5t^2-1,\quad
+ a=2(1+t)^5,\quad b=PQ+5(1+t)^4 .
+\]
+Here $\pi/10<B<\pi/5$, so $Q>0$, $21/200<t<1$. The multiple angle formulas give $x/\tan B=P/Q$ and $J/\tan B=b/a$. We have $11uJ<5v(u+J)$ since
+\begin{align*}
+ &25\big((P+5Q)a+Qb\big)-11b(P+5Q)\\
+ &\quad=16t^2(-75t^5-250t^4+570t^3-1284t^2+2585t-250)>0 .
+\end{align*}
+The first three terms in parentheses have positive sum, and the remaining quadratic is positive at both endpoints. Thus $11r<5v$, as required.
+
+Finally average the three contributors and the three omissions separately. The two angles $A,B$ now satisfy $A+B=\pi/3$. With $R=r/m$ and $C=\cos(A-B)$ we obtain
+\[
+ R< J/u=(2C^2+C)/8,\qquad C^2=1-\tfrac34((1-R)/(1+R))^2 .
+\]
+At $R=31/100$ the right side of the first comparison is less than $31/100$ by squaring. On $31/100\le R\le1$ its derivative is at most $9/(8(1+R)^3)<1$ since $C\ge1/2$. This proves the last assertion.
+\end{proof}
+
+\subsection{Link derivatives}
+For a fixed $i$, take the skew link with entries $c_{ijk}\sqrt{w_jw_k}$ on the other six axes. Rotate space so $v_i$ is in the third direction. The first two frame rows are orthonormal and vanish in column $i$. The link evaluates on these rows to the third component of $g_i$. With squared skew parameters $a\ge b\ge d\ge0$ this gives
+\[
+ a\ge |g_i|^2=L^2\partial_iY/Y>\partial_iY .
+\]
+Let $R_i$ sum $w_jw_k$ over missing unordered pairs in the link. Let $P_i$ be the squared coefficient norm of half the exterior square of the link. Then
+\[
+ a+b+d=\partial_i E-R_i\le e_2,\quad P_i=ab+ad+bd\le (b+d)e_2,
+ \]
+\[
+ R_i+P_i/e_2<\partial_i(E-Y).
+\]
+Here $E=e_3$, $B=e_1e_5$, $C_0=e_1^2e_7$ as before.
+
+Sum the derivatives over the selected nonempty subset, denoting this operation by a dot. Put $Q=\dot E$, $V_0=\dot B$, $W=\dot C_0$ and let $R,P$ be the corresponding sums of $R_i,P_i$, with the option of setting $P=0$. Differentiate the cubic to obtain
+\[
+ D\dot Y=QY^2-V_0Y+W,\quad D=3Y^2-2EY+B>0 .
+\]
+Multiplying $R+P/e_2-Q+\dot Y<0$ by $YD$ and reducing the cubic yields
+\begin{align*}
+ 0>{}&(RE-V_0)Y^2+(W+(Q-2R)B)Y+(3R-2Q)C_0\\
+ &+(P/e_2)(EY^2-2BY+3C_0).
+\end{align*}
+Multiply by $36E^2/Y^2$ and use $1\le E/Y<7/6$, taking the larger endpoint for negative terms. With subscripts $+,-$ retaining respectively positive and negative terms with their signs, the following lower bound must therefore be negative:
+\begin{align*}
+ &36\big((RE-V_0)E^2+(W+(Q-2R)B)E\big)+6(Q-2R)_-BE\\
+ &\quad+\big(49(3R-2Q)-13(3R-2Q)_+\big)C_0
+ +(P/e_2)(36E^3-84BE+108C_0).
+\end{align*}
+The verifier clears $e_2$ when needed and checks the opposite sign by squared differences. This accounts for the remaining link tests in Section~\ref{direct}.
+
+\section{Scope of the computation}
+From this paper's directory run \texttt{python3 -B region.py} for the single square or \texttt{python3 -B verify.py} for both certificates. Both use the polynomial constructor of \cite{Rank} in mode four. The second also expands the determinant by minors, reduces it by the cubic and verifies the tail estimate.
+
+From the collection root run the following scripts with Python, python-flint and a C++17 compiler.
+\begin{verbatim}
+python3 -B scripts/check_six_direct.py
+python3 -B scripts/check_seven_cuts.py
+python3 -B scripts/check_seven_direct.py --skip-determinant
+\end{verbatim}
+They verify the six-step input, the cut enumeration and exclusions, and the direct ternary certificates respectively. Omit the final option to include the independent determinant check.
+
+The Lean file \texttt{Item20FinalArray.lean} checks scalar contraction estimates, the compact maximum argument, the convex limit inequality, the six-variable Newton bound and algebraic steps in the angular, rank-two and paired link estimates. It also checks the scalar gap and chain identities, the finite pole estimate, two consequences of the paired inequality, the tail substitution and the gradient ordering step. The complete geometric argument and enumeration remain outside Lean. The combined proof awaits independent review.
+\begin{thebibliography}{99}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Cuts} P. Gaur, Seven connected segments in space. A reduction by cuts and weighted three-forms, Paper 136 (2026).
+\bibitem{Incidence} P. Gaur, Tree incidence and ternary determinant forms for seven spatial segments, Paper 141 (2026).
+\bibitem{Frame} P. Gaur, Weighted frames and changes of attachment for seven connected segments, Paper 142 (2026).
+\bibitem{Clifford} P. Gaur, A Clifford algebra bound for three-forms in seven dimensions and the convex arc comparison, Paper 145 (2026).
+\bibitem{Rank} P. Gaur, A rank-two defect estimate and one remaining tree and sphere for seven spatial segments, Paper 146 (2026).
+\bibitem{SixCuts} P. Gaur, Cut inequalities and a finite list of three-forms for six connected segments, Paper 058 (2026).
+\bibitem{Six} P. Gaur, The convex hull of six connected segments of arbitrary prescribed lengths in space, Paper 059 (2026).
+\bibitem{Binary} P. Gaur, Sharp variation over arbitrary binary subdivisions of spatial paths, Paper 107 (2026).
+\bibitem{Strict} P. Gaur, Strict supporting planes and doubled coefficients for seven connected segments, Paper 137 (2026).
+\bibitem{Mixtures} P. Gaur, Signed arc mixtures and quadratic certificates for seven spatial segments, Paper 138 (2026).
+\bibitem{Products} P. Gaur, Quadratic products of signed arc comparisons for seven spatial segments, Paper 140 (2026).
+\bibitem{Links} P. Gaur, Link derivatives at a worst ratio for seven connected segments, Paper 143 (2026).
+\bibitem{Pairs} P. Gaur, Paired links and a two-weight variation for seven connected segments, Paper 144 (2026).
+\bibitem{Compression} P. Gaur, Compression of binary determinant sums and a stronger variation bound for spatial paths, Paper 148 (2026).
+\end{thebibliography}
+\end{document}

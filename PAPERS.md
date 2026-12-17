@@ -179,3 +179,20 @@ Each title opens a PDF. The source link opens the paper directory with its TeX, 
 | 135 | [Seven spatial steps on a hull boundary without a closing edge](preprints/seven-step-open-boundary/paper.pdf) | [Source](preprints/seven-step-open-boundary) | Supporting results |
 | 136 | [Seven connected segments in space. A reduction by cuts and weighted three-forms](preprints/seven-spatial-cuts/paper.pdf) | [Source](preprints/seven-spatial-cuts) | Supporting results |
 | 137 | [Strict supporting planes and doubled coefficients for seven connected segments](preprints/strict-spatial-cuts/paper.pdf) | [Source](preprints/strict-spatial-cuts) | Supporting results |
+| 138 | [Signed arc mixtures and quadratic certificates for seven spatial segments](preprints/signed-arc-mixtures/paper.pdf) | [Source](preprints/signed-arc-mixtures) | Supporting results |
+| 139 | [Convex combinations of binary subdivisions for seven spatial segments](preprints/subdivision-mixtures/paper.pdf) | [Source](preprints/subdivision-mixtures) | Supporting results |
+| 140 | [Quadratic products of signed arc comparisons for seven spatial segments](preprints/quadratic-arc-products/paper.pdf) | [Source](preprints/quadratic-arc-products) | Supporting results |
+| 141 | [Tree incidence and ternary determinant forms for seven spatial segments](preprints/tree-incidence/paper.pdf) | [Source](preprints/tree-incidence) | Supporting results |
+| 142 | [Weighted frames and changes of attachment for seven connected segments](preprints/weighted-reattachment/paper.pdf) | [Source](preprints/weighted-reattachment) | Supporting results |
+| 143 | [Link derivatives at a worst ratio for seven connected segments](preprints/link-derivatives/paper.pdf) | [Source](preprints/link-derivatives) | Supporting results |
+| 144 | [Paired links and a two-weight variation for seven connected segments](preprints/paired-links/paper.pdf) | [Source](preprints/paired-links) | Supporting results |
+| 145 | [A Clifford algebra bound for three-forms in seven dimensions and the convex arc comparison](preprints/clifford-defect/paper.pdf) | [Source](preprints/clifford-defect) | Supporting results |
+| 146 | [A rank-two defect estimate and one remaining tree and sphere for seven spatial segments](preprints/rank-two-defect/paper.pdf) | [Source](preprints/rank-two-defect) | Supporting results |
+| 147 | [Seven spatial segments of prescribed lengths and the last exceptional three-form](preprints/final-array/paper.pdf) | [Source](preprints/final-array) | Supporting results |
+| 148 | [Compression of binary determinant sums and a stronger variation bound for spatial paths](preprints/binary-compression/paper.pdf) | [Source](preprints/binary-compression) | Supporting results |
+| 149 | [A defect bound for three-forms in eight dimensions and a volume inequality for spatial paths](preprints/eight-step-disks/paper.pdf) | [Source](preprints/eight-step-disks) | Supporting results |
+| 150 | [An axial trace bound for three-forms near a simple form in eight dimensions](preprints/axial-trace/paper.pdf) | [Source](preprints/axial-trace) | Supporting results |
+| 151 | [Compressing three directions in a weighted determinant comparison for spatial paths](preprints/virtual-block/paper.pdf) | [Source](preprints/virtual-block) | Supporting results |
+| 152 | [A sharp limiting trace bound for three-forms in eight dimensions](preprints/trace-limit/paper.pdf) | [Source](preprints/trace-limit) | Supporting results |
+| 153 | [A trace inequality for three-forms with a simple hyperplane restriction](preprints/simple-restriction/paper.pdf) | [Source](preprints/simple-restriction) | Supporting results |
+| 154 | [A six-axis suffix in a weighted comparison of three-forms](preprints/six-suffix/paper.pdf) | [Source](preprints/six-suffix) | Supporting results |

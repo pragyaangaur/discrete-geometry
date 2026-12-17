@@ -1,0 +1,98 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Quadratic arc products]{Quadratic products of signed arc comparisons for seven spatial segments}
+\begin{abstract}
+A signed ordering of the steps gives a strict linear comparison at any violation of the spatial arc bound. We multiply these comparisons by geometric inequalities and generate the products by separation on a symmetric matrix. Exact quadratic certificates exclude all 105 remaining doubled pairs. Consequently a maximizing violation for seven segments of prescribed lengths would have a ternary determinant form.
+\end{abstract}
+\maketitle
+
+\section{The doubled branch}
+For seven prescribed positive lengths $l_i$, let $M(l)$ be the largest hull volume of a connected system of segments in three dimensions. For step vectors $v_i$ of these lengths write $D$ for the vector of the 35 increasing determinants. Put $6C(l)=\max\sum_I D_I$, where the maximum ranges over the step spheres. By \cite{Arc}, permuting the lengths preserves $C(l)$.
+
+Suppose $M(l)>C(l)$. The reduction in \cite{Cuts,Strict} gives a maximizing endpoint tree with oriented triangular faces. Its volume polynomial is $L=c^tD=6M(l)$, obtained by summing the determinants of the three vertex positions over the outward faces and expanding in tree steps. Either every coefficient belongs to $\{-1,0,1\}$ or the largest absolute coefficient is two. The latter alternative gives 10,272 tree and sphere pairs up to the stated symmetries. Papers \cite{Strict,Mixtures} leave 105 pairs. The original indices start at zero.
+
+\begin{theorem}
+None of the 10,272 doubled pairs in the seven-segment reduction can occur in a maximizing violation.
+\end{theorem}
+
+\section{Strict and weak factors}
+For the fixed polynomial let $g_i=\nabla_{v_i}L$ and $G_{ij}=g_i\cdot v_j$. Replacing the occurrence of $v_i$ by $v_j$ in each term containing $v_i$ shows that $G_{ij}$ is linear in $D$. We recall the rows of \cite{Strict}, writing $r^tD$ for a linear expression.
+
+The strict rows include $G_{ii}$, $L-G_{ii}$ and $L$. Write $[a,b,c,d]$ for the determinant of the last three vertex positions relative to the first. The negative of this determinant is strict for an outward face $abc$ and any other label $d$. The same holds with $a$ a hull vertex and $b,c,d$ three neighbors in the cyclic order induced by the oriented faces. These assertions use the strict supporting plane argument of \cite{Strict}.
+
+For the step from $a$ to $b$ use the weak rows $g_i\cdot(p_a-p_x)$ for labels $x$ on the parent side and $g_i\cdot(p_y-p_b)$ for labels $y$ on the child side, omitting the respective endpoint. The interchange rows $G_{ii}+G_{jj}\pm(G_{ij}+G_{ji})$ are also weak. In addition $G_{ij}G_{ji}\ge0$ since $g_i$ is a positive multiple of $v_i$.
+
+Let $s$ be the coefficient vector of the full increasing determinant sum after an arbitrary permutation and reversals of steps. We have
+\[
+                 (c-s)^tD \ge L-6C(l)>0 .
+\]
+Thus every base row $r$ gives the additional product
+\[
+                  (r^tD)((c-s)^tD)\ge0,
+\]
+strict whenever $r$ is strict. Varying $s$ separately for each $r$ is useful because the linear tests at a relaxed quadratic point depend on the factor.
+
+\section{Separation and exact recovery}
+Use a symmetric matrix $W$ in place of $DD^t$, so a product with factors $a,b$ has value $a^tWb$. We do not impose rank one in the search. For fixed $r$ the smallest new product at $W$ is
+\[
+                c^t y - \max_s s^t y, \qquad y=Wr.
+\]
+This is a search through the signed orders of \cite{Mixtures}. A cyclic shift of the order preserves triple orientations. Reversal combined with negating all steps also preserves them. Fixing the first label and choosing one of the two directions leaves $6!\,2^7/2=46,080$ candidates. The separation makes sense even if $y$ is not a vector of determinants.
+
+We describe a bounded auxiliary problem that avoids large entries in the relaxed matrix. Identify quadratic polynomials with their coefficient vectors in the 630 unordered products. Let $A$ be the matrix with one column per available nonnegative product and $P$ the matrix with columns the quadratic Pl\"ucker identities. Let $h$ be one on products known to be strict and zero elsewhere. Minimize
+\[
+       \|A u+P v\|_1,\qquad u\ge0,\quad h^tu=1,
+\]
+with $v$ free. A zero attained value supplies a normalized contradiction. To see how the separation applies, take a vector $w$ of sup norm at most one, satisfying $P^tw=0$ and $A^tw\ge\delta h$. Then
+\[
+           \|Au+Pv\|_1\ge w^t(Au+Pv)\ge\delta.
+\]
+Maximizing $\delta$ under these constraints is the dual, by writing the residual as the difference of two nonnegative vectors and minimizing their total mass. Place $w_{ij}$ at both symmetric positions of $W$, with no factor of two since each off-diagonal coefficient already combines the two ordered contributions. The preceding maximization over signed orders now finds a violated column when the minimum product falls below $\delta h_j$ for the proposed column $j$. This guides the search only.
+
+We also used direct feasibility with a lower bound of one on strict products. For a finite set of rows this normalization is possible at a hypothetical violating point by scaling $DD^t$ by a positive constant. We selected numerical supports of candidate identities, solved the corresponding smaller systems and cleared denominators. No numerical decision is needed for verification.
+
+\section{Verification}
+\begin{proof}[Proof of the theorem]
+Each certificate in \texttt{products.json.gz} gives an integer combination of products together with signed multiples of the identities
+\[
+ \sum_{k=0}^3(-1)^k D_{a_0 a_1 b_k}D_{b\setminus b_k}=0
+\]
+for an increasing pair $a$ and increasing quadruple $b$, with alternating subscripts and zero for repetitions. These follow by applying the scalar triple product with the pair to the cofactor dependence of the four vectors.
+
+The checker regenerates the base rows and the signed orders. It adds the coefficients of every term in an integer table indexed by unordered pairs of increasing triples. It checks that the entire table vanishes, that product multipliers are positive and that at least one term is a product of strict factors. On substitution of actual determinants the signed identities vanish, the products are nonnegative and one is positive, contradicting the zero table.
+
+For example the proof at index 10182 uses 84 ordinary row products, 0 reciprocal products and 2 products with signed comparisons, together with 78 signed relation terms. Across the archive 2 certificates require no added comparison products. The checker verifies 105 distinct proofs at indices left open by both previous archives. Together with the preceding exclusions these cover all $10{,}272$ doubled pairs.
+\end{proof}
+
+\begin{corollary}
+If $M(l)>C(l)$, the reduction supplies a maximizing tree whose form belongs, up to signed permutations, to one of the 16,638 ternary classes left by \cite{Subdivision}.
+\end{corollary}
+\begin{proof}
+The two alternatives in \cite{Cuts} exhaust the reduced list. The theorem excludes the doubled alternative. Of the 22,129 ternary classes, \cite{Mixtures} excludes 539 and \cite{Subdivision} excludes a further 4,952.
+\end{proof}
+
+The accompanying Lean file \texttt{Item20ArcProducts.lean} proves the evaluation of an outer product and strictness for an arc product. It verifies cancellation for skew coefficient arrays and the weighted contradiction, conditional on the product signs. The geometric inputs and the archive verification are separate. The result leaves the ternary alternative open.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Cuts} P. Gaur, Seven connected segments in space. A reduction by cuts and weighted three-forms, Paper 136 (2026).
+\bibitem{Strict} P. Gaur, Strict supporting planes and doubled coefficients for seven connected segments, Paper 137 (2026).
+\bibitem{Mixtures} P. Gaur, Signed arc mixtures and quadratic certificates for seven spatial segments, Paper 138 (2026).
+\bibitem{Subdivision} P. Gaur, Convex combinations of binary subdivisions for seven spatial segments, Paper 139 (2026).
+\end{thebibliography}
+\end{document}

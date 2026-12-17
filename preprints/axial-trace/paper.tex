@@ -1,0 +1,358 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\addtolength{\textheight}{36pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[An axial trace bound]{An axial trace bound for three-forms near a simple form in eight dimensions}
+\begin{abstract}
+For a three-form whose squared coefficient norm is at most seven sixths of its squared comass, we bound a cubic trace defect in terms of a symmetric tensor of seven-forms. The bound retains a negative trace term and measures the tensor away from one maximizing direction. It is exact for the exterior product of a vector and an orthogonal two-form in this range. Applied to spatial paths with eight prescribed step lengths, it settles thirty-six additional determinant comparisons and reduces the nonagon disk problem to 27 explicit words.
+\end{abstract}
+\maketitle
+
+\section{The axial estimate}
+Let $F$ be a three-form on Euclidean eight-space. Write $N=|F|^2$ in the orthonormal blade basis and let $U$ be the square of the maximum absolute evaluation on orthonormal triples. Use Clifford multiplication with unit vectors squaring to $-1$ and write $\tau$ for scalar part. In the notation of \cite{Disk}, set
+\begin{align*}
+ G_{ij}&=\langle\iota_i F,\iota_j F\rangle,\quad Q=(F^2-N)/2,\qquad
+ D=(3N^2-\operatorname{tr}(G^2)+2|Q|^2)/6,\\
+ b_{ij}&=(\iota_i F)\wedge(\iota_j F)\wedge F/3,\qquad
+ \Delta=U(D-U(N-U))-\tau(Q^3)/3 .
+\end{align*}
+Here $\|b\|^2=\sum_{ij}|b_{ij}|^2$ and $\operatorname{tr}b=\sum_i b_{ii}$ is a seven-form.
+\begin{theorem}\label{axis}
+Suppose $6(N-U)\le U$. For every unit vector $e$ in a maximizing three-plane,
+\[
+ \Delta+\tfrac34|\operatorname{tr}b|^2
+ \le \tfrac12\|b\|^2+\tfrac54(\|b\|^2-|b(e,e)|^2).
+\]
+\end{theorem}
+
+The squared norm alone loses information when one entry dominates. For example take $F=e_1\wedge(xe_{23}+ye_{45}+ze_{67})$ with $x^2\ge6(y^2+z^2)$. Here $U=x^2$ by skew normal form, since a testing plane has two orthonormal directions perpendicular to $e_1$. Direct multiplication gives $D=x^2y^2+x^2z^2+y^2z^2$, $\tau(Q^3)=6x^2y^2z^2$ and $b_{11}=2xyz e_{1234567}$ with all other entries zero. Thus $\Delta=-x^2y^2z^2$ and equality holds for $e=e_1$. This example forces the net coefficient $-1/4$ on the squared norm of that entry when it is the only one.
+
+\section{Separating the trace}
+Take $U>0$, since otherwise $F=0$. Choose $e_1=e$ and an oriented maximizing triple with blade $K=e_{123}$. Put $a=\sqrt U$. Terms with exactly two indices in the triple vanish by first variation, so
+\[
+ F=aK+A+B,\qquad A=\sum_{i=1}^3 e_i\wedge\alpha_i .
+\]
+The $\alpha_i$ and $B$ live in the five-dimensional complement. By skew normal form for the dual of $B$, take $B=h e_{456}+k e_{478}$. Set
+\begin{align*}
+ S&=|A|^2,\quad P=KA,\quad R=(A^2-S)/2,\quad L=(B^2-|B|^2)/2,\\
+ H&=(AB+BA)/2,\quad W_{ij}=\alpha_i\wedge\alpha_j,\quad T=\sum_i W_{ii},\\
+ Z&=\sum_i|\alpha_i\wedge B|^2,\qquad J=R+T/2,\qquad r=L-T/2 .
+\end{align*}
+Then $Q=aP+J+r+H$. The four-forms $P,J$ have two triple indices, $H$ has one and $r$ has none. We use the identities of \cite[Section 2]{Disk}, with $M=J+r$,
+\begin{align}
+ \Delta={}&U\big((\|W\|^2-|T|^2)/2+2|L|^2+Z+\langle T,L\rangle\big)\notag\\
+ &-\tau((U+aP+M/3)M^2)+\tau((U-aP-M)H^2),\label{old}\\
+ \|b\|^2\ge{}&U(\|W\|^2+4|L|^2+2|H|^2+4Z+4\langle T,L\rangle),\label{low}\\
+ 0\le{}&Z+|H|^2/2+2\langle T,L\rangle .\label{mix}
+\end{align}
+Here $\|W\|^2$ sums the squared norms over all ordered pairs.
+
+Let $\pi$ select the complementary four-form part and put $n=-2\pi(PJ)/3$. Multiplication by a complementary unit four-form is isometric since each such form is a unit blade. Pairing with one in the direction of $\pi(PJ)$ gives
+\[
+ |n|^2\le4S|J|^2/9\le 2U|J|^2/27.
+\]
+Write $\operatorname{tr}b=K\wedge(aT+g)+d$, where $d$ has only two triple indices. Then
+\begin{align}
+ g&=n-2aL/3,\qquad
+ d=-\tfrac23(aP\wedge B+J\wedge B+H\wedge A),\label{trace}\\
+ |b_{11}|^2&=U(|W_{11}|^2+4|\alpha_1\wedge B|^2/9).\label{entry}
+\end{align}
+Indeed $\operatorname{tr}b=-2Q\wedge F/3$ by expanding $Q$ as minus half the sum of the exterior squares of the contractions. The two-index part follows at once. To check the three-index part, the terms linear in $a$ give $aT-2aL/3$. The remaining term is $-2J\wedge A/3$, and $J\wedge A=K\wedge\pi(PJ)$ by pairing each triple bivector with its missing index. Squaring the exterior product in $b_{11}$ gives \eqref{entry}. The script \texttt{blocks.py} checks these identities by expansion in the 33 independent entries.
+
+Now $|P\wedge B|^2=Z$, $|J\wedge B|\le |J||B|$ and $|H\wedge A|\le\sqrt{2S}|H|$. For the last bound, each pair of triple indices gives a difference of two complementary top-degree products. Square using the factor two and sum. Since $S+|B|^2\le U/6$, Cauchy--Schwarz gives
+\begin{equation}\label{perp}
+ \tfrac34|d|^2\le UZ+\tfrac13 U|H|^2+|B|^2|J|^2 .
+\end{equation}
+Here we used $(x+y+z)^2\le3(x^2+y^2+z^2)$ with $z=|J||B|$.
+
+\section{Proof of the estimate}
+Since $r$ is a complementary four-form, $r^2=|r|^2$. Cyclicity of scalar part, orthogonality and reversal give
+\begin{align*}
+ \tau((U+aP+M/3)M^2)={}&U|r|^2-3a\langle r,n\rangle\\
+ &+\tau((U+aP+J/3+r)J^2).
+\end{align*}
+In particular the cross term involves the same $n$ as the trace. We have
+\[
+ U+aP+J/3+r\ \ge\ U/12+2|B|^2,\qquad U-aP-M\ \le\ 29U/18
+\]
+in the left regular representation. For the first, use $R=(P^2-S)/2$, $|T|\le S$ by the two-plane decomposition of each $\alpha_i$, and $|L|=|hk|=\ell$. The complementary four-forms have operator norm equal to coefficient norm. At an eigenvalue $x$ of $P$ a lower bound is
+\[
+ U+ax+(x^2-S)/6-S/3-\ell .
+\]
+As in \cite{Disk}, $x^2\le6S$ by summing the three operator norm bounds $\sqrt2|\alpha_i|$. Use $ax\ge-(U+x^2)/2$ to bound this below by
+\[
+ U/2-5S/2-\ell\ge U/12+2|B|^2 ,
+\]
+since $2\ell\le |B|^2$ and $S+|B|^2\le U/6$. Keeping this last term pays for the product $J\wedge B$ in the trace. The second follows by completing the square in $U-ax-(x^2-S)/2+\ell$.
+
+Insert these bounds into \eqref{old} and add $3|\operatorname{tr}b|^2/4$. The terms involving $T$ simplify by the identity
+\begin{align*}
+ &U(-|T|^2/2+2|L|^2+\langle T,L\rangle-|r|^2)
+ +3a\langle r,n\rangle+\tfrac34|aT+g|^2\\
+ &\qquad=U(4|L|^2/3+\langle T,L\rangle)
+ +2a\langle L,n\rangle+\tfrac34|n|^2 .
+\end{align*}
+By $27|n|^2\le 2U|J|^2$ and $|2aL-n/2|^2\ge0$,
+\[
+ 2a\langle L,n\rangle+\tfrac34|n|^2
+ \le 4U|L|^2+\tfrac1{12}U|J|^2 .
+\]
+Using \eqref{perp}, the resulting upper bound divided by $U$ is
+\[
+ \tfrac12\|W\|^2+\tfrac{16}3|L|^2+2Z+\langle T,L\rangle
+ +\tfrac{35}{18}|H|^2 .
+\]
+By \eqref{low} and \eqref{entry}, the claimed right side divided by $U$ exceeds this expression by at least
+\[
+ \tfrac53|L|^2+\tfrac{40}9 Z+6\langle T,L\rangle+\tfrac{14}9|H|^2 .
+\]
+This is nonnegative by \eqref{mix}, proving Theorem~\ref{axis}. \hfill$\square$
+
+\section{Thirty-six further comparisons for spatial paths}
+For $w_i>0$ indexed from $0$ to $7$, form $F$ with coefficients $c_{ijk}\sqrt{w_iw_jw_k}$ on increasing triples. Encode $c_{ijk}$ by the digits $0,1,2$ for $-1,0,1$ in lexicographic order. Let $Y$ denote the squared comass for the all-positive array.
+
+\begin{theorem}\label{words}
+For the thirty-six words in the four tables, $U\le Y$ for every choice of positive weights. In the reduction of \cite[Section 5]{Disk} this gives the comparison for $23,301$ of $23,391$ unordered pairs of triangulations of a nonagon with disjoint diagonals. The other $90$ pairs reduce to $27$ words.
+\end{theorem}
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Word & $h$ & Small & Large\\
+\midrule
+\texttt{00000000000000010000000111011121100001112110002110000000} & 0 & 54 & 124\\
+\texttt{00000000000111011010000000111011010022212212102212102100} & 2 & 0 & 0\\
+\texttt{00000000000111111111100111122222222222222222222222221122} & 2 & 5 & 1\\
+\texttt{00000011100110010000011100110010000000000000000000000111} & 6 & 0 & 0\\
+\texttt{00000011100110010000011100110010000000000000000010110111} & 6 & 0 & 0\\
+\texttt{00001110011001112222210011001112222200111222222222222221} & 4 & 0 & 0\\
+\texttt{11000010000000000000000000000000000000010010111110110111} & 1 & 0 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+We recall the test from \cite[Sections 3 and 5]{Disk}. With $e_j$ the elementary symmetric functions in all eight weights, put
+\[
+ E=e_3,\quad B_0=e_1 e_5,\quad C_0=e_1^2e_7,\quad
+ m=E-N,\quad p=D+Em-B_0 .
+\]
+Use $p_+$ for the terms of $p$ with positive coefficients. We have $Y^3-EY^2+B_0Y-C_0=0$ and $9E/11<Y\le E$. Whenever $U>Y$ and $\Delta\le V$,
+\begin{equation}\label{test}
+ \mathcal P(V)=216E(Ep+C_0-mB_0-\tau(Q^3)/3-V)-264B_0p_+<0 .
+\end{equation}
+Indeed $x(D-x(N-x))$ is strictly increasing above $Y$ since $D\ge0$ and $3Y>2N$. Substitution of the cubic and $Y(E-Y)\le B_0$ yields the inequality using $E-Y\le11B_0/(9E)$. One available bound is $V_0=11\|b\|^2/12$ from \cite{Disk}.
+
+For each word in the first table a strict violation would give an interior maximum of $U/Y$ after normalizing the sum of weights. This is the boundary argument in \cite[Section 5]{Disk}, where all seven words belong to the retained list and all their one-coordinate deletions pass. Let $f$ denote coordinate vector $h$ in the table and write $u=\sum_{i\ne h}w_i$. When $w_h\le8u$, the first certificate below gives $\mathcal P(V_0)\ge0$.
+
+We prove the following threshold for any ternary word. If $3w_h\ge2u$, then $Y\ge6E/7$. Write $s_j$ for the elementary symmetric functions in the seven weights off $h$ and put $x=u/w_h$, $y=s_4/s_2^2$. By Newton's inequalities the successive ratios of $s_j/\binom7j$ decrease. Thus
+\[
+ y\le5/63,\qquad s_5/s_4\le3u/35,\qquad
+ s_4/s_3\le s_2/(3u).
+\]
+Using $E=w_hs_2+s_3$ gives
+\[
+ \frac{B_0}{E^2}\le\frac{y(1+x)(1+3x/35)}{(1+3xy)^2}<\frac6{49}.
+\]
+Indeed the fraction increases with $y$ since $3xy<1$. At $y=5/63$ it increases on $0\le x\le3/2$ by differentiation, reaching $395/3249$. Since $Y/E>9/11$ and $Y(E-Y)\le B_0$, the threshold follows. At a violating maximum $U>Y$ and $N\le E$, so $6(N-U)\le U$. In particular this applies on the large side of the split at $8u$.
+
+Let $\Pi$ be orthogonal projection onto a maximizing three-plane. The weight derivative gives
+\[
+ |\Pi f|^2=w_h\partial_h\log Y\ge w_h/(w_h+u).
+\]
+Indeed hold the orthonormal frame fixed while varying the weight. The squared evaluation divided by $Y$ has a maximum there by homogeneity. The derivative of the evaluation with respect to log weight is half its value times the squared projection length, by stationarity of the frame under rotations into its complement and alternation within the plane. The lower bound follows from $Y=e_1\mu^2$ with $\sum_i\arctan(w_i/\mu)=\pi$, since $\mu$ increases in each weight.
+
+Take $e=\Pi f/|\Pi f|$. In the first two tensor slots of $b$, project off $e\otimes e$. Split $b$ first along $f\otimes f$ and perpendicular to it. The squared norm of the projected $f\otimes f$ is $1-|\Pi f|^4\le2u/w_h$. By the squared triangle inequality,
+\[
+ \|b\|^2-|b(e,e)|^2
+ \le2(\|b\|^2-|b(f,f)|^2)+4(u/w_h)|b(f,f)|^2 .
+\]
+Theorem~\ref{axis} therefore gives the following bound, rounding $5/4$ up to $3/2$
+\[
+ V_1=\tfrac12\|b\|^2-\tfrac34|\operatorname{tr}b|^2+
+ 3(\|b\|^2-|b(f,f)|^2)+6(u/w_h)|b(f,f)|^2 .
+\]
+The last quotient cancels because each occurrence of the contracted index contributes a square root of its weight.
+
+For reproducibility, the two polynomials certified in the table are
+\[
+ (1+t)^4\mathcal P(V_0)\big|_{w_h=8ut/(1+t)},\qquad
+ \mathcal P(V_1)\big|_{w_h=8u+t}.
+\]
+The first has its denominator cleared since the original degree in $w_h$ is at most four. In both cases $t\ge0$, and the common endpoint is covered by the second test. The last two columns count subtractions of positive integer multiples of monomials times squared differences of variables. The script \texttt{axis.py} checks that only nonnegative coefficients remain. More explicitly, for a negative coefficient at exponent $k$ choose two distinct positive positions $i,j$ of $k$ and put $v=e_i-e_j$ in exponent space. Subtract the same positive integer from the two coefficients at $k\pm v$ and add twice that integer at $k$. This removes a nonnegative polynomial. The contradiction with \eqref{test} proves each comparison.
+
+\paragraph{Combining the axial estimate with paired links.}
+For the following three additional rows the comparison uses the same interior maximum argument. We apply $V_1$ for $w_h\ge5u$, again within the threshold just proved. Here are the words, followed by $h$ and the two sets of outside indices in the paired link of \cite[Section 5]{Disk}. Concatenation denotes a set.
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Word & $h$ & $M$ & $R$\\
+\midrule
+\texttt{00000010000000000000021111000000000000000000000111111111} & 0 & 012 & 345\\
+\texttt{00000010000000000000021111000000000000000000001111101100} & 0 & 012 & 367\\
+\texttt{00000011000100000000111000100000000110000000010000010122} & 5 & 567 & 014\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the two indices outside $M\cup R$, the alternating contractions agree up to sign away from the pair. Triples through both have nonzero coefficient exactly on $M$. Thus at the putative maximum we may use the four substitutions of \cite[Section 5]{Disk}. To specify the calculation, let $a_i$ be nonnegative variables and $b=\sum_{i\in R}a_i$. Start with $w_i=a_i$ and make these changes.
+\begin{itemize}
+\item In the first substitution multiply the weights on $R$ by three and add $b$ on $M$.
+\item For each $l\in M$ put $v=3+a_l$, multiply the weights on $R$ by $8v$, set $w_l=8b$ and add $(3v^2-8)b$ on $M\setminus\{l\}$.
+\end{itemize}
+When $l=h$ the polynomial $\mathcal P(V_0)$ has nonnegative coefficients directly. In the other three substitutions $w_h=d+a_h$ with $d$ and $u$ independent of $a_h$. Use the two tests
+\[
+ (1+t)^4\mathcal P(V_0)\big|_{a_h=5ut/(1+t)},\qquad
+ \mathcal P(V_1)\big|_{a_h=5u+t}.
+\]
+The split is on the free variable $a_h$. In the second region $w_h\ge5u$ since $d\ge0$.
+
+All three small tests have nonnegative coefficients in every row. For the first row the large tests take two square subtractions in the first substitution and none elsewhere. For each of the last two rows multiply the large test for $l\ne h$ by the positive $u$ to obtain nonnegative coefficients. For their first substitution split according to the order of $a_i,a_j$ with $(i,j)=(4,6)$ in the second row and $(2,0)$ in the third. Replace the larger by the smaller plus a free nonnegative variable. Across the two orders the large test takes 40 square subtractions per row.
+
+\paragraph{A split on two weights.}
+Eleven further words require control when either of two weights can be large. The table lists the indices $i,j$, the subtraction count for the bounded region and the counts for each choice of the larger coordinate in the other region. In row three each large region is divided in two, with the same count on each part.
+\begin{center}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Word & $ij$ & Small & Large $i$ & Large $j$\\
+\midrule
+\texttt{00000000000000010000000000000010000001112110112110110111} & 01 & 0 & 10 & 10\\
+\texttt{00000000000000011111100000000011111101112222222222221122} & 23 & 0 & 0 & 0\\
+\texttt{00000000000100000000000000100000000021110010110010111111} & 01 & 16 & 101 & 101\\
+\texttt{00000010000000000000010000000000000000010010110111111111} & 01 & 0 & 67 & 67\\
+\texttt{10000000000000000000000000000000000011110010110010110111} & 01 & 0 & 0 & 0\\
+\texttt{10000000000000000000000000000000000011110010110010111111} & 01 & 0 & 0 & 0\\
+\texttt{11000010000000000000000000000000000000000000001110110111} & 12 & 0 & 0 & 0\\
+\texttt{00000010000000000000021111000000000000000000000010110111} & 01 & 0 & 47 & 0\\
+\texttt{00000010000000000000021111000000000000000000000010111111} & 01 & 0 & 23 & 0\\
+\texttt{00000010000000000000021111000000000000000000001110110111} & 01 & 12 & 53 & 0\\
+\texttt{00111112222222222222222222222222222222222222221112112111} & 12 & 12 & 0 & 48\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Write $p_0=w_i+w_j$ and $u_0=\sum_{k\ne i,j}w_k$. The boundary argument of \cite[Section 5]{Disk} again places any violating maximum in the interior. For $w_i,w_j\le 2u_0$, substitute $2u_0t/(1+t)$ and $2u_0s/(1+s)$ for the two weights in $\mathcal P(V_0)$ and clear denominators with $(1+t)^4(1+s)^4$. Endpoints follow by continuity.
+
+Otherwise let $w_h$ be the larger and $w_k$ the smaller of the two. Then $3w_h\ge 2(w_k+u_0)$, so the threshold proved above applies. In row two set $w_h=2u_0+t$, $w_k=w_hs/(1+s)$ and check $(1+s)^4\mathcal P(V_1)$, with the endpoint again by continuity.
+
+In rows one and three through seven the two alternating contractions agree off the pair. Use the unit vector
+\[
+ f=(\sqrt{w_i}e_i+\sqrt{w_j}e_j)/\sqrt{p_0}.
+\]
+In the rotated basis every term involving the two-dimensional coordinate space contains $f$. Indeed the terms involving a single coordinate combine by the contraction identity, and the terms involving both contain the area blade of that space. Thus the restriction to $f^\perp$ has squared coefficient norm at most $s_3$, where $s_r$ now denotes the elementary symmetric function on the six remaining weights.
+
+To estimate $\delta=1-|\Pi f|^2$, take two orthonormal vectors in the maximizing plane perpendicular to $f$. Contracting $F$ with them gives, up to sign, $\sqrt U$ times the third unit vector of the plane, by stationarity. Projection off $f$ gives the contraction of the restriction. Consequently
+\[
+ U\delta\le s_3,\qquad
+ \delta\le \frac{7s_3}{6p_0s_2}\le\frac{7u_0}{27p_0}.
+\]
+Here $U>Y\ge6E/7$, $E\ge p_0s_2$ and Newton's inequalities give $s_3/s_2\le 2u_0/9$. In particular $\delta<1$. The same tensor projection as above gives
+\[
+ \|b\|^2-|b(e,e)|^2\le 2(\|b\|^2-|b(f,f)|^2)+4\delta |b(f,f)|^2
+\]
+for $e=\Pi f/|\Pi f|$. By Theorem~\ref{axis} and $35/27<4/3$ we may take
+\[
+ V_2=\tfrac12\|b\|^2-\tfrac34|\operatorname{tr}b|^2+
+ \tfrac52(\|b\|^2-|b(f,f)|^2)+\frac{4u_0}{3p_0}|b(f,f)|^2 .
+\]
+For these six arrays $p_0^3\mathcal P(V_2)$ is divisible by $p_0^3$ in the polynomial ring, as checked by exact multiplication. Test the quotient with $w_h=2u_0+t$ and unrestricted $w_k$. In row three additionally replace the larger of $w_5,w_6$ by the smaller plus a nonnegative variable, including in $u_0$. This finishes all four comparisons by \eqref{test}.
+
+\paragraph{Contractions differing on a star.}
+The last four rows have a common feature. Off $i,j$ the difference of the alternating contractions is supported on pairs incident to a single outside index $l$. Each nonzero difference is $1$ or $-1$. The centers are $2,2,2,0$ in row order. Write
+\[
+ D_*=\sum_{a<b,\ a,b\notin\{i,j\}}(c_{iab}-c_{jab})^2w_aw_b
+ \le w_l(u_0-w_l)\le u_0^2/4.
+\]
+Use the same $f$ and let $q_0=w_iw_j$. The other rotated unit vector is
+$(\sqrt{w_j}e_i-\sqrt{w_i}e_j)/\sqrt{p_0}$. Its contraction off the pair is the weighted difference times $\sqrt{q_0/p_0}$. On restricting to $f^\perp$ the terms through both coordinates disappear. Those through the other rotated axis are orthogonal to the terms avoiding the pair. Thus
+\[
+ U\delta\le s_3+(q_0/p_0)D_*
+ \le\frac{u_0}{4p_0}(p_0s_2+q_0u_0).
+\]
+Since $E=s_3+p_0s_2+q_0u_0$ and $U>6E/7$, this gives $\delta\le7u_0/(24p_0)$. The tensor projection now replaces $4/3$ in $V_2$ by $35/24$. The same exact division and substitutions apply. The table gives the counts separately for the first and second listed axes as the large coordinate.
+
+\paragraph{Using the norm of the restriction.}
+The following refinement keeps all coefficients of the restriction to $f^\perp$. It also moves the split from $2u_0$ to $u_0$. The result applies even when the difference of the two contractions has unrestricted support.
+
+First we claim that $Y\ge6E/7$ whenever $\max(w_i,w_j)\ge u_0$. Normalize $u_0=1$ and let $x\ge y$ be the two weights. If $y\le1/2$, use $3x\ge2(1+y)$ as before. Otherwise write $p=x+y$, $q=xy$, $a=s_2$, $c=s_3/s_2$. Newton's inequalities for six variables give
+\[
+ a\le5/12,\quad c\le8a/15,\quad
+ s_4/s_3\le1/8,\quad s_5/s_4\le1/15 .
+\]
+Thus
+\[
+ \frac{B_0}{E^2}\le
+ (1+p)(q+p/8+1/120)\frac{ac}{(q+a(p+c))^2}.
+\]
+The last fraction increases with $c$ since $q+ap>ac$. Set $c=8a/15$. It now increases with $a$ since $q\ge1/2>8a^2/15$. Substitution at $a=5/12$ gives the bound $6/49$, because
+\[
+ 6(q+5p/12+5/54)^2-
+ 49(1+p)(5q/54+5p/432+1/1296)>0 .
+\]
+Indeed on replacing $x,y$ by $1+t,1/2+s$ all coefficients are positive. The cubic argument proves the claim.
+
+Return to arbitrary scale. Put
+\[
+ A_*=\sum_{a<b<c,\ a,b,c\notin\{i,j\}} c_{abc}^2w_aw_bw_c,
+ \qquad R_*=A_*+(q_0/p_0)D_* .
+\]
+The rotation gives exactly $R_*$ for the squared coefficient norm on $f^\perp$. At a violating maximum in the large region we have $\delta\le 7R_*/(6E)$. In the tensor projection use $(x+y)^2\le4x^2/3+4y^2$, with $x$ the norm of the part off $f\otimes f$. The part along $f\otimes f$ contributes at most $2\delta|b(f,f)|^2$ before the factor four. If $\Pi f=0$, take any unit $e$ in the plane, for which this last bound still holds. Thus a valid upper bound for $\Delta$ is
+\[
+ V_3=\tfrac12\|b\|^2-\tfrac34|\operatorname{tr}b|^2
+ +\tfrac53(\|b\|^2-|b(f,f)|^2)+
+ \frac{35 R_*}{3E}|b(f,f)|^2 .
+\]
+
+For the next table substitute $u_0t/(1+t),u_0s/(1+s)$ into $\mathcal P(V_0)$ as in the previous small test, clearing the same denominators. Multiply by $u_0^m$. In the other region substitute $w_h=u_0+t$ for either large coordinate into $\mathcal P(V_3)$ and multiply by $u_0^n$. In every row the denominator $E$ cancels in \eqref{test} and the division by $p_0^3$ is exact. The powers of $u_0$ preserve signs since $u_0>0$. The last three columns count square subtractions in these three tests.
+\begin{center}
+\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Word & $ij$ & $m$ & $n$ & Small & $i$ & $j$\\
+\midrule
+\texttt{00000000000000000000100000000000000101111110121110120122} & 01 & 0 & 3 & 10 & 42 & 42\\
+\texttt{00000000000000000000100001000100101201111110121110120122} & 01 & 0 & 3 & 10 & 42 & 42\\
+\texttt{00000000000000000010000000000000010000110112100112102100} & 01 & 0 & 3 & 10 & 42 & 42\\
+\texttt{00000000000000000010000000000000010000110112101112102100} & 01 & 0 & 3 & 10 & 42 & 42\\
+\texttt{00000000000000000010000000000000010001111112101112102100} & 01 & 0 & 3 & 10 & 42 & 42\\
+\texttt{00000000000000010000000000000010000001112110002110000001} & 01 & 1 & 5 & 108 & 318 & 318\\
+\texttt{00000000000100000000000000100000000021110111100111101100} & 01 & 0 & 5 & 20 & 64 & 64\\
+\texttt{00000010000000000000021111000000000000000000000111101100} & 01 & 0 & 3 & 40 & 217 & 42\\
+\texttt{00000011000100000000011000100000000000000000000010110111} & 56 & 0 & 3 & 10 & 42 & 42\\
+\texttt{00000011000100000000111000100000000100000000010000010122} & 56 & 0 & 3 & 40 & 213 & 42\\
+\texttt{00000011000100000000111000100000000100000000010010120122} & 56 & 0 & 3 & 34 & 98 & 42\\
+\texttt{00000011000100000000111000100000000100010010120010120122} & 56 & 0 & 3 & 10 & 42 & 42\\
+\texttt{00000011000100000000111001100100101200010010120010120122} & 56 & 0 & 3 & 10 & 42 & 42\\
+\texttt{00000011100110010000011100110010000000000000000000000001} & 67 & 0 & 3 & 10 & 42 & 42\\
+\texttt{00000011100110010000011100110010000000001000001000000001} & 67 & 0 & 3 & 10 & 42 & 42\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Finally start from the certified words of \cite{Disk} and these thirty-six additions, accepting an average when both sources have been accepted. Exactly 18 averages remain conditional in addition to the 27 retained words. Counting the corresponding pairs by the disk enumeration of \cite{Disk} gives $90$.
+\end{proof}
+
+The conclusion concerns the indicated disk comparisons. The general eight-step problem and the case of arbitrary branching remain open.
+
+\section{Verification}
+Run \texttt{blocks.py}, \texttt{axis.py} and \texttt{replay.py} with Python-FLINT and assertions enabled, keeping the directory of \cite{Disk} alongside this one. The replay expands Clifford products in square-root variables and uses binomial sums for the substitutions. The remaining words are in \texttt{remaining.txt}. The Lean file \texttt{Item20Axis.lean} checks the scalar spectral, trace, absorption, projection, star weight, Newton ratio and cubic inequalities. The tensor decompositions, geometric argument and enumerations remain outside Lean. Independent mathematical review is pending.
+
+\begin{thebibliography}{1}
+\bibitem{Disk} P. Gaur, A defect bound for three-forms in eight dimensions and a volume inequality for spatial paths, Paper 149 (2026).
+\end{thebibliography}
+\end{document}

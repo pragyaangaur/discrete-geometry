@@ -64,4 +64,6 @@ def run():
 
 if __name__=='__main__':
     data = run()
-    print('Verified the enumeration and certificate counts.')
+    with gzip.open(root/'remaining.json.gz','rt') as f:
+        assert json.load(f)==data
+    print('Verified both residual lists.')

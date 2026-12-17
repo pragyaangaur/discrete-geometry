@@ -1,0 +1,254 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\addtolength{\textheight}{36pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Compressing three directions]{Compressing three directions in a weighted determinant comparison for spatial paths}
+\begin{abstract}
+A three-step block with identical exterior coefficients can be represented in a comass test by two orthogonal directions. The two parameters of this representation need not be the sum and product of two real weights. We prove a cubic root estimate in that larger parameter range and give exact polynomial certificates for fifteen comparisons from the eight-step problem. This leaves 40 of the 23,391 unordered pairs of nonagon triangulations with disjoint diagonals undecided.
+\end{abstract}
+\maketitle
+
+\section{The comparison}
+Index the coordinates from zero. In lexicographic order on the increasing triples $I$ of $\{0,\ldots,7\}$, a word records coefficients $c_I$ by the digits $1+c_I$. For positive weights normalized by $\sum_i\arctan w_i=\pi$, put
+\[
+ F=\sum_I c_I\Big(\prod_{i\in I}\sqrt{w_i}\Big)e_I,\qquad S=\sum_i w_i .
+\]
+Here $e_I$ denotes exterior multiplication in an orthonormal basis. The comass is the maximum absolute evaluation on orthonormal triples. The increasing word with every coefficient one has squared comass $S$ by the arc formula used in \cite{Disk}.
+
+\begin{theorem}
+For the following words the squared comass of $F$ is at most $S$. In each displayed row the first digit may in fact be replaced by any digit in $\{0,1,2\}$.
+\end{theorem}
+\begin{center}\small\ttfamily
+00000000000000000000100000000000000100000000011110120122\\
+00000000000000000010000000000000010000000001000112102100\\
+00000000000000000010000000000000010000000001001112102100\\
+00000000000000010000000000000010000000001000002110000001\\
+00000000000100000000000000100000000010000000000000000111\\
+00000000000100000000100000100000000110000000010000010122\\
+00000000000100000010000000100000010010000001000001002100\\
+\end{center}
+
+The certificate file includes first-digit variants of the fourth and fifth rows. Five further words are covered after moving a block of three consecutive positions to the front, keeping both the block and its complement in order. Here the left column gives the starting index before moving.
+\begin{center}\small\ttfamily
+5\quad 00000000000100000000000000100000000021110000000000001111\\
+4\quad 00000010000000000000010000000000000000000000000010110111\\
+4\quad 00000010000000000000010000000000000000000000000010111111\\
+5\quad 00000010000000000000021111000000000000000000001110000001\\
+5\quad 00111112222222222222222222222222222222222222221112222221\\
+\end{center}
+When a triple uses $j$ block positions and $k$ positions before the block, its coefficient gains the sign $(-1)^{jk}$. The permutation acts on the weights as well and preserves comass. In what follows these five rows are always used after this change of basis. All fourteen words belong to the list of 27 from \cite{Axis}. The proof uses a common spectral estimate followed by a finite coefficient test. The first digit disappears in the first step.
+
+\section{Two directions for a triple}
+Write $a,b,c$ for the first three weights, $p=a+b+c$, $h=abc$, $l=ab+bc+ca$, and $\alpha$ for their angle sum. Let $s_j$ denote the elementary symmetric functions of the five remaining weights and put $u=s_1$, so $S=p+u$. Define
+\[
+ g=1-p\cot\alpha,\qquad
+ r=\sum_{i<3}\sqrt{w_i}e_i,\qquad
+ K=\sum_{i<j<3}\sqrt{w_iw_j}\,e_i e_j .
+\]
+For each row the coefficient of a triple depends only on its intersection with the last five positions. Reading the coefficients by this intersection gives
+\[
+ F=A+rL+KV+c_{012}\sqrt{h}\,e_0e_1e_2 ,
+\]
+where $A,L,V$ are respectively a three-form, a two-form and a vector on the outside coordinates, with the indicated square-root weights. In particular $|V|^2\le u$.
+
+For $d=r/\sqrt p$ and a fresh unit direction $f$ orthogonal to $d$ and the outside space, consider
+\[
+ R=A+\sqrt p\,dL+\sqrt g\,dfV .
+\]
+By the block replacement theorem of \cite{Block}, it suffices to bound the squared comass of $R$ by $S$. Indeed use $(A+\sqrt p\,dL)/\sqrt S$ as the initial form and $V$ as the external vector. Split the first two positions from the third and use the pair $(c_{012},c_{012})$ at that node, admissible since its difference is zero. This also explains the freedom in the first digit.
+
+\begin{lemma}
+The parameters satisfy
+\[
+ 0<g<\frac{p^2(9u+p)}{27u},\qquad gu\le S .
+\]
+\end{lemma}
+\begin{proof}
+If $\alpha$ is acute, $\tan\alpha>p$ by tangent addition. Otherwise $g\ge1$. Applying the same argument to $\pi-\alpha$ when acute gives $g-1=p\cot(\pi-\alpha)\le p/u$, which also holds for a nonacute complementary angle. The imaginary part of $(1+ia)(1+ib)(1+ic)$ is $p-h>0$, so
+\[
+ p(g-l)=(g-1)h\le ph/u.
+\]
+Use $3l\le p^2$ and $27h\le p^3$. Strictness follows from strict tangent addition in the acute case and $h>0$ otherwise.
+\end{proof}
+
+\section{The cubic}
+Set
+\[
+ E=s_3+p s_2+gu,\quad B=S(s_5+p s_4+g s_3),\quad C=S^2g s_5 .
+\]
+In particular $N=|R|^2\le E$. Even when $p^2<4g$ the following estimate holds.
+\begin{lemma}
+The largest root $Y$ of $X^3-EX^2+BX-C$ equals $S$ and satisfies
+\[
+ 9E/11<Y\le E,\qquad Y(E-Y)\le B.
+\]
+\end{lemma}
+\begin{proof}
+The imaginary part of
+\[
+ (z^2-g+izp)\prod_{j=3}^7(z+iw_j)
+\]
+multiplied by $S^2$ is the cubic evaluated at $Sz^2$. At $z=1$ the first factor has argument $\alpha$ and the total angle is $\pi$. For positive $z$ the first argument has derivative $-p(z^2+g)/|z^2-g+izp|^2$, and the others also decrease to zero. Thus no larger root occurs. Since $s_5\le u s_4$ and $gu\le S$,
+\[
+ Sg s_5=(p+u)g s_5\le S(p s_4+s_5)\le B.
+\]
+Hence $C\le BY$ and the last two weak inequalities follow from the cubic.
+
+To prove the strict lower bound, write
+\[
+ s_2=2tu^2/5,\quad s_3=2t^2v u^3/25,\quad
+ x=p/(tu),\quad q=g/(tu)^2 .
+\]
+Newton's inequalities for $s_j/\binom5j$ give $0<t,v\le1$, $s_4/s_3\le tuv/10$ and $s_5/s_4\le tuv/25$. Consequently
+\[
+ \frac B{E^2}\le
+ \frac{(1+x)(2v/25)(v^2/250+xv/10+q)}
+ {(2v/25+2x/5+q)^2},\qquad
+ 0<q<x^2(9+x)/27 .
+\]
+Here we used $S/u=1+tx\le1+x$. To check that the right side is at most $18/121$, put $v=y/(1+y)$ and $q=Q/H$ with $Q=x^2(9+x)r$, $H=27(1+r)$, for positive $y,r$. Include $v=1$ by continuity. Define
+\begin{align*}
+ M&=(2y+10x(1+y))H+25Q(1+y),\\
+ L&=(y^2+25xy(1+y))H+250Q(1+y)^2.
+\end{align*}
+After clearing denominators and multiplying by $(1+5x)^2$ the test is
+\[
+ (1+5x)^2\big(90M^2(1+y)-121(1+x)yLH\big)\ge0 .
+\]
+The expansion has 75 nonzero coefficients, the smallest $174231$, as checked by the function \texttt{ratio}. Thus the cubic at $9E/11$ is at most $-C<0$.
+\end{proof}
+
+\section{A seven-dimensional estimate}
+We use the notation of \cite{Cliff} for a three-form in seven dimensions. In particular $U$ is its squared comass and $N$ its squared coefficient norm. With $D,Q,b$ as in the next section, we claim
+\[
+ 9(N-U)\le 2U\quad\Longrightarrow\quad
+ U(D-U(N-U))\le\tau(Q^3)/3+29\|b\|^2/36 .
+\]
+This extends the range of the estimate of \cite{Cliff} at the cost of a larger coefficient.
+
+Indeed choose an oriented maximizing triple and write $a=\sqrt U$. In the adapted expansion of \cite{Cliff}, let $s$ denote the squared norm of the part with one index in the triple. Then $s\le N-U$. Recall the two identities there, using $P_0,R_0,C_0,W$ for the adapted operators and wedge matrix to distinguish them from our block variables. The defect after subtracting $\tau(Q^3)/3$ is
+\begin{align*}
+ &\tfrac U2\big(\|W\|^2-(\operatorname{tr}W)^2\big)
+ -\tau((U+aP_0+R_0/3)R_0^2)\\
+ &\hspace{30mm}+\tau((U-aP_0-R_0)C_0^2),
+\end{align*}
+and $\|b\|^2\ge U(\|W\|^2+2|C_0|^2)$. These identities and the spectral bound $x^2\le6s$ for each eigenvalue $x$ of $P_0$ precede the smallness assumption in that argument. Since $2R_0=P_0^2-s$, we need only bound two scalar quadratics. We have $x\ge-7a/6$ because $6s\le4a^2/3$. Thus
+\[
+ U+ax+(x^2-s)/6\ge 5U/216,\qquad
+ U-ax-(x^2-s)/2\le(3U+s)/2\le29U/18 .
+\]
+The first quadratic is increasing on this interval. Taking traces against the positive semidefinite squares proves the claim.
+
+\section{The finite test}
+\begin{proof}[Proof of the theorem]
+Use Clifford multiplication with unit squares $-1$, scalar part $\tau$, and define
+\begin{align*}
+ G_{ij}&=\langle\iota_i R,\iota_j R\rangle,\quad Q=(R^2-N)/2,\\
+ D&=(3N^2-\operatorname{tr}(G^2)+2|Q|^2)/6,\\
+ b_{ij}&=(\iota_iR)\wedge(\iota_jR)\wedge R/3,\qquad
+ J=\tau(Q^3)/3+29\|b\|^2/36 .
+\end{align*}
+Write $m=E-N$, $P=D+Em-B$, and take $P_+$ to be the positive coefficient part in $p,g,w_3,\ldots,w_7$. These are polynomial variables. Indeed use weights $p,g/p$ for $d,f$, respectively. Every occurrence of $f$ is accompanied by $d$, and reflections force even powers of each square root.
+
+If the squared comass $U$ exceeds $Y$, then $9(N-U)<2U$. By the preceding estimate,
+\[
+ J\ge U(D-U(N-U))>Y P+C-mY(E-Y)\ge YP+C-mB.
+\]
+The strict step uses the cubic and monotonicity of $z(D-z(N-z))$ above $2N/3$, since $G$ has trace $3N$ and eigenvalues in $[0,N]$, giving $D\ge0$. As $E-Y\le11B/(9E)$, a contradiction follows if
+\[
+ T=5832E(EP+C-mB-J)-7128BP_+\ge0 .
+\]
+
+Let $n=\deg_g T$. Substitute $g=p^2(9u+p)t/(27u(1+t))$ and multiply by $(27u(1+t))^n$. The parameter $t>0$ covers the required interval. The following table gives the numbers of terms after collecting and of square subtractions.
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Row&1&2&3&4&5&6&7\\
+\midrule
+Terms&33008&32119&33008&30830&29626&30818&30818\\
+Squares&0&0&0&18&0&6&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first-digit variants have the same counts as their originals. In order, the five moved rows give
+\[
+ (52361,42),\quad(51760,0),\quad(51760,0),\quad(30818,6),\quad(30818,6).
+\]
+Each subtraction removes a positive integer multiple of a monomial times $(X_i-X_j)^2$ in two of the variables, using available coefficients on both sides of a negative term. The final coefficients are nonnegative in every row. The code uses the deterministic selection rule of \cite{Disk}. This proves the test and hence the theorem.
+\end{proof}
+
+\section{A comparison with two competing pairs}
+We can settle one additional word by covering the weights with regions adapted to two different pairs. The word is
+\begin{center}\small\ttfamily
+00000011000100000000011000100000000000000000000000000111
+\end{center}
+For this section use the original eight weights, with no compression. Select the pairs $(0,1)$ and $(5,6)$ and write $s=w_2+w_3+w_4+w_7$. We prove the same squared comass bound for this word.
+
+First, for either pair with weights $a,b$, if $a$ is at least the sum $u$ of all six weights outside the pair, apply the restriction estimate of \cite{Axis} with the axis along the sum of the two square-root weighted basis vectors. Use its cleared polynomial from \texttt{raw} with the restriction norm enabled. Substitute $a=u+t$ and multiply by $u^3$. The square test takes 41 subtractions in either order of the first pair and 74 in either order of the second.
+
+For the remainder choose a largest weight $a$ among the four selected coordinates and let $b$ be its partner. Write $c\ge d$ for the other pair. Thus
+\[
+ 0\le b\le a,\quad c\le a\le c+d+s.
+\]
+Use $P_{12}$ of \cite{Disk} on this region. The following two substitutions keep the four weights outside the pairs fixed.
+\begin{enumerate}
+\item If $a-c\le d$, write $a-c=x$, $d=x+y$, $c=d+z$. Then $a=2x+y+z$.
+\item Otherwise write $d=x$, $c=x+y$ and $a=c+d+z$, so again $a=2x+y+z$, now with $0\le z\le s$.
+\end{enumerate}
+All parameters are nonnegative. To fit $b$, split one of the three summands in $2x+y+z$ at the position of $b$ in the running sum. More explicitly take one row of
+\[
+\begin{array}{c|ccc|c}
+ &x&y&z&b\\\hline
+ 1&X+B&Y&Z&2B\\
+ 2&X&Y+B&Z&2X+B\\
+ 3&X&Y&Z+B&2X+Y+B .
+\end{array}
+\]
+In the second substitution the bound becomes $Z\le s$ in the first two rows and $Z+B\le s$ in the last. If the bounded variables are $t_i$, replace each by $s t_i/(1+\sum t_j)$ and clear the denominator to their total degree. This covers the interior by division by the slack, and continuity handles the endpoint.
+
+For each choice of the position of $a$ and either order of the opposite pair the counts are as follows, with the first three columns for the first substitution and the last three for the second.
+\begin{center}
+\begin{tabular}{crrrrrr}
+\toprule
+Position of $a$&1&2&3&1&2&3\\
+\midrule
+0 or 1&0&0&14&0&35&66\\
+5 or 6&53&25&32&75&60&270\\
+\bottomrule
+\end{tabular}
+\end{center}
+The code checks both orders explicitly. This proves the comparison by four tests for large coordinates and 48 for the remaining region.
+
+\begin{corollary}
+The comparison holds for at least $23{,}351$ of the $23{,}391$ unordered pairs of nonagon triangulations with disjoint diagonals.
+\end{corollary}
+\begin{proof}
+Use the signed canonical words and disk enumeration of \cite{Disk}. Add the fifteen words to the direct comparisons of \cite{Axis} and repeatedly include averages with both sources certified. This admits ten further averages. The 12 remaining direct words and eight conditional averages represent 40 pairs, counting multiplicities by enumerating pairs of disks.
+\end{proof}
+
+\section{Reproduction and scope}
+Run \texttt{virtual.py} and \texttt{replay.py} with Python-FLINT and assertions enabled. The second calculation uses tuple Clifford products in square-root variables and binomial expansion of the substitution.
+
+Run \texttt{replaysector.py} to check the two-pair comparison by explicit gap formulas and the square-root implementation of \cite{Axis}. The Lean file \texttt{Item20Virtual.lean} checks the scalar phase identity, parameter cap, upper bound arithmetic, cubic sign and both spectral inequalities. The spectral reduction, polynomial checks and disk count remain outside Lean. Independent review is pending. General eight-step spatial paths and branching systems remain open.
+
+\begin{thebibliography}{4}
+\bibitem{Cliff} P. Gaur, A Clifford algebra bound for three-forms in seven dimensions and the convex arc comparison, Paper 145 (2026).
+\bibitem{Block} P. Gaur, Compression of binary determinant sums and a stronger variation bound for spatial paths, Paper 148 (2026).
+\bibitem{Disk} P. Gaur, A defect bound for three-forms in eight dimensions and a volume inequality for spatial paths, Paper 149 (2026).
+\bibitem{Axis} P. Gaur, An axial trace bound for three-forms near a simple form in eight dimensions, Paper 150 (2026).
+\end{thebibliography}
+\end{document}

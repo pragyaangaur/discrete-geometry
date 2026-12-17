@@ -1,0 +1,144 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Clifford defect]{A Clifford algebra bound for three-forms in seven dimensions and the convex arc comparison}
+\begin{abstract}
+We bound the squared comass of a three-form near its squared coefficient norm by combining a quartic invariant with two invariants of degree six. The estimate uses the cube of the four-form part of a Clifford square and a symmetric bilinear form defined by exterior multiplication. Applied to seven connected segments, it excludes 1,297 of the 1,470 remaining ternary classes by homogeneous polynomial tests. A worst violation would have to occur among 259 tree and sphere pairs.
+\end{abstract}
+\maketitle
+\section{The comparison}
+Let $M(l)$ be the greatest volume of the convex hull of a connected union of seven spatial segments with positive lengths $l_i$. The question is whether $M(l)\le C(l)$ for all such lists, with the convex arc value given by \cite{Arc}
+\[
+ 6C(l)=\max_{|v_i|=l_i}\sum_{i<j<k}\det(v_i,v_j,v_k).
+\]
+The six-segment argument of \cite{Six} uses a quartic defect and a Pfaffian. In dimension seven the complement of a maximizing triple has dimension four. Its two-forms no longer identify with vectors, so the three remaining two-forms cannot be treated by the same matrix diagonalization. We retain them in a Clifford product and control the additional terms by an exterior multiplication identity.
+
+\begin{theorem}\label{main}
+If the comparison fails, a maximum of the weighted ratio in \cite{Frame} greater than one occurs among the 259 pairs in the accompanying list. Their ternary forms represent 173 classes.
+\end{theorem}
+We recall the reduction through \cite{Pairs}. A violation gives an endpoint tree with a simplicial hull at a maximum over positive weights $w_i$ and frames $V$ satisfying $V\operatorname{diag}(1/w_i)V^t=I_3$. The lengths may change. Six times its volume is the evaluation on the orthonormal rows of $V\operatorname{diag}(1/\sqrt{w_i})$ of the three-form
+\[
+ F=\sum_{i<j<k} c_{ijk}\sqrt{w_iw_jw_k}\ e^{ijk}.
+\]
+The array comes from the oriented hull faces. The list in \cite{Pairs} gives 2,235 possible pairs of tree and face sphere in 1,470 classes under permutations and sign changes, with $c_{ijk}\in\{-1,0,1\}$. The denominator of the ratio is $\sqrt Y$, the comass of the form with all coefficients $c_{ijk}=1$. Thus the squared comass $U$ of $F$ must exceed $Y$. We test this last necessary condition independently of the geometry.
+\section{A defect inequality in dimension seven}
+In the real Clifford algebra of Euclidean seven-space use $e_i^2=-1$ and $e_i e_j=-e_j e_i$ for $i\ne j$. Identify forms with sums of increasing monomials. Write $\tau$ for the scalar part. Left multiplication acts on the algebra with these monomials orthonormal. Its normalized trace is $\tau$, since any nonempty monomial permutes basis vectors up to signs without fixing any. Left multiplication by a vector is skew-adjoint. By reversing products, degrees three and four act by self-adjoint operators, with $\tau(X^2)=|X|^2$ on either degree. We freely use the same letter for a Clifford element and this operator.
+
+For a three-form $F$ let $N=|F|^2$ and put
+\[
+ Q=(F^2-N)/2,\qquad M_{ij}=\langle\iota_iF,\iota_jF\rangle,\qquad
+ b_{ij}\,\mathrm{vol}=\tfrac13(\iota_iF)\wedge(\iota_jF)\wedge F .
+\]
+Here $\iota_i$ contracts by the $i$th unit vector. In the square, distinct triples commute precisely when they share one index. Hence $Q$ is a four-form. Define
+\[
+ D=\tfrac16(3N^2-\operatorname{tr} M^2+2|Q|^2),\qquad
+ J=\tfrac13\tau(Q^3)+\tfrac{19}{24}\|b\|_{\rm F}^2 .
+\]
+Both are independent of orthonormal coordinates. In particular the possible orientation sign of $b$ disappears.
+
+\begin{theorem}\label{defect}
+Let $U$ be the squared comass of $F$. If $6(N-U)\le U$, then
+\[
+ U\bigl(D-U(N-U)\bigr)\le J .
+\]
+\end{theorem}
+\begin{proof}
+We may assume $U>0$. Choose the first three vectors to maximize evaluation, and write $K=e_1e_2e_3$. Terms with exactly two of these indices vanish by differentiating rotations toward the last four vectors. A rotation in that complement puts its three-form along a coordinate triple. Thus
+\[
+ F=aK+A+B,\qquad A=\sum_{i=1}^3 e_i\alpha_i,\quad
+ B=h e_4e_5e_6,\quad a=\sqrt U ,
+\]
+where the $\alpha_i$ are two-forms on the complement. Put
+\[
+ S=|A|^2,\quad P=KA,\quad R=(A^2-S)/2,\quad C=(AB+BA)/2 .
+\]
+The involution $K$ commutes with $A$ and anticommutes with $B$. It follows that
+\[
+ Q=aP+R+C,\qquad P^2=S+2R .
+\]
+The factors $P,R$ commute with $K$, while $C$ anticommutes. Thus the trace of a product with an odd number of $C$ factors and otherwise $P,R$ vanishes.
+
+Write $W_{ij}$ for the coefficient of $e^{4567}$ in $\alpha_i\wedge\alpha_j$. We use two expansions
+\begin{gather}
+ D=U(S+h^2)+\tfrac{2a}{3}\tau(PR)
+ +|R|^2+\tfrac12(\|W\|_{\rm F}^2-(\operatorname{tr}W)^2)+|C|^2,\label{expandD}\\
+ \sum_{i,j\le3}b_{ij}^2+2\sum_{i\le3<j}b_{ij}^2
+ =U(\|W\|_{\rm F}^2+2|C|^2).\label{expandb}
+\end{gather}
+For clarity, these are polynomial identities before any inequalities. The accompanying verifier expands them in the eighteen coefficients of the $\alpha_i$ and the two scalars $a,h$. It multiplies basis monomials with sign given by the number of inversions between their index lists plus the size of their intersection, retaining their symmetric difference. For exterior products an intersection gives zero instead. It compares the two sides after clearing the denominators, coefficient by coefficient.
+
+Since $N-U=S+h^2$, expansion of the trace of the cube gives
+\begin{align*}
+ U(D-U(N-U))-\tfrac13\tau(Q^3)
+ &=\tfrac U2(\|W\|_{\rm F}^2-(\operatorname{tr}W)^2)\\
+ &\quad+\tau\bigl((-U-aP-R/3)R^2\bigr)\\
+ &\quad+\tau\bigl((U-aP-R)C^2\bigr).
+\end{align*}
+Indeed $\tau(P^3)=2\tau(PR)$ and $\tau(P^2R)=2|R|^2$ since $P,R$ have zero trace.
+
+Each $\alpha_i$ can be written in orthonormal coordinates as two orthogonal plane terms, so its operator norm is at most $\sqrt2|\alpha_i|$ by the triangle inequality. Thus $\|P\|_{\rm op}\le\sqrt{6S}\le a$. For any eigenvalue $x$ of $P$ the eigenvalue of $U+aP+R/3$ is
+\[
+ U+ax+(x^2-S)/6\ge (U-S)/6\ge0 ,
+\]
+since this quadratic is increasing on $[-a,a]$. Also
+\[
+ U-ax-(x^2-S)/2=(3U+S)/2-(a+x)^2/2\le 19U/12.
+\]
+Taking traces against the positive semidefinite squares gives an upper bound of $U\|W\|_{\rm F}^2/2+(19U/12)|C|^2$ for the difference. Equation~\eqref{expandb} now proves the claim.
+\end{proof}
+\section{Two polynomial tests}
+Let $e_k$ now denote the elementary symmetric polynomials of the seven weights. Put $E=e_3$, $B=e_1 e_5$, $C=e_1^2e_7$ and $m=E-N$, the sum of products over missing triples. From \cite{Cuts} we have
+\[
+ Y^3-EY^2+BY-C=0,\qquad 6E/7<Y\le E .
+\]
+Suppose $U>Y$. Since $N\le E$ the hypothesis of Theorem~\ref{defect} holds. Also $D\ge0$ because $M$ is positive semidefinite with trace $3N$ and each eigenvalue is at most $N$ by contraction with a unit vector. Thus $x(D-x(N-x))$ is strictly increasing for $x\ge Y$ by differentiation. Put $p=D+Em-B$. We obtain
+\[
+ J>Y(D-Y(N-Y))=Yp+C-mY(E-Y)\ge Yp+C-mB .
+\]
+Write $p_+$ for the sum of the positive terms after collecting like monomials. Since $E-Y\le B/Y\le 7B/(6E)$ and $E-Y\le E/7$, define
+\[
+ Z=24(Ep+C-mB-J).
+\]
+Both polynomials
+\[
+ 7Z-24Ep_+,\qquad 6EZ-168Bp_+
+\]
+must be strictly negative. Consequently a proof of nonnegativity of either one excludes the class for all weights.
+
+\section{Exact enumeration}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Permute the weights together with the array. The comparison value is symmetric in them, and signs are absorbed by orthogonal coordinate changes. It suffices to verify either test for one representative of each excluded class.
+
+The verifier works in variables $r_i=\sqrt{w_i}$. It constructs the weighted form, its contractions and its Clifford square by direct multiplication. It computes $\tau(Q^3)$ as the inner product of $Q$ with the degree-four part of $Q^2$, and $b$ by exterior products. The resulting polynomials have even exponents in every $r_i$ by reflection symmetry. Their degrees in $w$ are nine and twelve.
+
+The accompanying table specifies the test for each rejected class. For a negative coefficient at exponent $k$ in the weights take $i<j$ with both exponents positive and set $u=k+e_i-e_j$, $v=k-e_i+e_j$ using coordinate vectors. Subtract a positive integer multiple of
+\[
+ w^u+w^v-2w^k=w^{k-e_i-e_j}(w_i-w_j)^2 .
+\]
+Take the largest available smaller coefficient at $u,v$, breaking ties by increasing $j$ then $i$, and cap the multiple at half the deficit rounded up. Process negative coefficients in increasing order, breaking ties lexicographically on the reversed exponent tuple. Repeat at a given exponent until its deficit is gone. No other coefficient becomes negative.
+
+The verifier subtracts 2,158 squares in total. This leaves nonnegative coefficients in 1,257 cases of degree nine and 40 further cases of degree twelve. Removing every pair in these classes from the list in \cite{Pairs} leaves 259 pairs in 173 classes, with the original indices retained.
+\end{proof}
+The comparison remains open. In Lean, \texttt{Item20CliffordDefect.lean} checks the two scalar spectral estimates, trace arithmetic, defect implication, monotonicity and cubic substitution. The geometric reduction, Clifford identities and finite certificates require separate verification.
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Six} P. Gaur, The convex hull of six connected segments of arbitrary prescribed lengths in space, Paper 059 (2026).
+\bibitem{Cuts} P. Gaur, Seven connected segments in space. A reduction by cuts and weighted three-forms, Paper 136 (2026).
+\bibitem{Frame} P. Gaur, Weighted frames and changes of attachment for seven connected segments, Paper 142 (2026).
+\bibitem{Pairs} P. Gaur, Paired links and a two-weight variation for seven connected segments, Paper 144 (2026).
+\end{thebibliography}
+\end{document}

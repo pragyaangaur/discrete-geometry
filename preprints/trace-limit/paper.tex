@@ -1,0 +1,242 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\addtolength{\textheight}{36pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[A sharp trace limit]{A sharp limiting trace bound for three-forms in eight dimensions}
+\begin{abstract}
+For a Euclidean three-form near a simple form in dimension eight, we bound a cubic defect plus three quarters of a squared tensor trace. Relative to the squared norm of the tensor, the sharp limiting constant is $19/32$. We give a quadratic error estimate and determine the limiting constant for every nonnegative trace weight. The estimate is uniform even when the tensor vanishes to higher order. A family with five nonzero coefficients approaches the constant. The proof uses a commutator estimate for pairs of two-forms and an explicit error bound in terms of the comass.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let $F$ be a three-form on oriented Euclidean eight-space. Write $N=|F|^2$ in the orthonormal basis of increasing blades and let $U$ be its squared comass, the maximum squared evaluation on orthonormal triples. Use Clifford multiplication with unit vectors squaring to $-1$, and denote scalar part by $\tau$. With contractions in an orthonormal frame set
+\begin{align*}
+ G_{ij}&=\langle\iota_iF,\iota_j F\rangle,\qquad Q=(F^2-N)/2,\\
+ D&=(3N^2-\operatorname{tr}(G^2)+2|Q|^2)/6,\\
+ \Delta&=U(D-U(N-U))-\tau(Q^3)/3,\\
+ b_{ij}&=(\iota_iF)\wedge(\iota_jF)\wedge F/3 .
+\end{align*}
+The trace of $b$ is a seven-form. Use $\|b\|^2=\sum_{i,j}|b_{ij}|^2$.
+
+\begin{theorem}\label{main}
+For $U>0$ and $\delta=\sqrt{N/U-1}\le1/4$ we have
+\[
+ \Delta+\tfrac34|\operatorname{tr}b|^2
+ \le\left(\tfrac{19}{32}+\tfrac{13}2\delta^2\right)\|b\|^2 .
+\]
+The constant $19/32$ cannot be decreased even if the error is replaced by an arbitrary function tending to zero.
+\end{theorem}
+
+The defect occurs when comparing the comass with the largest root of a cubic for weighted spatial paths \cite{Disk}. The estimate of \cite{Axis} uses information about a chosen maximizing direction. Here we ask how much the trace alone can save as the form approaches a simple one. In particular a coefficient $1/2$ with vanishing error would give a stronger polynomial test. The examples below rule out that approach in general. They do not disprove a volume comparison for any path.
+
+\section{A two-form inequality}
+For two-forms $\alpha,\beta$ on Euclidean five-space write $C(\alpha,\beta)=(\alpha\beta-\beta\alpha)/2$.
+\begin{lemma}\label{comm}
+We have
+\[
+ 2\langle\alpha\wedge\alpha,\beta\wedge\beta\rangle
+ \le 2|\alpha\wedge\beta|^2+|C(\alpha,\beta)|^2 .
+\]
+\end{lemma}
+\begin{proof}
+In skew normal coordinates take $\alpha=x e_{12}+y e_{34}$. Denote the coefficients of $\beta$ in the order
+$12,34,13,24,14,23,15,25,35,45$ by the letters $a$ through $j$, respectively. Expanding the right side minus the left gives
+\begin{align*}
+ &2(xb-ya)^2+(xc+yd)^2+(yc+xd)^2\\
+ &\quad +(xe-yf)^2+(ye-xf)^2\\
+ &\quad +(x^2+2y^2)(g^2+h^2)+(y^2+2x^2)(i^2+j^2).
+\end{align*}
+In the Clifford product the commutator keeps precisely the terms sharing one index. This gives the displayed expansion directly.
+\end{proof}
+
+Normalize $U=1$ by homogeneity. At an oriented maximizing triple with blade $K=e_{123}$ the terms with two triple indices vanish by first variation. Use skew normal coordinates for the dual of the complementary part and write
+\[
+ F=K+A+B,\quad A=\sum_{i=1}^3e_i\wedge\alpha_i,\quad B=h e_{456}+k e_{478}.
+\]
+Here the $\alpha_i$ live in the five-dimensional complement. Set $S=|A|^2$, $s=S+|B|^2=\delta^2$, and put
+\begin{align*}
+ P&=KA,\quad R=(A^2-S)/2,\quad L=(B^2-|B|^2)/2,\\
+ H&=(AB+BA)/2,\quad M=R+L,\quad W_{ij}=\alpha_i\wedge\alpha_j,\\
+ T&=\sum_i W_{ii},\qquad J=R+T/2,\qquad Z=\sum_i|\alpha_i\wedge B|^2 .
+\end{align*}
+The terms of $J$ come from distinct triple indices. The coefficient of $e_i e_j$ in the triple variables for $i<j$ is $C(\alpha_i,\alpha_j)$. Thus summing Lemma~\ref{comm} over unordered pairs gives
+\begin{equation}\label{key}
+ |T|^2\le\|W\|^2+|J|^2 .
+\end{equation}
+The commutator term is useful because it also occurs with a negative sign in the defect.
+
+\section{Separating the error}
+Write $l=|L|^2$, $q=|H|^2$, $j=|J|^2$, $t=\langle T,L\rangle$ and $w=\|W\|^2$. We use the adapted identities of \cite{Disk,Axis}. In particular
+\begin{equation}\label{norm}
+ \|b\|^2\ge D_0:=w+4l+2q+4Z+4t,\qquad Z+q/2+2t\ge0 .
+\end{equation}
+Let $\pi$ select the complementary four-form part, $n=-2\pi(PJ)/3$, and
+\[
+ d=-\tfrac23(P\wedge B+J\wedge B+H\wedge A).
+\]
+In these coordinates the trace is $K\wedge(T+n-2L/3)+d$, with orthogonal summands. Completing the square in the trace as in \cite{Axis} gives the identity
+\begin{align}
+ \Delta+\tfrac34|\operatorname{tr}b|^2
+ ={}&w/2+4l/3+t+Z+2\langle L,n\rangle+\tfrac34|n|^2+\tfrac34|d|^2\notag\\
+ &-\tau((1+P+J/3+L-T/2)J^2)\notag\\
+ &+\tau((1-P-M)H^2).\label{identity}
+\end{align}
+For clarity, the $T$ terms from the defect are $-|T|^2/2-|L-T/2|^2+3\langle L-T/2,n\rangle$. Adding $3|T+n-2L/3|^2/4$ cancels the terms containing $T$ in this group.
+
+The only term of apparent first order in the relative error involving $H^2$ admits a useful cancellation. For a two-form $\alpha$ put $\mathcal D_\alpha X=(\alpha X-X\alpha)/2$ and write $\mathcal D_i=\mathcal D_{\alpha_i}$. This derivation acts by an infinitesimal rotation on forms. Indeed on vectors it is the skew map of $\alpha$ up to the choice of sign, and the product rule extends this action to exterior powers. It is skew-adjoint. In skew normal form each unit coordinate plane acts with operator norm one on each exterior power, by pairing blades containing precisely one of its indices. Thus on five-space
+\[
+ \|\mathcal D_\alpha\|_{\rm op}\le\sqrt2|\alpha| .
+\]
+Write $\beta_i=\mathcal D_i B$, so $H=\sum_i e_i\beta_i$. With sums over cyclic permutations of $(1,2,3)$ we have
+\begin{align*}
+ -\tau(PH^2)
+ &=2\sum_{\rm cyc}\langle\mathcal D_i\beta_j,\beta_k\rangle\\
+ &=\sum_{\rm cyc}\langle\mathcal D_{C(\alpha_i,\alpha_j)}B,\beta_k\rangle .
+\end{align*}
+The first equality follows by multiplying $P=-\sum_{\rm cyc}e_j e_k\alpha_i$ against the two-index part of $H^2$. For the second, interchange $i,j$ in the derivations and subtract. Skew-adjointness makes the reversed sum the negative of the original, and the commutator of the derivations is $\mathcal D_{C(\alpha_i,\alpha_j)}$. Consequently
+\[
+ |\tau(PH^2)|\le\sqrt{2|B|^2j q}.
+\]
+
+Every complementary four-form is a blade, so its Clifford operator norm is its coefficient norm. Cauchy--Schwarz against a unit complementary four-form gives $|n|^2\le4S j/9$. Applying Cauchy--Schwarz to the two terms with a factor $\sqrt j$ now gives
+\begin{align*}
+ 2\langle L,n\rangle-\tau(PH^2)
+ &\le\sqrt{sj(16l/9+2q)}\\
+ &\le j/4+s(16l/9+2q).
+\end{align*}
+Also $|P\wedge B|^2=Z$, $|J\wedge B|\le |B|\sqrt j$ and $|H\wedge A|\le\sqrt{2S q}$. Indeed each pair of triple indices in the last product gives a difference of two complementary top-degree products. Squaring with factor two and summing gives the bound. It follows that
+\[
+ \tfrac34|d|^2\le Z+|B|^2j+2S q .
+\]
+
+In the left regular representation the four-forms are self-adjoint. We have $P^2=S+2R$ and $\|P\|_{\rm op}\le\sqrt{6S}$ by the two-plane normal forms of the three $\alpha_i$. Consequently $\|M\|_{\rm op}\le 5S/2+|B|^2/2\le5s/2$. For the operator multiplying $J^2$, use $|T|\le S$ and $|L|\le|B|^2/2$. At an eigenvalue $x$ of $P$ the resulting scalar lower bound is
+\[
+ 1+x+(x^2-S)/6-S/3-|L|\ge13/32,
+\]
+using $x\ge-5/8$ from $x^2\le6S\le3/8$ and evaluating the increasing quadratic at $-5/8$ with $S/2+|L|\le1/32$. Taking traces against the two positive semidefinite squares in \eqref{identity}, and using $3|n|^2/4\le Sj/3$, the net coefficient of $j$ is at most
+\[
+ -13/32+1/4+s\le-3/32
+\]
+since $s\le1/16$. We conclude
+\begin{align*}
+ \Delta+\tfrac34|\operatorname{tr}b|^2
+ &\le D_0/2-2l/3-t-3j/32\\
+ &\quad +16s l/9+(5s/2+2S+2s)q .
+\end{align*}
+By \eqref{norm}, $D_0\ge w+4l+q+2Z$. This pays for the second line with the claimed error. For the first line use $D_0\ge w+4l-4t$ from the same inequality. The difference between $19D_0/32$ and the first line is at least
+\[
+ \frac{9(w+j)+60t+100l}{96}
+ \ge \frac{|3T+10L|^2}{96}
+\]
+by \eqref{key}. This proves the upper bound without dividing by $\|b\|$.
+
+\section{Sharpness}
+We first give a sufficient condition for the chosen triple to maximize. If $F=K+A+B$ as above with $s\le1/3$, take principal angles to any testing plane. Write $c$ for the product of their cosines and $x,y,z$ for the squared sines. The component of its unit blade with at least two complementary indices has squared norm
+\[
+ xy+xz+yz-2xyz\le(x+y+z)^2/3\le3(1-c)^2.
+\]
+Indeed $x+y+z\le3(1-c^{2/3})\le3(1-c)$ by the arithmetic and geometric mean inequality. Cauchy--Schwarz bounds the absolute evaluation by $c+\sqrt{3s}(1-c)\le1$.
+
+Now take real $v,u$ with $2(v^2+u^2)\le1/3$ and
+\[
+ F=e_{123}+v(e_{157}-e_{168})+u(e_{456}+e_{478}).
+\]
+Thus $U=1$. Writing $x=v^2$, $y=u^2$, direct expansion gives
+\begin{align*}
+ \Delta&=y^2+4xy-x^2-8xy(x+y),\\
+ \|b\|^2&=4(x+y)^2,\qquad |\operatorname{tr}b|^2=4(x+y/3)^2 .
+\end{align*}
+Consequently
+\[
+ \tfrac{19}{32}\|b\|^2-\Delta-\tfrac34|\operatorname{tr}b|^2
+ =\frac{(3x-5y)^2}{24}+8xy(x+y).
+\]
+At $x=5y/3$ with $y>0$ the ratio in Theorem~\ref{main} is $19/32-5y/4$. Letting $y$ decrease to zero proves sharpness. For the simpler choice $x=y>0$ the ratio is $7/12-y$, already greater than $1/2$ for $y<1/12$.
+
+\section{Changing the trace coefficient}
+There is a full family of limiting estimates behind Theorem~\ref{main}. For a fixed $\lambda\ge0$ consider the least constant $C_\lambda$ for which, uniformly as $\delta\to0$,
+\[
+ \Delta+\lambda|\operatorname{tr}b|^2
+ \le (C_\lambda+o(1))\|b\|^2 .
+\]
+\begin{theorem}\label{profile}
+The sharp coefficients are
+\[
+ C_\lambda=\tfrac12+
+ \begin{cases}
+ 0&0\le\lambda\le9/16,\\
+ 3(16\lambda-9)/(16(9-4\lambda))&9/16\le\lambda\le9/8,\\
+ \lambda-3/4&9/8\le\lambda\le7/4,\\
+ 3\lambda-17/4&7/4\le\lambda .
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Keep the normalization $U=1$. Define
+\[
+ V=|T-2L/3|^2+4Z/9,\qquad
+ R_\lambda=(\lambda-3/4)|T|^2+(4\lambda/9-1)(l+Z)-4\lambda t/3.
+\]
+The identities above give
+\begin{equation}\label{leading}
+ \Delta+\lambda|\operatorname{tr}b|^2
+ = D_0/2-j+R_\lambda+O_\lambda(\delta)(D_0+j).
+\end{equation}
+Indeed $|T|^2\le3w$ and $D_0$ controls $w,l,Z,q$ separately. In the trace, replacing $n$ by zero and $d$ by $-2P\wedge B/3$ costs $O(\delta)(D_0+j)$ after squaring, by the bounds above. This gives $V$ for the leading squared trace. In \eqref{identity} the operators multiplying $J^2,H^2$ differ from the identity by $O(\delta)$ in operator norm. Substitution gives \eqref{leading}, including its uniformity when $D_0$ is small.
+
+Suppose first $0\le\lambda\le7/4$. Write $a=C_\lambda-1/2$ for the proposed excess and $j_0=\max(0,|T|^2-w)$. By \eqref{key}, $j_0\le j$, and $j_0\le2w$. We claim
+\begin{equation}\label{envelope}
+ R_\lambda\le a(D_0+j_0).
+\end{equation}
+In fact $D_0+j_0\ge |T|^2+4l+4|t|$, by \eqref{norm} for negative $t$ and directly for nonnegative $t$. Drop the nonpositive $Z$ term in $R_\lambda$ and compare with $a$ times this lower bound. As a function of $|t|$ the difference is bounded above by an affine function, using $-t\le |t|$. It suffices to check $0$ and $|T|\sqrt l$. At zero this follows from $a\ge\max(0,\lambda-3/4)$. At the other endpoint divide by $(|T|+2\sqrt l)^2$, with zero denominator trivial. For $x=|T|/(|T|+2\sqrt l)$ the required inequality is
+\[
+ f_\lambda(x)=\lambda(1+2x)^2/9-3x^2/4-(1-x)^2/4\le a .
+\]
+For $\lambda\le9/8$ use
+\begin{align*}
+ 144(9-4\lambda)f_\lambda(x)
+ &=27(16\lambda-9)\\
+ &\quad-\big((36-16\lambda)x-(8\lambda+9)\big)^2 .
+\end{align*}
+For $\lambda\ge9/8$ use $f_{9/8}(x)=3/8-(1-x)^2/2$ and $(1+2x)^2/9\le1$. This proves \eqref{envelope}.
+
+Since $a\le1$, the term $-j+a j_0$ absorbs the error involving $j-j_0$ for sufficiently small $\delta$. The remaining error is $O_\lambda(\delta)D_0$ since $j_0\le2D_0$. This gives the desired estimate by $D_0\le\|b\|^2$. For $\lambda>7/4$ use $R_\lambda=R_{7/4}+(\lambda-7/4)V$. We have $V\le3D_0$ by $|T|^2\le3w$ and the two bounds $D_0\ge w+4l-4t$ and $D_0\ge w+4l+2Z$ (take one third of the first and eight thirds of the second). The same absorption applies.
+
+To check optimality, multiply fixed $A,B$ by a common parameter tending to zero. The principal angle argument gives $U=1$ for small parameters. The identity of \cite{Disk} gives $\|b\|^2=D_0+\|b(A+B)\|^2$, so the last term has degree six while $D_0$ has degree four. We use the following directions, each with $D_0>0$.
+\begin{itemize}
+\item For $0\le\lambda\le9/16$ take $B=0$ and $\alpha_1=e_{45},\alpha_2=e_{67},\alpha_3=0$. Here $T=J=0$.
+\item From $9/16$ to $9/8$ use the five-coefficient example above with $v^2/(v^2+u^2)=(8\lambda+9)/(36-16\lambda)$. Its limiting ratio is $1/2+f_\lambda(x)$ for that choice of $x$.
+\item From $9/8$ to $7/4$ use the same example with $u=0$.
+\item For $\lambda\ge7/4$ set $B=0$ and take
+\[
+ \alpha_1=e_{45}+e_{67},\quad
+ \alpha_2=e_{46}-e_{57},\quad
+ \alpha_3=e_{47}+e_{56}.
+\]
+Before scaling, $w=12$, $|T|^2=36$ and $j=24$ by multiplication. Formula \eqref{leading} gives the limiting ratio $3\lambda-15/4$.
+\end{itemize}
+This proves sharpness in every interval.
+\end{proof}
+
+\section{Verification}
+The program \texttt{check.py} expands the two-form and cyclic identities and the three example formulas over the integers using the blade operations of \cite{Disk}. The Lean file \texttt{Item20TraceLimit.lean} checks the scalar inequalities and sharpness arithmetic, including the quadratic profile. The adapted expansions, exterior algebra and geometric argument remain outside Lean. Independent review is pending.
+
+\begin{thebibliography}{2}
+\bibitem{Disk} P. Gaur, A defect bound for three-forms in eight dimensions and a volume inequality for spatial paths, Paper 149 (2026).
+\bibitem{Axis} P. Gaur, An axial trace bound for three-forms near a simple form in eight dimensions, Paper 150 (2026).
+\end{thebibliography}
+\end{document}

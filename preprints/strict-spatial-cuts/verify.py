@@ -8,6 +8,7 @@ import gzip,json
 if not __debug__:
     raise RuntimeError("Run without -O.")
 HERE=Path(__file__).resolve().parent
+ARCHIVE=HERE.parent/'seven-spatial-cuts'/'remaining.json.gz'
 E=range(7)
 T=list(combinations(E,3))
 counts=Counter()
@@ -208,12 +209,16 @@ def quadratic(p,F,cert):
 
 
 if __name__=='__main__':
+    with gzip.open(ARCHIVE,'rt') as f:
+        cases=json.load(f)['doubled']
     with gzip.open(HERE/'proofs.json.gz','rt') as f:
-        entries=json.load(f)
-    assert len(entries)==10133
-    assert len({(z,tuple(sorted(tuple(sorted(t)) for t in F))) for (z,p,F),proof in entries})==10133
+        proofs=json.load(f)
+    assert len(cases)==len(proofs)==10272
     tally=Counter()
-    for (_,p,F),entry in entries:
+    for (_,p,F),entry in zip(cases,proofs):
+        if entry is None:
+            tally['remaining']+=1
+            continue
         family,t=entry
         if family=='l':
             verify(p,F,t)
@@ -223,4 +228,4 @@ if __name__=='__main__':
             quadratic(p,F,t)
             tally['quadratic']+=1
     print(tally,counts)
-    assert tally==dict(linear=9634,quadratic=499)
+    assert tally==dict(linear=9634,quadratic=499,remaining=139)

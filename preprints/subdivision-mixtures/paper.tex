@@ -1,0 +1,106 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Subdivision mixtures]{Convex combinations of binary subdivisions for seven spatial segments}
+\begin{abstract}
+The determinant inequalities for binary subdivisions of paths give a finite convex hull of coefficient vectors. We give a recursion for its intersection with a coordinate face of the cube, and use the resulting mixtures to exclude 4,952 further ternary classes in the seven-segment volume comparison. There are 16,638 ternary classes left by this test. We make no assertion that the surviving classes occur at a maximum.
+\end{abstract}
+\maketitle
+
+\section{The comparison}
+For seven positive lengths $l_i$ write $M(l)$ for the largest volume of the convex hull of a connected system of segments with these lengths. Let $D$ have coordinates $\det(v_i,v_j,v_k)$ on increasing triples, where the step vectors have the prescribed lengths. Put $6C(l)=\max\sum_{i<j<k}D_{ijk}$ over such vectors. We use the permutation invariance of $C$ from \cite{Arc}.
+
+By \cite{Cuts,Strict,Mixtures}, if $M(l)>C(l)$, a maximizing tree has $6M(l)=c\cdot D$ with either a doubled coefficient or, up to signed permutations of the steps, one of 21,590 remaining ternary coefficient vectors. We consider only the latter alternative. A signed order replaces the list by any permutation with independent choices of step reversals.
+
+Take a signed order and a binary tree on its successive intervals. At each split put $p$ equal to the sum of the ordered determinants with two steps on the left and one on the right, and $q$ equal to the sum with one on the left and two on the right. Choose independently at each split
+\[
+        (s,t)\in\{-1,0,1\}^2,\qquad st\ge0.
+\]
+Summing $sp+tq$ over splits gives $r\cdot D$ for a ternary row $r$, since every triple first separates at just one split. The local expression is bounded above by $\max(|p|,|q|,|p+q|)$. By the variation theorem of \cite{Binary} the sum of these maxima is at most $6C(l)$. The same bound therefore holds for any convex combination of the rows. Signed permutations preserve this entire family by composition.
+
+\section{A recursion on the support}
+The following description applies to any number of steps. For a target $c$ in the ternary cube let $S$ consist of its nonzero coordinates. For a fixed signed order write $\epsilon_I$ for the sign of the ordered triple on $I$ in original coordinates, including the three step signs.
+
+\begin{lemma}
+For an interval $J$, form a set $\mathcal R(J)$ of rows on its triples as follows. On intervals of size at most two take the unique empty row. For each split $J=A\cup B$ into consecutive children combine one row from each child with any admissible pair $(s,t)$, assigning $\epsilon_I s$ on triples with two labels in $A$ and $\epsilon_I t$ on triples with two labels in $B$ among the crossing triples. Require every new coordinate in $S$ to equal $c_I$.
+
+The union of the root sets over signed orders gives precisely the generating rows on the face of the cube fixed by $c$ on $S$. The target belongs to the convex hull of all subdivision rows if and only if zero belongs to the convex hull of the projections of these root rows onto the complement of $S$.
+\end{lemma}
+\begin{proof}
+The triples internal to the two children and those crossing the split are disjoint and exhaustive. Induction therefore constructs all possible interval restrictions respecting $S$. Conversely any subdivision has a root split and restricts to subdivisions on its children, so its row occurs in the recursion if it respects $S$.
+
+Every coordinate has absolute value at most one. If a convex combination attains either endpoint, every term with positive weight must attain that same endpoint. Thus all terms used for $c$ survive the restriction. Conversely, a combination vanishing off $S$ has the required entries there and agrees with $c$ on $S$ by construction.
+\end{proof}
+
+\begin{corollary}
+Suppose the target has $h$ zero coordinates and admits a mixture. It admits one with positive integer weights on $q\le h+1$ rows after division by the total weight. The total weight can be taken at most $q^{q/2}$.
+\end{corollary}
+\begin{proof}
+Append a coordinate one to each projected row and take a representation of the last coordinate vector by nonnegative weights of minimum support. The selected columns are independent. Indeed a dependence has coefficients summing to zero, and one can subtract a multiple of it until some positive weight vanishes while the others stay nonnegative. Thus $q\le h+1$. Choose $q$ independent equations. Their square matrix has entries of magnitude at most one. By Cramer's rule the absolute determinant clears all denominators, and by Hadamard's inequality it is at most $q^{q/2}$. As the original weights sum to one, this absolute determinant is also the total after clearing.
+\end{proof}
+
+For a quick feasibility filter at a split, each specified crossing triple prescribes the sign $\epsilon_I c_I$ of the corresponding multiplier. Two incompatible prescriptions anywhere across the split make it impossible, since nonzero multipliers must agree. If there is only one prescribed sign, one can give both multipliers that sign. If there is none, both may be zero. These tests allow simultaneous processing of many sign choices by bit operations before constructing the rows.
+
+\section{An example}
+Index 46 in the zero-based ternary list of \cite{Cuts} has the word
+\[
+ \texttt{11111111111111211122222202222200122}.
+\]
+The digits are the coefficients plus one, on lexicographically increasing triples from one through seven. Here are two signed orders and the split instructions in preorder. Each instruction $(m,s,t)$ splits just after position $m$ of the entire order. Omit intervals of size at most two.
+\begin{align*}
+ &(1,2,3,-6,-7,4,5)\\
+ &\quad (1,0,1),\ (5,1,1),\ (4,-1,0),\ (2,0,1),\\
+ &(1,2,-5,-4,6,7,3)\\
+ &\quad (6,-1,0),\ (1,0,1),\ (2,0,-1),\ (5,-1,0),\ (3,0,1).
+\end{align*}
+The resulting rows in the same encoding are
+\[
+\begin{array}{c}
+\texttt{22200220022222222022222202222200022}\\
+\texttt{00022002200000200222222202222200222}.
+\end{array}
+\]
+Their midpoint is the target. For instance the triple $(1,2,3)$ has coefficient one at the first root. At the second root it uses two steps in the left child and the final step, with multiplier $-1$. Its coefficient in the average is zero.
+
+\section{Certificates}
+\begin{theorem}
+Among the 21,590 ternary classes left by \cite{Mixtures}, at most 16,638 remain possible for a maximizing violation.
+\end{theorem}
+\begin{proof}
+We sought nonnegative weights with sum one on the filtered rows, requiring cancellation on every unspecified coordinate. We recovered rational weights and cleared denominators. The independent checker in \texttt{verify.py} verifies 4,952 distinct new indices in \texttt{mixtures.json.gz}. For each term it constructs the row by pairing two labels in one child with each singleton of the other. The sign on entries $x,y,z$ of the order is the sign of
+\[
+ xyz(|y|-|x|)(|z|-|x|)(|z|-|y|).
+\]
+The checker requires every triple to occur once. For each claimed class it checks positive integer weights $k_r$ and the 35 identities
+\[
+              \sum_r k_r r_I=\Big(\sum_r k_r\Big)c_I .
+\]
+The resulting bound $c\cdot D\le 6C(l)$ excludes that class. The count follows by subtraction.
+\end{proof}
+
+The verification uses the original indices of \cite{Cuts} and checks disjointness from \cite{Mixtures}. It needs no assumption about completeness of the search or numerical accuracy of the optimizer. There is no conclusion here about doubled cases.
+
+The Lean file \texttt{Item20SubdivisionMixtures.lean} proves the recursive comparison with variation and the endpoint constraint. Its mixture theorem assumes the row evaluations and variation bounds. The geometric theorem of \cite{Binary} and the enumeration are outside this formalization.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Binary} P. Gaur, Sharp variation over arbitrary binary subdivisions of spatial paths, Paper 107 (2026).
+\bibitem{Cuts} P. Gaur, Seven connected segments in space. A reduction by cuts and weighted three-forms, Paper 136 (2026).
+\bibitem{Strict} P. Gaur, Strict supporting planes and doubled coefficients for seven connected segments, Paper 137 (2026).
+\bibitem{Mixtures} P. Gaur, Signed arc mixtures and quadratic certificates for seven spatial segments, Paper 138 (2026).
+\end{thebibliography}
+\end{document}

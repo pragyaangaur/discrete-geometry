@@ -1,0 +1,645 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Binary compression]{Compression of binary determinant sums and a stronger variation bound for spatial paths}
+\begin{abstract}
+We bound mixed determinant sums over arbitrary recursive subdivisions of a spatial path. At every split the two mixed sums may be taken with opposite signs in a region that is optimal for the local quadratic estimate. For mixed sums $p,-p$ the new charge is $\sqrt3\,|p|$. For a split into two pairs we determine the exact coefficient region for the variation inequality itself, using two additional steps to prove necessity. For unrestricted splits we give an upper bound of $1.74\,|p|$ on the possible charge at $p,-p$ and exhibit a 42-step obstruction. This strictly strengthens the binary variation bound and gives a direct proof of the subdivision comparisons used for seven connected segments. For every size from six onward, a four-step replacement gives an array outside the convex hull of all signed and permuted binary arrays in our region. An integer polynomial certificate gives a strict bound for two patterns of diagonal flips at an interior triple, with arbitrary binary variation on both ends. The proof replaces a whole block by a pair of orthogonal axes in an arbitrary external three-form. It uses only the prescribed-length arc formula as an earlier input.
+\end{abstract}
+\maketitle
+\section{A stronger variation}
+Let $v_1,\ldots,v_n$ be steps in $\R^3$ of positive lengths $l_i$, $n\ge3$. Split their ordered list recursively into two nonempty consecutive lists until reaching singletons. At a node with children $L,R$ let $p$ be the sum of increasing determinants with two indices in $L$ and one in $R$, and $q$ the corresponding sum with one in $L$ and two in $R$. Write $c(k)=(1+k)(2+k)$ and let $\mathcal D$ consist of the pairs in $[-1,1]^2$ satisfying
+\begin{equation}\label{region}
+ (s-t)^2\le c(k)(1-t^2)+c(1/k)(1-s^2)\qquad(k>0).
+\end{equation}
+Put $\Psi(p,q)=\max_{(s,t)\in\mathcal D}(sp+tq)$.
+\begin{theorem}\label{variation}
+For every such tree,
+\[
+ \sum_{\rm nodes}\Psi(p,q)\le 6C(l)
+ =\max_{|u_i|=l_i}\sum_{i<j<k}\det(u_i,u_j,u_k).
+\]
+Here $C(l)$ is the maximum volume of the convex hull of a convex polygonal arc with those lengths. Equality is attained on the same arc for all trees.
+\end{theorem}
+The domain contains $(1,0),(0,1),(1,1)$ and their negatives. Thus $\Psi$ dominates the charge $\max(|p|,|q|,|p+q|)$ of \cite{Binary}. Since $c(k)\ge2$, the region contains $(1,-1/3)$. More strikingly,
+\[
+ \Psi(1,-1)=\sqrt3 .
+\]
+Indeed $k=1$ gives $(s-t)^2\le 6(2-s^2-t^2)\le12-3(s-t)^2$. Equality is attained at $(s,t)=(\sqrt3/2,-\sqrt3/2)$ since
+\[
+ c(k)+c(1/k)-12=(k-1)^2(k^2+5k+1)/k^2\ge0 .
+\]
+The mixed sums are $(1,-1)$ for a split after two steps in $(e_1,e_2,e_3,-e_1)$.
+
+We prove the theorem by induction on blocks in an exterior algebra. This avoids the optimization over auxiliary linear data in the earlier argument. In particular it supplies the binary comparison used in \cite{Strict,Last}, independently of the intermediate supporting inequalities for two blocks.
+
+\section{Block data}
+Use positive weights $w_i$ normalized by $\sum_i\arctan w_i=\pi$ and set $S=\sum_i w_i$. Identify Euclidean vectors and covectors. Write juxtaposition for exterior multiplication and use the norm with increasing products of an orthonormal basis orthonormal. The comass of a three-form is its maximum absolute value on orthonormal triples.
+
+On a block of coordinate axes $e_i$ put
+\[
+ r=\sum_i\sqrt{w_i}e_i,\quad K=\sum_{i<j}\sqrt{w_iw_j}\,e_i e_j,\quad
+ m=|r|^2,\quad d=r/\sqrt m.
+\]
+For a proper block with angle $x=\sum_i\arctan w_i<\pi$, put
+\[
+ g=1-m\cot x .
+\]
+This is zero on singletons and strictly positive on larger blocks. For $x<\pi/2$ use strict superadditivity of the tangent on positive summands with sum below $\pi/2$, and otherwise use $\cot x\le0$.
+
+Choose $(s,t)\in\mathcal D$ independently at each node. Define the block form $T$ by zero on singletons and
+\[
+ T=T_L+T_R+sK_L r_R+t r_L K_R.
+\]
+Every triple is accounted for at its first separating split.
+
+\begin{theorem}[Block replacement]\label{replace}
+Let $H$ be a Euclidean space containing the block direction $d$ and otherwise orthogonal to the block. Let $F$ be any three-form on $H$, and $U\in H$ perpendicular to $d$, with $|U|^2\le S-m$. For a fresh unit axis $e$ perpendicular to $H$, suppose
+\[
+ F+\sqrt{g/S}\, U d e
+\]
+has comass at most one. Then
+\[
+ F+(UK+T)/\sqrt S
+\]
+has comass at most one on the space obtained by adjoining the block to $H$.
+\end{theorem}
+
+\section{The scalar estimate}
+Let two children have masses $a,b$ and angles $x,y$ with $x+y<\pi$. Write $m=a+b$,
+\[
+ A=1-a\cot x,\quad B=1-b\cot y,\quad g=1-m\cot(x+y).
+\]
+The addition formula gives
+\[
+ D=m-bA-aB=ab(\cot x+\cot y)>0,\quad
+ gD=aA+bB-mAB+mab .
+\]
+We first record
+\[
+ a^2\ge A(3-A),\qquad b^2\ge B(3-B).
+\]
+Indeed the first inequality is equivalent to $a^2+a\sin x\cos x-2\sin^2x\ge0$. The left side increases for $a\ge x$ since $|\sin x\cos x|\le x$. At $a=x$ the function has zero value and derivative at zero and second derivative $4\sin x(\sin x-x\cos x)>0$ on $(0,\pi)$. Interchange the children for the other inequality.
+
+\begin{lemma}\label{gaps}
+If $A,B>0$, put $k=\sqrt{B/A}$. Then
+\[
+ L=\frac{m(g-A)}{bA}\ge c(k),\qquad
+ R=\frac{m(g-B)}{aB}\ge c(1/k).
+\]
+\end{lemma}
+\begin{proof}
+Set $u=a/\sqrt A$, $v=b/\sqrt B$, $M=1-D/m=kA(v+ku)/(u+kv)$. Subtracting $AD$ from $gD$ and dividing by $bA$ gives
+\begin{align*}
+ LD/m&=u^2-1+A+k^2+kuv-B,\\
+ (L-c(k))D/m&=(u^2-3+A)+k(uv-3)+c(k)M-B .
+\end{align*}
+The first parenthesis on the last line is nonnegative. Multiplying the remaining terms by $(u+kv)/k$ reduces the desired bound to
+\begin{equation}\label{mixed}
+ (3-uv)(u+kv)\le A\big((2+3k)v+(k+3k^2+k^3)u\big).
+\end{equation}
+If $(1-k)(u-v)\le0$, the left side equals
+\[
+ 3(1-k)(u-v)+v(3-u^2)+ku(3-v^2)\le A(v+k^3u),
+\]
+which suffices. If $k<1$ and $u>v$, use $3-uv\le3-v^2\le k^2A$ and $k^3\le1$ in \eqref{mixed}. If $k>1$ and $u<v$, use $3-uv\le3-u^2\le A$. This proves the first bound. Swapping the children proves the second.
+\end{proof}
+
+On three orthogonal unit axes $h,e_L,e_R$ put
+\begin{align*}
+ P&=-\sqrt{ab}\,h+\sqrt{aA/m}\,e_L+\sqrt{bB/m}\,e_R,\\
+ V_{s,t}&=s\sqrt{bA/m}\,e_L-t\sqrt{aB/m}\,e_R .
+\end{align*}
+\begin{lemma}\label{energy}
+For $(s,t)\in\mathcal D$ and every vector $v$ on these axes,
+\[
+ P(v)^2/g+|\iota_v(h V_{s,t})|^2\le |v|^2 .
+\]
+\end{lemma}
+\begin{proof}
+Write $V=V_{s,t}$ and $P_0=P+\sqrt{ab}\,h$. Put $\delta=1-|V|^2\ge D/m>0$. The quadratic form $|v|^2-|\iota_v(hV)|^2$ has blocks $\delta$ and $I-VV^t$ in the splitting into the axis $h$ and the remaining plane. The squared dual norm of $P$ is
+\[
+ \frac{ab}{\delta}+|P_0|^2+\frac{\langle P_0,V\rangle^2}{\delta}
+ =\frac{|P|^2-AB(at+bs)^2/m^2}{\delta}.
+\]
+Here the squared area of the parallelogram spanned by $P_0,V$ is $AB(at+bs)^2/m^2$. By the formula for $gD$,
+\begin{align*}
+ &m^2(g\delta-|P|^2)+AB(at+bs)^2\\
+ &\quad= bA m(g-B)(1-s^2)+aB m(g-A)(1-t^2)-abAB(s-t)^2 .
+\end{align*}
+For $AB=0$ the right side is nonnegative directly, since $g>0$. Otherwise division by $abAB$ gives
+\[
+ R(1-s^2)+L(1-t^2)-(s-t)^2\ge0
+\]
+by Lemma~\ref{gaps} and \eqref{region}. The dual norm bound and Cauchy--Schwarz give the assertion.
+\end{proof}
+
+\begin{theorem}\label{sharp}
+The pairs satisfying Lemma~\ref{energy} for every proper split block are exactly $\mathcal D$.
+\end{theorem}
+\begin{proof}
+Testing $v=h$ forces $|V_{s,t}|^2\le1$. Take two weights one on the left and a single weight $b$ on the right. Then $A=1$, $B=0$ and $s^2b/(2+b)\le1$ for every $b>0$. This gives $|s|\le1$, and symmetry gives $|t|\le1$. Any remaining angle can be supplied by two equal external weights.
+
+Fix $k>0$ and an integer $N\ge2$. Use $N$ weights $\tan(\varepsilon/N)$ on the left and $N$ weights $\tan(k\varepsilon/N)$ on the right. As $\varepsilon\downarrow0$, put $d_N=1-N^{-2}$. The cubic term of the tangent and the linear term of the cotangent give
+\begin{align*}
+ A&=d_N\varepsilon^2/3+O(\varepsilon^4),\qquad
+ B=d_N k^2\varepsilon^2/3+O(\varepsilon^4),\\
+ g&=\frac{\varepsilon^2}{3}
+ \left((1+k)^2-\frac{1+k^3}{N^2(1+k)}\right)+O(\varepsilon^4).
+\end{align*}
+Since $b/a\to k$, the ratios in Lemma~\ref{gaps} tend to
+\[
+ c(k)+\frac{3(1+k)}{N^2-1},\qquad
+ c(1/k)+\frac{3(1+1/k)}{N^2-1},
+\]
+respectively. The quadratic form in the proof of Lemma~\ref{energy} is positive definite, so its dual norm bound is necessary as well. Thus $R(1-s^2)+L(1-t^2)\ge(s-t)^2$. Taking first $\varepsilon\downarrow0$ and then $N\to\infty$ gives \eqref{region}.
+\end{proof}
+
+This sharpness concerns the local quadratic estimate. Whether the variation inequality itself permits further coefficients is a separate question.
+
+\section{Proof of block replacement}
+\begin{proof}[Proof of Theorem~\ref{replace}]
+For a singleton both additions vanish. For a larger block suppose the result holds for both children. It suffices to prove the desired bound with $T_L,T_R$ set to zero and
+\[
+ K_L=\sqrt A\,d_L e_L,\qquad K_R=\sqrt B\,d_R e_R
+\]
+on two fresh axes $e_L,e_R$. Indeed $K=K_L+K_R+r_L r_R$. The coefficient of $K_L$ before division by $\sqrt S$ is $U+s r_R$, of squared length at most $S-m+b=S-a$. It is orthogonal to the left block. All other terms with the children replaced depend on that block only through $d_L$. We may therefore restore the left child by induction. Then restore the right child with coefficient $U+t r_L$, of squared length at most $S-b$. Terms already restored on the left use only the direction $d_R$ of the right block.
+
+Use orthonormal axes
+\[
+ d=(\sqrt a\,d_L+\sqrt b\,d_R)/\sqrt m,\qquad
+ h=(\sqrt b\,d_L-\sqrt a\,d_R)/\sqrt m.
+\]
+Write $Q=V_{1,1}$ and $R=\sqrt m\, V_{s,t}$. Substitution gives the form to be bounded as
+\begin{equation}\label{small}
+ F+(U d P+U h Q+d h R)/\sqrt S .
+\end{equation}
+Indeed $d_L d_R=-dh$ and the two mixed terms contribute respectively $s\sqrt{bA}\,d h e_L$ and $-t\sqrt{aB}\,d h e_R$.
+
+Project a test three-plane onto $H$ and take a three-dimensional subspace $O$ of $H$ containing this projection. We may enlarge $H$ by unused directions, since pulling back by orthogonal projection cannot increase comass. Choose an orthonormal basis $b_1,b_2,b_3$ of $O$ with the projections of $U,d$ in the first two directions. Set
+\[
+ f=F(b_1,b_2,b_3),\qquad \alpha=(U d)(b_1,b_2)/\sqrt S .
+\]
+Testing the assumed form on $b_1,b_2$ and a unit vector in the span of $b_3,e$ gives $f^2+g\alpha^2\le1$.
+
+The test plane contains a unit vector $w=z b_3+v$ perpendicular to $b_1,b_2$, with $v$ in the span of $h,e_L,e_R$. Contract \eqref{small} by $w$ after restriction to the sum of $O$ and these three axes. Its squared coefficient norm is
+\[
+ (fz+\alpha P(v))^2+
+ \frac1S\sum_{i=1}^2
+ \left|U(b_i)\iota_v(hQ)+d(b_i)\iota_v(hR)\right|^2 .
+\]
+The summands come from orthogonal coordinate pairs. The first square is at most $z^2+P(v)^2/g$. In the sum extend the two vectors $b_i$ to a full orthonormal basis of $H$. Since $U\perp d$, the enlarged sum before division by $S$ is
+\[
+ |U|^2|\iota_v(hQ)|^2+|\iota_v(hR)|^2
+ \le S\bigl(|v|^2-P(v)^2/g\bigr)
+\]
+by Lemma~\ref{energy} for both coefficients and $|U|^2+m\le S$. Thus the squared norm is at most $z^2+|v|^2=1$. Evaluation on the other two orthonormal vectors of the test plane proves the bound.
+\end{proof}
+
+\section{The root and prescribed lengths}\label{rootcalc}
+\begin{proof}[Proof of Theorem~\ref{variation}]
+At the root use the same child replacements with $F=0$ and $U=0$. The resulting form is $d h R/\sqrt S$. Now $m=S$ and $x+y=\pi$, so
+\[
+ |R|^2=s^2 bA+t^2 aB\le bA+aB=m-ab(\cot x+\cot y)=S.
+\]
+Both children are proper blocks. Restoring them by Theorem~\ref{replace} gives comass at most one for $T/\sqrt S$.
+
+By the arc formula of \cite{Arc}, choose positive weights $w_i'$ minimizing $\sqrt{\sum_i w_i'}\,\mu$ under $\sum l_i^2/w_i'=3$, with $\sum\arctan(w_i'/\mu)=\pi$. This minimum is $6C(l)$. Apply the bound above with $w_i=w_i'/\mu$. Scaling back multiplies the three-form by $\mu^{3/2}$, giving comass at most $6C(l)$ for the unnormalized form. Evaluate it on the three rows of the matrix of columns $v_i/\sqrt{w_i'}$. Their squared norms sum to three, so their parallelepiped volume is at most one. The evaluation is precisely the sum of $sp+tq$ over the tree. Choosing the maximizing coefficients independently proves the result. On the maximizing arc of \cite{Arc} the increasing determinants are positive, so the choice $(1,1)$ attains every local maximum and gives equality.
+\end{proof}
+
+\section{A necessary test using two external steps}
+Fix any finite block of positive weights $z_i$. On this block write $m=\sum z_i$, $d=r/\sqrt m$, $K_0=K$ and $P=K_0(d,\cdot)$. Let $T$ be its weighted three-form for a fixed choice of coefficients in a binary subdivision, and $T_+=r K_0$ the form for all coefficients one.
+
+\begin{lemma}\label{test}
+Suppose the signed sum with these coefficients obeys the bound $6C(l)$ for every path obtained by adjoining two steps after the block, with all lengths arbitrary. The root separates the block from the two steps and uses $(1,1)$. Then
+\[
+ |T(d,P,\cdot)|\le |T_+(d,P,\cdot)|.
+\]
+\end{lemma}
+\begin{proof}
+The hypothesis implies the corresponding weighted comass bound for every normalized list of weights $w_i$ on the enlarged path. Indeed for any matrix with three orthonormal rows multiply column $i$ by $\sqrt{w_i}$ and take its length as $l_i$. Then $\sum l_i^2/w_i=3$, so $6C(l)\le\sqrt S$ by the arc formula. Frames with zero columns are limits of frames with no zero columns, by small rotations of the coordinate axes. Reversing one row gives the other sign.
+
+Use block weights $\varepsilon z_i$ and two equal external weights
+\[
+ W=\cot\left(\tfrac12\sum_i\arctan(\varepsilon z_i)\right)
+ \sim 2/(m\varepsilon).
+\]
+For small positive $\varepsilon$ the enlarged list is normalized. Write $U,H$ for the normalized sum and a signed normalized difference of the last two axes. The full form divided by $\sqrt S$ is
+\[
+ \Omega_T=\lambda U d H+\varepsilon\sqrt{2W/S}\,U K_0+
+ \varepsilon^{3/2}T/\sqrt S,\qquad
+ \lambda=W\sqrt{m\varepsilon/S}\to1 ,
+\]
+choosing the sign of $H$ accordingly. The last term is $O(\varepsilon^2)$.
+
+Take an oriented maximizing orthonormal frame $(u,v,w)$ for $\Omega_{T_+}$. Its value is one by \cite{Arc}. Since the limiting form is $U d H$, every subsequential limit of maximizing planes is the oriented plane of $U,d,H$. Thus we may take $u$ along the positive projection of $U$, then $v$ along the projection of $d$ onto the remaining two-plane. Completing the oriented frame gives $u\to U$, $v\to d$, $w\to H$, with $v,w\perp U$ and $w\perp d$.
+
+The contraction $\Omega_{T_+}(u,v,\cdot)$ equals $w$ since it has norm at most one and takes value one on $w$. Restrict it to the block perpendicular to $d$. The first term vanishes there and the second gives
+\[
+ \varepsilon\sqrt{2W/S}\,\langle U,u\rangle K_0(v,\cdot)
+ =\varepsilon P+o(\varepsilon)
+\]
+on this subspace. Since $P\perp d$, the block component of $w$ is $\varepsilon P+o(\varepsilon)$.
+
+Contract instead with $v,w$. In both forms the first two terms give the same multiple of $U$ orthogonal to the last contribution. Since $\Omega_{T_+}(v,w,\cdot)$ has norm one and $\Omega_T(v,w,\cdot)$ has norm at most one, it follows that
+\[
+ |T(v,w,\cdot)|\le |T_+(v,w,\cdot)|.
+\]
+Divide by $\varepsilon$ and pass to the limit.
+\end{proof}
+
+\section{The exact variation region for two pairs}
+
+Suppose a split separates two steps from two steps. At every such split replace $c(k)$ in \eqref{region} by
+\[
+ c_2(k)=(1+k)(3+k)
+\]
+and call the resulting set $\mathcal D_2$. Leave all other splits unchanged.
+\begin{theorem}\label{pair}
+Theorem~\ref{variation} holds with this enlargement. No further pair can be added at these splits, even if all other nodes use $(1,1)$. In particular the largest permitted value of $s-t$ at these splits is $4/\sqrt5$.
+\end{theorem}
+\begin{proof}
+For a pair of weights $w,w'$ the addition formula gives $A=ww'$, so $u\ge2$, and likewise $v\ge2$. In Lemma~\ref{gaps} the identity becomes
+\[
+ (L-c_2(k))D/m=(u^2-4+A)+k(uv-4)+c_2(k)M-B.
+\]
+All terms are nonnegative since
+\[
+ (c_2(k)M-B)(u+kv)=kA\big((c_2(k)-k^2)v+k(c_2(k)-1)u\big)>0 .
+\]
+This gives both improved gap bounds. Thus Lemma~\ref{energy} applies to the larger region at these nodes. If the split occurs at the root, only the box constraints are needed. The symmetric value follows from $c_2(1)=8$ and $c_2(k)+c_2(1/k)\ge16$, with equality in the support bound at $s=-t=2/\sqrt5$.
+
+Conversely suppose that a coefficient pair is allowed whenever the children have two steps each. First $|s|,|t|\le1$. Indeed use a four-step path with this root split. As in the proof of Lemma~\ref{test}, its normalized weighted form has comass at most one. Test a coordinate triple with the unused weight tending to zero and the other three equal weights tending to $\sqrt3$ under the angle constraint. The absolute evaluation after division by $\sqrt S$ tends to $|s|$ or $|t|$ according to the triple.
+
+For $k>0$ apply Lemma~\ref{test} to weights $(1,1,k,k)$. In the notation of \eqref{small} we have $a=2$, $b=2k$, $A=1$, $B=k^2$. Each two-dimensional child has $K_L=d_L e_L$ or $K_R=k d_R e_R$ with a suitable choice of axis. Thus $K_0=dP+hQ$ with $P$ exactly as in Lemma~\ref{energy}, and $T=\sqrt m\,d h V_{s,t}$. We are using only the algebraic decomposition here, with no angle restriction on the unscaled weights. Consequently
+\[
+ |\iota_P(hV_{s,t})|^2\le|\iota_P(hV_{1,1})|^2 .
+\]
+The left side is
+\[
+ 4k\,\frac{ks^2+k^2t^2}{1+k}+\frac{k(s-k^2t)^2}{(1+k)^2}.
+\]
+Subtracting this from the value at $(1,1)$ gives
+\[
+ \frac{k^3}{(1+k)^2}
+ \big(c_2(k)(1-t^2)+c_2(1/k)(1-s^2)-(s-t)^2\big).
+\]
+Nonnegativity for every $k>0$ proves membership in $\mathcal D_2$.
+\end{proof}
+
+\section{An obstruction for arbitrary block sizes}
+Let $\mathcal U$ be the set of pairs admissible at a single specified split of arbitrary size in every binary tree, with every other split allowed to use either $(1,1)$ or $(-1,-1)$ independently. Here admissibility means that each resulting signed sum is at most $6C(l)$ for every path. Thus $\mathcal D\subseteq\mathcal U$. Reversing the sign of the specified pair preserves membership, by reflecting the path and negating the other coefficients.
+
+\begin{theorem}\label{outer}
+For $(s,t)\in\mathcal U$ put $x=|s-t|/2$ and $y=(s+t)/2$. Then
+\[
+ 81x^2+2x+61y^2\le63.
+\]
+In particular,
+\[
+ \sqrt3\le\sup_{\mathcal U}(s-t)\le
+ \frac{2(\sqrt{5104}-1)}{81}<1.74.
+\]
+The pair $(87/100,-87/100)$ already fails on a path of 42 steps.
+\end{theorem}
+\begin{proof}
+By sign symmetry take $s\ge t$. Apply Lemma~\ref{test} to two children of $N\ge2$ steps each with every unscaled weight $1/N$. Use all positive coefficients inside the left child and all negative coefficients inside the right child.
+
+On one child write $d_0$ for its unit direction, $K_*$ for its two-form, $p=K_*(d_0,\cdot)$ and $J=K_*-d_0p$. Then $J(d_0,\cdot)=0$. Put $j=J(p,\cdot)$. In coordinates indexed from $1$ to $N$, set $q_i=(2i-N-1)/N$. Direct summation gives
+\[
+ p_i=q_i/\sqrt N,\qquad
+ A=|p|^2=(1-N^{-2})/3,\qquad
+ j_i=(q_i^2-A)/(2\sqrt N).
+\]
+Indeed $\sqrt N K_*(p,e_i)$ is the difference of the sums of $q_\ell$ before and after $i$, divided by $N$, hence equals $(q_i^2-3A)/2$. Adding $A$ gives $(q_i^2-A)/2$. The formula
+\[
+ B=|j|^2=A(1-4/N^2)/15
+\]
+follows by averaging $q_i^4$, whose mean is $(1-N^{-2})(3-7/N^2)/15$.
+
+Use subscripts $L,R$ for the two copies of these objects. Thus $d=(d_L+d_R)/\sqrt2$, $h=(d_L-d_R)/\sqrt2$ and
+\[
+ P=-h+(p_L+p_R)/\sqrt2 .
+\]
+The terms of $T$ containing neither $J_L$ nor $J_R$ give $dh(s p_L-t p_R)$. The remaining terms are
+\[
+ (d_L+s d_R)J_L+(t d_L-d_R)J_R.
+\]
+Contracting the latter with $d,P$ gives $(1+s)j_L/2+(t-1)j_R/2$. These two vectors are orthogonal to one another and to $h,p_L,p_R$. The first part gives squared norm $A(s^2+t^2)+A^2(s-t)^2/2$. Thus
+\[
+ |T(d,P,\cdot)|^2=2A\big((1+A)x^2+y^2\big)
+       +\tfrac B2\big((1+x)^2+y^2\big).
+\]
+For $T_+$ the mixed coefficients are both one and the internal signs are both positive, giving $2(A+B)$. Comparing by Lemma~\ref{test} and letting $N\to\infty$ gives the ellipse inequality since $A\to1/3$ and $B\to1/45$. Completing the square gives the upper bound. Theorem~\ref{variation} gives the lower bound.
+
+Already at $N=20$, $x=87/100$ and $y=0$, the squared norm exceeds $2(A+B)$ by $356573/2000000000$. Two external steps suffice by Lemma~\ref{test}.
+\end{proof}
+
+\subsection*{An explicit finite check}
+The script \texttt{check\_binary\_example.py} also verifies a strict violation at fixed weights using integers. Give each of the forty internal steps weight $1/1000$ and each external step weight $\cot(20\arctan(1/1000))$. All weights are rational by the addition formula. Starting at $(1,0)$ on the unit circle advance by $2\arctan w_i$ and record each chord midpoint. Subtract the mean of the last two midpoints from all midpoints and multiply the $i$th column by $\sqrt{w_i}$. Call the resulting rows $v,w$. With $F$ the full weighted form before division by $\sqrt S$, the script checks
+\[
+ |F(v,w,\cdot)|^2>S\big(|v|^2|w|^2-\langle v,w\rangle^2\big)>0
+\]
+for the indicated coefficients, and equality in the first comparison for all positive unit coefficients. Square roots cancel since each contracted coordinate has a factor $\sqrt{w_i}$. Orthonormalizing the two rows and taking the normalized contraction as third row contradicts the necessary comass bound directly.
+
+\section{A four-step block outside the binary convex hull}\label{four}
+
+We can also replace a block for which the internal determinants and the external pair coefficients have different patterns. The example below comes from triangulations of a polygon bounded by a spatial path and one closing edge.
+
+\begin{theorem}\label{atom}
+For $n\ge5$ call the last four steps $B,C,D,E$ in order. Start with the sum of all increasing determinants. Make the following changes.
+\begin{itemize}
+\item Delete every determinant on $i,C,D$ with $i$ preceding $B$.
+\item Delete the determinant on $B,C,E$ and reverse the sign on $B,C,D$.
+\end{itemize}
+The absolute value of the resulting sum is at most $6C(l)$. For $n\ge6$ its array is outside the convex hull of the binary arrays of Theorem~\ref{variation}, even allowing signed permutations.
+\end{theorem}
+Here and below a letter denoting a step in a determinant stands for its index. The separation concerns coefficient arrays. The determinant values themselves satisfy additional relations.
+
+There is a direct volume interpretation. Label the partial sums $0,\ldots,n$ in path order and suppose the path closes by an edge on a triangulated convex hull. Start with two triangulations of the cycle, the fans from $n$ and from $0$. In the first flip the diagonal $(n-3,n)$ in the quadrilateral on $n-4,n-3,n-2,n$. In the second flip $(0,n-2)$ in the quadrilateral on $0,n-3,n-2,n-1$. If the resulting disks form the hull boundary, its volume is at most $C(l)$. Indeed six times the volume is the absolute difference of the two sums of triangle determinants taken in increasing vertex order. The fan from $n$ gives the full increasing sum and the fan from $0$ gives zero. The first flip subtracts $\det(B,C,D+E)$ and the second adds $\det(\sum_{i\le n-3}v_i,C,D)$ to the respective sums, by multilinearity. This gives exactly Theorem~\ref{atom}.
+
+\subsection{A criterion for a general block}
+Use a proper block of mass $m$, angle $x$, direction $d$ and $g=1-m\cot x>0$. Let $K,T$ be any two-form and three-form on this block, and write
+\[
+ K=dP+J,\qquad P=\iota_d K,\quad \iota_d J=0 .
+\]
+The conclusion of Theorem~\ref{replace} holds for this pair if, for every $v$ in the block perpendicular to $d$,
+\begin{equation}\label{twoforms}
+ \frac{P(v)^2}{g}+|\iota_v J|^2\le |v|^2,\qquad
+ \frac{mP(v)^2}{g}+|\iota_v T|^2\le m|v|^2 .
+\end{equation}
+Indeed, use $O,b_1,b_2,b_3,f,\alpha$ as in the proof of Theorem~\ref{replace}. Again contract by a unit vector $z b_3+v$ of the test plane perpendicular to $b_1,b_2$. After restriction to $O$ and the internal axes, the squared norm is bounded by
+\[
+ (fz+\alpha P(v))^2+
+ S^{-1}\bigl(|U|^2|\iota_v J|^2+|\iota_v T|^2\bigr).
+\]
+To see this, extend the external basis to all of $H$ for the terms containing at most one external axis. They are orthogonal since $U$ is perpendicular to the block, and projection back can only decrease the norm. The term with two external axes is the displayed square. Use $f^2+g\alpha^2\le1$, \eqref{twoforms} and $|U|^2\le S-m$ to obtain a bound of $z^2+|v|^2=1$.
+
+\subsection{The two determinants}
+On the four axes in order use the following arrays in lexicographic order, multiplying entries by the square root of the product of their weights:
+\[
+ K:\ (1,1,1,0,1,1),\qquad T:\ (-1,0,1,1).
+\]
+We verify \eqref{twoforms}. In this calculation denote the four weights by $a,b,c,d_0$, put $D_0=abcd_0$ and use elementary symmetric polynomials $\sigma_j$ of these weights. Put
+\[
+ h=m-\sigma_3,\quad r=1-\sigma_2+D_0,\quad Q=h-mr .
+\]
+The product of the four factors $1+\mathrm i w_i$ is $r+\mathrm i h$. Thus $h>0$ and $Q=hg>0$ since $0<x<\pi$.
+
+Set $y_i=\sqrt{w_i}v_i$, so that $\sum y_i=0$. Let $k_{ij},t_{ijk}$ be the alternating entries before inserting weights. Write
+\begin{align*}
+ N&=\sum_i y_i^2/w_i,\quad
+ u=\sum_{i,j}w_i k_{ij}y_j,\\
+ V&=\sum_i w_i\left(\sum_j k_{ij}y_j\right)^2,\quad
+ M=\sum_{i<j}w_iw_j\left(\sum_s t_{sij}y_s\right)^2 .
+\end{align*}
+Then $P(v)=u/\sqrt m$, $|\iota_v J|^2=V-u^2/m$ and $|\iota_v T|^2=M$. The required nonnegative forms are
+\[
+ A=N-V-ru^2/Q,\qquad B_0=mN-M-hu^2/Q.
+\]
+Take their matrices in the first three $y$ variables after eliminating the fourth. With $q=ab+ad_0+bd_0$, put
+\begin{align*}
+ R&=(a+b+d_0)q-abd_0=(a+b)(a+d_0)(b+d_0),\\
+ W&=c(b+c)h+ad_0\bigl(mc^2(q-1)+R\bigr).
+\end{align*}
+Expansion gives
+\begin{align*}
+ D_0Q\det A&=bc(b+c)(h+abc+bcd_0)(1+a^2)(1+d_0^2),\\
+ D_0Q\det B_0&=b(h+abd_0)(m^2-D_0)W.
+\end{align*}
+For a short way to check either expansion write the form on four variables as $y^tLy-\rho u^2/Q$ with $u=z^ty$. Border $L$ by $z$ and the all-ones vector, with lower two rows $(\rho z^t,Q,0)$ and $(\mathbf1^t,0,0)$. Multiply each of the first four rows by its weight. The negative of the determinant is the indicated left side, by eliminating the $Q$ pivot and then imposing the sum constraint. The included \texttt{four.py} checks both polynomial identities by this expansion.
+
+Since $\sigma_3=D_0\sum_i1/w_i<m$, we have $16D_0<m^2$. Also $W>0$ for $q\ge1$. For $q<1$ use $h-m(1-q)=R$ to write
+\[
+ W=c\bigl(b+c(1-ad_0)\bigr)h+ad_0(1+c^2)R>0 .
+\]
+Thus both determinants are positive. Scale the weights simultaneously toward zero. The angle stays below $\pi$. For small positive scale both forms are positive on the subspace $u=0$ of dimension at least two, since $N$ scales inversely, $V$ linearly and $M$ quadratically. Positivity of the determinants gives positive definiteness on all three dimensions. Continuity and nonvanishing of the determinants preserve it along the scaling interval. This proves \eqref{twoforms}.
+
+\begin{proof}[Proof of Theorem~\ref{atom}]
+Split at the root just before $B$. Use the usual full increasing pair and triple arrays on the left and the two displayed arrays on the right. The two mixed terms are $K_Lr_R+r_LK_R$. The root calculation of Section~\ref{rootcalc} applies unchanged. Restore the left block by Theorem~\ref{replace} and the right by \eqref{twoforms}. This gives exactly the specified changes and proves the bound after the same passage to prescribed lengths.
+
+It suffices to prove separation for six steps. Restriction to any six steps retaining the final four preserves the indicated array and sends a signed binary array to another such array by pruning empty subtrees. In a convex combination representing the array, every entry of absolute value one must agree in every summand of positive mass. We call these entries prescribed. In six steps the only other positions are $1CD,2CD,BCE$. We show that every matching signed binary array is forced to have coefficient $+1$ at $BCE$, a contradiction.
+
+Here are full details of the finite check in \texttt{separation.py}. Enumerate orders of the six labels with first label smaller than last, and all step signs with the first label positive. Reversing an order reverses triple parity and interchanges the two mixed coefficients, so replace $(s,t)$ by $(-t,-s)$ at each reflected split. Reversing all signs is absorbed by negating all coefficients. Both operations preserve the region.
+For each order and sign choice try all cuts of the list recursively. At a cut multiply each prescribed crossing entry by the product of its step signs and the parity of its order in the list. All these demands must agree, since the region excludes $(1,-1)$ and $(-1,1)$. Accept a cut if this test passes and both children admit a subdivision. Lists of length at most two are automatic. At the unique split separating $BCE$ also test whether the same mixed coefficient is prescribed by another triple and, after restoring order and signs, gives $+1$ at $BCE$. Flag a failure of this last test and propagate flags through accepted cuts by disjunction. Of $360\cdot32$ cases, 96 admit a subdivision and none admits a flagged one. This proves the assertion.
+\end{proof}
+
+\section{Two end blocks of arbitrary sizes}\label{ends}
+
+The two changes of diagonal in Section~\ref{four} can be made at any interior triple. In this section we give a strict bound. Its proof uses a larger polynomial certificate than the direct four-step calculation.
+
+\begin{theorem}\label{both}
+Split an ordered path as $A,B,C,D,E$, where $A,E$ are nonempty lists of arbitrary sizes and $B,C,D$ are single steps. Write $J$ for the sum of increasing determinants after deleting
+\[
+ iCD\ (i\in A),\qquad BCj\ (j\in E),\qquad BCD .
+\]
+For all positive lengths,
+\[
+                   |J|+|\det(B,C,D)|<6C(l).
+\]
+\end{theorem}
+
+In particular, consider a triangulated hull with the path and one closing edge as a Hamiltonian cycle. Put $p=|A|$ here for the number of steps in the initial list. In the fan from $n$ flip the diagonal $(p+1,n)$ in the quadrilateral $(p,p+1,p+2,n)$. In the fan from $0$ flip $(0,p+2)$ in $(0,p+1,p+2,p+3)$. If the two resulting disks form the boundary, its volume is strictly below $C(l)$. As in Section~\ref{four}, the two changes subtract
+\[
+ \det\left(B,C,D+\sum_{j\in E}v_j\right)
+ +\det\left(\sum_{i\in A}v_i+B,C,D\right)
+\]
+from the difference of the fan sums. Thus this difference becomes $J-\det(B,C,D)$.
+
+\subsection{Reduction to five axes}
+It suffices to bound the weighted comass for both coefficients $\epsilon=\pm1$ of $BCD$ strictly below $\sqrt S$ with the weights normalized as before. Write $a,b,c,d,e$ for the five masses and $m=b+c+d+e$, so $S=a+m$. Reversing the list interchanges the two families of deletions and changes the overall sign. Hence suppose $a\ge e$.
+
+Keep $B,C,D$ as individual coordinate axes. Replace the block $E$ provisionally by its direction and one fresh axis as in Theorem~\ref{replace}. Let
+\[
+ \alpha=\sum_{j\in E}\arctan w_j,\quad Z=\cot\alpha,\quad g_E=1-eZ,
+\]
+\[
+ x=\arctan b+\arctan c+\arctan d+\alpha<\pi .
+\]
+Name the first four orthonormal covectors multiplied by $\sqrt b,\sqrt c,\sqrt d,\sqrt e$ respectively $r_1,\ldots,r_4$. Write $r_5=\sqrt{g_E/e}\,\eta$ for the fifth covector with $\eta$ unit. With products denoting wedges, use
+\begin{align*}
+ r_*&=r_1+r_2+r_3+r_4,\qquad d_*=r_*/\sqrt m,\\
+ K&=\sum_{1\le i<j\le4}r_i r_j-r_2r_3+r_4r_5,\\
+ T&=\epsilon r_1r_2r_3+r_1r_3r_4+r_2r_3r_4+(r_1+r_2+r_3)r_4r_5 .
+\end{align*}
+In particular $r_4r_5$ is the provisional pair form of $E$. For $v\perp d_*$ in these five axes write
+\[
+ N=|v|^2,\qquad V=|\iota_v K|^2,\qquad M=|\iota_vT|^2,\qquad u=K(r_*,v).
+\]
+Set $H=b+c+d-bcd$, $R=1-bc-bd-cd$ and
+\[
+ h=R+ZH,\qquad r=RZ-H,\qquad Q=h-mr .
+\]
+Since $(R+\mathrm iH)(Z+\mathrm i)$ has argument $x$, we have $h>0$, $\cot x=r/h$ and $Q=h(1-m\cot x)>0$. Denote the forms on $d_*^\perp$ by
+\[
+ \mathcal A=N-V-ru^2/Q,\qquad \mathcal B=mN-M-hu^2/Q .
+\]
+
+\begin{lemma}\label{positive}
+Both $\mathcal A$ and $\mathcal B+e\mathcal A$ are positive definite.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{both} assuming Lemma~\ref{positive}]
+Split off $A$ at the root. Take both mixed coefficients equal to one. Start with the two provisional pair forms and restore $A$ as in Section~\ref{rootcalc}. We now have the hypothesis of Theorem~\ref{replace} for the right block, with $U=r_A$, $|U|^2=a$. The part independent of the internal axes of the right block is
+\[
+                      F=(T_A+K_A r_*)/\sqrt S .
+\]
+It has comass strictly below one. Indeed this is the full increasing form on $A$ with one additional weight $m$, divided by $\sqrt S$. With fewer than three axes it vanishes. Otherwise the compressed angle sum is strictly below $\pi$, since $\arctan m<x$, so the arc formula has parameter $\mu<1$.
+
+Use the contraction proof of Section~\ref{four} on the five axes. If $P=\iota_{d_*}K$ and $K=d_*P+K_0$, then $P(v)=u/\sqrt m$ and $|\iota_vK_0|^2=V-u^2/m$. The deficit in the squared norm estimate for a test vector $z b_3+v$ is at least
+\[
+ \frac{a\mathcal A(v)+\mathcal B(v)}{S}
+ =\frac{(a-e)\mathcal A(v)+(\mathcal B+e\mathcal A)(v)}{S}.
+\]
+This is strictly positive for $v\ne0$. When $v=0$ the estimate is strict by the bound on $F$. Thus the five-axis replacement gives strict inequality on every plane and hence in comass by compactness.
+
+Finally restore $E$. Its provisional pair form has coefficient $r_A+r_1+r_2+r_3$ before division by $\sqrt S$, of squared length $S-e$. All other terms depend on $E$ only through $r_4$. The usual binary replacement preserves a strict comass bound. Indeed, in the proof of Theorem~\ref{replace}, strictness of the hypothesis gives $f^2+g\alpha^2<1$ in the notation of that proof. The first Cauchy--Schwarz estimate is strict unless $z=P(v)=0$. In this last case both vectors $V_{s,t}$ and $V_{1,1}$ have norm strictly below one since the block is proper and $\delta\ge D/m>0$. The remaining contraction estimate is therefore strict for the unit vector $v$. Induction gives strictness after both child replacements, with the singleton case immediate.
+
+The restored form has exactly the specified coefficients. Apply the minimizing weights of Section~\ref{rootcalc} and take the larger of the two absolute values.
+\end{proof}
+
+\subsection{Restricted determinants}
+On $d_*^\perp$ take coordinates $y_i=r_i(v)$ for $1\le i\le3$, with $r_4(v)=-\sum_{i=1}^3 y_i$, and take $\eta(v)$ as the last coordinate. For either form $\mathcal L$ of Lemma~\ref{positive} let
+\[
+             D(\mathcal L)=(bcd/e)Q\det\mathcal L .
+\]
+Expansion gives
+\[
+ D(\mathcal A)=(1+Z^2)cd(c+d)(1+b^2)\bigl(h+cd(1+bZ)\bigr)>0
+\]
+since $\alpha+\arctan b<\pi$. The other determinant $P_\epsilon=D(\mathcal B+e\mathcal A)$ is a polynomial in $b,c,d,e,Z$ of degree at most three in $Z$.
+
+We describe the exact calculation in \texttt{two.py}. Temporarily take $g_E>0$ and use $y_5=r_5(v)$ in place of $\eta(v)$. In five unrestricted $y$ coordinates $N$ has diagonal entries reciprocal to the weights $b,c,d,e,f$ with $f=g_E/e$. For $V$ and $M$ take the squared coefficient norms of the contractions, weighting each remaining index by its weight. The sum defining $u$ uses only the first four weighted indices of $K$ in its first argument. Write the form as $y^tLy-\rho u^2/Q$ with $u=z^ty$. Border $L$ as in Section~\ref{four}, now using $(1,1,1,1,0)^t$ for the constraint. Multiply each of the five rows by the corresponding weight. The negative determinant is $bcdefQ$ times the restricted determinant in the $y$ coordinates. Divide by $e^2$ to obtain $D(\mathcal L)$, since the orthonormal last coordinate contributes the factor $f$ to the determinant. Substitute $f=1/e-Z$ and cancel powers of $e$ exactly. These identities extend to $g_E=0$ by continuity in the coordinates with $\eta$ unit.
+
+\subsection{An angle parameter}
+We use a parameter $0\le u_0<1$ with $u_0e<3$ such that
+\begin{equation}\label{cot}
+             Z=\frac{9-4u_0 e^2}{e(9-u_0^2e^2)} .
+\end{equation}
+To see existence, $Z\le1/e$ by $\alpha\ge\arctan e$. For $e\ge3$ the right side tends to $-\infty$ as $u_0$ increases to $3/e$. For $e<3$ we have $\alpha\le e$ and
+\[
+          \cot e>\frac{9-4e^2}{e(9-e^2)} .
+\]
+Indeed let $\beta(t)$ be the continuous argument starting at zero of
+$9-4t^2+\mathrm i t(9-t^2)$ for $0\le t\le3$. Multiplying $\beta'(t)-1$ by the squared modulus gives $t^4(6-t^2)$. Thus $\beta(t)-t$ first increases and then decreases, ending at $\pi-3>0$. This proves the strict inequality and hence \eqref{cot} by continuity.
+
+Hold $u_0$ fixed while scaling $b,c,d,e$ down together. The angle in \eqref{cot} is increasing in $e$, since the numerator of the argument derivative is
+\[
+ 81+9u_0(4-3u_0)e^2+4u_0^3e^4>0.
+\]
+It is at least $\arctan e$. Thus $x<\pi$ and $Q>0$ along the entire scaling interval.
+
+\subsection{A certificate for the second determinant}
+Put
+\begin{align*}
+ L&=9(bcd+e(bc+bd+cd))+u_0e^2(4(b+c+d)+u_0e),\\
+ U&=9u_0e^2(4bcd+u_0e(bc+bd+cd)).
+\end{align*}
+The imaginary part of
+\[
+  (1+\mathrm i b)(1+\mathrm i c)(1+\mathrm i d)
+       \bigl(9-4u_0e^2+\mathrm i e(9-u_0^2 e^2)\bigr)
+\]
+is $9m-L+U/9$. Under scaling by $\lambda>0$ this becomes $\lambda(9m-\lambda^2L+\lambda^4U/9)$. The quadratic $y^2-Ly+mU$ therefore has largest root $\xi$ strictly below $9m$, by putting $y=9m/\lambda^2$. Indeed the angle sum is below $\pi$ for $0<\lambda\le1$ and reaches $\pi$ at a larger scale. For $u_0>0$ the last angle alone reaches $\pi$ at $\lambda e=3/u_0$, and for $u_0=0$ the limiting sum is $2\pi$. Consequently
+\[
+                 L/2\le\xi\le L,\qquad L(L-\xi)\le2mU .
+\]
+
+Substitute \eqref{cot} in $P_\epsilon$ and multiply by $[e(9-u_0^2e^2)]^3$. Write the resulting polynomial as $\sum_{i=0}^7 F_i$, where $F_i$ is homogeneous of degree $8+2i$ in $b,c,d,e$ with $u_0$ fixed. These degrees are checked in the expansion. It suffices to prove positivity at $y=9m$ of
+\[
+             \sum_{i=0}^7 F_i(9m)^i y^{7-i}.
+\]
+For $0\le j\le7$ reduce the coefficient of $(y-\xi)^{7-j}$ to $B_j+\xi A_j$ by the rule $\xi^2=L\xi-mU$. Explicitly reduce
+\[
+          \sum_{i=0}^j \binom{7-i}{7-j} F_i(9m)^i\xi^{j-i}.
+\]
+For any polynomial $P$ of degree at most $k$ in $u_0$ write $[P]_k=(1+v)^kP(v/(1+v))$. Take $v=u_0/(1-u_0)$ and $k=2j+6$. Keep the positive coefficients of $[A_j]_k$ in $A_j^+$. Then
+\begin{align*}
+ (1+v)^{k+2}L(B_j+\xi A_j)&\ge Z_j,\\
+ Z_j&=[L]_2[B_j+LA_j]_k-2m[U]_2 A_j^+ .
+\end{align*}
+This uses $0\le L(L-\xi)\le2mU$ and holds even when $A_j$ is negative.
+
+Put $t=(9m-\xi)(1+v)^2$. The desired value times $(1+v)^{22}L$ is bounded below by $\sum_{j=0}^7 Z_j t^{7-j}$. For $j\ge4$ each $Z_j$ has only positive nonzero coefficients, with a term independent of $v$ in $Z_7$. For the other four factor out $t^7$ and write $s=1/t$. It remains to check $Z_0+Z_1s+Z_2s^2+Z_3s^3$. From this polynomial subtract positive integer multiples of
+\[
+                    X^y+X^{2x-y}-2X^x,\qquad X=(b,c,d,e,v,s).
+\]
+Each difference is a monomial times a square, since the endpoints are nonnegative integer vectors of the same parity in every coordinate. All remaining coefficients are nonnegative. The table gives the term counts before subtraction.
+\begin{center}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{crrrrrrrrr}
+\toprule
+$\epsilon$&$Z_0$&$Z_1$&$Z_2$&$Z_3$&$Z_4$&$Z_5$&$Z_6$&$Z_7$&Squares\\
+\midrule
+$-1$&1582&4438&8273&13818&21532&31732&42467&49350&38\\
+$+1$&1582&4482&8273&13818&21532&31831&42467&49350&33\\
+\bottomrule
+\end{tabular}
+\end{center}
+The file \texttt{two.json} lists $(x,y,n)$ for each subtraction with multiplicity $n$. Running \texttt{python3 -B two.py} with Python-FLINT and assertions enabled checks both determinants, the degrees, the reductions and every subtraction using integer arithmetic. This proves $P_\epsilon>0$.
+
+\begin{proof}[Conclusion of Lemma~\ref{positive}]
+Both determinants remain positive along the scaling interval. For sufficiently small scale $\lambda$, both forms are positive on the kernel of $u$ in $d_*^\perp$. Indeed in orthonormal coordinates $K=O(\lambda)$ and $T=O(\lambda^{3/2})$, since \eqref{cot} gives $g_E=O(\lambda^2)$. The positive terms there are $N$ and $(m+e)N$ at the scaled masses. Thus at most one eigenvalue could be nonpositive, and the determinant excludes this. Continuity completes the proof.
+\end{proof}
+
+\subsection{The other pair of flips and variation on the ends}
+
+There is a second pattern. In the fan from $0$ flip $(0,p+1)$ in $(0,p,p+1,p+2)$. In the fan from $n$ flip $(p+2,n)$ in $(p+1,p+2,p+3,n)$. The two terms subtracted from the increasing sum are now
+\[
+ \det\left(\sum_{i\in A}v_i,B,C\right)
+ +\det\left(C,D,\sum_{j\in E}v_j\right).
+\]
+Neither contains the central triple. The following result permits either pattern and also retains the variation within each end block.
+
+\begin{corollary}\label{outward}
+Fix binary subdivisions within $A$ and $E$. Let $W_A,W_E$ be the sums of $\Psi$ over their respective nodes as in Theorem~\ref{variation}. From the increasing determinant sum remove triples entirely in either end, the central triple $BCD$, and one of the following two lists:
+\[
+ \begin{array}{ll}
+ iCD,\ BCj & (i\in A,\ j\in E),\\
+ iBC,\ CDj & (i\in A,\ j\in E).
+ \end{array}
+\]
+Denote the remainders by $J_1,J_2$, respectively. Then
+\[
+ \max(|J_1|,|J_2|)+|\det(B,C,D)|+W_A+W_E<6C(l).
+\]
+\end{corollary}
+
+\begin{proof}
+For the second pattern the reduction to five axes changes just two entries of each of $K,T$. Replace $-r_2r_3$ in the formula for $K$ by $-r_1r_2$ and replace $r_2r_3r_4$ in $T$ by $r_1r_2r_4$. Reversal still preserves the deletion pattern. Write $\widetilde D$ for the determinants with these changes. The same bordered expansions give
+\begin{align*}
+ \widetilde D(\mathcal A)(b,c,d,e,Z)
+ &=D(\mathcal A)(d,c,b,e,Z),\\
+ \widetilde D(\mathcal B+e\mathcal A)(b,c,d,e,Z)
+ &=P_{-\epsilon}(d,c,b,e,Z).
+\end{align*}
+For reproducibility, the additional checks in \texttt{two.py} form the two left sides directly and exchange the first and third exponents of each monomial on the right. The angle domain and $Q$ are symmetric in $b,d$. Thus the same certificates and the same small-scale argument prove Lemma~\ref{positive} for this pattern too.
+
+For either pattern choose any allowed coefficients within $A,E$. The pair forms $K_A,K_E$ are unchanged by these choices. The proof of Theorem~\ref{both} restores $A$ by Theorem~\ref{replace} with its chosen coefficients. The strict estimate for $F$ still holds. Indeed with $m$ as the single additional weight this is a binary sum with root coefficients $(1,1)$. When there are at least three axes, apply the weighted conclusion of Section~\ref{rootcalc} after dividing the compressed weights by their parameter $\mu<1$. Scaling back bounds the comass of $F$ by $\mu$. The last restoration of $E$ already allows the entire coefficient region. Reversing a block order when reversing the path only interchanges the two coefficients at each reflected split after the common sign is extracted.
+
+Consequently for either remainder and either sign of the central triple the absolute bound is strict for all internal choices. The region is compact and centrally symmetric. Choose the signs and maximizing coefficients so that the central and all internal contributions have the sign of the chosen remainder, with either sign allowed if it vanishes. This gives the claim.
+\end{proof}
+
+\subsection*{Formal verification}
+The file \texttt{Item20BinaryCompression.lean} verifies the algebraic gap bound with the cases in \eqref{mixed}, the symmetric coefficient estimate and the loss identity. It also includes a quadratic identity for the dual norm and bounds for projection and contraction. For Theorem~\ref{pair} it checks the improved gap calculation, contraction difference and symmetric support bound. For Theorem~\ref{outer} it verifies the scalar identities and the finite excess. For Theorem~\ref{atom} it checks the scalar energy combination and positivity of $W$. For Theorem~\ref{both} it verifies scalar steps in the angle calculation, determinant reduction and coefficient bound. The angle estimate, limiting argument, exterior algebra, determinant calculations, separation test and geometric induction remain outside Lean.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Binary} P. Gaur, Sharp variation over arbitrary binary subdivisions of spatial paths, Paper 107 (2026).
+\bibitem{Strict} P. Gaur, Strict supporting planes and doubled coefficients for seven connected segments, Paper 137 (2026).
+\bibitem{Last} P. Gaur, Seven spatial segments of prescribed lengths and the last exceptional three-form, Paper 147 (2026).
+\end{thebibliography}
+\end{document}

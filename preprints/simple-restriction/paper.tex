@@ -1,0 +1,154 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\addtolength{\textheight}{36pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[A simple restriction]{A trace inequality for three-forms with a simple hyperplane restriction}
+\begin{abstract}
+Let a three-form in eight dimensions restrict to a decomposable form on some hyperplane. If its squared coefficient norm is at most five thirds of its squared comass, we bound a cubic defect plus three quarters of a squared tensor trace by half the squared norm of the tensor. The coefficient one half is sharp. The proof reduces the maximizing frame to a special form and uses 77 positive definite rational matrices. Two further determinant comparisons for spatial paths follow, leaving ten direct comparisons in the nonagon disk problem.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Use the orthonormal blade norm and let $U$ be the square of the maximum absolute evaluation of $F$ on orthonormal triples. With Clifford multiplication in which unit vectors square to $-1$ and scalar part $\tau$, put
+\begin{align*}
+ N&=|F|^2,\quad G_{ij}=\langle\iota_iF,\iota_jF\rangle,\quad Q=(F^2-N)/2,\\
+ D&=(3N^2-\operatorname{tr}(G^2)+2|Q|^2)/6,\quad
+ \Delta=U(D-U(N-U))-\tau(Q^3)/3,\\
+ b_{ij}&=(\iota_iF)\wedge(\iota_jF)\wedge F/3 .
+\end{align*}
+Write $\|b\|^2=\sum_{i,j}|b_{ij}|^2$ and use the seven-form trace $\sum_i b_{ii}$.
+
+\begin{theorem}\label{main}
+Suppose $F$ is a three-form on Euclidean eight-space whose restriction to some hyperplane is simple, allowing zero. If $3N\le5U$, then
+\[
+ \Delta+\tfrac34|\operatorname{tr}b|^2\le\tfrac12\|b\|^2 .
+\]
+\end{theorem}
+For unrestricted forms the limiting coefficient is $19/32$ as $N/U\to1$ by \cite{Limit}. The hypothesis on the restriction restores the smaller coefficient. It cannot be decreased. Indeed for
+$F=e_1(e_{23}+v e_{45}+u e_{67})$ with $0<u,v<1/2$ the squared comass is one by skew normal form and the restriction perpendicular to $e_1$ vanishes. Here and below juxtaposition of distinct basis vectors denotes exterior product. Direct multiplication gives $\Delta=-v^2u^2$ and $\|b\|^2=|\operatorname{tr}b|^2=4v^2u^2$, as in \cite{Axis}.
+
+\section{A maximizing frame}
+Write $F=e A+B$ with $e$ a unit normal and $A,B$ forms on $e^\perp$, where $B$ is simple. Normalize $U=1$ by homogeneity, omitting the zero form. Choose two orthonormal vectors $X,Y$ of a maximizing plane perpendicular to $e$, and write the third as $Z=c e+h V$, where $V$ is a unit vector in $e^\perp$ perpendicular to $X,Y$. We may orient the frame and choose the sign of $e$ so $F(X,Y,Z)=1$ and $c,h\ge0$. First take $ch>0$.
+
+By stationarity $F(X,Y,\cdot)=Z$ under Euclidean identification. Thus $A(X,Y)=c$ and $B(X,Y,\cdot)=hV$. Since $B$ is simple there are vectors $m,n$ perpendicular to $e,X,Y,V$ with
+\[
+ B=hV(X+m)(Y+n).
+\]
+Indeed its supporting three-space contains $V$, and its projection onto the space of $V,X,Y$ is invertible. The two lifts of $X,Y$ perpendicular to $V$ give this formula.
+
+Set $W=-h e+c V$, $k=c/h$, and write $A=cXY+X R+S Y+A_0$, where $R,S,A_0$ have no $X,Y$ indices. The terms with two maximizing indices and one complementary index vanish. In particular on the four-space perpendicular to $X,Y,Z,W$ the components of $R,S$ are $-h^2 n/c,-h^2 m/c$. Their $V$ components vanish by the coefficients with indices $X,Z,W$ and $Y,Z,W$. The resulting mixed terms are $W X(n/k)+W(m/k)Y$. Rotate the oriented pair $X,Y$ to make $n/k,m/k$ orthogonal by diagonalizing their two by two Gram matrix.
+
+Use $X,Y,Z,W$ as the first four axes and put $n/k=a e_5$, $m/k=b e_6$ (allow zero). The scalar $b$ in the coordinates below is distinct from the tensor. On the last four axes let $D_1,E_1$ be the respective two-form coefficients of $Z,W$. Since $V=h Z+cW$ we have $hD_1+cE_1=h m n$. Consequently
+\begin{align}
+ F={}&e_{123}-a e_{145}+b e_{246}+e_{34}\lambda+e_3D_1+e_4 E_1,\notag\\
+ D_1={}&p e_{56}+q e_{57}+r e_{58}+s e_{67}+t e_{68}+u e_{78},\label{normal}\\
+ E_1={}&-D_1/k-kab e_{56},\qquad
+ \lambda=v e_5+w e_6+x e_7+y e_8.\notag
+\end{align}
+The sum $\rho$ of the squares of the twelve variables $a,b,p,q,r,s,t,u,v,w,x,y$ is at most $N-1\le2/3$.
+
+\section{An exact certificate}
+Let
+\[
+ L=rs-qt,\quad P=pu+L,\quad R=rx-qy,\quad T=tx-sy.
+\]
+For the normalized form define $\Phi=3(\|b\|^2/2-3|\operatorname{tr}b|^2/4-\Delta)$. Our certificate is
+\begin{align}
+ k^6\Phi={}&2k^2P^2+k^4 V_-+2k^6abPu+k^8(ab)^2V_++k^6 G_0,\label{cert}\\
+ V_-={}&(2+3a^2+3b^2)P^2+2abPu+3(ab u)^2\notag\\
+ &+3b^2(uv-R)^2+3a^2(uw-T)^2,\notag\\
+ V_+={}&6(L^2+R^2+T^2)+2u^2+6u((ab+p)L-vR-wT).\notag
+\end{align}
+The polynomial $G_0$ is given by the rational matrices described below.
+
+We have $V_-\ge P^2$ by completing the square. Moreover $|ab+2p|\le2$, since $|p|\le5/6$ and $|ab|\le1/3$. Thus
+\[
+ (ab+p)^2+v^2+w^2\le a^2+b^2+p^2+v^2+w^2\le2/3 .
+\]
+Completing the three squares in $V_+$ gives $V_+\ge u^2$. Together the middle three terms before $k^6G_0$ dominate $(k^2P+k^4abu)^2$.
+
+\begin{lemma}\label{finite}
+Identity \eqref{cert} holds with $G_0\ge0$ on $\rho\le2/3$.
+\end{lemma}
+\begin{proof}
+Use the accompanying file \texttt{gram.json}. Its first entry is the common denominator 400. The second is a list of 77 triples $(m,z,H)$ where $m$ is zero or one, $z$ is a vector of monomials written as strings of variable names and $H$ lists the lower triangle of a symmetric integer matrix in row order. Use
+\[
+ G_0=\frac1{400}\sum_{(m,z,H)}(1-3\rho/2)^m z^t H z .
+\]
+The largest matrix has order nine. The verifier \texttt{certificate.py} checks each positive pivot by rational Schur complementation, replacing the trailing block $C$ at each step by $C-dd^t/\alpha$ for pivot $\alpha$ and lower column $d$. This proves positive definiteness by completing squares.
+
+For the identity it forms $kF$ directly from \eqref{normal} and evaluates $12\Phi$ on that scaled form, using squared comass $k^2$. All terms scale by $k^6$. It computes $6D$ and $3b$ to work integrally. Increasing blades multiply with sign given by the parity of pairs of indices $i\ge j$ from the left and right blades respectively, and the output blade is the symmetric difference. Intersections give zero in exterior products. The coefficient dictionary after subtraction of twelve times the right side of \eqref{cert}, clearing the denominator 800, vanishes. The verifier uses the blade operations of \cite{Disk}. Exponents are packed in five-bit fields, sufficient since no input exponent exceeds two and at most six inputs are multiplied.
+
+For reproducibility, the search used the quadratic monomials
+\[
+ ab,ap,bp,aq,ar,bs,bt,bv,aw,ax,ay,bx,by
+\]
+and the six products of $ab$ by $p,q,r,s,t,u$. For $m=0$ we also allowed multiplication of these monomials by any one variable. Grouping by coordinate sign symmetries gave small blocks. A numerical semidefinite search with Clarabel supplied interior matrices. Rounding and correcting the coefficients in the unweighted blocks gave the integer data. Only the exact verification is needed.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+The certificate proves the bound for the indicated frame. To handle degenerate planes, note first that the same argument proves the bound whenever the frame has $ch>0$ and $\rho\le2/3$. We explain the continuity at the stated norm threshold.
+
+For a dense set of pairs $A,B$ with $B$ simple and nonzero, $A$ has a unique top skew plane, $B$ contracts nontrivially against this plane, and $A$ restricts nontrivially to the supporting plane of $B$. Indeed perturb the skew singular values to make the top one simple and positive. The two remaining conditions are simultaneous nonvanishing conditions on the three factors of $B$, each given by a nonzero polynomial sum of squares. A triple containing the top skew plane witnesses both. A maximizing plane with $h=0$ would then contain $e$ and use the top skew plane, contradicting stationarity of the contraction against that pair. A maximizing plane with $c=0$ would have to be the supporting plane of $B$, contradicting stationarity in the $e$ direction.
+
+For dense approximations, normalized by their own comass, $\limsup \rho\le2/3$ by continuity. The Laurent terms have slack. Indeed $V_-\ge5P^2/3$ by completing the square in $abu$. For $\rho\le 7/10$ we still have $|ab+2p|\le2$, since $|ab|\le(\rho-p^2)/2$ and $(\rho-p^2)/2+2|p|\le 2\sqrt{\rho}$ in this range. Thus $V_+\ge(2-3\rho/2)u^2\ge3u^2/5$. The three middle terms of \eqref{cert} have nonnegative sum by the same square argument with reciprocal factors $5/3$ and $3/5$, regardless of $k$. Hence $\Phi\ge G_0$. The negative part of $G_0$ tends to zero since all its variables are bounded and $\limsup\rho\le2/3$. This proves the result by continuity.
+\end{proof}
+
+\section{Two disk comparisons}
+Use zero-based indices for the words of \cite{Disk}. Their digits are $1+c_I$ in increasing lexicographic triple order. The weighted form has coefficients $c_I\prod_{i\in I}\sqrt{w_i}$ for positive weights.
+\begin{corollary}
+The squared comass of each of the following words is at most that of the all-positive increasing form.
+\end{corollary}
+\begin{center}\small\ttfamily
+00000000000000000000100001000100101200010010121110120122\\
+00000010000000000000110001000100101200010010120010120122\\
+\end{center}
+\begin{proof}
+Write $z_i=\sqrt{w_i}e_i$, $r=\sum_{i=0}^6z_i$ and $m=\sum_{i=1}^5z_i$. The first word is
+\[
+ r\wedge\left(-\sum_{0\le i<j\le6}z_i z_j-m z_7\right)
+ +z_3 z_4(z_5+z_6).
+\]
+Restriction to $r^\perp$ is simple. Reversing and negating the first seven axes, permuting the weights accordingly, gives the second word.
+
+In the notation of \cite{Disk}, put $E=e_3$, $B_0=e_1e_5$, $C_0=e_1^2e_7$ for the elementary symmetric functions of the weights. The increasing squared comass $Y$ is the largest root of $X^3-EX^2+B_0X-C_0$ and exceeds $9E/11$. A violation would give $9(N-U)<2U$ since $N\le E$. Theorem~\ref{main} therefore permits the test of \cite{Disk} with
+\[
+ J=\tau(Q^3)/3+\|b\|^2/2-3|\operatorname{tr}b|^2/4.
+\]
+In detail set $m_0=E-N$, $p_0=D+Em_0-B_0$. By monotonicity of $X(D-X(N-X))$ above $2N/3$ and the cubic,
+\[
+ J>Yp_0+C_0-m_0B_0 .
+\]
+Since $E-Y\le11B_0/(9E)$, the polynomial
+\[
+ 216E(Ep_0+C_0-m_0B_0-J)-264B_0(p_0)_+
+\]
+would be negative. Here the positive part retains positive coefficients. Both expansions have 17,517 terms and become coefficientwise nonnegative after twelve subtractions of monomials times squares of variable differences with positive integer factors. The verifier uses the square selection rule of \cite{Disk}.
+\end{proof}
+
+Starting with the twelve words of \cite{Block}, deleting these two and propagating the averages of \cite{Disk} leaves ten direct words and eight conditional averages. The nonagon disk enumeration therefore gives $23{,}355$ certified pairs out of $23{,}391$. Arbitrary eight-step paths remain open.
+
+\section{Verification}
+Run \texttt{certificate.py} with standard Python. The scripts \texttt{disks.py} and \texttt{replay.py} require Python-FLINT. The latter recomputes the weight polynomials in square-root variables. The Lean file \texttt{Item20Simple.lean} checks scalar estimates for the Laurent coefficients, their combination and the norm threshold. The frame reduction and finite certificates remain outside Lean. Independent review is pending.
+
+\begin{thebibliography}{4}
+\bibitem{Disk} P. Gaur, A defect bound for three-forms in eight dimensions and a volume inequality for spatial paths, Paper 149 (2026).
+\bibitem{Axis} P. Gaur, An axial trace bound for three-forms near a simple form in eight dimensions, Paper 150 (2026).
+\bibitem{Block} P. Gaur, Compressing three directions in a weighted determinant comparison for spatial paths, Paper 151 (2026).
+\bibitem{Limit} P. Gaur, A sharp limiting trace bound for three-forms in eight dimensions, Paper 152 (2026).
+\end{thebibliography}
+\end{document}

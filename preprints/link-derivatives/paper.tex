@@ -1,0 +1,123 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\title[Link derivatives]{Link derivatives at a worst ratio for seven connected segments}
+\begin{abstract}
+The seven-segment volume comparison leads to a weighted maximum of a ratio. At this maximum we bound each partial derivative of the squared arc comass using a skew matrix on the other six indices. Summing the resulting inequalities over selected subsets gives homogeneous polynomial tests. Exact coefficient and square checks exclude 3,174 of the 5,118 remaining ternary classes, leaving 3,072 tree and sphere pairs in 1,944 classes.
+\end{abstract}
+\maketitle
+
+\section{The comparison}
+Let $M(l)$ be the greatest convex hull volume of a connected union of seven straight segments in three dimensions with positive lengths $l_i$. Write
+\[
+      6C(l)=\max_{|v_i|=l_i}\sum_{i<j<k}\det(v_i,v_j,v_k)
+\]
+for the signed maximum of \cite{Arc}. The question is whether $M(l)\le C(l)$ always holds. By \cite{Cuts,Frame}, if it fails there is a maximizing violation at a possibly different list of lengths with an endpoint tree and a simplicial hull. Expanding the determinants of the oriented faces in tree steps gives six times the hull volume as a polynomial
+\[
+            L=\sum_{i<j<k}c_{ijk}\det(v_i,v_j,v_k).
+\]
+The reductions through \cite{Frame} leave 8,742 tree and sphere pairs. Their arrays $c$ have entries in $\{-1,0,1\}$ and belong to 5,118 classes up to step permutations and reversals.
+
+\begin{theorem}\label{main}
+If the comparison fails, a violation at a maximum of the weighted ratio in \cite{Frame} occurs among the 3,072 pairs in the accompanying list. Their arrays belong to 1,944 classes.
+\end{theorem}
+
+The proof uses the support of each array and, in two classes, signs in its links. It does not require the maximizing weights as input.
+\section{A separate bound at each step}
+We use the maximum of the ratio obtained in \cite{Frame}. Thus a failure for some prescribed lengths gives positive weights $w_i$ and a maximizing tree of sixfold volume $L$ with
+\[
+     V\operatorname{diag}(1/w_i)V^t=I_3,\qquad L^2>Y(w).
+\]
+Here $Y$ is the squared comass of the full increasing three-form with entries $\sqrt{w_iw_jw_k}$. The columns of $V$ are the steps $v_i$. Put $U=V\operatorname{diag}(1/\sqrt{w_i})$. Write $c$ for the ternary form of the tree, extended by alternation, and let
+\[
+  g_i=\nabla_{v_i}L=Lv_i/w_i,\qquad
+  d_i=|v_i|^2/w_i=w_i\partial_iY/Y.
+\]
+The last equality uses maximization over weights. The gradient refers to the local volume polynomial of the fixed oriented face list.
+
+Let $e_k$ denote elementary symmetric polynomials in the seven weights. Write $E=e_3$, $H=e_2$. For each $i$ define
+\[
+ R_i=\sum_{j<k,\ j,k\ne i,\ c_{ijk}=0}w_j w_k,
+ \qquad P_i=\sum_{\substack{|J|=4\\ i\notin J}}
+    \Big(\prod_{j\in J}w_j\Big)\operatorname{pf}((c_{ijk})_{j,k\in J})^2.
+\]
+
+\begin{theorem}\label{rows}
+At the chosen maximum, for every $i$,
+\[
+        R_i+P_i/H<\partial_i(E-Y).
+\]
+\end{theorem}
+\begin{proof}
+Rotate space so that $v_i$ points in the positive third direction. The first two rows of $U$ are orthonormal and vanish in column $i$. Evaluating the skew matrix with entries $c_{ijk}\sqrt{w_jw_k}$ on these two rows gives the third component of $g_i$. Its square is
+\[
+             |g_i|^2=L^2d_i/w_i>\partial_iY .
+\]
+Let $a\ge b\ge d\ge0$ be the squared skew block parameters after deleting row and column $i$. The square of the evaluation is at most $a$. The coefficient norm and the order-four principal minors give
+\[
+             a+b+d=\partial_i E-R_i\le H,\qquad
+             ab+ad+bd=P_i .
+\]
+Indeed the characteristic polynomial is $(t^2+a)(t^2+b)(t^2+d)$, and each principal determinant of order four is a squared Pfaffian. Since $P_i\le (b+d)H$, the claim follows.
+\end{proof}
+
+\section{Positive polynomial tests}
+Choose a nonempty set of indices and denote the sum of their partial derivatives by a dot. Let $R$ be the sum of the corresponding $R_i$, and $P$ the sum of their $P_i$ or zero. Write
+\[
+ B=e_1 e_5,\quad C=e_1^2e_7,\quad Q=\dot E,\quad V_0=\dot B,\quad W=\dot C.
+\]
+By \cite{Cuts}, $Y^3-EY^2+BY-C=0$ and $6E/7<Y\le E$. Hence $D=3Y^2-2EY+B$ is positive. Implicit differentiation gives
+\[
+ D\dot Y=QY^2-V_0Y+W.
+\]
+Theorem~\ref{rows} requires $D(R+P/H-\dot E+\dot Y)<0$. Multiply by $Y$ and use the cubic. The resulting expression is
+\[
+  (RE-V_0)Y^2+\big(W+(Q-2R)B\big)Y+(3R-2Q)C
+                +(P/H)(EY^2-2BY+3C).
+\]
+For a polynomial $A$ denote by $A_-$ its negative terms with their signs and by $A_+$ its positive terms. Divide by $Y^2$ and multiply by $36E^2$. A lower bound for the first three terms after this operation is
+\begin{align*}
+ K={}&36\big((RE-V_0)E^2+(W+(Q-2R)B)E\big)\\
+    &+6(Q-2R)_-BE+49(3R-2Q)C-13(3R-2Q)_+ C .
+\end{align*}
+Indeed $E/Y$ lies between $1$ and $7/6$, so negative terms use the larger endpoint, squared for the last term. The remaining contribution is at least
+\[
+    (P/H)(36E^3-84BE+108C).
+\]
+Consequently nonnegativity of $K$ when $P=0$, or of
+$HK+P(36E^3-84BE+108C)$ in general, excludes the word. These homogeneous polynomials have degrees eleven and thirteen respectively.
+\section{Verification}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the maximum of the weighted ratio throughout the earlier reductions. Every test above is invariant under relabelling with the subset carried along. Reversing a step leaves all supports fixed. It changes the corresponding skew link by a global sign, and the other links by simultaneous row and column sign changes. The squared Pfaffians are unchanged.
+
+For each excluded class the archive records the subset of indices and whether to use the Pfaffians. We searched the nonempty subsets in a fixed order, trying first the degree-eleven test and then the degree-thirteen test on the remaining words. To prove nonnegativity of an expanded polynomial, visit its negative coefficients in increasing order, breaking ties lexicographically on the reversed exponent vectors. For a deficit at exponent $a$, choose $i<j$ and put $u=a+e_i-e_j$ and $v=a-e_i+e_j$, using coordinate vectors here. Both exponents must be nonnegative. If their coefficients allow it, subtract
+\[
+             k(w^u+w^v-2w^a),\qquad k>0 .
+\]
+This is a nonnegative square times $k$ on positive weights. We maximize the smaller available coefficient, breaking ties by increasing $j$ then $i$, and spend at most half the deficit rounded up. No new deficit is created. Continue until all coefficients are nonnegative.
+
+The integer verifier reconstructs 3,172 degree-eleven exclusions and two degree-thirteen exclusions with 276 square subtractions in total. Discarding all pairs in these classes and keeping the original indices gives the stated list.
+\end{proof}
+
+The remaining classes need not be realizable. The general comparison is open. The Lean file \texttt{Item20LinkDerivatives.lean} checks the scalar link estimate, the reduction using the cubic, the one-sided bounds and the square inequality. The geometry, skew matrix interpretation and finite verification are outside that formalization.
+
+\begin{thebibliography}{9}
+\bibitem{Arc} P. Gaur, Seven connected segments in space and the optimal convex arc with prescribed steps, Paper 028 (2026).
+\bibitem{Cuts} P. Gaur, Seven connected segments in space. A reduction by cuts and weighted three-forms, Paper 136 (2026).
+\bibitem{Frame} P. Gaur, Weighted frames and changes of attachment for seven connected segments, Paper 142 (2026).
+\end{thebibliography}
+\end{document}

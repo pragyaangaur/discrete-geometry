@@ -1,0 +1,230 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, Jirania, Agartala, Tripura 799046, India}
+\email{pragyaangaur12@gmail.com}
+\date{17 December 2026}
+\addtolength{\textheight}{39pt}
+\title[Six-axis suffix]{A six-axis suffix in a weighted comparison of three-forms}
+\begin{document}
+\begin{abstract}
+A paired link forces an inequality on the weights at a hypothetical
+violating maximum. We use this inequality at a different cut in the
+array. Two determinants on six axes then suffice. We give a coefficient
+test at the larger root of a quadratic and apply it to one of the ten
+direct comparisons remaining after Paper 153.
+\end{abstract}
+\maketitle
+\section{A weighted word}
+Number eight orthogonal axes from zero. Put $p_i=\sqrt{w_i}e_i$ for
+positive weights $w_i$ and unit coordinate covectors $e_i$. Identify
+vectors with covectors by the inner product and write juxtaposition
+for exterior product. Use the following word in lexicographic order on
+increasing triples, taking each coefficient to be one minus the digit.
+\begin{center}
+\texttt{00000000000000010000000000000010000001112110002110000000}
+\end{center}
+Write $D$ for the sum of $p_i p_j p_k$ with these coefficients, and
+$S=\sum w_i$. The comass $\|D\|_*$ is the maximum absolute value on
+orthonormal triples. Let $\mu>0$ be determined by
+$\sum_i\arctan(w_i/\mu)=\pi$, and put $\lambda=\mu^2$.
+The comparison quantity $S\lambda$ is the squared comass for all
+coefficients equal to one, by the arc formula used in \cite{Disk}.
+
+\begin{theorem}\label{main}
+For all positive weights, $\|D\|_*^2\le S\lambda$. The inequality is
+strict if $w_0+w_1\ge w_5+w_6+w_7$.
+\end{theorem}
+
+Here is why the strict assertion suffices. Overall sign is immaterial,
+so the boundary reduction of \cite{Disk} applies to this word in its
+open list. If the quotient exceeds one anywhere, it has an interior
+maximum above one after normalizing $S=1$. Off the pair $2,3$ their
+alternating links agree, and the only indices contributing to triples
+containing the pair are $0,1,4$. By the paired variation bound of
+\cite{Seven}, the omitted mass is strictly smaller than the contributing
+mass after removing any one contributor. The fixed-word justification
+is given in the paired links argument of \cite{Disk}. Removing index 4
+gives the asserted mass condition, a contradiction.
+
+\section{Using the other pair}
+Put $a=w_0+w_1$, $y_i=w_{i+2}$ for $0\le i<6$, $m=\sum y_i$,
+$r=y_3+y_4+y_5$ and $R=\sum_{j=2}^7p_j$. Set $d=R/\sqrt m$ and
+$U=p_0+p_1$. Inspection gives
+\[
+ D=p_0p_1R+UK+T,\qquad K=\sum_{2\le i<j\le7}p_ip_j-p_4p_5,
+\]
+where $T$ is the restriction of $D$ to the last six axes. Put
+$K=dP+J$ with $P=\iota_dK$, so $\iota_dJ=0$.
+For a vector $v$ on those axes perpendicular to $d$, use
+\[
+ N=|v|^2,\quad V=|\iota_vK|^2,\quad M=|\iota_vT|^2,\quad u=K(v,R).
+\]
+Single bars denote Euclidean norm, using the coefficient norm for forms.
+Let $s_j$ be elementary symmetric functions of $y$ and set
+\[
+ H=m\lambda^2-s_3\lambda+s_5,\qquad
+ Z=\lambda^3-s_2\lambda^2+s_4\lambda-s_6,\qquad Q=\lambda H-mZ .
+\]
+If $x=\sum_i\arctan(y_i/\mu)$ then
+$\prod_i(\mu+\mathrm i y_i)=Z+\mathrm i\mu H$.
+As $x<\pi$, $H>0$. In addition
+\[
+ g=Q/H=\lambda-m\mu\cot x>0
+\]
+since for $x<\pi/2$ repeated tangent addition gives $\tan x>m/\mu$.
+For $x\ge\pi/2$ the sign is immediate.
+
+\begin{lemma}\label{mat}
+For every $\lambda$ above the larger zero of $H$, the forms
+\[
+ A=\lambda N-V-Zu^2/Q,\qquad B=m\lambda N-M-\lambda H u^2/Q
+\]
+satisfy $A>0$ and $B+rA>0$ on nonzero $v$ perpendicular to $d$.
+\end{lemma}
+
+\begin{proof}[Proof of the strict assertion given Lemma~\ref{mat}]
+The larger zero corresponds to $x=\pi$ since the angle decreases
+strictly from $3\pi$ to zero with increasing $\mu$ and crosses $2\pi$
+first. We are therefore in the interval of the lemma.
+
+Use the contraction argument of \cite{Binary} with external axes
+spanning $p_0,p_1,d$. Choose an orthonormal basis $b_1,b_2,b_3$ there
+with $U,d$ in the first two directions. Every test three-plane contains
+a unit vector $z b_3+v$ perpendicular to $b_1,b_2$. Contract
+$D/\sqrt{S\lambda}$ with this vector. Its component with two external
+axes has squared norm $(fz+\alpha P(v))^2$ with appropriate signs and
+\[
+ f^2=\frac{w_0w_1m}{S\lambda},\qquad \alpha^2=\frac a{S\lambda}.
+\]
+The terms from $UJ$ and $T$ are orthogonal to this component and
+to each other because only the former contains a prefix axis.
+Since $\mu\cot x=(w_0w_1-\lambda)/a$, we have $f^2+g\alpha^2=1$.
+Cauchy's inequality bounds the squared norm of the contraction by
+\[
+ z^2+\frac{u^2}{mg}
+ +\frac{a(V-u^2/m)+M}{S\lambda}
+ =1-\frac{(a-r)A+(B+rA)}{S\lambda}.
+\]
+For $a\ge r$ this is strictly below one when $v\ne0$.
+When $v=0$ the exact square is $f^2<1$. Evaluation on the other
+two orthonormal vectors is bounded by the contraction norm.
+Compactness gives the strict assertion.
+\end{proof}
+
+\section{Two polynomial tests}
+\begin{proof}[Proof of Lemma~\ref{mat}]
+Use coordinates $\xi_i=\sqrt{y_i}v_{i+2}$ so $\sum\xi_i=0$.
+Choose $(c,b)=(1,0)$ or $(r,1)$. Write $L$ for the matrix of
+$(c+bm)\lambda N-cV-bM$ in the six coordinates before restriction,
+and $\ell$ for the column of the linear functional $u$. Set
+$C=cZ+b\lambda H$, $D_y=\operatorname{diag}(y_i)$ and let $\mathbf1$
+be the all-ones column. Form
+\[
+ F=-\det\begin{pmatrix}
+ D_yL&D_y\mathbf1&D_y\ell\\
+ \mathbf1^t&0&0\\
+ C\ell^t&0&Q
+ \end{pmatrix}.
+\]
+The diagonal factors cancel the denominators in $N$. Taking the
+Schur complement of $Q$ and changing basis to $e_i-e_5$ for $i<5$
+followed by $e_5$ shows that $F$ is $Q\prod y_i$ times the determinant
+of $cA+bB$ on the first five basis vectors in these coordinates.
+In particular $F$ has degree at most seven in $\lambda$, since $Q$
+has degree two and the rank-one term occurs at most once.
+
+We show $F>0$ on the specified interval with strictly positive leading
+coefficient. This suffices. Indeed on the kernel of $u$ the restricted
+form is positive definite for large $\lambda$, so at most one eigenvalue
+can be nonpositive there on the full hyperplane. Positive determinant
+then gives positive definiteness, which persists since $Q$ and $F$
+do not vanish.
+
+Let $Y$ be $m$ times the larger zero of $H$. Newton's inequalities
+on six positive variables give
+$(s_3/20)^2\ge (m/6)(s_5/6)$ by log concavity. Thus
+\[
+ Y^2=s_3Y-ms_5,\qquad 9s_3/10\le Y\le s_3 .
+\]
+Expand $m^7 F((Y+t)/m)$ and reduce powers of $Y$ by this identity.
+Write the coefficient of $t^j$ as $b_j+a_jY$. Keeping only positive
+monomials in $a_j$ gives $a_j^+$. Since $s_3-Y=ms_5/Y$,
+\[
+ 9s_3(b_j+a_jY)\ge z_j
+ :=9s_3(b_j+s_3a_j)-10ms_5a_j^+ .
+\]
+Here is the exact expansion check. The columns count nonzero monomials
+after collecting in the six variables.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$j$ & $A$ & $B+rA$\\
+\midrule
+7&118&2534\\
+6&893&12746\\
+5&3004&27535\\
+4&7461&52187\\
+3&15842&90938\\
+2&30183&148705\\
+1&53092&231161\\
+0&64654&332389\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every coefficient is positive except for 49 terms in the second
+test at $j=6$. Let $n$ be their sum with signs retained.
+The polynomial $4z_7z_5-n^2$ has 208373 terms, all positive.
+Hence $z_7t^2+nt+z_5>0$ by completing the square. Multiplying by
+$t^5$ and restoring the other terms proves the claim for $t>0$.
+
+The arithmetic is implemented
+in \texttt{certificate.py}. For both forms remove the square-root
+weight factors and contract the resulting alternating array with
+each coordinate vector. For the $(i,j)$ entry of the Gram matrix
+sum the products of the two links on every common index set, weighted
+by the product of the $y$'s in that set. These give $V,M$ since the
+contracted index is already weighted in $\xi$. For $\ell$ sum the
+first link against the weights. Expand the displayed determinant by
+successive rows. If $F=\sum F_i\lambda^i$, start $(b,a)=(0,0)$ for
+each $j$ and for $i=7,\ldots,j$ update simultaneously by
+\[
+ (b,a)\gets\left(\binom ij m^{7-i}F_i-ms_5a,\ b+s_3a\right).
+\]
+This is multiplication by $Y$ followed by addition of the next
+coefficient. The final pair gives $b_j,a_j$ above.
+
+A second calculation in \texttt{replay.py} first eliminates $\xi_5$.
+The extra term from $\xi_5^2/y_5$ is rank one. After scaling rows
+by their respective weights and multiplying the determinant by $y_5$,
+only the unchanged determinant and five single column replacements
+are needed. The script checks both polynomials and all sixteen lower
+bounds against the first calculation using explicit powers of $Y$.
+\end{proof}
+
+\section{Scope}
+Starting with the ten direct words of \cite{Simple}, remove the word
+of Theorem~\ref{main} and iterate the averaging rules of \cite{Disk}
+until stable. Recounting unordered pairs of triangulations without
+a common diagonal gives $23357$ of $23391$ pairs covered. The remaining
+$34$ involve nine direct words and eight averages. This leaves the
+general eight-step problem open. The Lean file
+\texttt{Item20SixSuffix.lean} covers scalar inequalities in the argument.
+The contraction, polynomial computations and disk enumeration are
+outside that formalization.
+
+\begin{thebibliography}{9}
+\bibitem{Seven} P. Gaur, Seven spatial segments of prescribed lengths and the last exceptional three-form, Paper 147 (2026).
+\bibitem{Binary} P. Gaur, Compression of binary determinant sums and a stronger variation bound for spatial paths, Paper 148 (2026).
+\bibitem{Disk} P. Gaur, A defect bound for three-forms in eight dimensions and a volume inequality for spatial paths, Paper 149 (2026).
+\bibitem{Simple} P. Gaur, A trace inequality for three-forms with a simple hyperplane restriction, Paper 153 (2026).
+\end{thebibliography}
+\end{document}
