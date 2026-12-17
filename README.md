@@ -65,4 +65,6 @@ To typeset a manuscript, run `tectonic paper.tex` in its directory.
 
 ## Citation
 
+The complete collection is archived on Zenodo. Cite the [collection DOI](https://doi.org/10.5281/zenodo.25339314) for the evolving collection, or cite [the 17 December 2026 snapshot](https://doi.org/10.5281/zenodo.25339315) for its exact contents.
+
 Please cite the individual manuscript using its `CITATION.bib` and include the commit hash for computations. Corrections are welcome through GitHub issues.
