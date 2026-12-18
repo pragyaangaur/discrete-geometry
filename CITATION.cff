@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this collection, please cite it using the metadata below. For individual papers, use their citation entries and cite the exact archived version used."
+title: "Discrete Geometry: Convex Hull Extremal Problems"
+authors:
+  - family-names: Gaur
+    given-names: Pragyaan
+    orcid: "https://orcid.org/0009-0009-4037-2478"
+    affiliation: "National Institute of Technology Agartala"
+type: dataset
+doi: "10.5281/zenodo.25339314"
+repository-code: "https://github.com/pragyaangaur/discrete-geometry"
+url: "https://doi.org/10.5281/zenodo.25339314"
+version: "2026-12-17"
+date-released: 2026-12-17
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25339315"
+    description: "Archived version published 17 December 2026"
+keywords:
+  - discrete geometry
+  - convex hulls
+  - extremal geometry
+  - Lean
+  - formal verification

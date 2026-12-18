@@ -19,6 +19,12 @@ Take 100 unit squares. Let them touch at edges or corners, keep the whole thing 
 
 I’m Pragyaan Gaur. This collection began when a mathematician shared a [monograph on convex hulls of polyominoes](https://arxiv.org/abs/2612.18485) with me. The papers grew out of questions about arranging simple objects to make their convex hulls as large or as small as possible. I used AI to help develop the arguments, write code and formalize proofs in Lean.
 
+## Published results
+
+| Paper | Title | Publication |
+|---:|---|---|
+| [061](preprints/gori-counterexample/paper.pdf) | A counterexample to Gori's conjecture on the convex hull of connected segments | [Hexagon 2612.03560v1](https://hexagonmath.org/abs/2612.03560v1) · 18 December 2026 |
+
 ## Selected results
 
 | Objects | Result | Paper |
