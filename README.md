@@ -24,6 +24,7 @@ I’m Pragyaan Gaur. This collection began when a mathematician shared a [monogr
 | Paper | Title | Publication |
 |---:|---|---|
 | [061](preprints/gori-counterexample/paper.pdf) | A counterexample to Gori's conjecture on the convex hull of connected segments | [Hexagon 2612.03560v1](https://hexagonmath.org/abs/2612.03560v1) · 18 December 2026 |
+| [122](preprints/paths-beyond-convex-curves/paper.pdf) | Rectifiable paths beyond the convex curve bound in dimensions six and seven | [Hexagon 2612.03709v1](https://hexagonmath.org/abs/2612.03709v1) · 18 December 2026 |
 
 ## Selected results
 
