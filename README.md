@@ -7,6 +7,7 @@
   <a href="PAPERS.md"><img src="https://img.shields.io/badge/pages-918-157f79?style=for-the-badge" alt="918 pages"></a>
   <a href="lean/theorems.json"><img src="https://img.shields.io/badge/Lean-4.36.0-553f91?style=for-the-badge" alt="Lean 4.36.0"></a>
   <a href="https://doi.org/10.5281/zenodo.25339314"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25339314-1682D4?style=for-the-badge" alt="Zenodo DOI"></a>
+  <a href="#palomar-registry"><img src="https://img.shields.io/badge/Palomar-4%20registered-8246AF?style=for-the-badge" alt="4 Palomar registry entries"></a>
 </p>
 
 <p align="center"><a href="PAPERS.md"><b>Browse all papers</b></a> · <a href="lean/theorems.json">Lean index</a> · <a href="#verification">Verification</a></p>
@@ -26,6 +27,19 @@ I’m Pragyaan Gaur. This collection began when a mathematician shared a [monogr
 | [061](preprints/gori-counterexample/paper.pdf) | A counterexample to Gori's conjecture on the convex hull of connected segments | [Hexagon 2612.03560v1](https://hexagonmath.org/abs/2612.03560v1) · 18 December 2026 |
 | [122](preprints/paths-beyond-convex-curves/paper.pdf) | Rectifiable paths beyond the convex curve bound in dimensions six and seven | [Hexagon 2612.03709v1](https://hexagonmath.org/abs/2612.03709v1) · 18 December 2026 |
 | [007](preprints/polyiamond-area-spectrum/paper.pdf) | Every intermediate convex-hull area occurs for polyiamonds | [Hexagon 2612.04219v1](https://hexagonmath.org/abs/2612.04219v1) · 19 December 2026 |
+
+## Palomar Registry
+
+The following principal statements have public [Palomar Registry](https://palomar-registry.org/) entries after mechanical verification and automated editorial review.
+
+| Paper | Result | Registry entry |
+|---:|---|---|
+| [001](preprints/polyplet-maximum/paper.pdf) | The maximum convex-hull area of a square-grid polyplet | [PALOMAR-2026-12-19-000214](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000214&version=1) |
+| [002](preprints/reflex-corner-bound/paper.pdf) | A reflex-corner lower bound for square-cell convex hulls | [PALOMAR-2026-12-19-000215](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000215&version=1) |
+| [005](preprints/polyhex-spectrum-gap/paper.pdf) | A missing value in the convex-hull area spectrum of polyhexes | [PALOMAR-2026-12-19-000216](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000216&version=1) |
+| [007](preprints/polyiamond-area-spectrum/paper.pdf) | Every intermediate convex-hull area occurs for polyiamonds | [PALOMAR-2026-12-19-000213](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000213&version=1) |
+
+The compared Lean statements, proofs and reproducibility metadata are in the [Palomar formalization repository](https://github.com/pragyaangaur/discrete-geometry-palomar).
 
 ## Selected results
 
