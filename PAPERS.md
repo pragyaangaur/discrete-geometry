@@ -13,7 +13,7 @@ Each title opens a PDF. The source link opens the paper directory with its TeX, 
 | 004 | [Asymptotically optimal polyhexes with a triangular limit hull](preprints/even-polygon-limit-shapes/paper.pdf) | [Source](preprints/even-polygon-limit-shapes) | Principal statement in model |
 | 005 | [A missing value in the convex-hull area spectrum of polyhexes](preprints/polyhex-spectrum-gap/paper.pdf) | [Source](preprints/polyhex-spectrum-gap) | Principal statement in model |
 | 006 | [Maximum-volume polycubes with one more cell than a simplex](preprints/dplus2-polycubes/paper.pdf) | [Source](preprints/dplus2-polycubes) | Principal statement in model |
-| 007 | [Every intermediate convex-hull area occurs for polyiamonds](preprints/polyiamond-area-spectrum/paper.pdf) | [Source](preprints/polyiamond-area-spectrum) | Principal statement in model |
+| 007 | [Every intermediate convex-hull area occurs for polyiamonds](preprints/polyiamond-area-spectrum/paper.pdf) | [Source](preprints/polyiamond-area-spectrum) · [Hexagon](https://hexagonmath.org/abs/2612.04219v1) | Principal statement in model |
 
 ## Papers 008–020
 
@@ -87,7 +87,7 @@ Each title opens a PDF. The source link opens the paper directory with its TeX, 
 
 | No. | Paper | Files | Lean coverage |
 |---:|---|---|---|
-| 061 | [A counterexample to Gori’s conjecture on the convex hull of connected segments](preprints/gori-counterexample/paper.pdf) | [Source](preprints/gori-counterexample) | Supporting results |
+| 061 | [A counterexample to Gori’s conjecture on the convex hull of connected segments](preprints/gori-counterexample/paper.pdf) | [Source](preprints/gori-counterexample) · [Hexagon](https://hexagonmath.org/abs/2612.03560v1) | Supporting results |
 | 062 | [A long seventh segment in space](preprints/long-seventh-segment/paper.pdf) | [Source](preprints/long-seventh-segment) | Supporting results |
 | 063 | [Common rounding for extremal chains of odd regular polygons](preprints/common-rounding/paper.pdf) | [Source](preprints/common-rounding) | Supporting results |
 | 064 | [First variations of convex hull volume at the helix with cuts and branches](preprints/helix-variation/paper.pdf) | [Source](preprints/helix-variation) | Supporting results |
@@ -163,7 +163,7 @@ Each title opens a PDF. The source link opens the paper directory with its TeX, 
 | No. | Paper | Files | Lean coverage |
 |---:|---|---|---|
 | 121 | [Paired kernels and equal lengths beyond the convex arc bound](preprints/paired-kernels/paper.pdf) | [Source](preprints/paired-kernels) | Supporting results |
-| 122 | [Rectifiable paths beyond the convex curve bound in dimensions six and seven](preprints/paths-beyond-convex-curves/paper.pdf) | [Source](preprints/paths-beyond-convex-curves) | Supporting results |
+| 122 | [Rectifiable paths beyond the convex curve bound in dimensions six and seven](preprints/paths-beyond-convex-curves/paper.pdf) | [Source](preprints/paths-beyond-convex-curves) · [Hexagon](https://hexagonmath.org/abs/2612.03709v1) | Supporting results |
 | 123 | [A simple closed polygon beyond the convex curve maximum in eight dimensions](preprints/closed-polygon-eight/paper.pdf) | [Source](preprints/closed-polygon-eight) | Supporting results |
 | 124 | [Open and closed hull volume comparisons in dimensions eight through eleven](preprints/higher-curve-comparisons/paper.pdf) | [Source](preprints/higher-curve-comparisons) | Supporting results |
 | 125 | [Passing through corners with prescribed step lengths](preprints/prescribed-corners/paper.pdf) | [Source](preprints/prescribed-corners) | Supporting results |
