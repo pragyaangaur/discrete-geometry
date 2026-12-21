@@ -27,6 +27,7 @@ I’m Pragyaan Gaur. This collection began when a mathematician shared a [monogr
 | [061](preprints/gori-counterexample/paper.pdf) | A counterexample to Gori's conjecture on the convex hull of connected segments | [Hexagon 2612.03560v1](https://hexagonmath.org/abs/2612.03560v1) · 18 December 2026 |
 | [122](preprints/paths-beyond-convex-curves/paper.pdf) | Rectifiable paths beyond the convex curve bound in dimensions six and seven | [Hexagon 2612.03709v1](https://hexagonmath.org/abs/2612.03709v1) · 18 December 2026 |
 | [007](preprints/polyiamond-area-spectrum/paper.pdf) | Every intermediate convex-hull area occurs for polyiamonds | [Hexagon 2612.04219v1](https://hexagonmath.org/abs/2612.04219v1) · 19 December 2026 |
+| [001](preprints/polyplet-maximum/paper.pdf) | The maximum convex-hull area of a square-grid polyplet | [Hexagon 2612.04683v1](https://hexagonmath.org/abs/2612.04683v1) · 20 December 2026 |
 
 ## Palomar Registry
 

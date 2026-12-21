@@ -7,7 +7,7 @@ Each title opens a PDF. The source link opens the paper directory with its TeX, 
 
 | No. | Paper | Files | Lean coverage |
 |---:|---|---|---|
-| 001 | [The maximum convex-hull area of a square-grid polyplet](preprints/polyplet-maximum/paper.pdf) | [Source](preprints/polyplet-maximum) | Principal statement in model |
+| 001 | [The maximum convex-hull area of a square-grid polyplet](preprints/polyplet-maximum/paper.pdf) | [Source](preprints/polyplet-maximum) · [Hexagon](https://hexagonmath.org/abs/2612.04683v1) | Principal statement in model |
 | 002 | [A reflex-corner lower bound for square-cell convex hulls](preprints/reflex-corner-bound/paper.pdf) | [Source](preprints/reflex-corner-bound) | Principal statement in model |
 | 003 | [The leading convex-hull area coefficient for odd regular polygon cells](preprints/odd-polygon-leading-term/paper.pdf) | [Source](preprints/odd-polygon-leading-term) | Principal statement in model |
 | 004 | [Asymptotically optimal polyhexes with a triangular limit hull](preprints/even-polygon-limit-shapes/paper.pdf) | [Source](preprints/even-polygon-limit-shapes) | Principal statement in model |
