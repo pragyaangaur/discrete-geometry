@@ -42,7 +42,7 @@ Each title opens a PDF. The source link opens the paper directory with its TeX, 
 | 023 | [The classification of polyiamonds with maximum convex hull](preprints/polyiamond-classification/paper.pdf) | [Source](preprints/polyiamond-classification) | Supporting results |
 | 024 | [Junctions and turns in polyiamonds of maximum convex hull area](preprints/polyiamond-junctions/paper.pdf) | [Source](preprints/polyiamond-junctions) | Supporting results |
 | 025 | [Changing the middle row and counting extremal polyiamonds](preprints/polyiamond-row-changes/paper.pdf) | [Source](preprints/polyiamond-row-changes) | Supporting results |
-| 026 | [The largest convex hull of a connected system of $d+2$ segments](preprints/connected-segments-corank-two/paper.pdf) | [Source](preprints/connected-segments-corank-two) | Supporting results |
+| 026 | [The largest convex hull of a connected system of $d+2$ segments](preprints/connected-segments-corank-two/paper.pdf) | [Source](preprints/connected-segments-corank-two) · [Hexagon](https://hexagonmath.org/abs/2612.05219v1) | Supporting results |
 | 027 | [The convex hull of six connected segments in space](preprints/six-segments-in-space/paper.pdf) | [Source](preprints/six-segments-in-space) | Supporting results |
 | 028 | [Seven connected segments in space and the optimal convex arc with prescribed steps](preprints/seven-segments-and-convex-arcs/paper.pdf) | [Source](preprints/seven-segments-and-convex-arcs) | Supporting results |
 | 029 | [Convex polygonal arcs with prescribed step lengths in arbitrary dimension](preprints/convex-arcs-all-dimensions/paper.pdf) | [Source](preprints/convex-arcs-all-dimensions) | Supporting results |
