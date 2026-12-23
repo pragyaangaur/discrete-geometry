@@ -29,6 +29,7 @@ I’m Pragyaan Gaur. This collection began when a mathematician shared a [monogr
 | [007](preprints/polyiamond-area-spectrum/paper.pdf) | Every intermediate convex-hull area occurs for polyiamonds | [Hexagon 2612.04219v1](https://hexagonmath.org/abs/2612.04219v1) · 19 December 2026 |
 | [001](preprints/polyplet-maximum/paper.pdf) | The maximum convex-hull area of a square-grid polyplet | [Hexagon 2612.04683v1](https://hexagonmath.org/abs/2612.04683v1) · 20 December 2026 |
 | [026](preprints/connected-segments-corank-two/paper.pdf) | The largest convex hull of a connected system of $d+2$ segments | [Hexagon 2612.05219v1](https://hexagonmath.org/abs/2612.05219v1) · 21 December 2026 |
+| [029](preprints/convex-arcs-all-dimensions/paper.pdf) | Convex polygonal arcs with prescribed step lengths in arbitrary dimension | [Hexagon 2612.05770v1](https://hexagonmath.org/abs/2612.05770v1) · 22 December 2026 |
 
 ## Palomar Registry
 
