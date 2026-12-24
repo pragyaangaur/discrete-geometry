@@ -29,7 +29,7 @@ Each title opens a PDF. The source link opens the paper directory with its TeX, 
 | 015 | [Compression of lattice layers and the polycubes of convex hull excess fourteen](preprints/polycube-layer-compression/paper.pdf) | [Source](preprints/polycube-layer-compression) | Supporting results |
 | 016 | [Finite templates for polycube hull volumes and the spectra at excess sixteen and seventeen](preprints/polycube-templates/paper.pdf) | [Source](preprints/polycube-templates) | Supporting results |
 | 017 | [The missing polycube volumes of excess nineteen and the three-dimensional spectrum](preprints/polycube-excess-nineteen/paper.pdf) | [Source](preprints/polycube-excess-nineteen) | Supporting results |
-| 018 | [The convex hull area spectrum of polyhexes](preprints/polyhex-area-spectrum/paper.pdf) | [Source](preprints/polyhex-area-spectrum) | Supporting results |
+| 018 | [The convex hull area spectrum of polyhexes](preprints/polyhex-area-spectrum/paper.pdf) | [Source](preprints/polyhex-area-spectrum) · [Hexagon](https://hexagonmath.org/abs/2612.07107v1) | Supporting results |
 | 019 | [Bimonotonicity of extremal polyiamonds by deletion of pendant dominoes](preprints/polyiamond-bimonotonicity/paper.pdf) | [Source](preprints/polyiamond-bimonotonicity) | Supporting results |
 | 020 | [Apex sharpness at every leaf of a polyiamond equality pair](preprints/polyiamond-apex-sharpness/paper.pdf) | [Source](preprints/polyiamond-apex-sharpness) | Supporting results |
 
