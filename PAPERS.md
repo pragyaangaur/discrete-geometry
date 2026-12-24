@@ -12,7 +12,7 @@ Each title opens a PDF. The source link opens the paper directory with its TeX, 
 | 003 | [The leading convex-hull area coefficient for odd regular polygon cells](preprints/odd-polygon-leading-term/paper.pdf) | [Source](preprints/odd-polygon-leading-term) | Principal statement in model |
 | 004 | [Asymptotically optimal polyhexes with a triangular limit hull](preprints/even-polygon-limit-shapes/paper.pdf) | [Source](preprints/even-polygon-limit-shapes) | Principal statement in model |
 | 005 | [A missing value in the convex-hull area spectrum of polyhexes](preprints/polyhex-spectrum-gap/paper.pdf) | [Source](preprints/polyhex-spectrum-gap) | Principal statement in model |
-| 006 | [Maximum-volume polycubes with one more cell than a simplex](preprints/dplus2-polycubes/paper.pdf) | [Source](preprints/dplus2-polycubes) | Principal statement in model |
+| 006 | [Maximum-volume polycubes with one more cell than a simplex](preprints/dplus2-polycubes/paper.pdf) | [Source](preprints/dplus2-polycubes) · [Hexagon](https://hexagonmath.org/abs/2612.06719v1) | Principal statement in model |
 | 007 | [Every intermediate convex-hull area occurs for polyiamonds](preprints/polyiamond-area-spectrum/paper.pdf) | [Source](preprints/polyiamond-area-spectrum) · [Hexagon](https://hexagonmath.org/abs/2612.04219v1) | Principal statement in model |
 
 ## Papers 008–020
