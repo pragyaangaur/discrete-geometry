@@ -19,7 +19,7 @@ Each title opens a PDF. The source link opens the paper directory with its TeX, 
 
 | No. | Paper | Files | Lean coverage |
 |---:|---|---|---|
-| 008 | [A tree criterion and a counting formula for polycubes of maximum convex hull volume](preprints/perfect-polycubes/paper.pdf) | [Source](preprints/perfect-polycubes) | Supporting results |
+| 008 | [A tree criterion and a counting formula for polycubes of maximum convex hull volume](preprints/perfect-polycubes/paper.pdf) | [Source](preprints/perfect-polycubes) · [Hexagon](https://hexagonmath.org/abs/2612.07658v1) | Supporting results |
 | 009 | [Consecutive convex hull volumes near the maximum for three-dimensional polycubes](preprints/polycube-top-band/paper.pdf) | [Source](preprints/polycube-top-band) | Supporting results |
 | 010 | [Filling the interval between capped boxes and maximum-volume polycubes](preprints/polycube-volume-interval/paper.pdf) | [Source](preprints/polycube-volume-interval) | Supporting results |
 | 011 | [Every normalized convex hull excess above nineteen occurs up to the maximum for polycubes](preprints/polycube-spectrum-above-19/paper.pdf) | [Source](preprints/polycube-spectrum-above-19) | Supporting results |

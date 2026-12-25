@@ -32,6 +32,7 @@ I’m Pragyaan Gaur. This collection began when a mathematician shared a [monogr
 | [029](preprints/convex-arcs-all-dimensions/paper.pdf) | Convex polygonal arcs with prescribed step lengths in arbitrary dimension | [Hexagon 2612.05770v1](https://hexagonmath.org/abs/2612.05770v1) · 22 December 2026 |
 | [006](preprints/dplus2-polycubes/paper.pdf) | Maximum convex-hull volume of polycubes with one more cell than a simplex | [Hexagon 2612.06719v1](https://hexagonmath.org/abs/2612.06719v1) · 23 December 2026 |
 | [018](preprints/polyhex-area-spectrum/paper.pdf) | The convex hull area spectrum of polyhexes | [Hexagon 2612.07107v1](https://hexagonmath.org/abs/2612.07107v1) · 24 December 2026 |
+| [008](preprints/perfect-polycubes/paper.pdf) | A tree criterion and a counting formula for polycubes of maximum convex hull volume | [Hexagon 2612.07658v1](https://hexagonmath.org/abs/2612.07658v1) · 25 December 2026 |
 
 ## Palomar Registry
 
