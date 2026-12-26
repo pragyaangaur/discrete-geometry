@@ -27,7 +27,7 @@ Use [FG026](finite-geometry/manuscripts/affine-low-spectrum/) as a layout exampl
 
 ## Authorship and publication order
 
-You retain authorship and copyright. The maintainer receives no automatic coauthorship. By contributing, you agree to the [applicable licenses](LICENSE.md) for your original material. Check any intended venue’s rules on public preprints and licensing before opening a PR.
+You retain authorship and copyright. The maintainer receives no automatic coauthorship. By contributing, you agree to the [noncommercial licenses](LICENSE.md) for your original material. Check any intended venue’s rules on public preprints and licensing before opening a PR.
 
 For a new project paper, include the manuscript and its [README entry](README.md#community-papers) in **one PR**. Put the row immediately above the community-papers comment. Replace every placeholder in this example.
 

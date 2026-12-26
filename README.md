@@ -24,7 +24,7 @@ You can contribute a new problem, a correction, a partial bound, a counterexampl
 
 **Your paper carries your name.** For papers developed through this project, open a PR with the manuscript, evidence and an entry in the table below. Wait until the PR is merged and your paper appears here before submitting it to Hexagon, Zenodo, arXiv or another venue. You choose where to publish. Check the venue’s preprint rules before opening a public PR.
 
-[Paper format and PR checklist](CONTRIBUTING.md) · [Reuse and attribution](LICENSE.md) · [Propose a problem](https://github.com/pragyaangaur/discrete-geometry/issues/new/choose)
+[Paper format and PR checklist](CONTRIBUTING.md) · [Noncommercial reuse and attribution](LICENSE.md) · [Propose a problem](https://github.com/pragyaangaur/discrete-geometry/issues/new/choose)
 
 ## Community papers
 
