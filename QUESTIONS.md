@@ -110,6 +110,8 @@ Determine whether locally admissible one-plane exchanges of line refinements ext
 
 **Evidence** — No independent result recorded in this collection.
 
+[Current scope and evidence](RESIDUALS.md#f11)
+
 Supplement §11, p. 57
 
 ### <a id="f12"></a>F12 · Transitive deficiency-one line parallelisms
@@ -181,6 +183,8 @@ Supplement §19, p. 112 · [FG009](finite-geometry/manuscripts/exponent-sets/pap
 Count splitting subspaces for multiple primary components and d≥3. Prove or correct the proposed prefactor q^(d(d+1)/2) in the three-block formula.
 
 **Evidence** — No independent result recorded in this collection.
+
+[Current scope and evidence](RESIDUALS.md#f20)
 
 Supplement §20, p. 113
 

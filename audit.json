@@ -374,18 +374,20 @@
     ]
   },
   "F11": {
-    "status": "?",
-    "reason": "Kurz, Cor. 6.3, permits zero through eight lines by divisibility on 24 points. The one-plane question requires 17 holes plus a deleted plane in PG(7,2). Section 11 specifies only H6 of three cited hole types. The explicit 224-row extension test uses two planes and eight lines on 31 points. Its timeout leaves that example undecided and cannot establish the one-plane claim.",
+    "status": "O",
+    "reason": "Can a 34-plane partial spread with the specified H6 holes realize one of the 152 local six-line choices inside their span? [Exact extension test and local enumeration](RESIDUALS.md#f11). The partition type alone omits the prescribed holes.",
     "related_source": "https://arxiv.org/abs/2611.41770",
     "group": "F11",
     "queries": [
       "subspace partitions one plane exchanges line refinements 2026",
       "line refinements plane partitions trades finite geometry subspace partitions",
       "\"partial plane spreads\" 17 holes PG(7,2) Kurz 24 divisible additive",
-      "site:arxiv.org \"divisible additive codes\" 17 points"
+      "site:arxiv.org \"divisible additive codes\" 17 points",
+      "\"Vector space partitions\" \"33\" GF(2)^8 Kurz 17 holes dimension 8 34 arxiv"
     ],
     "additional_sources": [
-      "https://epub.uni-bayreuth.de/id/eprint/2920/1/netcod16_arxiv.pdf"
+      "https://epub.uni-bayreuth.de/id/eprint/2920/1/netcod16_arxiv.pdf",
+      "https://epub.uni-bayreuth.de/id/eprint/6861/1/vsp.pdf#page=26"
     ]
   },
   "F12": {
@@ -491,8 +493,8 @@
     ]
   },
   "F20": {
-    "status": "?",
-    "reason": "Ram’s arbitrary-operator profile formula covers multiple primary components via the rectangular profile. Bhatnagar–Prasad prove the scalar specialization of Conjecture 5. Section 20 disputes the printed factor already at d=1 and proposes q^(d(d+1)/2). Whether this corrected chain sum follows from the general formula still needs an identity check.",
+    "status": "O",
+    "reason": "Does the corrected three-block flag formula hold for every operator? [Counterexample and necessary multiplier](RESIDUALS.md#f20). The general profile count already exists. The printed prefactor fails, and the corrected factor is forced by irreducible operators.",
     "related_source": "https://arxiv.org/abs/2605.01747",
     "group": "F20",
     "queries": [
@@ -501,10 +503,12 @@
       "splitting subspaces general formula arbitrary operator Ram 2026",
       "\"splitting subspaces\" \"Whittaker\" 2026 Prasad Ram conjecture",
       "site:arxiv.org splitting subspaces \"three\" conjecture 2605.01747",
-      "\"splitting subspaces\" Bhatnagar conjecture Prasad Ram 2026 scalar case"
+      "\"splitting subspaces\" Bhatnagar conjecture Prasad Ram 2026 scalar case",
+      "\"three equal parts\" corrected \"Prasad\" \"Conjecture 5\" q prefactor m(m+1) splitting 2026"
     ],
     "additional_sources": [
-      "https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/subspace-profiles-over-finite-fields-and-qwhittaker-expansions-of-symmetric-functions/B1955D147D288C80945FDEC418A79639"
+      "https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/subspace-profiles-over-finite-fields-and-qwhittaker-expansions-of-symmetric-functions/B1955D147D288C80945FDEC418A79639",
+      "https://arxiv.org/abs/1208.0851"
     ]
   },
   "F21": {

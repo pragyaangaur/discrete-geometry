@@ -10,7 +10,7 @@ proofs = json.loads((root / "lean/theorems.json").read_text())
 source = (root / "QUESTIONS.md").read_text()
 ids = set()
 lines = ["# Open problems and research tasks", "",
-         "**[Likely open families](AUDIT.md#likely-open)** · [Uncertain cases](AUDIT.md#status-uncertain) · [All decisions](AUDIT.md)", "",
+         "**[Likely open families](AUDIT.md#likely-open)** · [F11 and F20](RESIDUALS.md) · [All decisions](AUDIT.md)", "",
          "Choose an ID for the full entry or follow a paper number to its PDF. "
          "The lists overlap and include settled questions and verification tasks. "
          "An entry without a paper needs an independent status check.", "",
@@ -58,7 +58,7 @@ report = ['# Which questions remain open?', '',
           'Likely open means the identified residual question survived this search. It is a working judgment, not proof of absence. Searches used public web and arXiv results, including abstracts, alongside the source register and manuscript claims. Related sources give context or partial results. They need not explicitly assert openness. Coverage varies by topic. We did not independently referee the manuscripts or check every cited proof.', '',
           'Uncertain cases are excluded. We also set aside claimed solutions pending review, prior results, counterexamples and tasks that only request verification. A proof gap could reopen a target. Follow each ID for the original question, provenance and local evidence.', '',
           '### Second pass on the 20 uncertain entries', '',
-          'Of the original 20, 17 now contribute one residual question each. F19 has a matching diameter table. F11 needs a precise extension model and F20 needs a comparison of two formulas. These last three entries add zero. The other 95 decisions carry over from the first pass.', '',
+          'Of the original 20, 19 now contribute one narrowed question each. F19 has a matching diameter table. The [final checks on F11 and F20](RESIDUALS.md) isolate the extension and identity problems that remain. The other 95 decisions carry over from the first pass.', '',
           'The judgments below apply to the narrower questions stated here. In particular, F26 counts degree six and F40 counts length nine. Section and page references refer to the 23 December supplement described in the [register](QUESTIONS.md#finite-geometry-and-codes). Search terms are recorded by ID in audit.json.', '',
           '| Decision | Rows |','|---|---:|']
 if any(r['status'] not in labels for r in audit.values()):
@@ -66,6 +66,9 @@ if any(r['status'] not in labels for r in audit.values()):
 for code,label in labels.items():
     report.append(f'| [{label}](#{label.lower().replace(" ","-")}) | {sum(r["status"]==code for r in audit.values())} |')
 for code,label in labels.items():
+    if not any(r['status'] == code for r in audit.values()):
+        report.extend(['', '## '+label, '', 'No entries currently in this category.'])
+        continue
     report.extend(['', '## '+label, '', '| ID | Assessment | Related literature |','|---|---|---|'])
     for key,r in sorted(audit.items()):
         if r['status']!=code:

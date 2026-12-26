@@ -12,7 +12,7 @@
 
 **[Browse open problems and research tasks](PROBLEMS.md)** · [Papers](PAPERS.md) · [Lean library](lean/README.md) · [Experiments](EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md)
 
-The [literature audit](AUDIT.md) identifies **36 likely open families** among 115 overlapping entries. Two entries remain uncertain after the [second literature review](AUDIT.md#second-pass-on-the-20-uncertain-entries). [Browse the shortlist](AUDIT.md#likely-open).
+The [literature audit](AUDIT.md) identifies **38 likely open families** among 115 overlapping entries. See the [final scope checks for F11 and F20](RESIDUALS.md). [Browse the shortlist](AUDIT.md#likely-open).
 
 ## Work on a problem
 
@@ -49,6 +49,8 @@ The closing release adds [40 papers on finite geometry and codes](finite-geometr
 [Download the closing archive](https://github.com/pragyaangaur/discrete-geometry/releases/download/v2026.12.26/closing.zip) · [Machine-readable questions](questions.json)
 
 ## Published results
+
+[Paperlane build of the shared Lean project](https://github.com/pragyaangaur/paperlane/actions/runs/51972135578) · [Source revision](https://github.com/pragyaangaur/discrete-geometry/tree/59e6b28/lean/DiscreteGeometry). The default target covers the convex-hull library. See [proof scope](CLOSURE.md) for each collection.
 
 Each badge opens the listed Hexagon revision in [Paperlane](https://pragyaangaur.dev/paperlane/). It links to the checker. Build status and proof scope appear separately.
 

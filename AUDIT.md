@@ -10,14 +10,14 @@ Uncertain cases are excluded. We also set aside claimed solutions pending review
 
 ### Second pass on the 20 uncertain entries
 
-Of the original 20, 17 now contribute one residual question each. F19 has a matching diameter table. F11 needs a precise extension model and F20 needs a comparison of two formulas. These last three entries add zero. The other 95 decisions carry over from the first pass.
+Of the original 20, 19 now contribute one narrowed question each. F19 has a matching diameter table. The [final checks on F11 and F20](RESIDUALS.md) isolate the extension and identity problems that remain. The other 95 decisions carry over from the first pass.
 
 The judgments below apply to the narrower questions stated here. In particular, F26 counts degree six and F40 counts length nine. Section and page references refer to the 23 December supplement described in the [register](QUESTIONS.md#finite-geometry-and-codes). Search terms are recorded by ID in audit.json.
 
 | Decision | Rows |
 |---|---:|
-| [Likely open](#likely-open) | 36 |
-| [Status uncertain](#status-uncertain) | 2 |
+| [Likely open](#likely-open) | 38 |
+| [Status uncertain](#status-uncertain) | 0 |
 | [Grouped with another entry](#grouped-with-another-entry) | 18 |
 | [Composite overview](#composite-overview) | 2 |
 | [Proposed answer or refutation](#proposed-answer-or-refutation) | 23 |
@@ -38,12 +38,14 @@ The judgments below apply to the narrower questions stated here. In particular, 
 | [F07](QUESTIONS.md#f07) | For every even m, can a full Frobenius orbit of coefficients give a punctured-parabola cap over F_(3^m)? Is the binary constraint rank always ⌈(m²+2)/6⌉? Grace–Voloch give the rank bound. Supplement p. 44 reports tests through 64, leaving the uniform statements unresolved. | [Source](https://arxiv.org/abs/2602.05254) |
 | [F08](QUESTIONS.md#f08) | Determine equality types at 3r. FG026 gives attainable sizes, not all realizations. The related construction concerns k=3. | [Source](https://arxiv.org/abs/2505.24072) |
 | [F09](QUESTIONS.md#f09) | Is the 3q bound sharp at primes above five? FG015 treats five. General affine partition theory leaves a line-and-singleton restriction to check. | [Source](https://doi.org/10.1007/s10623-023-01263-z) |
+| [F11](QUESTIONS.md#f11) | Can a 34-plane partial spread with the specified H6 holes realize one of the 152 local six-line choices inside their span? [Exact extension test and local enumeration](RESIDUALS.md#f11). The partition type alone omits the prescribed holes. | [Source](https://arxiv.org/abs/2611.41770) · [Source 2](https://epub.uni-bayreuth.de/id/eprint/2920/1/netcod16_arxiv.pdf) · [Source 3](https://epub.uni-bayreuth.de/id/eprint/6861/1/vsp.pdf#page=26) |
 | [F13](QUESTIONS.md#f13) | Do PG(21,2) and PG(23,2) admit line parallelisms invariant under a Singer cycle? The Preparata-like constructions do not guarantee this action. Section 13 reports odd dimensions through 19 and a partial lift for 23. Verifying the dimension-11 certificate is separate. | [Source](https://arxiv.org/abs/2508.19901) |
 | [F14](QUESTIONS.md#f14) | Can 119 lines cover all planes by containment in PG(5,2)? Compare Kovács–Nagy–Szabó, Table 5.1. Later in §14 the conditional exclusion of 118 also excludes smaller covers by enlargement. The local argument permits degree four at 119. Do not count the earlier 117-line profiles separately. | [Source](https://arxiv.org/abs/2410.07937) |
 | [F15](QUESTIONS.md#f15) | For non-Maiorana–McFarland vectorial bent maps with three output bits, can affine spaces maximizing graph intersection at each codimension be chosen nested? The geometric weight interpretation gives individual maxima as objectives. Section 15A’s 360 samples do not establish nesting in general. Only this chain question is counted. | [Source](https://arxiv.org/abs/2512.16327) |
 | [F16](QUESTIONS.md#f16) | Existence of a 42-line resolving family in PG(6,2). The general Grassmann bound and FG008 witness do not exclude 42. | [Source](https://www.math.mun.ca/rbailey00/papers/grassmann.pdf) |
 | [F17](QUESTIONS.md#f17) | Determine the binary chromatic number at (9,4). Large-field results do not settle q=2 and FG020 covers a smaller reduction. | [Source](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v26i1p50) |
 | [F18](QUESTIONS.md#f18) | Existence over some q greater than two. FG017 excludes two. Classification under symmetry assumptions does not cover arbitrary graphs. | [Source](https://arxiv.org/abs/2601.22148) |
+| [F20](QUESTIONS.md#f20) | Does the corrected three-block flag formula hold for every operator? [Counterexample and necessary multiplier](RESIDUALS.md#f20). The general profile count already exists. The printed prefactor fails, and the corrected factor is forced by irreducible operators. | [Source](https://arxiv.org/abs/2605.01747) · [Source 2](https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/subspace-profiles-over-finite-fields-and-qwhittaker-expansions-of-symmetric-functions/B1955D147D288C80945FDEC418A79639) · [Source 3](https://arxiv.org/abs/1208.0851) |
 | [F21](QUESTIONS.md#f21) | Extend four-vector windows to further dimensions. The 2026 construction treats affine planes and linear 3-subspaces. | [Source](https://arxiv.org/abs/2607.05767) |
 | [F22](QUESTIONS.md#f22) | General middle-level Hamiltonicity at k at least five. Small parameter constructions do not give the universal case. | [Source](https://arxiv.org/abs/1303.7110) |
 | [F24](QUESTIONS.md#f24) | Count strong blocking completions modulo the setwise stabilizer in PGL(4,q) of the prescribed ruling lines, varying the cross-ratio for four lines. Section 24 counts labeled choices. Eberhard treats sharply transitive subsets of PGL₂, which addresses a special exact-cover case only. | [Source](https://arxiv.org/abs/2105.02760) |
@@ -67,10 +69,7 @@ The judgments below apply to the narrower questions stated here. In particular, 
 
 ## Status uncertain
 
-| ID | Assessment | Related literature |
-|---|---|---|
-| [F11](QUESTIONS.md#f11) | Kurz, Cor. 6.3, permits zero through eight lines by divisibility on 24 points. The one-plane question requires 17 holes plus a deleted plane in PG(7,2). Section 11 specifies only H6 of three cited hole types. The explicit 224-row extension test uses two planes and eight lines on 31 points. Its timeout leaves that example undecided and cannot establish the one-plane claim. | [Source](https://arxiv.org/abs/2611.41770) · [Source 2](https://epub.uni-bayreuth.de/id/eprint/2920/1/netcod16_arxiv.pdf) |
-| [F20](QUESTIONS.md#f20) | Ram’s arbitrary-operator profile formula covers multiple primary components via the rectangular profile. Bhatnagar–Prasad prove the scalar specialization of Conjecture 5. Section 20 disputes the printed factor already at d=1 and proposes q^(d(d+1)/2). Whether this corrected chain sum follows from the general formula still needs an identity check. | [Source](https://arxiv.org/abs/2605.01747) · [Source 2](https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/subspace-profiles-over-finite-fields-and-qwhittaker-expansions-of-symmetric-functions/B1955D147D288C80945FDEC418A79639) |
+No entries currently in this category.
 
 ## Grouped with another entry
 
