@@ -1,0 +1,60 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\addtolength{\textheight}{55pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\title[Fifteen singletons in the quintic three-space]{A sharp fifteen-singleton affine line partition of $\mathrm{AG}(3,5)$}
+\author{Pragyaan Gaur}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}\raggedright
+We construct an irreducible partition of $\mathrm{AG}(3,5)$ into twenty-two affine lines and fifteen singleton points. The singleton set is obtained from three five-point layers satisfying polynomial-moment constraints. The previously established prime-field lower bound proves fifteen is optimal. The construction and its optimality are fully formalized in Lean.
+\end{abstract}
+\maketitle
+\section{The quintic minimum}
+Contribution 09 of the December 2026 supplement prompted by Sascha Kurz addresses irreducible affine partitions with singleton parts \cite{supplement}. In \cite{bound} we proved that a positive singleton set containing no entire affine line in a line-and-singleton partition of $\mathrm{AG}(3,q)$ has at least $3q$ points for every prime $q\ge5$. We attain the bound for $q=5$.
+\begin{theorem}
+There exists an irreducible line-and-singleton partition of $\mathrm{AG}(3,5)$ with fifteen singleton points, and every such partition with a positive singleton count has at least fifteen.
+\end{theorem}
+\begin{proof}
+The general prime-field lower bound from \cite{bound} gives $3\cdot5=15$. For attainment, identify a point of $\mathbb F_5^3$ with its three coordinates written consecutively. Prescribe
+\[
+\begin{gathered}
+S=\{001,022,040,101,112,130,212,220,241,\
+301,320,332,411,432,440\}.
+\end{gathered}
+\]
+The following twenty-two line parameterizations $p+tv$, $t\in\mathbb F_5$, partition its complement.
+\[
+\begin{array}{cc|cc|cc|cc}
+p&v&p&v&p&v&p&v\\\hline
+140 & 001 & 012 & 102 & 043 & 123 & 032 & 141\\
+004 & 010 & 000 & 103 & 002 & 124 & 021 & 142\\
+204 & 011 & 020 & 104 & 003 & 130 & 041 & 143\\
+400 & 012 & 013 & 114 & 023 & 131 & 011 & 144\\
+303 & 014 & 010 & 121 & 033 & 132 &  & \\
+031 & 101 & 030 & 122 & 042 & 133 &  &
+\end{array}
+\]
+All twenty-two lines are disjoint and together with $S$ cover 125 points. Every affine line whose last coordinate varies would meet the layers with last coordinate three and four, neither of which contains singleton points. Within each of the three remaining layers, no complete line is contained in the five singleton points. The full finite check confirms that no affine line is contained in $S$.
+
+The displayed directions include $001$, $010$ and $101$, which span $\mathbb F_5^3$. For every nonzero normal $a$ there is a selected direction $v$ with $a\cdot v\ne0$. The corresponding selected line intersects every plane of normal $a$ in precisely one point. Thus every affine plane is crossed by a selected line. In dimension three, the absence of a full singleton line and this plane-crossing condition give irreducibility \cite{supplement}. The witness attains fifteen.
+\end{proof}
+\section{How the singleton set was found}
+The degree-three moment condition guided the search. Restrict the singleton set to layers $z=0,1,2$, with five singleton points per layer. For layer $z$, let $M_d(z)$ be the vector of all homogeneous coordinate moments of total degree $d$ in the first two coordinates. Enforcing all affine moments through degree three is equivalent to requiring
+\[
+\begin{gathered}
+M_1(0)=M_1(1)=M_1(2)=0,\\
+M_2(0)=M_2(2),\quad M_2(1)=3M_2(2),\\
+M_3(0)+M_3(1)+M_3(2)=0
+\end{gathered}
+\]
+over $\mathbb F_5$, since each layer cardinality is five. We enumerate the five-subsets of the affine plane satisfying the linear moments and containing no complete line, group them by their quadratic and cubic moment vectors, and combine compatible triples. The search gives 2100 eligible layers, grouped into 72 quadratic signatures, and 37500 compatible triples of moment signatures. For the first selected triple of actual layers, an exact-cover solver finds the displayed twenty-two lines among the 396 candidates disjoint from the singleton set.
+
+The independent checker enumerates all 125 points, 775 affine lines and 155 affine planes. It verifies the partition, every no-line and plane-crossing test, and all singleton moments through degree three, without the search solver. The Lean module \texttt{FiniteGeometry.QuinticSingletons} verifies the partition by an injective integer point encoding, the no-singleton-line and crossing properties, and the exact minimum with the general prime-field theorem. The resulting count is below the numerical value $q(q-1)=20$ of the source's three-direction construction at $q=5$. This witness uses unrestricted directions. Literature priority for the unrestricted optimum remains pending.
+\begin{thebibliography}{9}
+\bibitem{supplement} Research supplement prompted by Sascha Kurz, \emph{Forty-Two Problems in Finite Geometry and Codes}, Contribution 09, p. 49, 23 December 2026 (private correspondence).
+\bibitem{bound} P. Gaur, \emph{A strengthened singleton bound for affine line partitions over prime fields}, internal verification manuscript FG014, December 2026.
+\end{thebibliography}
+\end{document}

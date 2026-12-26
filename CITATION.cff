@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this collection, please cite it using the metadata below. For individual papers, use their citation entries and cite the exact archived version used."
-title: "Discrete Geometry: Convex Hull Extremal Problems"
+title: "Discrete Geometry: Convex Hulls, Finite Geometry and Codes"
 authors:
   - family-names: Gaur
     given-names: Pragyaan
@@ -10,12 +10,12 @@ type: dataset
 doi: "10.5281/zenodo.25339314"
 repository-code: "https://github.com/pragyaangaur/discrete-geometry"
 url: "https://doi.org/10.5281/zenodo.25339314"
-version: "2026-12-17"
-date-released: 2026-12-17
+version: "2026-12-26"
+date-released: 2026-12-26
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25339315"
-    description: "Archived version published 17 December 2026"
+    value: "10.5281/zenodo.25658397"
+    description: "Archived version published 26 December 2026"
 keywords:
   - discrete geometry
   - convex hulls

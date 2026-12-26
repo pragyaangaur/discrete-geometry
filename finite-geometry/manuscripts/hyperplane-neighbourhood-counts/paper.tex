@@ -1,0 +1,55 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Hyperplane neighbourhood counts in regular $q$-graphs}
+\author{Pragyaan Gaur}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}\raggedright
+We formalize the hyperplane count in Proposition 18.2 of the December 2026 research supplement prompted by Sascha Kurz. The proof is a double count of projective point incidences and a geometric-sum identity. It works for arbitrary finite fields and dimensions. The more general intersection-sum identity for an arbitrary subspace is also verified.
+\end{abstract}
+\maketitle
+\section{Neighbourhood intersection counts}
+Let $K$ be a finite field of cardinality $q$ and $V$ an $n$-dimensional vector space over $K$. Write
+\[
+[r]_q=1+q+\cdots+q^{r-1},\qquad [0]_q=0.
+\]
+This is the number of points of an $r$-dimensional projective subspace in the vector-dimension convention. Let $N_P$ be the closed neighbourhood of a point $P$ in a $k$-regular $q$-graph, and put $d=k+1$. Then $N_P$ is a $d$-dimensional subspace containing $P$, and the incidence condition $Q\le N_P$ is symmetric.
+\begin{theorem}
+For every subspace $H\le V$ of dimension $r$,
+\begin{equation}
+\label{eq:count}
+\sum_{P\in\mathrm{PG}(V)}[\dim(N_P\cap H)]_q=[r]_q[d]_q.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The left side counts ordered pairs of points $(P,Q)$ with $Q\le H$ and $Q\le N_P$. For every point $Q$ in $H$, symmetry means that the points $P$ satisfying the second condition are exactly the points of $N_Q$. There are $[d]_q$ of them and $[r]_q$ choices of $Q$. Thus the number of ordered pairs is the right side.
+\end{proof}
+\begin{corollary}
+Every hyperplane contains exactly $[n-k-1]_q$ of the closed neighbourhoods $N_P$, counted by their centres $P$.
+\end{corollary}
+\begin{proof}
+Assume $H$ is a hyperplane. For every point $P$, either $N_P\le H$ and the intersection dimension is $d$, or $N_P+H=V$ and the dimension formula gives the intersection dimension $d-1$. Let $h$ be the number of points $P$ with $N_P\le H$. Since the number of projective points of $V$ is $[n]_q$, equation \eqref{eq:count} gives
+\[
+[n-1]_q[d]_q = h[d]_q+([n]_q-h)[d-1]_q.
+\]
+Using $[d]_q-[d-1]_q=q^{d-1}$, we obtain
+\begin{equation}
+\label{eq:count2}
+[n-1]_q[d]_q=[n]_q[d-1]_q+hq^{d-1}.
+\end{equation}
+The integer identity
+\[
+[n-1]_q[d]_q=[n]_q[d-1]_q+q^{d-1}[n-d]_q
+\]
+follows from the addition formula $[a+b]_q=[a]_q+q^a[b]_q$ and $[d]_q=1+q[d-1]_q$. Comparing with \eqref{eq:count2} and cancelling $q^{d-1}>0$ yields $h=[n-d]_q=[n-k-1]_q$.
+\end{proof}
+The count is indexed by centres and therefore includes repetitions if several centres have identical neighbourhood subspaces. For $d=n$, no neighbourhood is contained in a proper hyperplane and the formula gives zero. In the open $(n,k)=(7,4)$ parameter range, it gives exactly $[2]_q=q+1$ such centres for every hyperplane. This is a necessary incidence condition for existence.
+\section*{Formal verification}
+The Lean model represents the projective points by the actual projectivization of a finite-dimensional $K$-module. A neighbourhood assignment is subspace valued, with constant dimension and symmetric membership. The submodule point counts are proved using the injective projectivization map of a submodule inclusion; each restricted point type is identified with the projectivization of that submodule. The proof then establishes equation \eqref{eq:count} by commuting finite sums, proves the intersection-dimension dichotomy for a hyperplane using the dimension formula, and verifies the geometric-sum calculation in natural numbers. Thus the final formula counts actual centre points, not merely formal variables. The principal theorem and the general intersection-sum identity are fully kernel-verified for arbitrary finite fields and dimensions. The hyperplane formula is credited to Proposition 18.2 of the supplement \cite{supplement}.
+\begin{thebibliography}{9}
+\bibitem{supplement} Research supplement prompted by Sascha Kurz, \emph{Forty-Two Problems in Finite Geometry and Codes}, Contribution 18, pp. 110--111, 23 December 2026 (private correspondence).
+\end{thebibliography}
+\end{document}

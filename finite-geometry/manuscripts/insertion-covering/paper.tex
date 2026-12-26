@@ -1,0 +1,51 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{Kernel-checked small binary single-insertion covering codes}
+\author{Pragyaan Gaur}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}
+We prove the exact minimum cardinalities 4, 6 and 12 for binary single-insertion covering codes of lengths 3, 4 and 5, using a certified hitting-set search. In addition, independent reconstructions supply covering codes of cardinalities 20, 40 and 70 at lengths 6, 7 and 8. All six witnesses are verified in Lean and by an independent string-deletion checker. The parameter values were reported in Contribution 38 of the December 2026 research supplement prompted by Sascha Kurz.
+\end{abstract}
+\maketitle
+\section{The covering problem}
+For a word $t\in\{0,1\}^{n+1}$, let $D(t)$ be the set of its distinct length-$n$ one-deletion words. A covering code $C$ is a subset of $\{0,1\}^n$ satisfying $C\cap D(t)\ne\varnothing$ for every $t$. Write $K(n)$ for the smallest cardinality of such a code. The supplied supplement \cite{supplement} reports $K(n)$ for lengths three through seven and an interval for length eight.
+\begin{theorem}
+The following equalities and inequalities hold:
+\[
+\begin{array}{c|rrrrrr}
+n&3&4&5&6&7&8\\\hline
+K(n)&4&6&12&\le20&\le40&\le70
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+Encode words as binary integers. Deletion at position $i$, counted from the least significant bit, gives the integer
+\[
+ t\bmod 2^i+2^i\left\lfloor\frac{t}{2^{i+1}}\right\rfloor .
+\]
+This is the literal binary deletion model. We check every $2^{n+1}$ target against the explicit witness, stored as a finite set of integers in $[0,2^n)$. For lengths 3, 4 and 5, suitable codes are respectively
+\[
+\begin{gathered}
+\{0,1,6,7\},\quad \{0,3,6,9,12,15\},\\
+\{0,1,2,7,11,12,19,20,24,29,30,31\}.
+\end{gathered}
+\]
+The supplied ancillary data list all six witnesses.
+
+For the lower bounds, consider a list $\mathcal D$ of constraints (sets of candidate words), with a remaining budget $b$. An empty list returns true. A nonempty list at zero budget returns false. Otherwise take its first constraint $d$ and branch on each $x\in d$. Selecting $x$ removes every constraint containing it and reduces the budget by one.
+
+Suppose that a set $C$ of at most $b$ points hits all constraints. For a nonempty list choose $x\in C\cap d$. The smaller set $C\setminus\{x\}$ hits all constraints remaining after that choice and has size at most $b-1$. Induction on $b$ proves that the search returns true whenever such a hitting set exists. Therefore a false return certifies a lower bound.
+
+To accelerate the three exact computations, duplicate deletion words and duplicate constraints are removed, and constraints are ordered by increasing size. Equality of the resulting finite sets of constraints with the original deletion constraints is checked in Lean. At budgets 3, 5 and 11, the corresponding searches for lengths 3, 4 and 5 all return false by kernel reduction. Together with the witnesses these are the required equalities.
+\end{proof}
+\section{Reproducibility and remaining cases}
+The Lean module \texttt{FiniteGeometry.InsertionSearch} contains a general completeness proof for arbitrary lists of constraints and budgets. It connects the finite constraints to the one-deletion predicate and verifies the six principal statements individually. The independent Python program instead constructs deletions by slicing binary strings, checks every witness against these constraints and independently runs a memoized hitting-set search for the three small minima.
+
+The length-6 and length-7 lower bounds reported in the supplement have yet to be independently formalized here, so the two larger displayed values are upper bounds. The supplied size-70 length-8 code matches the reported upper bound. A bounded annealing search at size 69 and exact restricted replacements of up to four codewords did not give a smaller cover. These unsuccessful searches leave the general minimum open.
+\begin{thebibliography}{9}
+\bibitem{supplement} Research supplement prompted by Sascha Kurz, \emph{Forty-Two Problems in Finite Geometry and Codes}, Contribution 38, p. 167, 23 December 2026 (private correspondence).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,9 @@
+n=3: size 4, all 16 targets covered
+  size <= 3 excluded in 5 memoized states
+n=4: size 6, all 32 targets covered
+  size <= 5 excluded in 16 memoized states
+n=5: size 12, all 64 targets covered
+  size <= 11 excluded in 2027 memoized states
+n=6: size 20, all 128 targets covered
+n=7: size 40, all 256 targets covered
+n=8: size 70, all 512 targets covered

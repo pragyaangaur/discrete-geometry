@@ -1,0 +1,54 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{Small cyclic single-insertion covering words}
+\author{Pragyaan Gaur}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}\raggedright
+We reconstruct cyclic single-insertion covers for five small parameters in Contribution 39 of the December 2026 supplement prompted by Sascha Kurz. Exhaustive normalized-word search reproduces the binary minimum lengths 6, 10, 16 and 28 for window lengths three through six, and the ternary minimum length 15 for window length three. Lean verifies all five witnesses, with the first two binary optima also certified by exhaustive kernel computation.
+\end{abstract}
+\maketitle
+\section{Cyclic insertion covers}
+Write $L_q(n)$ for the minimum length of a cyclic word on $\{0,\ldots,q-1\}$ such that every length-$(n+1)$ target has a one-deletion word among the cyclic length-$n$ windows. A cyclic window may wrap around the end of the word. Contribution 39 \cite{supplement} reports the five parameter values below.
+\begin{theorem}
+The following values hold:
+\[
+\begin{array}{c|r|r}
+q&n&L_q(n)\\\hline
+2&3&6\\
+2&4&10\\
+2&5&16\\
+2&6&28\\
+3&3&15
+\end{array}
+\]
+All five upper bounds are verified in Lean. The first two lower bounds are verified in Lean; the remaining three lower bounds follow by the accompanying independent exhaustive computation.
+\end{theorem}
+\begin{proof}
+For each alphabet symbol $a$, the constant target $a^{n+1}$ forces a cyclic window $a^n$. These $q$ runs have disjoint position sets. Indeed, if the cycle length were less than $n$, one run would contain every position, so the cycle would be constant and could not cover the other constant targets. Thus every cover has length at least $qn$. A rotation preserves the windows, so every cover can be rotated to begin with $0^n$.
+
+The lower-bound search enumerates every tail in lexicographic order at each length $L$ from $qn$ to the preceding candidate length. A cyclic window is represented by its base-$q$ integer, and a target is covered if a deletion at some position gives that integer. All normalized words at the smaller lengths fail. At the respective displayed lengths we find the following words:
+\[
+\begin{array}{c|c|l}
+q&n&\text{word}\\\hline
+2&3&000111\\
+2&4&0000101111\\
+2&5&0000010011111011\\
+2&6&0000001010110100001111110011\\
+3&3&000100211121222
+\end{array}
+\]
+The independent checker constructs the cyclic windows literally, enumerates the target tuples, and tests every target against its distinct deletions. Each witness attains its displayed length.
+
+The formal model represents a word by a list of alphabet symbols and uses modular indexing for the cyclic windows. It checks the literal deletion predicate and the correct length and alphabet. For the first two binary minima, an exhaustive search of all shorter lists (without normalization) returns false by kernel reduction. The general completeness lemma transfers this result to arbitrary words. The three remaining lower-bound searches are implemented in C++.
+\end{proof}
+\section{Reproducibility}
+The C++ program \texttt{cyclic\_covers.cpp} enumerates the normalized words and tests coverage using a bit mask for the union of the insertion balls. The supplied transcript lists tested counts at each length. E.g., the exhaustive length-27 binary run for $n=6$ checks all $2^{21}$ tails. The independent Python checker constructs deletions by slicing tuples and checks all five positive words.
+
+The Lean module \texttt{FiniteGeometry.CyclicCovers} verifies the equivalence between its Boolean coverage test and the literal mathematical predicate. The principal declarations certify the exact first two binary values and the other three witness statements. No priority claim is made for the parameter values; they were reported in the source. The manuscript leaves the larger open lengths of Contribution 39 for further work.
+\begin{thebibliography}{9}
+\bibitem{supplement} Research supplement prompted by Sascha Kurz, \emph{Forty-Two Problems in Finite Geometry and Codes}, Contribution 39, pp. 168--169, 23 December 2026 (private correspondence).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,52 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{Formal averaging bounds for cyclic symbol-window codes}
+\author{Pragyaan Gaur}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}
+We formalize the averaging lower bound on code length in Contribution 35 of the December 2026 research supplement. The counting proof applies to arbitrary finite alphabets, arbitrary window widths and nonlinear codes. In particular, for $q^3$ words with symbol-pair distance at least $d$ it gives $n\ge d+\lceil d/(q^2+q)\rceil$.
+\end{abstract}
+\maketitle
+Let $C$ be a finite code index set of size $M$, $I$ a finite coordinate set of size $n$, and $A$ an alphabet of size $Q$. Let $w:C\times I\to A$ give the symbols of each indexed word; its Hamming distance counts coordinates with unequal symbols.
+\begin{theorem}
+If distinct indices have Hamming distance at least $d$, then
+\[
+ Q M(M-1)d+nM^2\le nQM^2.
+\]
+\end{theorem}
+\begin{proof}
+For each coordinate $i$ and symbol $a$ put $m_{i,a}=|\{x:w(x,i)=a\}|$. The number of ordered agreeing pairs at $i$ is $S_i=\sum_a m_{i,a}^2$ and $\sum_a m_{i,a}=M$. Cauchy--Schwarz gives $QS_i\ge M^2$. If $D_i$ counts ordered disagreeing pairs, then $D_i+S_i=M^2$, so $QD_i+M^2\le QM^2$. Summing over coordinates gives
+\[
+ Q\sum_{i\in I}D_i+nM^2\le nQM^2.
+\]
+Every ordered pair of distinct indices contributes at least $d$ disagreements, hence $\sum_iD_i\ge M(M-1)d$.
+\end{proof}
+\newpage
+\section{Cyclic windows}
+For a $q$-ary word of length $n>0$, read symbols at the cyclic positions $i,i+1,\ldots,i+b-1$ as one symbol in an alphabet of size $Q=q^b$. This converts the $b$-symbol distance into Hamming distance on the window alphabet. Taking $M=q^k$ and cancelling positive factors when $q\ge2$ and $k\ge b\ge1$ yields
+\[
+ d(q^k-1)\le n(q^k-q^{k-b}).
+\]
+The subtraction-free inequality of the theorem also applies when the alphabet and size parameters are arbitrary.
+\par
+For $k=3$, $b=2$, cancelling $q-1$ gives
+\[
+ d(q^2+q+1)\le n(q^2+q).
+\]
+Consequently, writing $D=q^2+q$, the integer length satisfies
+\[
+ n\ge \left\lceil\frac{(D+1)d}{D}\right\rceil
+   = d+\left\lceil\frac dD\right\rceil.
+\]
+This is the lower-bound direction of Theorem 35.1 of the supplement, including nonlinear codes and alphabets of any integer size $q\ge2$.
+\section{Formal verification}
+The Lean module \texttt{FiniteGeometry.WindowPlotkin} verifies the fiber sum, ordered agreement count and Cauchy--Schwarz bound over arbitrary finite types. It then proves the coordinate and total distance inequalities in natural-number arithmetic. The actual cyclic windows use addition in \texttt{Fin n}. The declarations \texttt{plotkin}, \texttt{cyclic\_plotkin} and \texttt{pair\_length\_lower} verify the general inequality, its cyclic specialization and the cross-multiplied length bound for $q^3$ words, respectively. \par
+The module \texttt{FiniteGeometry.PairCodes} verifies independent generator matrices for every $3\le n\le q^2+q+1$ when $q=2,3,5$. Linearity reduces comparisons to nonzero differences, and Lean checks each finite weight condition. To extend to all lengths, normalize the first generator column by an injective linear change of message coordinates so that each word begins with its first message coordinate. Concatenating two normalized codes preserves both cyclic boundary pairs, including the wraparound pair, and hence adds their pair distances. If $D=q^2+q$, use the small codes directly for $2\le d\le D$, join distances $2$ and $D-1$ for $d=D+1$, and induct by adding a distance-$D$ code for $d\ge D+2$.
+\par
+The module \texttt{FiniteGeometry.PairJoin} verifies normalization, exact distance addition, the induction and the ceiling lower bound. Thus $n_q(3,2,d)=d+\lceil d/D\rceil$ for every $d\ge2$ when $q=2,3,5$. The general prime-power alphabet construction remains a formalization target.
+\par
+\emph{Provenance.} Contribution 35, printed pages 158--159, December 2026 research supplement supplied by Sascha Kurz. The averaging bound is source-reported and no mathematical priority claim is made.
+\end{document}

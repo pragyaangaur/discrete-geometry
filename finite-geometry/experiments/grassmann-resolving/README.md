@@ -1,0 +1,5 @@
+# Attempts to improve the 43-line bound
+
+`search_grassmann.cpp` uses incremental distance signatures for the graph of the 2667 binary lines. It searches size-42 sets, starting from the best one-line deletion of the source's 43-line witness. The objective counts pairs of nonselected lines with equal incidence masks; every selected line is already distinguished by its zero coordinate. Run `./search_grassmann 8 400000 20261231` after compiling with C++17. Eight bounded restarts returned no witness, best cost 10.
+
+`grassmann_local_repair.py` independently enumerates restricted replacement models from the source witness. For each fixed subset of selected lines it constructs all colliding pairs and exact distinguishing-line clauses, then searches for at most one fewer new line than was removed. Running `python3 grassmann_local_repair.py ../../manuscripts/grassmann-resolving/witness.txt /tmp/grassmann42.txt 2 3` from this directory found no witness in 903 two-deletion or 12341 three-deletion restricted models. Neither result establishes a global lower bound. The exact metric dimension remains unresolved.

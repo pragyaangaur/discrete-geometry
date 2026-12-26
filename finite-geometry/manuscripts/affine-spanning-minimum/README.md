@@ -1,0 +1,3 @@
+# FG029 — minimum sizes of affinely spanning binary hyperplane avoiders
+
+For every n ≥ 2, the minimum size of an affinely spanning [n−1,1] avoider equals n+2 for even n and n+3 for odd n. The actual homogeneous spanning condition, dual evaluation map, parity obstruction, finite-set constructions, and avoidance are fully kernel checked. The independent Python verifier exhaustively checks the small lower bounds and tests explicit constructions through n=12. This extends the binary affine-avoider programme with a spanning constraint. Independent mathematical and literature-priority review pending.

@@ -1,0 +1,3 @@
+# FG035 — the single missing regulus line
+
+For q prescribed complete lines of a ruling, q≥3, the minimum cutting completions split into q(q²−1) exterior-induced sets and choose(q+1,2) two-point completions on the sole missing line. Lean proves the classification, both exact counts, their disjoint union and the combined minimum-completion count for every fixed 3≤r≤q. Independent Python enumeration of all two-point extensions and every plane verifies the boundary totals 30, 135, 364 for q=3,5,7. The statements count labeled completions with the prescribed subset fixed. Literature priority and independent human review pending.

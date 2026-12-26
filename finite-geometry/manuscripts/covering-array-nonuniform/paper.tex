@@ -1,0 +1,52 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\title{Formal verification of a strength-five covering array with four nonuniform columns}
+\author{Pragyaan Gaur}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}
+We independently verify an explicit binary covering array with 52 distinct rows, eight columns, strength five, and precisely four nonuniform columns. The array is supplied in Contribution 41 of the December 2026 research supplement prompted by Sascha Kurz. Its full projection property and column weights are checked directly, and its cardinality, strength and number of nonuniform columns are established by a complete Lean formalization.
+\end{abstract}
+\maketitle
+\section{Setting}
+A binary array on $n$ columns is a set of binary rows of length $n$. It has strength $t$ if the restriction of the rows to every choice of $t$ columns contains all $2^t$ possible binary patterns. A column is uniform when exactly half the rows contain a one in that column.
+
+Contribution 41 of the research supplement \cite{KurzSupplement} studies nonuniform columns among optimal binary covering arrays of strength five on eight columns. It reports the known minimum row count 52 and classifies the possible nonuniform-column counts as zero and four. Here we independently verify the explicit array witnessing four.
+
+\begin{theorem}
+There exists a binary covering array with 52 distinct rows, eight columns, strength five, and exactly four nonuniform columns.
+\end{theorem}
+\begin{proof}
+Encode each row as an integer with eight binary digits, with the least significant bit representing the first column. Use the source-supplied rows
+\begin{align*}
+A=\{&0,11,12,18,21,31,39,42,45,49,54,56,67,\\
+&70,77,84,89,90,96,101,105,110,115,124,127,129,\\
+&135,142,147,148,152,157,162,164,169,181,187,190,194,\\
+&197,200,203,209,215,222,227,236,239,240,246,250,253\}.
+\end{align*}
+The 52 rows are pairwise distinct. For every five-column subset $T$, take the bit mask $m_T=\sum_{i\in T}2^i$ with columns indexed from zero. The projection of row $a$ on $T$ is represented by its bitwise intersection with $m_T$. The resulting set of projected rows has 32 elements for each of the $\binom85=56$ subsets. Since there are only 32 possible patterns per subset, this establishes the strength condition. The column weights are
+\[
+ 27,26,27,26,26,26,27,27.
+\]
+Thus exactly four columns have weight different from 26.
+\end{proof}
+
+\section{Formal verification}
+Our Lean model represents each row by its support, a finite subset of the column set. An array is a finite set of such rows. Projection onto a column set is the image under intersection with that set, so its maximum possible cardinality is $2^{|T|}$. The general lemma \texttt{project\_eq\_of\_card} proves that a projection of that cardinality contains every possible support. The lemma \texttt{strength\_of\_check} verifies strength by checking the projection cardinality over the finite set of column subsets of the specified size. Row supports are obtained by reading the individual bits of the supplied integers. The principal declaration
+\begin{center}
+\texttt{FiniteGeometry.CoveringArrays.exists\_array}
+\end{center}
+asserts existence of an array of exactly 52 distinct rows with strength five and exactly four nonuniform columns. Its three properties are established by kernel-checked finite computation using the support model and the two general lemmas.
+
+A standalone Python checker independently verifies the bit-mask projections and column weights. It is included with the manuscript.
+
+\section{Scope and provenance}
+We credit the array to Contribution 41 of the supplied supplement. Our contribution is independent verification and the Lean formalization. The existence theorem does not include a proof that 52 is minimum or the classification of all eight reported equivalence classes, which would require further verification. AI-assisted tools were used for the research development. This internal manuscript is pending independent mathematical and provenance review.
+
+\begin{thebibliography}{1}
+\bibitem{KurzSupplement} S. Kurz (prompted; iteratively refined with ChatGPT Pro), \emph{Forty-Two Problems in Finite Geometry and Codes}, internal research working supplement, 23 December 2026, Contribution 41, printed p.~175.
+\end{thebibliography}
+\end{document}

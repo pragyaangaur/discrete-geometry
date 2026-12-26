@@ -1,0 +1,46 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title[Eight singletons in the quartic three-space]{An irreducible affine line partition with eight singleton points in $\mathrm{AG}(3,4)$}
+\author{Pragyaan Gaur}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}\raggedright
+An explicit partition of the quartic affine three-space into fourteen lines and eight singleton points is constructed. The singleton set is the binary cube $\{0,1\}^3$ inside $\mathbb F_4^3$. The partition is irreducible, and eight is the sharp minimum positive singleton count by the polynomial moment obstruction and separating-polynomial argument. Both the extremal bound and the witness are verified in Lean.
+\end{abstract}
+\maketitle
+\section{An exact quartic parameter}
+For a line-and-singleton partition, irreducibility in dimension three requires that the singleton set contain no entire affine line and that each affine plane meet at least one selected line in exactly one point. This is the criterion in Contribution 09 of the December 2026 supplement prompted by Sascha Kurz \cite{supplement}. The source reports a three-direction construction with $q(q-1)$ singleton points. Here we obtain the sharp value eight at $q=4$ with unrestricted directions.
+\begin{theorem}
+There exists an irreducible line-and-singleton partition of $\mathrm{AG}(3,4)$ with eight singleton points. Every irreducible line-and-singleton partition of this space with at least one singleton has at least eight.
+\end{theorem}
+\begin{proof}
+For the lower bound, use the result of the preceding manuscript \cite{moments}. In any line-and-singleton partition over a field of size $q$, the singleton cardinality is divisible by $q$. Its polynomial moments of degree less than $q-1$ vanish. If exactly $q$ singleton points occur and are not collinear, choose a noncollinear triple of singleton points. A degree-one polynomial vanishing on two of those points but not on the third, multiplied by one linear factor for each remaining singleton, gives a polynomial of degree at most $q-2$ vanishing at every singleton except the third. This contradicts the moment condition. Thus a singleton set of size $q$ must be an entire line. Irreducibility forbids it, so a positive singleton count is at least $2q=8$.
+
+For the witness, let $K=\mathbb F_2[\alpha]/(\alpha^2+\alpha+1)$ and encode $0,1,\alpha,\alpha+1$ by $0,1,2,3$ respectively. Let $S=\{0,1\}^3$. The following table specifies fourteen lines $p+tv$, $t\in K$, where each three-digit string denotes a vector in $K^3$.
+\[
+\begin{array}{cc|cc}
+p&v&p&v\\\hline
+002&133&023&103\\
+003&121&030&113\\
+012&122&031&133\\
+013&132&032&101\\
+020&132&033&120\\
+021&122&201&011\\
+022&110&300&011
+\end{array}
+\]
+The fourteen line point sets are pairwise disjoint and their union is precisely $K^3\setminus S$. This finite equality is checked directly.
+
+The binary cube contains no complete $K$-line: a nonconstant coordinate of any such line takes all four field values, whereas in $S$ each coordinate takes only the values zero and one. The selected directions include $110$, $120$ and $011$. The first two are independent in the plane with third coordinate zero, and the third lies outside that plane. Hence the selected directions span $K^3$. For a nonzero normal vector $a$, some direction $v$ satisfies $a\cdot v\ne0$. For each plane with equation $a\cdot x=c$, the associated selected line has exactly one point in the plane, namely the point with parameter $t=(c-a\cdot p)/(a\cdot v)$. This proves irreducibility and completes the construction.
+\end{proof}
+\section{Verification and reproducibility}
+The construction was found by prescribing the additive binary cube as the singleton set and solving an exact cover problem on the remaining 56 points. The solver considered the 196 affine lines avoiding the cube. The independent verifier constructs $K$ arithmetic from the four-element multiplication table and bitwise addition, then checks all 64 points, all 336 affine lines, and all 84 affine planes. It certifies the same witness without the solver.
+
+The Lean module \texttt{FiniteGeometry.QuarticSingletons} implements the four-element field via finite tables and verifies the field axioms. It verifies the point partition by checking the cardinality of its image under an injective integer point encoding. The no-line property and spanning property are checked on the finite model, and the latter is converted to the unique plane-intersection property by the field equation above. The minimum theorem combines this witness with the general formalized lower bound from \cite{moments}. The minimum eight is below the numerical value $q(q-1)=12$ at $q=4$ from the source's three-direction construction. Our construction uses more directions. Literature priority for the unrestricted optimum is pending.
+\begin{thebibliography}{9}
+\bibitem{supplement} Research supplement prompted by Sascha Kurz, \emph{Forty-Two Problems in Finite Geometry and Codes}, Contribution 09, p. 49, 23 December 2026 (private correspondence).
+\bibitem{moments} P. Gaur, \emph{Polynomial moments and the singleton number of affine line partitions}, internal verification manuscript FG012, December 2026.
+\end{thebibliography}
+\end{document}

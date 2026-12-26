@@ -1,0 +1,55 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{Formal optimality of a cyclic permutation code of size 35}
+\author{Pragyaan Gaur}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}
+We prove and formalize that the maximum number of permutations of seven symbols with pairwise Chebyshev distance at least four is 35. The upper bound follows from an injection into the four-subsets of the seven positions. A cyclically invariant witness of size 35, given in the December 2026 research supplement prompted by Sascha Kurz, is independently checked in Lean. The full optimality statement and cyclic invariance follow in the actual permutation-code model.
+\end{abstract}
+\maketitle
+
+\section{Problem}
+For permutations $p,q$ of the symbols $1,\ldots,7$, their Chebyshev distance is
+\[
+ d_\infty(p,q)=\max_{1\leq i\leq7}|p(i)-q(i)|.
+\]
+Let $P(7,4)$ be the maximum cardinality of a family of permutations with pairwise distance at least four. Contribution 33 of the research supplement \cite{KurzSupplement} gives a 35-permutation witness and cites the previously published upper bound. We give a complete Lean verification of the optimum using an elementary upper-bound argument.
+
+\begin{theorem}\label{thm:upper}
+Every such family has at most 35 members.
+\end{theorem}
+\begin{proof}
+For a permutation $p$, let $L(p)$ be the set of positions occupied by the symbols $1,2,3,4$. It has exactly four elements. If $L(p)=L(q)$, then for each position the two symbols either both belong to $\{1,2,3,4\}$ or both belong to $\{5,6,7\}$. In the first case their difference in absolute value is at most three, and in the second at most two. Hence $d_\infty(p,q)\leq3$. Therefore $p\mapsto L(p)$ is injective on a family of minimum distance at least four. There are exactly $\binom74=35$ four-subsets of the seven positions.
+\end{proof}
+
+\begin{theorem}\label{thm:exist}
+The bound is attained by a family invariant under cyclic shifts of the seven positions. In particular, $P(7,4)=35$.
+\end{theorem}
+\begin{proof}
+Use the five representatives supplied by Contribution 33 \cite{KurzSupplement}:
+\[
+ 1234675,\quad1763542,\quad1724653,\quad1547263,\quad1436257.
+\]
+Take every cyclic rotation of each representative. The resulting set has 35 distinct permutations. The minimum pairwise Chebyshev distance is four, verified by checking all $\binom{35}{2}=595$ pairs. Cyclic invariance holds by closure of cyclic rotation under composition. Theorem \ref{thm:upper} proves optimality.
+\end{proof}
+
+\section{Formal and independent computational verification}
+Lean represents a word by a function \texttt{Fin 7} to \texttt{Fin 7}, with the permutation condition expressed by injectivity. Symbols are zero-based, which leaves Chebyshev distances unchanged. The separation condition requires the existence of a coordinate whose symbols differ by at least four, exactly the minimum-distance requirement. The general injection argument is formalized by constructing the set of low-symbol positions and proving its cardinality is four for every permutation. For any separated words the sets differ. The injection into the finite set of four-subsets then gives the upper bound.
+
+The finite witness is the union of the orbits of the five supplied rows under cyclic position shifts. Kernel-checked decision procedures certify the cardinality, the permutation property and the separation of every distinct pair. A further theorem proves the cyclic invariance. The principal statement is
+\begin{center}
+\texttt{FiniteGeometry.PermutationCodes.}\par
+\texttt{exists\_optimal\_cyclic\_code}.
+\end{center}
+It asserts existence, cardinality 35, cyclic invariance, and maximality with respect to every code in the same model. The independent Python checker enumerates the rotations and verifies their properties without relying on the Lean computation.
+
+\section{Provenance and scope}
+The parameter value and five representatives appear in the supplied supplement, which cites a previously published upper bound by Bereg and coauthors. Our contribution is the direct upper-bound verification and complete Lean formalization of the stated optimum. We do not claim novelty of the value or witness. The supplement's further classification of shift-invariant optimal codes into equivalence classes is a separate verification task. AI-assisted tools were used in the work. This internal manuscript awaits independent mathematical and provenance review.
+
+\begin{thebibliography}{1}
+\bibitem{KurzSupplement} S. Kurz (prompted; iteratively refined with ChatGPT Pro), \emph{Forty-Two Problems in Finite Geometry and Codes}, internal research working supplement, 23 December 2026, Contribution 33, printed p.~154.
+\end{thebibliography}
+\end{document}

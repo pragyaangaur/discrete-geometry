@@ -11,3 +11,6 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "DiscreteGeometry"
+
+[[lean_lib]]
+name = "FiniteGeometry"

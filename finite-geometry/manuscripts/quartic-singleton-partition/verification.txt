@@ -1,0 +1,3 @@
+All 64 points partitioned into fourteen affine lines and eight singleton points.
+All 336 lines checked; no entire line lies in the binary cube.
+All 84 affine planes checked; every plane is crossed by a selected line.

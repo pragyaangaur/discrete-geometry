@@ -1,0 +1,35 @@
+q=2 n=3 L=6 checked=8 found=1 word=000111
+q=2 n=4 L=8 checked=16 found=0
+q=2 n=4 L=9 checked=32 found=0
+q=2 n=4 L=10 checked=48 found=1 word=0000101111
+q=2 n=5 L=10 checked=32 found=0
+q=2 n=5 L=11 checked=64 found=0
+q=2 n=5 L=12 checked=128 found=0
+q=2 n=5 L=13 checked=256 found=0
+q=2 n=5 L=14 checked=512 found=0
+q=2 n=5 L=15 checked=1024 found=0
+q=2 n=5 L=16 checked=1276 found=1 word=0000010011111011
+q=2 n=6 L=12 checked=64 found=0
+q=2 n=6 L=13 checked=128 found=0
+q=2 n=6 L=14 checked=256 found=0
+q=2 n=6 L=15 checked=512 found=0
+q=2 n=6 L=16 checked=1024 found=0
+q=2 n=6 L=17 checked=2048 found=0
+q=2 n=6 L=18 checked=4096 found=0
+q=2 n=6 L=19 checked=8192 found=0
+q=2 n=6 L=20 checked=16384 found=0
+q=2 n=6 L=21 checked=32768 found=0
+q=2 n=6 L=22 checked=65536 found=0
+q=2 n=6 L=23 checked=131072 found=0
+q=2 n=6 L=24 checked=262144 found=0
+q=2 n=6 L=25 checked=524288 found=0
+q=2 n=6 L=26 checked=1048576 found=0
+q=2 n=6 L=27 checked=2097152 found=0
+q=2 n=6 L=28 checked=2835444 found=1 word=0000001010110100001111110011
+q=3 n=3 L=9 checked=729 found=0
+q=3 n=3 L=10 checked=2187 found=0
+q=3 n=3 L=11 checked=6561 found=0
+q=3 n=3 L=12 checked=19683 found=0
+q=3 n=3 L=13 checked=59049 found=0
+q=3 n=3 L=14 checked=177147 found=0
+q=3 n=3 L=15 checked=193644 found=1 word=000100211121222

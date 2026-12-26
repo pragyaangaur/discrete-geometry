@@ -1,0 +1,3 @@
+All 27 points partitioned into seven lines and six singletons.
+All 117 affine lines checked; no line consists only of singleton points.
+All 39 affine planes checked; each meets some selected line in exactly one point.

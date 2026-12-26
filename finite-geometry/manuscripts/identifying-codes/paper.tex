@@ -1,0 +1,56 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{Formal verification of two identifying codes in three-dimensional Hamming graphs}
+\author{Pragyaan Gaur}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}
+We independently verify two identifying-code constructions from the research supplement prompted by Sascha Kurz on 23 December 2026. The constructions have respectively 23 and 35 codewords in the Hamming graphs over five and six symbols. Lean formalizations establish both the exact cardinalities and the identifying properties, with separate direct finite checks. The constructions are attributed to the source and the verification is independent of its search method.
+\end{abstract}
+\maketitle
+
+\section{Setting}
+Let $X_q=\{0,\ldots,q-1\}^3$. For $x,y\in X_q$ define $d(x,y)$ as the number of unequal coordinates. The closed neighborhood $N[x]$ consists of $y$ with $d(x,y)\leq 1$. For $C\subseteq X_q$, the identifier of $x$ is $I_C(x)=C\cap N[x]$. An identifying code satisfies
+\[
+ I_C(x)\ne\varnothing\quad(x\in X_q),\qquad
+ I_C(x)=I_C(y)\Longrightarrow x=y.
+\]
+Write $\gamma_{\mathrm{ID}}(H(3,q))$ for the smallest cardinality of such a code.
+
+\begin{theorem}
+There exist identifying codes in $H(3,5)$ and $H(3,6)$ of sizes 23 and 35, respectively. In particular $\gamma_{\mathrm{ID}}(H(3,q))<q^2$ for $q=5,6$.
+\end{theorem}
+\begin{proof}
+Use the two sets of triples specified in Contribution 42 of the supplement \cite[printed p.~176]{KurzSupplement}. The two sets are reproduced here, with a triple denoted by its three digits:
+\begin{align*}
+C_5=\{&014,023,030,043,044,101,104,112,121,134,210,223,\\
+&231,242,300,313,321,332,401,402,424,440,443\},\\
+C_6=\{&011,012,025,040,054,101,115,134,142,143,153,202,205,\\
+&214,221,230,245,304,311,320,323,350,400,413,432,434,\\
+&441,455,503,510,522,533,535,544,551\}.
+\end{align*}
+The independent finite check enumerates every vertex $x\in X_q$ and forms $I_C(x)$ by testing its Hamming distance to each codeword. The counts are
+\[
+\begin{array}{c|r|r|r}
+q&|C_q|&|X_q|&|\{I_{C_q}(x):x\in X_q\}|\\\hline
+5&23&125&125\\
+6&35&216&216
+\end{array}
+\]
+None of the identifiers is empty. Equality between the number of identifiers and the number of vertices makes the identifier map injective. Thus both sets satisfy the defining properties.
+\end{proof}
+
+\section{Formal verification}
+The Lean development represents $X_q$ by \texttt{Fin q} cubed, $C$ by a finite set, and the identifier by filtering the code with the closed-neighborhood predicate. A lemma establishes that the predicate is equivalent to Hamming distance at most one. A general finite-map lemma proves that a nonempty identifier condition together with equality of the image cardinality and domain cardinality implies identification. For each concrete witness both premises and the exact witness cardinality are established by kernel-checked finite decision procedures. No unproved premise about the search process is used.
+
+The namespace is \texttt{FiniteGeometry.IdentifyingCodes}. The two principal declarations are\par\smallskip\noindent\texttt{exists\_identifying\_five}\par\noindent\texttt{exists\_identifying\_six}.\par\smallskip The machine-checkable development uses Lean 4 and Mathlib v4.36.0 and the standard axiom allowlist. The independent Python checker computes the same mathematical conditions directly from the triples and is included with this internal manuscript.
+
+\section{Scope and provenance}
+The codewords and the original upper-bound claims are due to the supplied research supplement. Our contribution is independent verification and a formal specification of their identifying properties. No claim of new construction or publication priority is made. These theorems establish upper bounds, and determining the exact minima or improving the alphabet-seven bound is separate research. AI-assisted tools were used for the development and verification. This internal manuscript is awaiting review.
+
+\begin{thebibliography}{1}
+\bibitem{KurzSupplement} S. Kurz (prompted; iteratively refined with ChatGPT Pro), \emph{Forty-Two Problems in Finite Geometry and Codes}, internal research working supplement, 23 December 2026, Contribution 42, pp.~176--177.
+\end{thebibliography}
+\end{document}

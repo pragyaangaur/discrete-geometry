@@ -1,0 +1,93 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title[Prime-field singleton bounds]{A strengthened singleton bound for affine line partitions over prime fields}
+\author{Pragyaan Gaur}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}\raggedright
+Let a partition of $\mathrm{AG}(3,q)$ into lines and singleton points have a positive singleton count, with no entire line among the singletons. For prime $q\ge5$ we prove that this count is at least $3q$. The key steps are a congruence for parallel-plane intersections, a double counting argument forcing two equal occupied layers when the count is $2q$, and an explicit separating-polynomial obstruction on each layer. The principal theorem is fully formalized in Lean.
+\end{abstract}
+\maketitle
+\section{Preliminaries}
+Let $q$ be prime and let $S$ be the singleton set of a partition of $\mathbb F_q^3$ into affine lines and singletons. The polynomial moment obstruction of Contribution 09 of the December 2026 supplement \cite{supplement}, verified in \cite{moments}, states
+\begin{equation}
+\label{eq:mom}
+\sum_{x\in S} f(x)=0\quad(\deg f<q-1).
+\end{equation}
+Also $q\mid |S|$, and if $|S|=q$ then $S$ is a whole affine line \cite{moments}.
+\begin{theorem}
+\label{thm:main}
+For every prime $q\ge5$, a nonempty singleton set of a line-and-singleton partition of $\mathrm{AG}(3,q)$ that contains no entire affine line has cardinality at least $3q$.
+\end{theorem}
+This applies to irreducible partitions. In particular the minimum positive singleton count in the quintic three-space is at least fifteen. Attainment at fifteen is open in this investigation.
+\section{Parallel classes and the two-plane split}
+Let $|S|=2q$. For a nonzero linear functional $u$ and $a\in\mathbb F_q$, put
+\[
+c_a=|\{x\in S:u(x)=a\}|.
+\]
+For $a,b\in\mathbb F_q$ the polynomial
+\[
+(u(X)-a)^{q-1}-(u(X)-b)^{q-1}
+\]
+has total degree at most $q-2$, because the terms of degree $q-1$ cancel. It evaluates to $1_{u(x)=b}-1_{u(x)=a}$. By \eqref{eq:mom} and primality of $q$,
+\begin{equation}
+\label{eq:res}
+c_a\equiv c_b\pmod q.
+\end{equation}
+Each parallel class of planes is represented by a normal vector whose first nonzero coordinate is one. There are $N=q^2+q+1$ such normals. Every ordered pair of distinct points is in a common plane of exactly $q+1$ of these classes, since the normals perpendicular to a nonzero difference vector form a two-dimensional vector space, with $q+1$ normalized nonzero vectors.
+
+\begin{lemma}
+\label{lem:split}
+For some parallel class, exactly two planes each contain $q$ singleton points, and every other plane in that class contains none.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:res} the $q$ nonnegative integers $c_a$ have a common residue $r\in\{0,\ldots,q-1\}$. Their sum is $2q$, so $r\le2$. If $r=2$, all counts are two. If $r=1$, one count is $q+1$ and all others are one. If $r=0$, either one count is $2q$ and all others are zero, or two counts are $q$ and all others are zero.
+
+Suppose the last case occurs in no parallel class. In each class the ordered pair count $\sum_a c_a(c_a-1)$ is then respectively
+\[
+2q,\qquad q(q+1),\qquad 2q(2q-1).
+\]
+All three are congruent to $2q$ modulo $q(q-1)$. Summing over all classes and counting by ordered pairs gives an integer $B$ with
+\[
+2q(2q-1)(q+1)=2q(q^2+q+1)+q(q-1)B.
+\]
+After cancelling $q$ this implies
+\[
+(q-1)B=2(q^2-2)=2(q-1)(q+1)-2.
+\]
+Thus $q-1$ divides two, impossible for $q\ge5$.
+\end{proof}
+Let $T$ be one of the layers in Lemma~\ref{lem:split}, say $u(x)=a$, with the other at $u(x)=b$. Multiplying $f$ by the degree-one polynomial $u(X)-b$ gives
+\[
+0=\sum_{x\in S}(u(x)-b)f(x)=(a-b)\sum_{x\in T}f(x)
+\]
+whenever $\deg f\le q-3$. Since $a\ne b$, all the moments of $T$ through degree $q-3$ vanish.
+\section{A separating polynomial on five points}
+\begin{lemma}
+\label{lem:layer}
+Let $K$ be a field of finite cardinality $q\ge5$. If a set $T\subseteq K^n$ of $q$ points has all polynomial moments of total degree at most $q-3$ zero, then $T$ is a whole affine line.
+\end{lemma}
+\begin{proof}
+Suppose $T$ is not an affine line. Because $|T|=q$, it is not contained in any affine line, and it contains three noncollinear points $a,b,x$. Choose two further distinct points $c,d$.
+
+If $x$ is outside the line through $c,d$, take two affine linear polynomials, one vanishing on the line through $a,b$ and the other vanishing on the line through $c,d$, each nonzero at $x$. Such linear separators exist for a point outside a line. Their product vanishes on the other four points and is nonzero at $x$.
+
+Otherwise $x$ lies on the line through $c,d$. At least one of $a,b$, say $y$, lies outside this line, since $a,b,x$ are noncollinear. Take a linear polynomial vanishing on the line through $c,d$ and nonzero at $y$. It also vanishes at $x$. Multiply it by a linear polynomial vanishing on the other member of $\{a,b\}$ and nonzero at $y$.
+
+In either case we have a polynomial of degree at most two separating a point $y$ of the five-point set from its other four points. For each of the remaining $q-5$ points of $T$, multiply by one coordinate-linear factor vanishing at that point and nonzero at $y$. The resulting polynomial has degree at most $2+(q-5)=q-3$. Its sum over $T$ is its nonzero value at $y$, contrary to the moment assumption.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By \cite{moments}, a positive singleton count is at least $2q$ and divisible by $q$. If $|S|=2q$, Lemma~\ref{lem:split} gives $q$ points with all moments through degree $q-3$ zero. By Lemma~\ref{lem:layer} these form a line, contrary to the hypothesis. The next multiple of $q$ is $3q$.
+\end{proof}
+\section*{Formal verification}
+\begin{sloppypar}
+The Lean module \texttt{FiniteGeometry.PrimeSingletons} imports the general moment theorem of \cite{moments}. It proves the projection residue congruence using polynomial degree cancellation and field power sums, counts normalized orthogonal normals, and formalizes the ordered-pair double count and fiber split. It then proves layer moment vanishing and the five-point separation argument over arbitrary finite fields of size at least five. The principal declaration states the lower bound for every prime $q\ge5$ in the literal bijective affine parameterization model. An independent finite enumeration for the special quintic layer checks all five-subsets of $\mathbb F_5^2$ for the degree-two moment obstruction. The independent separating argument and strengthened bound are pending literature priority review.
+\end{sloppypar}
+\begin{thebibliography}{9}
+\bibitem{supplement} Research supplement prompted by Sascha Kurz, \emph{Forty-Two Problems in Finite Geometry and Codes}, Contribution 09, p. 49, 23 December 2026 (private correspondence).
+\bibitem{moments} P. Gaur, \emph{Polynomial moments and the singleton number of affine line partitions}, internal verification manuscript FG012, December 2026.
+\end{thebibliography}
+\end{document}

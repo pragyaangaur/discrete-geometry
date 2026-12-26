@@ -1,0 +1,790 @@
+{
+  "source": "See QUESTIONS.md for attribution and proof scope",
+  "finite_geometry": [
+    {
+      "id": "F01",
+      "topic": "Ovoids with cyclic symmetry",
+      "printed_page": 12,
+      "question": "Decide nonclassical cyclic ovoid existence for (q,d) = (128,3), (512,3 or 9), (1024,5 or 25), (2048,3), (4096,17). Study coupled secant planes and nonmonomial sections in odd degrees ≥9.",
+      "evidence": "No independent result recorded in this collection.",
+      "papers": []
+    },
+    {
+      "id": "F02",
+      "topic": "Pseudo-hyperoval stabilizers",
+      "printed_page": 16,
+      "question": "Audit the prime exclusions for pseudo-hyperoval automorphism groups. Reconstruct the structural restrictions independently.",
+      "evidence": "No independent result recorded in this collection.",
+      "papers": []
+    },
+    {
+      "id": "F03",
+      "topic": "Cameron–Liebler line classes",
+      "printed_page": 20,
+      "question": "In PG(3,7), decide the line-class parameters 21 and 24. Independently certify the exclusion at 18 and its complement.",
+      "evidence": "No independent result recorded in this collection.",
+      "papers": []
+    },
+    {
+      "id": "F04",
+      "topic": "Special directions at sizes 26 and 39",
+      "printed_page": 23,
+      "question": "Classify the extremal 26- and 39-point subsets of AG(2,13) up to affine equivalence, excluding unions of parallel lines. The minima are seven and six special directions respectively.",
+      "evidence": "FG040 exact minima 7 for 26 points and 6 for 39 points excluding unions of full parallel lines, fully kernel verified. Independent new 39-point construction and lower proofs; equivalence classifications pending.",
+      "papers": [
+        "FG040"
+      ]
+    },
+    {
+      "id": "F05",
+      "topic": "Disjoint trace blocking sets",
+      "printed_page": 25,
+      "question": "How many pairwise disjoint trace blocking sets fit in PG(2,q³)? Compare with nine sets of size 37 for q = 3. The general four-set construction is already known in the source.",
+      "evidence": "FG028 verifies nine disjoint sets for q = 3. The source proves existence of four for general q. Formalizing that construction is a separate task.",
+      "papers": [
+        "FG028"
+      ]
+    },
+    {
+      "id": "F06",
+      "topic": "Multiple arc colorings",
+      "printed_page": 35,
+      "question": "Determine when hyperoval colorings balance for powers of four. Test the proposed count for exponents divisible by three but not 27.",
+      "evidence": "No independent result recorded in this collection.",
+      "papers": []
+    },
+    {
+      "id": "F07",
+      "topic": "Punctured parabola capsets",
+      "printed_page": 43,
+      "question": "Determine the rank of the punctured-parabola caps and decide when a full Frobenius orbit is available in even extension degree. Prove a general rank formula for all m.",
+      "evidence": "FG023 full Theorem 07.1 and exact admissible coefficient count in Lean; small cap maxima and orbit rank pending",
+      "papers": [
+        "FG023"
+      ]
+    },
+    {
+      "id": "F08",
+      "topic": "Binary affine avoiders",
+      "printed_page": 45,
+      "question": "Classify binary [k,1]-avoiders at the second size 3r, r = 2^(n−k), then determine attainable sizes beyond the established interval below 4r.",
+      "evidence": "FG002: full Theorem 08.1; FG003: nested flat-difference constructions; FG026: independent general proof of the source-open complete low-cardinality spectrum below 4r, exactly 4r−2^j for 0≤j≤n−k+1; FG029: exact spanning hyperplane-avoider minimum n+2 for even n, n+3 for odd n; fully kernel-verified",
+      "papers": [
+        "FG002",
+        "FG003",
+        "FG026",
+        "FG029"
+      ]
+    },
+    {
+      "id": "F09",
+      "topic": "Irreducible affine partitions with singleton parts",
+      "printed_page": 49,
+      "question": "For irreducible line-and-singleton partitions of AG(3,q), is the positive singleton bound 3q attained for primes above five? Determine the prime-power analogue and optimize directions.",
+      "evidence": "FG012: general moment obstruction, field-size singleton line and 2q lower bound; exact ternary minimum 6; FG013: exact quartic minimum 8; FG014: general prime-field bound 3q for q ≥ 5 in AG(3,q); FG015: exact quintic minimum 15; all in Lean; larger fields and direction optimization open",
+      "papers": [
+        "FG012",
+        "FG013",
+        "FG014",
+        "FG015"
+      ]
+    },
+    {
+      "id": "F10",
+      "topic": "Second-minimum subspace partitions",
+      "printed_page": 50,
+      "question": "Enumerate second-minimum partition profiles and independently certify which exceptional types cannot occur.",
+      "evidence": "No independent result recorded in this collection.",
+      "papers": []
+    },
+    {
+      "id": "F11",
+      "topic": "Line refinements and one-plane exchanges",
+      "printed_page": 57,
+      "question": "Determine whether locally admissible one-plane exchanges of line refinements extend to global partitions.",
+      "evidence": "No independent result recorded in this collection.",
+      "papers": []
+    },
+    {
+      "id": "F12",
+      "topic": "Transitive deficiency-one line parallelisms",
+      "printed_page": 59,
+      "question": "Verify the reported transitive deficiency-one nonexistence theorem. Separate the unrestricted existence problem.",
+      "evidence": "The source reports nonexistence under the transitivity hypothesis. Independent verification pending.",
+      "papers": []
+    },
+    {
+      "id": "F13",
+      "topic": "Singer-invariant line parallelisms",
+      "printed_page": 62,
+      "question": "Decide point-cyclic line parallelism existence in PG(21,2) and PG(23,2). Audit the PG(11,2) orbit certificate separately.",
+      "evidence": "No independent result recorded in this collection.",
+      "papers": []
+    },
+    {
+      "id": "F14",
+      "topic": "Divisible excess for subspace coverings",
+      "printed_page": 74,
+      "question": "Resolve the residual rank-two, rank-four and even divisible-excess profiles. Remove the conditional hypotheses by classifying the degree-four points.",
+      "evidence": "No independent result recorded in this collection.",
+      "papers": []
+    },
+    {
+      "id": "F15",
+      "topic": "Generalized saturation and bent-graph constructions",
+      "printed_page": 94,
+      "question": "For non-MM bent maps with m=3 decide global chain existence, connectivity of good spaces and higher polar ranks. Test the sign conjecture in larger codimension. Aggregate Fourier orbits and decide realizability for b≥3. Evaluate general Fourier inversion efficiently.",
+      "evidence": "No independent result recorded in this collection.",
+      "papers": []
+    },
+    {
+      "id": "F16",
+      "topic": "Grassmann resolving sets",
+      "printed_page": 107,
+      "question": "Can 42 lines resolve the Grassmann graph on the lines of PG(6,2)? The 43-line witness is verified. Restricted replacement searches do not exclude other sets.",
+      "evidence": "FG008: 43-line resolving set fully formalized",
+      "papers": [
+        "FG008"
+      ]
+    },
+    {
+      "id": "F17",
+      "topic": "The binary q-Kneser graph",
+      "printed_page": 108,
+      "question": "Can the cross-intersection argument for binary subspaces yield the chromatic number of the q-Kneser graph on 4-spaces in dimension nine? First verify all quotient reductions in the smaller case.",
+      "evidence": "FG020: direct proof of cross-intersection bound 45 in PG(4,2), fully formalized; tau=3 chain enumeration and chromatic arithmetic independently verified in Python; full geometric reductions and chromatic theorem pending Lean",
+      "papers": [
+        "FG020"
+      ]
+    },
+    {
+      "id": "F18",
+      "topic": "Regular q-graphs",
+      "printed_page": 110,
+      "question": "Does a 4-regular q-graph in dimension seven exist over any field larger than F₂? The binary exclusion uses a separate RUP certificate.",
+      "evidence": "FG016: (7,2) over all finite fields in Lean; FG017: unrestricted binary (7,4) nonexistence by independent certified RUP refutation, mathematical reduction in Lean; FG018: dimension-five 2-regular nonexistence over all finite fields; FG019: general hyperplane count fully formalized; (7,4) over other fields remains open",
+      "papers": [
+        "FG016",
+        "FG017",
+        "FG018",
+        "FG019"
+      ]
+    },
+    {
+      "id": "F19",
+      "topic": "Quasi-optimal orbit codes",
+      "printed_page": 112,
+      "question": "Investigate spans beyond twelve against known 2-Golomb ruler tables for exponent sets with difference multiplicity at most two. Establish which optima yield quasi-optimal orbit codes.",
+      "evidence": "FG009 exact normalized exponent minima for sizes 3–7 in Lean; known 8–12 independently enumerated; orbit-code implications pending",
+      "papers": [
+        "FG009"
+      ]
+    },
+    {
+      "id": "F20",
+      "topic": "Splitting subspaces",
+      "printed_page": 113,
+      "question": "Count splitting subspaces for multiple primary components and d≥3. Prove or correct the proposed prefactor q^(d(d+1)/2) in the three-block formula.",
+      "evidence": "No independent result recorded in this collection.",
+      "papers": []
+    },
+    {
+      "id": "F21",
+      "topic": "Universal cycles",
+      "printed_page": 116,
+      "question": "Extend universal subspace cycles beyond four-vector windows in dimensions six and seven. Check the two certificates independently.",
+      "evidence": "No independent result recorded in this collection.",
+      "papers": []
+    },
+    {
+      "id": "F22",
+      "topic": "Binary subspace middle levels",
+      "printed_page": 117,
+      "question": "Construct middle-level Hamilton cycles for k≥5 or larger fields. Verify the quotient lifts for the known binary cases.",
+      "evidence": "No independent result recorded in this collection.",
+      "papers": []
+    },
+    {
+      "id": "F23",
+      "topic": "Binary flag Gray cycles",
+      "printed_page": 120,
+      "question": "Check Hamilton connectivity for the specified chamber adjacency and clarify the step metric before posing a stronger Gray-cycle question.",
+      "evidence": "The source reports Hamilton connectivity for standard flag distances. Independent verification pending.",
+      "papers": []
+    },
+    {
+      "id": "F24",
+      "topic": "Regulus completions",
+      "printed_page": 124,
+      "question": "Count completions up to projective equivalence, beyond labeled counting, and determine dependence on the cross-ratio of the prescribed ruling lines.",
+      "evidence": "FG033–035 exact rq+q+2 minimum and full labeled minimum enumeration for 3≤r≤q: q(q²−1) if r<q and q(q²−1)+choose(q+1,2) if r=q, fully kernel verified",
+      "papers": [
+        "FG033",
+        "FG034",
+        "FG035"
+      ]
+    },
+    {
+      "id": "F25",
+      "topic": "Shortest minimal codes",
+      "printed_page": 125,
+      "question": "Is the shortest four-dimensional minimal linear code over F₇ of length 29 or 30? The prescribed-regulus calculations alone do not decide this. Decide whether the additive minimum m(11,2,2) is 12 or 13.",
+      "evidence": "FG033: restricted lower bound 4q+2 for sets containing three complete skew ruling lines, matches source construction; FG034 actual sufficiency gives the exact restricted minimum; global minimum remains open in our verification",
+      "papers": [
+        "FG033",
+        "FG034",
+        "FG035"
+      ]
+    },
+    {
+      "id": "F26",
+      "topic": "Rank-two saturation",
+      "printed_page": 133,
+      "question": "Determine the minimum dimension of rank-two saturating subspaces in three coordinates for extension degrees adjacent to five. At degree five the answer is five.",
+      "evidence": "FG036–037 exact minimum five for every degree-five finite extension, fully kernel verified including both lower-bound cases.",
+      "papers": [
+        "FG036",
+        "FG037"
+      ]
+    },
+    {
+      "id": "F27",
+      "topic": "Disjoint scattered linear sets",
+      "printed_page": 135,
+      "question": "Can q²(q−1) pairwise disjoint rank-six scattered sets be packed in PG(2,q⁴) for q ≥ 8? Equality forces a Baer-subplane complement. Test the rank-83 conjecture for triples and classify equality cases. Determine whether subspaces in F_(q^12) suffice.",
+      "evidence": "FG022: incidence packing bound and equality complement counts in Lean; general scattered two-intersection theorem, packing and equality Baer-subplane incidence axioms kernel verified; binary orbit independently reproduced; abstract binary field-model interpretation and larger witnesses pending",
+      "papers": [
+        "FG022"
+      ]
+    },
+    {
+      "id": "F28",
+      "topic": "Non-extendable MRD codes",
+      "printed_page": 140,
+      "question": "Characterize short non-extendable MRD codes under the original constraints. Check when the maximal scattered construction is unique.",
+      "evidence": "No independent result recorded in this collection.",
+      "papers": []
+    },
+    {
+      "id": "F29",
+      "topic": "Rank-metric isometries",
+      "printed_page": 141,
+      "question": "What are the smallest ambient matrix dimensions admitting a genuine two-sided rank-metric extension failure? Distinguish this from the sharp q threshold for left extension.",
+      "evidence": "FG024: normalized kernel-preserving rank-one-generated extension when generator count ≤ q or column-span dimension < q; FG025: independent negative answer to Gorla–Salizzoni Question 2.10 over every q > 2 using (q+2)-square codes, fully kernel-verified both extension forms and structural condition; FG027: FG024 kernel-only bounds sharp at q+1 generators and column dimension q, every q>2, in Lean; FG031: under both kernel and image preservation, column-span dimension ≤q suffices for invertible left extension, fully kernel-verified; FG038 sharp obstruction at q+1 for invertible left composition under both conditions, with right extension proved; thus uniform left threshold exactly q. Minimum arbitrary two-sided counterexample dimension and priority review pending",
+      "papers": [
+        "FG024",
+        "FG025",
+        "FG027",
+        "FG031",
+        "FG038"
+      ]
+    },
+    {
+      "id": "F31",
+      "topic": "Perfect radius-one sum-rank codes",
+      "printed_page": 144,
+      "question": "Classify binary 2×2 radius-one perfect sum-rank codes at feasible lengths (2^(6m)−1)/9 up to equivalence. Which are connected by switching? Determine the whole five-switch component.",
+      "evidence": "FG039 exact positive lengths (2^(6m)−1)/9 with nonlinear necessity, linear dimension 4t−6m and nonprojective syndrome partitions for every m≥1, fully kernel verified. Global equivalence/switch classification pending.",
+      "papers": [
+        "FG039"
+      ]
+    },
+    {
+      "id": "F32",
+      "topic": "Optimal optical orthogonal codes",
+      "printed_page": 150,
+      "question": "For weight-five optical orthogonal codes, when does doubling an optimal length preserve optimality? Test the difference conditions against the five verified lengths.",
+      "evidence": "FG004: general bound and five exact optima formalized",
+      "papers": [
+        "FG004"
+      ]
+    },
+    {
+      "id": "F33",
+      "topic": "Chebyshev permutation arrays",
+      "printed_page": 154,
+      "question": "Classify optimal 35-word Chebyshev-distance-four arrays on seven letters under noncyclic symmetry groups.",
+      "evidence": "FG005: exact cyclic optimum 35 fully formalized",
+      "papers": [
+        "FG005"
+      ]
+    },
+    {
+      "id": "F34",
+      "topic": "Kendall-distance permutation codes",
+      "printed_page": 155,
+      "question": "Can 14 permutations of seven symbols have minimum Kendall distance ten? The distance-eleven optimum eight uses two independent finite searches.",
+      "evidence": "FG032: exact P(7,11)=8 by two complete independent normalized searches; 8-word witness and soundness reductions in Lean; upper enumeration computational",
+      "papers": [
+        "FG032"
+      ]
+    },
+    {
+      "id": "F35",
+      "topic": "Symbol-pair and b-symbol codes",
+      "printed_page": 158,
+      "question": "Determine the shortest linear b-symbol lengths for b = k−1 and k ≥ 4, and for b = 2, k ≥ 4 over nonbinary fields. Compare the dimension-three proofs for q = 2,3,5.",
+      "evidence": "FG021: general cyclic Plotkin averaging bound and q³ symbol-pair length lower bound fully formalized; all 45 short-length witnesses, exact joining, and full exact length formula for q=2,3,5 and every d ≥ 2 verified; general prime-power attainment pending",
+      "papers": [
+        "FG021"
+      ]
+    },
+    {
+      "id": "F36",
+      "topic": "Single-track Gray codes",
+      "printed_page": 160,
+      "question": "For 18 single-track heads without equal spacing, can any period exceed 262044 up to the upper bound 262116?",
+      "evidence": "No independent result recorded in this collection.",
+      "papers": []
+    },
+    {
+      "id": "F37",
+      "topic": "Universal partial tori",
+      "printed_page": 161,
+      "question": "Independently reproduce the universal partial torus constructions and provide proof logs for the infeasible parameter sets.",
+      "evidence": "No independent result recorded in this collection.",
+      "papers": []
+    },
+    {
+      "id": "F38",
+      "topic": "Binary single-insertion covering codes",
+      "printed_page": 167,
+      "question": "Is there a binary length-eight single-insertion cover smaller than the verified 70-word construction? Give a smaller code or an exclusion through 69.",
+      "evidence": "FG010 verifies the minima through length five and upper witnesses through eight. A separate search excludes size 19 at length six. Kernel replay of that exclusion remains pending.",
+      "papers": [
+        "FG010"
+      ]
+    },
+    {
+      "id": "F39",
+      "topic": "Cyclic insertion covers",
+      "printed_page": 168,
+      "question": "Determine exact cyclic insertion-cover sizes beyond the small binary and ternary cases. Can one construct sequences with better asymptotic constants?",
+      "evidence": "FG011: exact binary n=3,4 in Lean; all five small optima independently reproduced, all witnesses kernel-checked; larger lengths open",
+      "papers": [
+        "FG011"
+      ]
+    },
+    {
+      "id": "F40",
+      "topic": "Binary asymmetric covering",
+      "printed_page": 173,
+      "question": "Close the binary asymmetric covering intervals at lengths 7, 8 and 9. The unconditional bounds are 13–14, 20–23 and 33–40. Keep the stronger conditional bounds separate.",
+      "evidence": "FG030: fully formalized general rank and puncture bounds, exact n=3–6, unconditional lower 13/20/33 and independent witnesses 14/23/40 at n=7–9; source conditional length-nine lower 36 verified with explicit hypotheses; exact n≥7 pending",
+      "papers": [
+        "FG030"
+      ]
+    },
+    {
+      "id": "F41",
+      "topic": "Uniformity of covering arrays",
+      "printed_page": 175,
+      "question": "Reproduce the reported classification of strength-five binary covering arrays with 52 rows and eight columns by the number of nonuniform columns. The verified example has four. Reproduce the reported eight classes before treating this as a new classification.",
+      "evidence": "FG007: unbalanced 52-row array fully formalized",
+      "papers": [
+        "FG007"
+      ]
+    },
+    {
+      "id": "F42",
+      "topic": "Identifying codes",
+      "printed_page": 176,
+      "question": "Determine minimum identifying-code sizes in the three-coordinate Hamming graph for alphabet sizes 4 through 7. Upper bounds 34 and 47 for 6 and 7 are witnesses only.",
+      "evidence": "FG001: q=5,6 witnesses formalized; FG006: independent q=7 bounds 48 and 47 and q=6 bound 34 found and fully formalized",
+      "papers": [
+        "FG001",
+        "FG006"
+      ]
+    },
+    {
+      "id": "F43",
+      "topic": "Constant weight codes",
+      "printed_page": 178,
+      "question": "Determine A(32,12,15). Can a constant-weight binary code of length 32, weight 15 and distance at least 12 have at least 647 words? Verify the 646 witness.",
+      "evidence": "No independent result recorded in this collection.",
+      "papers": []
+    }
+  ],
+  "convex_hulls": [
+    {
+      "id": "K01",
+      "question": "How many maximum-volume polycubes have n cells in dimension d ≥ 3 when n > d + 1?",
+      "evidence": "Check the general tree count against independent small enumerations. The d + 2 case has a principal Lean proof. [006](preprints/dplus2-polycubes/paper.pdf), [008](preprints/perfect-polycubes/paper.pdf)",
+      "papers": [
+        "006",
+        "008"
+      ]
+    },
+    {
+      "id": "K02",
+      "question": "Must every maximum-hull polyiamond be a canonical H figure or one extra triangle attached to H?",
+      "evidence": "Review the finite cases 6–12 and the junction argument from 13 onward. Audit the counts separately. [019](preprints/polyiamond-bimonotonicity/paper.pdf), [020](preprints/polyiamond-apex-sharpness/paper.pdf), [021](preprints/polyiamond-leaf-penalty/paper.pdf), [022](preprints/polyiamond-paths-tripods/paper.pdf), [023](preprints/polyiamond-classification/paper.pdf), [024](preprints/polyiamond-junctions/paper.pdf), [025](preprints/polyiamond-row-changes/paper.pdf)",
+      "papers": [
+        "019",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025"
+      ]
+    },
+    {
+      "id": "K03",
+      "question": "For regular k-gons outside the three regular tilings, what is the exact maximum hull area for n cells?",
+      "evidence": "The odd leading term is formalized. Extend the odd exact formula beyond k ≥ 64 n^(3/2), or find its first failure. Check the computer-assisted even case. [003](preprints/odd-polygon-leading-term/paper.pdf), [032](preprints/hendecagons-and-exact-hulls/paper.pdf), [035](preprints/maximum-even-polygon-hulls/paper.pdf), [036](preprints/maximum-odd-polygon-chains/paper.pdf)",
+      "papers": [
+        "003",
+        "032",
+        "035",
+        "036"
+      ]
+    },
+    {
+      "id": "K04",
+      "question": "What is the maximum hull volume for connected segments or a rectifiable path in dimension at least three?",
+      "evidence": "Separate prescribed lengths from fixed total length. Finish the 34 residual eight-segment pairs. Higher-dimensional examples exceed the convex-arc benchmark. [061](preprints/gori-counterexample/paper.pdf), [122](preprints/paths-beyond-convex-curves/paper.pdf), [147](preprints/final-array/paper.pdf), [154](preprints/six-suffix/paper.pdf)",
+      "papers": [
+        "061",
+        "122",
+        "147",
+        "154"
+      ]
+    },
+    {
+      "id": "K05",
+      "question": "Can one directly match marked lattice hexagons to quadratic-form classes to explain ω(D)r(D) = 6H(D)?",
+      "evidence": "Review the arithmetic bijection and seek a geometric construction avoiding its existence theorem. [040](preprints/hexagons-and-binary-forms/paper.pdf)",
+      "papers": [
+        "040"
+      ]
+    },
+    {
+      "id": "K06",
+      "question": "What is the least hull area of n connected regular k-gons for k outside 3, 4 and 6?",
+      "evidence": "Extend the octagon asymptotic and the exact results for multiples of twelve to exceptional sizes and other k. [032](preprints/hendecagons-and-exact-hulls/paper.pdf), [033](preprints/minimum-octagon-hulls/paper.pdf), [034](preprints/polygon-animals-and-disks/paper.pdf)",
+      "papers": [
+        "032",
+        "033",
+        "034"
+      ]
+    },
+    {
+      "id": "K07",
+      "question": "Which volumes occur among connected n-cell polycubes?",
+      "evidence": "Audit the three-dimensional spectrum, including the low-excess exclusions. Determine the spectrum in higher dimensions. [009](preprints/polycube-top-band/paper.pdf), [010](preprints/polycube-volume-interval/paper.pdf), [011](preprints/polycube-spectrum-above-19/paper.pdf), [012](preprints/polycube-excess-ten-eleven/paper.pdf), [013](preprints/polycube-excess-thirteen/paper.pdf), [014](preprints/missing-polycube-volumes/paper.pdf), [015](preprints/polycube-layer-compression/paper.pdf), [016](preprints/polycube-templates/paper.pdf), [017](preprints/polycube-excess-nineteen/paper.pdf)",
+      "papers": [
+        "009",
+        "010",
+        "011",
+        "012",
+        "013",
+        "014",
+        "015",
+        "016",
+        "017"
+      ]
+    },
+    {
+      "id": "H01",
+      "question": "d = 3 polycubes with m = 10",
+      "evidence": "written classification and arithmetic necessity for m = 10, pending review",
+      "papers": [
+        "012"
+      ]
+    },
+    {
+      "id": "H02",
+      "question": "d = 3, m = 11 and m = 13 necessity",
+      "evidence": "written necessity for m = 11 and m = 13, pending review",
+      "papers": [
+        "012",
+        "013"
+      ]
+    },
+    {
+      "id": "H03",
+      "question": "d = 3, m = 6 iff n ≥ 4 and m = 9 iff n ≥ 5",
+      "evidence": "proved by hand",
+      "papers": []
+    },
+    {
+      "id": "H04",
+      "question": "d = 3, which m occur for 14 ≤ n ≤ 143",
+      "evidence": "computer-assisted spectrum for all n ≥ 12, pending independent review",
+      "papers": [
+        "011",
+        "014",
+        "015",
+        "016",
+        "017"
+      ]
+    },
+    {
+      "id": "H05",
+      "question": "Polyiamonds, Conjecture A leftover cases",
+      "evidence": "written proof of Conjecture A for every size, pending independent review",
+      "papers": [
+        "019"
+      ]
+    },
+    {
+      "id": "H06",
+      "question": "Polyiamonds, certify the finite cases",
+      "evidence": "uniform row identities and exact finite checks in Paper 025, pending review",
+      "papers": [
+        "025"
+      ]
+    },
+    {
+      "id": "H07",
+      "question": "Maximal d-polycubes with d + 2 cells",
+      "evidence": "proved by hand",
+      "papers": [
+        "006"
+      ]
+    },
+    {
+      "id": "H08",
+      "question": "Polyplets (squares joined at edges or corners)",
+      "evidence": "proved by hand (the maximum hull area is n + ⌊n²/4⌋ for every n ≥ 1, through X + Y ≤ N + max(c, e) for a king spanning tree)",
+      "papers": [
+        "001"
+      ]
+    },
+    {
+      "id": "H09",
+      "question": "Counting convex polyiamonds",
+      "evidence": "Previously tabulated in OEIS A096004.",
+      "papers": []
+    },
+    {
+      "id": "H10",
+      "question": "Which hull areas occur for polyiamonds and polyhexes",
+      "evidence": "10a proved. Paper 018 refutes 10b at 85 cells and gives a corrected computer-assisted classification for all n, pending review.",
+      "papers": [
+        "005",
+        "007",
+        "018"
+      ]
+    },
+    {
+      "id": "H11",
+      "question": "Reflex-corner bounds for square-cell unions",
+      "evidence": "proved by hand (coefficient 1/2 for connected complement; coefficient 1/4 without topology hypotheses)",
+      "papers": [
+        "002"
+      ]
+    },
+    {
+      "id": "H12",
+      "question": "n = d + 1 segments, uniqueness of the maximising star",
+      "evidence": "refuted (every d ≥ 2 and every choice of lengths; Gori's upper bound, Step 0 and the sign normalisation are now proved as well, so nothing is assumed)",
+      "papers": []
+    },
+    {
+      "id": "H13",
+      "question": "Bijective proof of ω(D) r(D) = 6H(D)",
+      "evidence": "Written arithmetic bijection in Paper 040, pending review. Uses Dickson for existence and quaternion arithmetic for the maps.",
+      "papers": [
+        "040"
+      ]
+    },
+    {
+      "id": "H14",
+      "question": "Polyiamond Claim C in full",
+      "evidence": "written proof for n≥13 in Paper 024 and finite verification for 6–12 in Paper 023, pending review",
+      "papers": [
+        "022",
+        "023",
+        "024"
+      ]
+    },
+    {
+      "id": "H15",
+      "question": "Odd regular polygons, leading coefficient",
+      "evidence": "proved in the coordinate model",
+      "papers": [
+        "003"
+      ]
+    },
+    {
+      "id": "H16",
+      "question": "Even k, stability of optimisers",
+      "evidence": "refuted as a universal half-polygon limit-shape claim by the three-arm hexagonal family; the necessary equidistribution condition remains valid",
+      "papers": [
+        "004"
+      ]
+    },
+    {
+      "id": "H17",
+      "question": "d = 3, the band U(n) < m < M(n) − ρ(n)",
+      "evidence": "written proof for n ≥ 1280 and interval certificate for 144 ≤ n < 1280, pending review. Smaller sizes remain separate.",
+      "papers": [
+        "009",
+        "010",
+        "011"
+      ]
+    },
+    {
+      "id": "H18",
+      "question": "Corrected structural statement after the 8-cube counterexample",
+      "evidence": "Review the replacement structural claim. The original universal layer assertion fails.",
+      "papers": []
+    },
+    {
+      "id": "H19",
+      "question": "Perfect polycubes and enumeration",
+      "evidence": "written proof for arbitrary multiplicities by monotone paths and an acyclic dependency graph. The former pair and triple test fails for a four-cycle.",
+      "papers": [
+        "008"
+      ]
+    },
+    {
+      "id": "H20",
+      "question": "Gori’s Conjecture 1.9, Zalgaller, Tilli",
+      "evidence": "Several special cases and counterexamples. See K04 for remaining comparisons.",
+      "papers": [
+        "026",
+        "027",
+        "028",
+        "029",
+        "030",
+        "031",
+        "037",
+        "038"
+      ]
+    },
+    {
+      "id": "H21",
+      "question": "Regular polygon extrema and enumeration",
+      "evidence": "Paper 032 certifies the finite table and census. Papers 033 and 034 give the octagon asymptotic and exact minima and minimizers for 12 dividing k at nonexceptional sizes, pending review. Paper 035 gives all even maxima and optimizers by a computer-assisted proof pending review. Paper 036 gives exact odd maxima for k ≥ 64 n^(3/2), pending review. Paper 041 gives the minimum leading term for every even k ≥ 8, including paths with no extra contacts, pending review. Paper 042 gives an exact maximum and optimizer description for each fixed odd k and all sufficiently large n, pending review. Paper 051 gives a threshold n ≥ (100k)^120 + 1, at most four cuts for the maximum, eventual affine counts modulo 4k and an explicit eventual pentagon table, pending review. Paper 045 gives the order of the minimum excess over the bulk disk term for odd k, pending review. Paper 046 identifies the second-order coefficient for odd multiples of three, pending review. Paper 047 identifies the first-order coefficient for k ≡ 5 mod 6, pending review. Paper 048 identifies the first-order coefficient for k ≡ 1 mod 6, pending review. Paper 052 gives the exact minimum leading term for sufficiently large odd multiples of three and the square-root error order with incidental contacts, pending review. Paper 053 gives the exact minimum leading term for sufficiently large k ≡ 1 mod 6, pending review. Paper 054 gives the exact minimum leading term for sufficiently large k ≡ 5 mod 6, pending review. A uniform all-size answer for odd k and general D2 remain open. For every fixed sufficiently large odd k the ordinary minimum has a Θₖ(√n) remainder, pending review. For even k ≥ 8 with k/2 divisible by three or having two distinct prime factors, Paper 041 gives a Θₖ(√n) ordinary remainder, pending review. Paper 054 also improves the strict path remainder for all sufficiently large odd k, pending review. For n ≥ 3 and odd k ≥ 64 n^(3/2), Paper 036 gives a unique maximizer up to isometry when n is odd or 2φ(g) > g for g = gcd(n,k). This includes all g with at most two distinct prime factors. In this many-sided range the general network has O(n) vertices, and the optimal lists stabilize on each odd residue class by k ≥ 2^(400n²). The intermediate range of D1 remains open. Independent review is pending.",
+      "papers": [
+        "032",
+        "033",
+        "034",
+        "035",
+        "036",
+        "041",
+        "042",
+        "045"
+      ]
+    },
+    {
+      "id": "H22",
+      "question": "Square-cell bound of Bezdek, Braß and Harborth",
+      "evidence": "proved (published)",
+      "papers": []
+    },
+    {
+      "id": "H23",
+      "question": "Polyiamond maximum ⌊(n² + 10n + 4)/12⌋",
+      "evidence": "proved by Kurz (Part II, unrefereed); now checked in Lean",
+      "papers": []
+    },
+    {
+      "id": "H24",
+      "question": "Lemma V, the tree lemma",
+      "evidence": "proved by Kurz",
+      "papers": []
+    },
+    {
+      "id": "H25",
+      "question": "Polyhex perimeter bound and Theorem A of II.10",
+      "evidence": "proved by Kurz; now checked in Lean",
+      "papers": []
+    },
+    {
+      "id": "H26",
+      "question": "Planar areas theorem (Theorem 3 of Part I)",
+      "evidence": "proved by Kurz; now checked in Lean",
+      "papers": []
+    },
+    {
+      "id": "H27",
+      "question": "The 8-cube counterexample to Conjecture 1",
+      "evidence": "proved by Kurz; now checked in Lean",
+      "papers": []
+    },
+    {
+      "id": "H28",
+      "question": "Lemma B and Proposition C in d dimensions",
+      "evidence": "proved by Kurz; now checked in Lean",
+      "papers": []
+    },
+    {
+      "id": "H29",
+      "question": "d = 3 small-values theorems m = 3, 5, 7, 8",
+      "evidence": "proved by Kurz",
+      "papers": []
+    },
+    {
+      "id": "H30",
+      "question": "Class number identity in general",
+      "evidence": "Proved by Kurz. Paper 040 gives a bijection for the admissible residues of II.11(5), pending review.",
+      "papers": [
+        "040"
+      ]
+    },
+    {
+      "id": "H31",
+      "question": "Polyhex Lemma 10.1 identity",
+      "evidence": "proved by Kurz",
+      "papers": []
+    },
+    {
+      "id": "H32",
+      "question": "Case (b) family of polyhex minimisers",
+      "evidence": "proved by Kurz",
+      "papers": []
+    },
+    {
+      "id": "H33",
+      "question": "Steffanová's polyiamond bound fails exactly when n ≡ 4 (mod 6)",
+      "evidence": "proved by Kurz",
+      "papers": []
+    },
+    {
+      "id": "H34",
+      "question": "Generating function of Conclusion 3.2",
+      "evidence": "proved by Kurz",
+      "papers": []
+    },
+    {
+      "id": "H35",
+      "question": "Proposition P1 arithmetic for the polyiamond potential",
+      "evidence": "proved by Kurz",
+      "papers": []
+    },
+    {
+      "id": "H36",
+      "question": "Maximisers for n ≤ d + 1 counted by trees",
+      "evidence": "proved by Kurz; now checked in Lean",
+      "papers": []
+    },
+    {
+      "id": "H37",
+      "question": "Minimum polycube hull is n, attained exactly by boxes",
+      "evidence": "proved by Kurz",
+      "papers": []
+    },
+    {
+      "id": "H38",
+      "question": "Class number identity and G(D) = 1 list for D ≤ 427",
+      "evidence": "proved (finite range)",
+      "papers": []
+    },
+    {
+      "id": "H39",
+      "question": "Polyhex minimiser counts for n ≤ 40",
+      "evidence": "verified by computer; Theorem C arithmetic proved",
+      "papers": []
+    },
+    {
+      "id": "H40",
+      "question": "Exhaustive maxima for small n",
+      "evidence": "proved (for every n in all three tilings)",
+      "papers": []
+    }
+  ]
+}

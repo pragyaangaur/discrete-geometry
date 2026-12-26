@@ -1,0 +1,62 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{Exact minimum spans of small exponent sets with bounded difference multiplicity}
+\author{Pragyaan Gaur}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}
+We give kernel-checked proofs of the five minimum-span values for normalized exponent sets of sizes three through seven reported in Contribution 19 of the December 2026 research supplement prompted by Sascha Kurz. The proof uses a general completeness theorem for a pruned finite search. Independent enumeration also reproduces the known 2-Golomb ruler lengths through size twelve.
+\end{abstract}
+\maketitle
+\section{Exponent sets}
+For a finite set $A\subseteq\{0,\ldots,M\}$ containing zero, define
+\[
+m_A(d)=|\{a\in A:a+d\in A\}| \qquad(d>0).
+\]
+Call $A$ admissible if $m_A(d)\le 2$ for every positive integer $d$. Normalization by translation preserves all differences. Write $s(k)$ for the minimum span of a normalized admissible set with $k$ elements. These are the lengths of 2-Golomb rulers.
+\begin{theorem}
+The following values of $s(k)$ hold:
+\[
+\begin{array}{c|rrrrr}
+k&3&4&5&6&7\\\hline
+s(k)&2&4&6&9&13
+\end{array}
+\]
+Each equality is fully verified in Lean.
+\end{theorem}
+\begin{proof}
+The upper bounds follow from the sets
+\[
+\begin{gathered}
+(0,1,2),\quad (0,1,2,4),\quad (0,1,3,5,6),\\
+(0,1,3,5,8,9),\quad (0,1,3,7,8,11,13).
+\end{gathered}
+\]
+To exclude a set of size $k$ within a bound $M$, begin with $A=\{0\}$, candidate list $1,\ldots,M$ and target $k-1$ additions. If there are zero remaining additions, return true. If the list contains fewer candidates than additions, return false. Otherwise branch on whether the first candidate is included, discarding its inclusion branch if it gives a difference of multiplicity greater than two. Both branches reduce the length of the list.
+
+For completeness, suppose an admissible extension $B$ of $A$ exists with the required number of additional points, all in the candidate list. If the first candidate lies in $B\setminus A$, the inclusion branch remains admissible since each difference multiplicity is monotone under inclusion. Otherwise the exclusion branch leaves the extension available. Induction on the candidate list therefore proves that the search returns true in the presence of any admissible extension. For each row the search at bound $s(k)-1$ returns false. Monotonicity of the interval bound then excludes every smaller span.
+
+Lean certifies the five witnesses, search-completeness induction, difference monotonicity, and each failing bounded search by kernel computation.
+\end{proof}
+\section{Independent enumeration}
+The elementary counting inequality $\binom{k}{2}\le 2M$ follows by summing the multiplicities. Starting at the resulting lower bound, an independent integer-counter depth-first search examines the candidate sets in increasing order. Every new point introduces a distinct difference to each previous point. The branch is discarded exactly when one of these differences has already appeared twice, or when there are too few remaining positions.
+
+This computation reproduces the known further values of the 2-Golomb ruler sequence \cite{oeis}:
+\[
+\begin{array}{c|rrrrr}
+k&8&9&10&11&12\\\hline
+s(k)&18&23&29&36&44
+\end{array}
+\]
+The accompanying C++ code and log record the exhaustive failures through the preceding bounds and explicit witnesses. These additional rows have computational evidence. The five-row theorem above is the scope of the Lean formalization.
+
+Contribution 19 \cite{supplement} uses these exponent patterns in an orbit-code criterion with extension degree $n>2M$. We verify the finite difference optimization problem and leave the orbit-code implication and classification for further work.
+\section*{Reproducibility}
+The Lean module is \texttt{FiniteGeometry.ExponentSets}, in the pinned Mathlib project. The declarations \texttt{minimum\_3} through \texttt{minimum\_7} prove existence at the displayed bound and nonexistence at every smaller bound. The general theorem \texttt{no\_pattern\_of\_search\_false} certifies the lower-bound search independently of the candidate sizes. The accompanying programs give two implementations of the exhaustive enumeration.
+\begin{thebibliography}{9}
+\bibitem{supplement} Research supplement prompted by Sascha Kurz, \emph{Forty-Two Problems in Finite Geometry and Codes}, Contribution 19, p. 112, 23 December 2026 (private correspondence).
+\bibitem{oeis} OEIS Foundation, \emph{A392461, lengths of optimal 2-Golomb rulers}, \url{https://oeis.org/A392461}.
+\end{thebibliography}
+\end{document}

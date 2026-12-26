@@ -1,0 +1,60 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{A formal construction of 2-regular $q$-graphs in seven dimensions}
+\author{Pragyaan Gaur}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}\raggedright
+We formalize the construction of a 2-regular $q$-graph in $\mathbb F_q^7$ for every finite field, as reported in Proposition 18.3 of the December 2026 research supplement prompted by Sascha Kurz. The proof combines graphs of scalar multiplication in a degree-four field extension with the symplectic polarity on the residual four-dimensional space. Lean verifies the neighbourhood dimensions, symmetry, representative invariance and the projective line condition.
+\end{abstract}
+\maketitle
+\section{The projective neighbourhood model}
+A $q$-graph has the one-dimensional subspaces of a vector space as vertices and a selection of two-dimensional subspaces as edges. A closed neighbourhood consists of the point itself and all points joined to it by an edge. A 2-regular $q$-graph has closed neighbourhoods that are three-dimensional subspaces. Contribution 18 of the December 2026 research supplement \cite{supplement} provides the following construction.
+\begin{theorem}
+For every finite field $K$, there is a 2-regular $q$-graph in $K^7$, where $q=|K|$.
+\end{theorem}
+\begin{proof}
+Put $U=K^3$ and $W=K^4$. Choose a degree-four extension $L/K$, a linear isomorphism $e:W\to L$, and an injective linear map $i:U\to L$. For $c\in L$, define the three-dimensional subspace
+\[
+G_c=\{(z,e^{-1}(c\,i(z))):z\in U\}\subset U\oplus W.
+\]
+The graph map is injective because its first component is $z$, so $G_c$ has dimension three. Every point outside the residual space $\{0\}\oplus W$ has a nonzero representative $(z,w)$ with $z\ne0$ and belongs to exactly one $G_c$, namely
+\[
+c=\frac{e(w)}{i(z)}.
+\]
+Assign $G_c$ as the closed neighbourhood of that point.
+
+Inside $W$ use the alternating form
+\[
+\omega(x,y)=x_0y_1-x_1y_0+x_2y_3-x_3y_2 .
+\]
+It is nondegenerate in every characteristic: for any nonzero $x$ one of its four coordinates gives a nonzero coefficient of the linear map $y\mapsto\omega(x,y)$, which is therefore onto $K$. Its kernel has dimension three by rank-nullity, and contains $x$ since the form is alternating. Assign
+\[
+N(0,x)=\{0\}\oplus\ker\omega(x,-)
+\]
+for nonzero $x\in W$.
+
+These subspace-valued neighbourhoods contain their own representatives. For two points outside $W$, membership in the same graph $G_c$ is symmetric, since
+\[
+e(w')=\frac{e(w)}{i(z)}i(z')
+\quad\Longleftrightarrow\quad
+e(w)=\frac{e(w')}{i(z')}i(z).
+\]
+A residual point and a point outside the residual space are never adjacent. Finally residual adjacency is symmetric because $\omega(x,y)=-\omega(y,x)$. All assigned spaces therefore have dimension three and satisfy
+\[
+y\in N(x)\quad\Longleftrightarrow\quad x\in N(y)
+\]
+for nonzero representatives.
+
+The construction descends to projective points. Indeed, symmetry and subspace closure imply $N(ax)=N(x)$ for all nonzero $a\in K$, because $ax\in N(y)$ if and only if $x\in N(y)$. If two distinct points with representatives $x,y$ are adjacent, the line $\langle x,y\rangle$ lies in $N(x)$ and $N(y)$. Symmetry then puts $x,y$ in $N(z)$ for each nonzero $z$ on the line. Since $N(z)$ is a subspace it contains the entire line. Thus every such line can be selected as an edge and recovers exactly the prescribed closed neighbourhoods.
+\end{proof}
+\section{Formal and independent verification}
+Lean verifies the construction for arbitrary finite fields using Mathlib's theorem on finite-field extensions. The principal statement constructs a subspace-valued neighbourhood family in the literal product $K^3\oplus K^4$. It checks that every nonzero representative belongs to its own three-dimensional neighbourhood and that the relation is symmetric. Separate declarations prove representative invariance and the full two-dimensional span condition; these justify the projective $q$-graph model.
+
+An independent Python program verifies the binary case using the explicit model $\mathbb F_{16}=\mathbb F_2[t]/(t^4+t+1)$. It checks all 127 nonzero vectors, each neighbourhood's closure and cardinality, all point-pair incidences, and every selected projective line. The construction and general existence theorem are credited to Proposition 18.3. The nonexistence result in dimension five and the open 4-regular case in dimension seven remain separate problems.
+\begin{thebibliography}{9}
+\bibitem{supplement} Research supplement prompted by Sascha Kurz, \emph{Forty-Two Problems in Finite Geometry and Codes}, Contribution 18, pp. 110--111, 23 December 2026 (private correspondence).
+\end{thebibliography}
+\end{document}

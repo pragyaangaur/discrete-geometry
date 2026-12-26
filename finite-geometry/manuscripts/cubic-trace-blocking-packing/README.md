@@ -1,0 +1,3 @@
+# FG028 — nine disjoint trace-type blocking sets
+
+Nine explicit 37-point blocking sets in PG(2,27), covering 333 of 757 points. This improves the sample of seven sets reported in Contribution 05. The actual field, normalized projective representatives, blocking predicate, cardinalities and disjointness are fully verified in Lean. `verify.py` independently checks the explicit matrices, weight multiplicities and line intersections. `search.cpp` is the original randomized discovery code, which accepts pool size, restart count and seed (120000, 10000, 92737). Independent mathematical and literature priority review pending; the true packing maximum is open in this work.

@@ -1,0 +1,71 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\addtolength{\textheight}{35pt}
+\newtheorem{theorem}{Theorem}
+\title[Nonexistence of 2-regular $q$-graphs in dimension five]{A formal spectral obstruction for 2-regular $q$-graphs in dimension five}
+\author{Pragyaan Gaur}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}\raggedright
+We formalize the nonexistence of 2-regular $q$-graphs in five-dimensional vector spaces over every finite field, as reported in Proposition 18.1 of the December 2026 supplement prompted by Sascha Kurz. A projective incidence count forces a closed-neighbourhood matrix identity. The resulting symmetric matrix has eigenvalues zero and two opposite irrational values, contradicting its nonzero rational trace. All principal steps are verified in Lean.
+\end{abstract}
+\maketitle
+\section{The projective incidence count}
+Let $K$ be a finite field of order $q$. Following Contribution 18 \cite{supplement}, the vertices of a $q$-graph in $K^5$ are the one-dimensional subspaces. If the graph is 2-regular, the closed neighbourhood of each vertex $P$ is a three-dimensional subspace $N_P$ containing $P$. The relation $Q\le N_P$ is symmetric. Write
+\[
+v=q^4+q^3+q^2+q+1,\qquad s=q^2+q+1
+\]
+for the number of vertices and the number of points in a closed neighbourhood.
+\begin{theorem}
+There is no 2-regular $q$-graph on $K^5$ for any finite field $K$.
+\end{theorem}
+\begin{proof}
+For vertices $P,Q$ let $c(P,Q)$ be the number of projective points of $N_P\cap N_Q$. By the dimension formula for subspaces of $K^5$, two three-dimensional subspaces have intersection dimension at least one. If $P\ne Q$ and $Q\le N_P$, symmetry implies both $P,Q$ lie in the intersection, which therefore has dimension at least two. Finally $c(P,P)=s$. These observations give
+\begin{equation}
+\label{eq:pointlower}
+c(P,Q)\ge1+q\,A_{PQ}+q^2\,\delta_{PQ},
+\end{equation}
+where $A$ is the symmetric zero-one matrix of closed neighbourhood incidences, so $A_{PP}=1$.
+
+For fixed $P$, summing $c(P,Q)$ over $Q$ gives $s^2$. Indeed, for each point $R\le N_P$, symmetry says that the points $Q$ with $R\le N_Q$ are precisely the $s$ points of $N_R$. But the right side of \eqref{eq:pointlower} also sums to
+\[
+v+qs+q^2=s^2.
+\]
+Thus equality holds in every instance of \eqref{eq:pointlower}. Matrix multiplication counts these common neighbourhood points, giving the exact identity
+\begin{equation}
+\label{eq:Asq}
+A^2=q^2 I+q A+J,
+\end{equation}
+where $I$ is the identity and $J$ is the all-ones matrix. Also $AJ=JA=sJ$.
+\section{The spectral contradiction}
+Consider the real symmetric matrices
+\[
+B=2A-qI,\qquad T=vB-bJ,\qquad b=2s-q.
+\]
+By \eqref{eq:Asq}, we have
+\[
+B^2=5q^2I+4J,\qquad BJ=JB=bJ.
+\]
+A direct calculation using the expressions for $s$ and $v$ gives $b^2=5q^2+4v$. Since $J^2=vJ$, it follows that
+\[
+TJ=JT=0,\qquad T^2=5q^2v^2I-5q^2vJ.
+\]
+In particular $T^3=5(qv)^2T$. The real spectral theorem now implies each eigenvalue of $T$ is one of $0,qv\sqrt5,-qv\sqrt5$. Hence its trace is an integer multiple of $qv\sqrt5$. Since $T$ has integer entries, irrationality of $\sqrt5$ forces its trace to be zero.
+
+On the other hand, $\operatorname{tr}(A)=\operatorname{tr}(I)=\operatorname{tr}(J)=v$, so
+\[
+\operatorname{tr}(T)=v\big((2-q)v-b\big).
+\]
+For $q\ge2$ the expression is strictly negative because $v>0$ and $b=2q^2+q+2>0$. This contradiction proves the theorem.
+\end{proof}
+\section{Formal verification}
+The Lean model uses the actual projectivization of $K^5$. It represents closed neighbourhoods by submodules of dimension three and directly defines the point sets of each submodule. Their cardinalities follow from Mathlib's finite-field projective-space cardinality theorem. The local intersection inequalities and the complete finite double count certify \eqref{eq:Asq}.
+
+For the algebraic step, the module proves a general lemma that a symmetric real matrix with rational trace and cubic equation $T^3=5T$ has zero trace. A scaling argument handles the displayed matrix $T$. The proof uses Mathlib's orthonormal eigenbasis and trace formula along with irrationality of $\sqrt5$. It then derives the contradiction for the actual projective neighbourhood matrix. In contrast to a computational search, the argument works for every finite field and does not enumerate graph candidates.
+
+The principal theorem excludes every symmetric three-dimensional closed-neighbourhood assignment on the projective points. This formalizes the source result with an explicit cubic matrix equation.
+\begin{thebibliography}{9}
+\bibitem{supplement} Research supplement prompted by Sascha Kurz, \emph{Forty-Two Problems in Finite Geometry and Codes}, Contribution 18, pp. 110--111, 23 December 2026 (private correspondence).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,3 @@
+# FG034 — exact minimum and count of prescribed regulus completions
+
+For every prescribed set of r complete lines in one ruling, 3 ≤ r ≤ q, the exact minimum cutting-set size is rq+q+2. For 3 ≤ r ≤ q−1, the number of minimum normalized projective completions for the fixed prescribed subset is exactly q(q²−1). This follows from the bijection with exterior points and a direct count of those normalized matrices. The actual plane cutting predicate, special-flag sufficiency lemma, exterior construction, minimum, bijection and cardinal count are all standard-axiom Lean verified. Independent Python checks every plane for all exterior-induced constructions at prime q=3,5,7. The count for r=q is not included. Independent literature priority and human review pending.

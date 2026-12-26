@@ -1,0 +1,60 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\allowdisplaybreaks[4]
+\raggedbottom
+\addtolength{\textheight}{24pt}
+\newtheorem{theorem}{Theorem}
+\title[Resolving sets of binary projective lines]{Formal verification of a resolving set of 43 lines in binary projective geometry}
+\author{Pragyaan Gaur}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}
+We independently verify the explicit 43-line resolving set for the Grassmann graph of the lines of $\mathrm{PG}(6,2)$ supplied in Contribution 16 of the December 2026 research supplement prompted by Sascha Kurz. A sorted certificate of the 2667 distance signatures is checked in Lean, proving that the set distinguishes every pair of valid binary projective lines. A separate exact checker reconstructs the graph and verifies the same property.
+\end{abstract}
+\maketitle
+\section{Model}
+A projective point of $\mathrm{PG}(6,2)$ is identified with a nonzero vector of $\mathbb F_2^7$, represented by an integer from 1 through 127. Addition is bitwise XOR. A projective line consists of the three nonzero vectors in a two-dimensional subspace, hence has a unique canonical representation $(a,b,c)$ with $0<a<b<c<128$ and $c=a\mathbin{\mathrm{xor}}b$.
+
+The Grassmann graph has these lines as vertices, and two distinct lines are adjacent when they intersect. The graph distance is zero if the lines are equal, one if they intersect, and two otherwise. Indeed, two skew lines have a common adjacent line obtained by joining any point of the first to any point of the second. An ordered resolving set $S$ is a list of distinct lines for which the map
+\[
+ L\longmapsto(d(L,R):R\in S)
+\]
+is injective on all lines. Contribution 16 of the supplement \cite{KurzSupplement} establishes a proposed interval of 40 to 43 for the metric dimension. We verify its upper-bound witness.
+
+\begin{theorem}
+The Grassmann graph of the lines of $\mathrm{PG}(6,2)$ has a resolving set of 43 lines.
+\end{theorem}
+\begin{proof}
+We use the source's 43 lines, each given by two points, with its third point determined by XOR:
+\begin{align*}
+ &(15,102),(3,33),(35,78),(60,73),(59,76),(17,72),\\
+ &(4,82),(10,18),(20,103),(22,40),(8,69),(1,52),\\
+ &(39,93),(12,19),(6,112),(13,85),(23,75),(27,41),\\
+ &(21,100),(42,69),(30,101),(59,67),(55,74),(25,32),\\
+ &(36,68),(9,68),(51,65),(26,43),(29,45),(11,84),\\
+ &(16,64),(58,81),(61,87),(56,79),(38,71),(28,99),\\
+ &(2,5),(54,94),(47,83),(63,70),(46,90),(14,98),(37,91).
+\end{align*}
+Enumerating the canonical triples gives exactly 2667 lines. Each of the 43 displayed lines is valid and distinct. The 2667 distance signatures into the displayed set are pairwise distinct, as checked independently and by the formal certificate below. Hence the set resolves the graph.
+\end{proof}
+
+\section{Certificate and Lean formalization}
+Represent an ordered distance vector $(d_1,\ldots,d_s)$ by the base-three integer $\sum_{i=1}^s d_i3^{s-i}$. Distances lie in $\{0,1,2\}$, so equal distance lists give the same integer. A certificate is a list of pairs of canonical lines and proposed signature integers. Its verification has four components: every listed line is valid; each stated signature equals the actual encoded distance to the resolving list; the signatures are strictly increasing; and the certificate length equals the complete universe length.
+
+In Lean, nodup of the signature list implies nodup of the list of lines. The latter list is contained in the full universe by validity, and equality of lengths proves that it is a permutation of the full line universe. Strict increase therefore gives an injective signature map, and hence injective distance vectors. This permits modular verification of the signature computations in blocks of 64, with no trust in the sorting program.
+
+The principal declaration is
+\begin{center}
+\texttt{FiniteGeometry.GrassmannResolving.}\par
+\texttt{exists\_resolving\_43}.
+\end{center}
+It asserts existence of a list of 43 distinct valid canonical lines resolving all valid lines. Separate theorems establish the exact cardinality and completeness of this canonical universe. The certificate data and generator are included. A standalone exact Python checker independently reconstructs the canonical lines and compares the actual distance vectors.
+
+\section{Provenance and scope}
+The displayed construction comes from the supplied supplement. Our contribution is independent verification and a kernel-checked certificate in the actual binary line model. This theorem proves the upper bound 43. The source's lower-bound argument and determination of the exact metric dimension are separate research tasks. No novelty claim is made for the source construction. AI-assisted tools were used in the verification. This internal manuscript awaits independent mathematical and provenance review.
+
+\begin{thebibliography}{1}
+\bibitem{KurzSupplement} S. Kurz (prompted; iteratively refined with ChatGPT Pro), \emph{Forty-Two Problems in Finite Geometry and Codes}, internal research working supplement, 23 December 2026, Contribution 16, pp.~107--108.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,11 @@
+{
+  "case": "unrestricted, fixed incident point and neighbourhood flag",
+  "cnf_sha256": "ff16a1096220ef4dc98215ec0d78890d36d705bda8709d62a07d88a9ec207726",
+  "certificate_sha256": "008ea91509bdab4de618dc023336ca8343291e23762d1aa1745d154ac117ef71",
+  "variables": 51817,
+  "original_clauses": 204358,
+  "rup_additions": 871158,
+  "untrimmed_rup_additions": 1565380,
+  "untrimmed_deletion_lines": 285808,
+  "untrimmed_sha256": "26419a78019a37855c053a3656384785c140a38ca1173154fd0641a6df83780e"
+}

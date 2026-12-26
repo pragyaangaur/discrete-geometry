@@ -1,0 +1,3 @@
+# FG039 — all perfect binary sum-rank lengths
+
+For binary 2×2 matrix blocks, positive radius-one perfect-code lengths are precisely (2^(6m)−1)/9 for m≥1, even when nonlinear codes are allowed in the necessity direction. A fully Lean-verified binary-linear spread construction achieves every length with dimension 4t−6m. Its rank-one syndrome partition admits no common F4-scalar structure. The six-bit seed is the source's Class 0 partition, represented by explicit injective linear maps. Independent polynomial arithmetic verifies m=1,2,3. Comprehensive literature priority and independent human review pending.

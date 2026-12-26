@@ -1,0 +1,3 @@
+Regenerated 51817 variables and 204358 clauses; both SHA-256 hashes match.
+Checked 204358 original clauses, 871158 RUP additions, 0 deletion lines; derived empty clause.
+Independent Z3 bit-vector model: UNSAT, 127 points and 8001 unordered-pair equations.

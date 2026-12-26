@@ -1,0 +1,53 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Attainable sizes of binary affine avoiders from differences of flats}
+\author{Pragyaan Gaur}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}
+We give a Lean formalization of the construction of affine avoiders by deleting a smaller affine flat from a larger one. For every $2\leq k\leq n$ this realizes each size $2^{n-k+2}-2^j$ for $0\leq j\leq n-k+1$. The construction is Proposition 08.2 of the December 2026 research supplement prompted by Sascha Kurz. We use a direct intersection-dimension argument to certify all these sizes.
+\end{abstract}
+\maketitle
+
+\section{Setting and construction}
+In a binary vector space $V$ of dimension $n$, call a point set $S$ a $[k,1]$-avoider if no affine $k$-flat meets it in exactly one point. Thus for every $x\in S$ and every $k$-dimensional subspace $W$, there is $y\in S\setminus\{x\}$ with $y-x\in W$.
+
+\begin{theorem}\label{thm:main}
+Let $E$ and $F$ be linear subspaces of $V$ with $F\leq E$ and $\dim E=n-k+2$. For any $a\in V$, the set $S=a+(E\setminus F)$ is a $[k,1]$-avoider of cardinality $2^{n-k+2}-2^{\dim F}$.
+\end{theorem}
+\begin{proof}
+Translation preserves the condition, so assume $a=0$. Fix $x\in E\setminus F$ and a $k$-dimensional subspace $W$. The dimension formula gives $\dim(E\cap W)\geq 2$. Choose linearly independent vectors $v,w\in E\cap W$. The three points
+\[
+ x+v,\qquad x+w,\qquad x+v+w
+\]
+lie in $E\cap(x+W)$ and are distinct from $x$. If all three belonged to $F$, then their first two added and their third subtracted would give $x\in F$, which is impossible. At least one therefore belongs to $S\setminus\{x\}$ and is in $x+W$. This proves avoidance. The cardinality follows by subtracting the number of points in $F$ from the number in $E$.
+\end{proof}
+
+Every pair of nested affine flats with the indicated dimensions has a common origin, obtained by choosing a point in the smaller flat. Consequently the theorem applies to their difference, as in Proposition 08.2 of the supplement \cite{KurzSupplement}.
+
+\begin{corollary}\label{cor:sizes}
+For $2\leq k\leq n$ and every $0\leq j\leq n-k+1$, there exists a nonempty $[k,1]$-avoider of cardinality $2^{n-k+2}-2^j$.
+\end{corollary}
+\begin{proof}
+Choose a subspace $E$ of dimension $n-k+2$ and a $j$-dimensional subspace $F\leq E$. The dimension restrictions ensure these subspaces exist and $F$ is proper. Apply Theorem \ref{thm:main}.
+\end{proof}
+For instance $j=n-k$ gives $3\cdot2^{n-k}$, and $j=n-k-1$ (when $k<n$) gives $7\cdot2^{n-k-1}$. The corollary establishes occurrence of these sizes. Their ordering among all positive sizes requires separate lower-bound and classification arguments.
+
+\section{Formalization}
+The Lean model is the one used for the sharp first positive cardinality of binary affine avoiders. It uses actual finite vector spaces over $\mathbb F_2$, submodules with their linear dimensions, and finite sets of their points. The principal theorems in namespace \texttt{FiniteGeometry.AffineAvoiders} are
+\begin{center}
+\texttt{affine\_difference\_avoider}\\
+\texttt{exists\_avoider\_of\_difference\_size}.
+\end{center}
+The first proves both avoidance of a singleton affine-flat intersection and the exact cardinality of the translated difference. Its dimension hypothesis slightly generalizes Theorem \ref{thm:main}: $n+2\leq\dim E+k$. The second formalizes Corollary \ref{cor:sizes} for arbitrary ambient finite binary vector spaces. It uses existence of subspaces of every allowable dimension and explicit mapping of a subspace of $E$ into $V$.
+
+\section{Provenance and scope}
+The construction and attainable sizes are credited to the supplied research supplement. This is an independent formal verification with a direct argument in the ambient space. It makes no claim to mathematical priority. AI-assisted tools were used in the development. The full second- and third-minimum classification in the source remains distinct from the construction certified here.
+
+\begin{thebibliography}{1}
+\bibitem{KurzSupplement} S. Kurz (prompted; iteratively refined with ChatGPT Pro), \emph{Forty-Two Problems in Finite Geometry and Codes}, internal research working supplement, 23 December 2026, Contribution 08, Proposition 08.2, printed p.~46.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,3 @@
+All 125 points partitioned into 22 lines and 15 singletons.
+All 775 lines and 155 planes checked; the partition is irreducible.
+All singleton moments of total degree at most three vanish.

@@ -1,0 +1,3 @@
+# FG033 — lower bounds and equality structure for regulus completions
+
+For 1 ≤ r ≤ q complete prescribed generator lines in one ruling of a hyperbolic quadric, any cutting completion has at least r(q+1)+(q+1−r)+1 points. If both the prescribed and missing line counts are at least two, equality forces one exterior point and exactly one projective intersection on each missing line, uniquely determined by the exterior point. Actual 3-dimensional subspaces, coordinates, normalized points and the complete necessary classification are standard-axiom Lean verified. The lower bound meets the source 3-line construction; its sufficiency as a general formal theorem remains pending. Literature priority and independent human review pending.

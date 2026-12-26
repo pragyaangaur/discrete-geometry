@@ -1,0 +1,3 @@
+All 127 closed neighbourhoods are 3-dimensional binary subspaces.
+All point-pair incidences checked for symmetry.
+All 127 projective line edges checked; every closed neighbourhood is recovered.

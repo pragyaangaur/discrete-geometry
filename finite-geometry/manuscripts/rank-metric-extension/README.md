@@ -1,0 +1,5 @@
+# FG024 — rank-metric extension
+
+Independent analytical sufficient condition for Contribution 29 and Gorla–Salizzoni Question 2.10. A simultaneous nonzero evaluation of the row functionals gives a linear automorphism of the column space extending the normalized kernel-preserving code map. Over a finite field, at most as many generators as field elements guarantee such an evaluation. More strongly, if the column-span dimension is below field size, choosing a basis of generator columns and one extra generator gives local evaluations whose target automorphisms agree on the column span. This gives the full extension with no generator-count restriction. The actual Lean code uses submodules of linear maps, kernel equality for every element, and invertible linear maps. The dimension bound follows by taking a rank-one basis. See FG025 for the negative answer in general and FG031 and FG038 for the left-extension boundary. Mathematical and priority review pending.
+
+Lean: `lean/DiscreteGeometry/FiniteGeometry/RankMetricExtension.lean`.

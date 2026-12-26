@@ -1,0 +1,72 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{A formal incidence bound for disjoint two-intersection sets}
+\author{Pragyaan Gaur}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}
+We verify the incidence argument of Proposition 27.1 of the December 2026 research supplement. In a projective plane of order $q^4$, pairwise disjoint sets of size $(q+1)(q^4+q^2+1)$ with line intersections $q+1$ or $q^2+q+1$ admit at most $q^2(q-1)$ members. At equality their complement has $q^4+q^2+1$ points and meets each line in one or $q^2+1$ points. The result is formalized for finite point and line systems satisfying the stated incidence identities.
+\end{abstract}
+\maketitle
+\section{Counting long secants}
+Let $q\ge2$ be an integer, and put
+\[
+ A=q^4+q^2+1,\quad N=q^8+q^4+1,\quad M=(q+1)A.
+\]
+Consider a finite point and line system with $N$ points and $N$ lines, $q^4+1$ points on each line and $q^4+1$ lines through each point. Suppose distinct points lie on exactly one common line. A set $S$ of $M$ points is called a two-intersection set here if each line meets it in $q+1$ or $q^2+q+1$ points. Let $e_S(\ell)$ be one when the second intersection size occurs and zero otherwise.
+\par
+Counting incidences of points of $S$ with lines gives
+\[
+ (q+1)N+q^2\sum_\ell e_S(\ell)=M(q^4+1).
+\]
+The identity $M(q^4+1)=(q+1)N+q^2M$ yields $\sum_\ell e_S(\ell)=M$.
+\par
+For disjoint two-intersection sets $S,T$, each pair in $S\times T$ occurs on a unique line. Expanding the count $\sum_\ell |S\cap\ell||T\cap\ell|=M^2$ gives
+\[
+ M^2=(q+1)^2N+2(q+1)q^2 M+q^4\sum_\ell e_S(\ell)e_T(\ell).
+\]
+The first two terms sum to $M^2$, so every product $e_S(\ell)e_T(\ell)$ vanishes.
+\newpage
+\section{Packing and equality}
+\begin{theorem}
+Any family of pairwise disjoint two-intersection sets in the system above has size at most $q^2(q-1)$. If equality holds, the complement has size $A$ and meets every line in one or $q^2+1$ points.
+\end{theorem}
+\begin{proof}
+If the family has $t$ members, their long secants are pairwise disjoint families of lines, each of size $M$. Thus $tM\le N$. Since
+\[
+ N=q^2(q-1)M+A,\qquad A<M,
+\]
+we have $t\le q^2(q-1)$. At equality, the complement has $N-tM=A$ points. Each line is a long secant to at most one member. On a line $\ell$ the union of the sets therefore has
+\[
+ t(q+1)+q^2\sum_S e_S(\ell)
+\]
+points. Since $t(q+1)=q^4-q^2$, the count is either $q^4-q^2$ or $q^4$. Subtracting from $q^4+1$ gives the claimed two complement intersection sizes.
+\end{proof}
+\section{Scope and formal verification}
+The module \texttt{FiniteGeometry.ScatteredPacking} proves the two double counts for arbitrary finite line types and finite point sets, the absence of common long secants, the packing inequality, and the exact equality-complement cardinality and intersection numbers. The projective-plane application uses the source-reported two-intersection property for maximum scattered rank-six linear sets, and the classical Baer-subplane identification uses the blocking-set theorem cited in the supplement. The binary witness is independently reconstructed in a polynomial residue model of $\mathbb F_{4096}$; its four disjoint 63-point sets and the 21-point complement are checked in Lean in cyclic exponent coordinates. The independent arithmetic checker verifies the full multiplicative cycle and all 273 line intersections. The general geometric specialization and elementary subplane argument are proved in the next section. The abstract field-model interpretation of the binary certificate remains a separate Lean target.
+\par
+\emph{Provenance.} Contribution 27, Proposition 27.1, printed page 135, December 2026 research supplement supplied by Sascha Kurz. The incidence result is source-reported and no priority claim is made.
+\newpage
+\section{The scattered-set specialization}
+Let $F\subseteq K$ be finite fields of sizes $q$ and $q^4$, with $V$ of dimension three over $K$. Suppose $U$ is a six-dimensional $F$-subspace for which every one-dimensional $K$-space intersects $U$ in $F$-dimension at most one. Coarsening $F$-projective points to $K$-projective points is injective on the points of $U$. Thus its image $S$ has
+\[
+ |S|=[6]_q=(q+1)(q^4+q^2+1)=M.
+\]
+For a projective line represented by a two-dimensional $K$-space $W$, its intersection with $S$ has size $[\dim_F(U\cap W)]_q$. The dimension is at least $6+8-12=2$. Therefore its size $x_\ell$ is either $q+1$ or at least $q^2+q+1$.
+\par
+The first two incidence moments are $\sum_\ell x_\ell=M(q^4+1)$ and $\sum_\ell x_\ell^2=M(M+q^4)$. Writing $a=q+1$, $b=q^2+q+1$, expansion and the definitions of $M,N$ give
+\[
+ \sum_\ell(x_\ell-a)(x_\ell-b)=0.
+\]
+Each term is nonnegative by the gap in possible intersection sizes. Hence every line meets $S$ in exactly $a$ or $b$ points. This derives the two-intersection property directly and applies the packing theorem to actual subspaces.
+\section{The extremal subplane}
+Put $s=q^2$. The complement at equality has $s^2+s+1$ points with each ambient line meeting it in $1$ or $s+1$ points. Let the latter be secants. Two complement points determine a unique secant. For an external point, the $s^2+1$ lines through it partition the complement, so the number $h$ of secants through it satisfies
+\[
+ s^2+1+sh=s^2+s+1,
+\]
+giving $h=1$. Thus two distinct secants intersect inside the complement. Choose two complement points, then a third off their line, and finally a fourth off the three joining lines, possible since $s^2+s+1>3(s+1)$ for $s\ge4$. This is a quadrangle. The induced incidence structure is a projective subplane of order $s$, and the ambient order is $s^2$, giving a Baer subplane.
+\par
+\texttt{FiniteGeometry.ScatteredMoments} verifies the second moment, coarsening, subspace intersection cardinalities, dual-projective line counts and uniqueness, the rank-six two-intersection theorem, packing bound and complement. It verifies the secant closure and quadrangle axioms of the Baer subplane. An explicit coordinatization isomorphism to $\mathrm{PG}(2,q^2)$ remains separate.
+\end{document}

@@ -1,0 +1,3 @@
+# FG026 — complete low-cardinality spectrum of binary affine avoiders
+
+Independent solution of the source-open conjecture in Contribution 08. For 2 ≤ k ≤ n, a nonzero size m below 4r with r=2^(n−k) is possible precisely when m=4r−2^j, 0≤j≤n−k+1. The proof chooses a least hyperplane side, uses power-of-two spacing and the two crossed cuts to force every secondary cut to bisect it, then counts dual evaluations to contradict its size. The lower gap and difference construction are reused from FG002–003. Principal theorem `FiniteGeometry.AffineAvoiders.low_spectrum` and all supporting lemmas are verified in Lean. Independent verifier checks every subset in binary dimensions 2–4. Literature priority and independent human review pending.

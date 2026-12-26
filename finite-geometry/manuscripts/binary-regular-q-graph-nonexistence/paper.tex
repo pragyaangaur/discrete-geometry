@@ -1,0 +1,67 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title[Nonexistence of a binary regular $q$-graph]{Nonexistence of a 4-regular binary $q$-graph in dimension seven}
+\author{Pragyaan Gaur}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}\raggedright
+We prove nonexistence of a 4-regular binary $q$-graph on the seven-dimensional vector space. Every such graph gives a collection of five-dimensional closed neighbourhoods with symmetric point incidence. Encoding the annihilators by two binary linear forms and normalizing one incident flag gives a finite Boolean formula. Its unsatisfiability is certified by an independently checked RUP-only LRAT refutation. The mathematical reduction and normalization are verified in Lean.
+\end{abstract}
+\maketitle
+\section{The binary open case}
+Contribution 18 of the December 2026 research supplement prompted by Sascha Kurz leaves the existence of a 4-regular $q$-graph on $\mathbb F_q^7$ open \cite{supplement}. The following computer-assisted result resolves the case $q=2$, without a transitivity or cyclic symmetry assumption.
+\begin{theorem}
+There is no 4-regular binary $q$-graph on $\mathbb F_2^7$.
+\end{theorem}
+In the convention of the source, a 4-regular $q$-graph has closed neighbourhoods that are five-dimensional subspaces. Over $\mathbb F_2$ the projective points are the 127 nonzero vectors. For each such vector $x$, write $N_x$ for its closed neighbourhood, including zero when interpreted as a subspace. Necessarily,
+\begin{equation}
+\label{eq:graph}
+\dim N_x=5,\qquad x\in N_x,\qquad y\in N_x\ \Longleftrightarrow\ x\in N_y
+\end{equation}
+for nonzero $x,y$. It suffices to prove that even these necessary conditions are inconsistent.
+\section{Two-form reduction and normalization}
+A five-dimensional subspace has a two-dimensional annihilator. Hence there are independent binary forms with coefficient vectors $a_x,b_x\in\mathbb F_2^7$ such that
+\[
+N_x=\{y:a_x\cdot y=b_x\cdot y=0\}.
+\]
+Equivalently, the two coefficient vectors are nonzero and distinct. The nonzero vectors of the annihilator are $a_x,b_x,a_x+b_x$. Interpret a binary vector as its unsigned integer, with the first coordinate the least significant bit. Choose the two smallest annihilator vectors as the ordered pair. This only selects a basis of the same annihilator, so we can impose
+\begin{equation}
+\label{eq:order}
+0<a_x<b_x<a_x\mathbin{\mathrm{xor}}b_x
+\end{equation}
+in the unsigned order. Here xor is coordinatewise addition in the field.
+
+Furthermore, an invertible linear map can carry the flag $\langle e_0\rangle\subset N_{e_0}$ to $\langle e_0\rangle\subset \langle e_0,\ldots,e_4\rangle$, where $e_i$ are coordinate unit vectors. Transport of all neighbourhoods under this map preserves \eqref{eq:graph}. Thus we may normalize $N_{e_0}$ to the displayed coordinate subspace and fix $a_{e_0}=e_5$, $b_{e_0}=e_6$. Their integer encodings are 32 and 64, and satisfy \eqref{eq:order}. No automorphism of the unknown graph is assumed by this change of coordinates.
+
+The Lean module \texttt{FiniteGeometry.QGraphSymmetries} proves the two-form representation, the extension of an isomorphism of subspaces to a linear automorphism, the fixed-flag normalization, and existence of the unsigned ordered family. In particular, any graph satisfying \eqref{eq:graph} gives a normalized assignment obeying all of
+\[
+a_x\cdot x=b_x\cdot x=0,\quad
+(a_x\cdot y=b_x\cdot y=0)\Longleftrightarrow
+(a_y\cdot x=b_y\cdot x=0)
+\]
+and \eqref{eq:order}.
+\section{The certified refutation}
+The Boolean formula has fourteen primary bits per nonzero point, representing $a_x,b_x$. The generator constructs the following clauses.
+\begin{itemize}
+\item For each point, require each form to be nonzero, the forms to be distinct, and their unsigned canonical order \eqref{eq:order}.
+\item For each point, require its two parities evaluated on itself to be zero.
+\item For each unordered pair of distinct points, equate the adjacency bits obtained from the two endpoints.
+\item At the fixed point of integer encoding one, set the two coefficient vectors to 32 and 64.
+\end{itemize}
+Each dot product is expressed as the xor of coefficient bits for which the corresponding coordinate of the constant point is one. A gate $z=x\mathbin{\mathrm{xor}}y$ has the four usual three-literal truth-table clauses. The adjacency gate $z$ for parities $p,q$ has clauses $\neg z\vee\neg p$, $\neg z\vee\neg q$, and $z\vee p\vee q$, enforcing $z\leftrightarrow(\neg p\wedge\neg q)$. Equality of the two adjacency gates uses two binary clauses.
+
+Unsigned strict comparators use the disjunction over differing bit positions of the conjunction saying that the lower-ranked operand has a zero at that position, the higher-ranked operand has a one, and all more significant bits are equal. Each auxiliary conjunction is enforced in both directions. These gates extend every normalized neighbourhood assignment to a satisfying assignment of the clauses. There are 8001 unordered point pairs. The deterministic generator produces exactly 51817 variables and 204358 clauses.
+
+CaDiCaL finds the formula unsatisfiable. We accept this result only through the independently checked refutation: the solver generates a text LRAT certificate in which all clause additions are reverse unit propagation (RUP) steps. A separate Python program checks each RUP addition by falsifying the proposed clause and performing unit propagation using only the indicated earlier antecedent clauses. Obtaining a conflict proves that the proposed clause is entailed by the existing clauses. Deletions in the original certificate are also honored.
+
+The original refutation contains 1565380 RUP additions. By tracing dependencies backwards from the final empty clause, we obtain a trimmed certificate with 871158 additions and no deletions. Retaining unused original clauses is harmless. The verifier independently checks this trimmed certificate against the regenerated formula and derives the empty clause. A separately implemented Z3 bit-vector model also returned UNSAT. Thus the normalized Boolean formula has no satisfying assignment. Since any hypothesized $q$-graph gives such an assignment by the reduction, the theorem follows.
+\section*{Reproducibility and proof scope}
+The accompanying data include the deterministic CNF generator, the compressed trimmed text LRAT refutation, the hash of the original formula, and the independent RUP checker. Running \texttt{python3 verify.py} regenerates the normalized formula, checks its hash and the proof archive's hash, and verifies the derivation of the empty clause with no SAT solver dependency.
+
+The Lean declaration \texttt{normalized\_ordered\_family} certifies the mathematical normalization and two-form reduction. The RUP certificate is independently checked by the exact Python verifier; the full Boolean refutation has not yet been replayed in the Lean kernel. The conclusion concerns only the binary field, not arbitrary $q$. Literature priority for the binary resolution remains pending.
+\begin{thebibliography}{9}
+\bibitem{supplement} Research supplement prompted by Sascha Kurz, \emph{Forty-Two Problems in Finite Geometry and Codes}, Contribution 18, pp. 110--111, 23 December 2026 (private correspondence).
+\end{thebibliography}
+\end{document}

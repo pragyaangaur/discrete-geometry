@@ -3,14 +3,14 @@
 <p align="center">How much space can a handful of tiles, cubes or line segments enclose?</p>
 
 <p align="center">
-  <a href="PAPERS.md"><img src="https://img.shields.io/badge/manuscripts-154-1554a3?style=for-the-badge" alt="154 manuscripts"></a>
-  <a href="PAPERS.md"><img src="https://img.shields.io/badge/pages-918-157f79?style=for-the-badge" alt="918 pages"></a>
+  <a href="PAPERS.md"><img src="https://img.shields.io/badge/manuscripts-194-1554a3?style=for-the-badge" alt="194 manuscripts"></a>
+  <a href="PAPERS.md"><img src="https://img.shields.io/badge/pages-1006-157f79?style=for-the-badge" alt="1,006 pages"></a>
   <a href="lean/theorems.json"><img src="https://img.shields.io/badge/Lean-4.36.0-553f91?style=for-the-badge" alt="Lean 4.36.0"></a>
   <a href="https://doi.org/10.5281/zenodo.25339314"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25339314-1682D4?style=for-the-badge" alt="Zenodo DOI"></a>
   <a href="#palomar-registry"><img src="https://img.shields.io/badge/Palomar-7%20registered-8246AF?style=for-the-badge" alt="7 Palomar registry entries"></a>
 </p>
 
-<p align="center"><a href="PAPERS.md"><b>Browse all papers</b></a> · <a href="lean/theorems.json">Lean index</a> · <a href="#verification">Verification</a></p>
+<p align="center"><a href="PAPERS.md"><b>Browse all papers</b></a> · <a href="QUESTIONS.md">Open problems and results</a> · <a href="lean/theorems.json">Lean index</a> · <a href="#verification">Verification</a></p>
 
 ![Eight constructions from the papers](figures/discrete-geometry.png)
 
@@ -19,6 +19,8 @@ Take 100 unit squares. Let them touch at edges or corners, keep the whole thing 
 **2,600 square units.** The squares themselves occupy just 100. [Paper 001](preprints/polyplet-maximum/paper.pdf) gives the sharp formula for any number of squares and a construction that reaches it.
 
 I’m Pragyaan Gaur. This collection began when a mathematician shared a [monograph on convex hulls of polyominoes](https://arxiv.org/abs/2612.18485) with me. The papers grew out of questions about arranging simple objects to make their convex hulls as large or as small as possible. I used AI to help develop the arguments, write code and formalize proofs in Lean.
+
+The closing release adds [40 papers on finite geometry and codes](finite-geometry/MANUSCRIPTS.md). The [campaign report](CLOSURE.md) distinguishes new arguments, independent checks and partial results. Start with the [question index](QUESTIONS.md) to see what each paper leaves unresolved.
 
 ## Published results
 
@@ -75,14 +77,17 @@ These are research manuscripts awaiting independent review. Several develop part
 |---|---:|---|
 | Principal statements | 001–007 | The main statements within each paper’s specified mathematical model |
 | Supporting results | 008–154 | Individual lemmas, estimates and finite calculations identified in the papers |
+| Mixed coverage | FG001–FG040 | See the [per-paper evidence](finite-geometry/MANUSCRIPTS.md) for the precise statements and separate computations |
 
-The [catalogue](PAPERS.md) links each PDF to its source directory. Each directory includes a BibTeX entry. The [Lean index](lean/theorems.json) maps paper numbers to declarations. The term “Source” in the Lean comments refers to the [monograph](https://arxiv.org/abs/2612.18485).
+The [catalogue](PAPERS.md) links each PDF to its source directory. Each directory includes a BibTeX entry. The [Lean index](lean/theorems.json) maps paper numbers to declarations. In the convex-hull library the term “Source” in the Lean comments refers to the [monograph](https://arxiv.org/abs/2612.18485).
 
 With Lean installed through elan, Python 3 and ripgrep available, run the following from the repository root.
 
 ```sh
 (cd lean/DiscreteGeometry && lake exe cache get)
 bash scripts/check_lean.sh
+bash scripts/check_finite_geometry.sh
+python3 scripts/audit_finite_geometry.py --pages  # requires pdfinfo
 ```
 
 The script builds the main Lean library, checks for proof placeholders and reports the axioms used by the indexed declarations. The accepted axioms are `propext`, `Classical.choice` and `Quot.sound`. The standalone files `CurveSupplement.lean` and `OutlierSupplement.lean` sit outside that build.
@@ -97,6 +102,6 @@ To typeset a manuscript, run `tectonic paper.tex` in its directory.
 
 ## Citation
 
-The complete collection is archived on Zenodo. Cite the [collection DOI](https://doi.org/10.5281/zenodo.25339314) for the evolving collection, or cite [the 17 December 2026 snapshot](https://doi.org/10.5281/zenodo.25339315) for its exact contents.
+The [26 December closing snapshot](https://doi.org/10.5281/zenodo.25658397) follows the original convex-hull release. Cite the [collection DOI](https://doi.org/10.5281/zenodo.25339314) for the evolving collection, or cite [the 17 December 2026 snapshot](https://doi.org/10.5281/zenodo.25339315) for its exact contents.
 
 Please cite the individual manuscript using its `CITATION.bib` and include the commit hash for computations. Corrections are welcome through GitHub issues.

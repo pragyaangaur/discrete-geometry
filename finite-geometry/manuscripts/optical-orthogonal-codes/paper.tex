@@ -1,0 +1,78 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\hypersetup{hidelinks}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\title{Formal optimality of five weight-five optical orthogonal codes}
+\author{Pragyaan Gaur}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}
+We formalize the directed-difference characterization and packing bound for cyclic weight-five optical orthogonal codes of correlation one, and certify optimality at lengths 143, 144, 146, 162 and 167. Four witnesses are supplied by Contribution 32 of the December 2026 supplement prompted by Sascha Kurz. The fifth, at length 146, was found independently by a bounded computational search, for a parameter already reported as settled in the source volume. All five are independently verified by Lean and direct finite computation.
+\end{abstract}
+\maketitle
+
+\section{Optical correlation and differences}
+For $v\geq1$, let $C$ be a family of five-element subsets of $\mathbb Z/v\mathbb Z$. Its correlation-one condition is
+\begin{equation*}
+ |B\cap(D+d)|\leq1\qquad(B,D\in C,\ d\in\mathbb Z/v\mathbb Z),
+\end{equation*}
+where the single case $B=D$, $d=0$ is excluded. Consider directed-difference events $(B,x,y)$ with $B\in C$ and distinct $x,y\in B$. Define their difference to be $x-y$.
+
+\begin{theorem}\label{thm:packing}
+The correlation-one condition holds if and only if the difference map on events is injective. Consequently every weight-five code has at most $\lfloor(v-1)/20\rfloor$ blocks.
+\end{theorem}
+\begin{proof}
+If $B\cap(D+d)$ contains distinct $x,y$, then $(B,x,y)$ and $(D,x-d,y-d)$ have the same difference. The restriction on $(B,D,d)$ implies these events differ. Thus injectivity implies correlation one.
+Conversely, if two events $(B,x,y)$ and $(D,u,w)$ have equal difference, let $d=x-u$. Equality of differences yields $y-w=d$, so $x,y\in B\cap(D+d)$. Correlation one, together with $x\ne y$, forces $B=D$ and $d=0$. The two events are then identical. The number of events is $20|C|$, since a five-element block has exactly 20 ordered distinct pairs. All differences are nonzero. Injectivity makes $20|C|\leq v-1$, proving the bound.
+\end{proof}
+
+\section{Five sharp cases}
+\begin{theorem}\label{thm:optimal}
+The maximum number of blocks of a cyclic weight-five, correlation-one optical orthogonal code is seven at each of lengths 143, 144 and 146, and eight at each of lengths 162 and 167.
+\end{theorem}
+\begin{proof}
+The explicit witnesses appear in Table \ref{tab:witnesses}. For lengths 143, 144 and 146 their directed-difference maps have 140 distinct nonzero values; at lengths 162 and 167 they have 160. These counts are established by the kernel-checked finite verification and a separate direct checker. Theorem \ref{thm:packing} establishes matching upper bounds.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Explicit witnesses, with every block containing zero. The displayed four entries complete each block.}\label{tab:witnesses}
+\begin{tabular}{r@{\qquad}l}
+\toprule
+Length & Nonzero entries of blocks\\
+\midrule
+143 & 22,36,55,84;\quad 8,11,49,58;\quad 4,25,67,90\\
+    & 6,13,37,52;\quad 1,17,83,109;\quad 2,12,56,125\\
+    & 5,32,75,103\\[3pt]
+144 & 16,21,35,41;\quad 49,99,102,136;\quad 7,9,33,69\\
+    & 4,31,44,83;\quad 1,30,86,97;\quad 15,38,70,116\\
+    & 10,22,73,90\\[3pt]
+146 & 9,40,84,139;\quad 23,27,33,143;\quad 1,81,83,134\\
+    & 17,89,94,118;\quad 78,92,103,138;\quad 42,61,76,98\\
+    & 21,39,88,126\\[3pt]
+162 & 2,16,109,129;\quad 3,34,43,94;\quad 4,5,29,92\\
+    & 23,96,123,140;\quad 32,78,90,108;\quad 11,48,112,154\\
+    & 41,79,126,136;\quad 7,13,28,110\\[3pt]
+167 & 29,132,134,150;\quad 73,79,118,131;\quad 59,155,156,163\\
+    & 15,34,72,82;\quad 44,87,137,164;\quad 14,37,68,92\\
+    & 5,26,66,91;\quad 9,41,69,125\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The witnesses at lengths 143, 144, 162 and 167 are printed in Contribution 32 of the source supplement \cite{KurzSupplement}. The supplement reports the parameter at length 146 as settled in the original contribution, whose witness is not reproduced in the supplement. To independently construct a witness there, we used a bounded seeded simulated annealing search. The objective counts repeated unsigned cyclic differences and forbidden distances 0 and 73. The search begins with the source's length-144 code interpreted modulo 146. It mutates a nonzero position of a randomly chosen block, accepting some worsening moves according to an exponentially cooled temperature. The returned witness achieves score zero; its unused nonzero directed residues are 32, 50, 73, 96 and 114. Its proof relies only on the explicit witness and exact verification, not on the search algorithm.
+
+\section{Lean and independent verification}
+The Lean definitions use finite sets of finite subsets of $\mathbb Z/v\mathbb Z$, represented by \texttt{ZMod v}. Directed-difference events are the finite dependent sum of ordered off-diagonal pairs in each block. The following theorem establishes the exact equivalence with optical correlation:\par\smallskip\noindent\texttt{difference\_injective\_iff\_correlation}.\par\smallskip The general theorem \texttt{upper\_bound} formalizes the injection into the nonzero cyclic residues and derives the arithmetic bound for any positive length. Each concrete optimality statement proves its weight and precise cardinality, verifies the image cardinality by finite decision procedures, and invokes the general upper bound. All proofs use the standard axioms of Lean and Mathlib.
+
+The namespace is \texttt{FiniteGeometry.OpticalCodes}. The principal witness declarations are\par\smallskip\noindent\texttt{code143\_optimal}, \texttt{code144\_optimal}, \texttt{code146\_optimal},\par\noindent\texttt{code162\_optimal}, \texttt{code167\_optimal}.\par\smallskip A separate Python checker enumerates all directed differences and checks every permissible cyclic shift for every block pair. The source search for the length-146 witness is included for reproducibility.
+
+\section{Provenance}
+The source provides the mathematical parameter values and four explicit witnesses. This work contributes independent construction of the fifth witness, exact checks, and complete formal verification of both the packing bound and the five optima. We do not claim novelty of the parameter values or priority of the length-146 construction. AI-assisted tools were used in the research and verification. This is an internal manuscript awaiting independent mathematical and literature review.
+
+\begin{thebibliography}{1}
+\bibitem{KurzSupplement} S. Kurz (prompted; iteratively refined with ChatGPT Pro), \emph{Forty-Two Problems in Finite Geometry and Codes}, internal research working supplement, 23 December 2026, Contribution 32, pp.~150--153.
+\end{thebibliography}
+\end{document}

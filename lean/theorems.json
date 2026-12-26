@@ -615,5 +615,205 @@
   "154": {
     "paper": "preprints/six-suffix/paper.pdf",
     "supporting_declarations": "DiscreteGeometry.SixSuffix.absorb, DiscreteGeometry.SixSuffix.threshold, DiscreteGeometry.SixSuffix.lower, DiscreteGeometry.SixSuffix.quadratic"
+  },
+  "FG001": {
+    "paper": "finite-geometry/manuscripts/identifying-codes/paper.pdf",
+    "main_declarations": "FiniteGeometry.IdentifyingCodes.exists_identifying_five, FiniteGeometry.IdentifyingCodes.exists_identifying_six",
+    "scope": "C (source constructions); independent kernel-checked formal verification and exact Python check"
+  },
+  "FG002": {
+    "paper": "finite-geometry/manuscripts/affine-avoider-minimum/paper.pdf",
+    "main_declarations": "FiniteGeometry.AffineAvoiders.card_lower_bound, FiniteGeometry.AffineAvoiders.exists_min_card_avoider, FiniteGeometry.AffineAvoiders.minimum_is_affine_flat, FiniteGeometry.AffineAvoiders.strict_gap_is_flat, FiniteGeometry.AffineAvoiders.second_avoider_size",
+    "scope": "A; greedy lower bound, attainment, direct minimum affine-flat classification, full strict gap below 3r by paired complementary hyperplane cuts, exact second-size attainment, all kernel checked"
+  },
+  "FG003": {
+    "paper": "finite-geometry/manuscripts/affine-avoider-differences/paper.pdf",
+    "main_declarations": "FiniteGeometry.AffineAvoiders.affine_difference_avoider, FiniteGeometry.AffineAvoiders.exists_avoider_of_difference_size",
+    "scope": "A; kernel-checked construction from nested affine flats"
+  },
+  "FG004": {
+    "paper": "finite-geometry/manuscripts/optical-orthogonal-codes/paper.pdf",
+    "main_declarations": "FiniteGeometry.OpticalCodes.difference_injective_iff_correlation, FiniteGeometry.OpticalCodes.upper_bound, FiniteGeometry.OpticalCodes.code143_optimal, FiniteGeometry.OpticalCodes.code144_optimal, FiniteGeometry.OpticalCodes.code146_optimal, FiniteGeometry.OpticalCodes.code162_optimal, FiniteGeometry.OpticalCodes.code167_optimal",
+    "scope": "A+C; kernel-checked general packing bound and five exact optima; independent Python correlation checks"
+  },
+  "FG005": {
+    "paper": "finite-geometry/manuscripts/chebyshev-permutation-codes/paper.pdf",
+    "main_declarations": "FiniteGeometry.PermutationCodes.upper_bound, FiniteGeometry.PermutationCodes.exists_optimal_cyclic_code",
+    "scope": "A+C; kernel-checked general injection and source witness; independent full pairwise check"
+  },
+  "FG006": {
+    "paper": "finite-geometry/manuscripts/identifying-code-seven/paper.pdf",
+    "main_declarations": "FiniteGeometry.IdentifyingCodes.exists_identifying_seven, FiniteGeometry.IdentifyingCodes.counterexample_seven, FiniteGeometry.IdentifyingCodes.exists_identifying_seven47, FiniteGeometry.IdentifyingCodes.exists_identifying_six34",
+    "scope": "C; independently found size-34 witness on six symbols and size-48/47 witnesses on seven symbols, kernel and independent Python verification"
+  },
+  "FG007": {
+    "paper": "finite-geometry/manuscripts/covering-array-nonuniform/paper.pdf",
+    "main_declarations": "FiniteGeometry.CoveringArrays.exists_array",
+    "scope": "C; exact source witness with independent projection and weight verification in Lean and Python"
+  },
+  "FG008": {
+    "paper": "finite-geometry/manuscripts/grassmann-resolving/paper.pdf",
+    "main_declarations": "FiniteGeometry.GrassmannResolving.exists_resolving_43",
+    "scope": "C; kernel-checked sorted certificate on all 2667 projective binary lines, separate exact verifier"
+  },
+  "FG009": {
+    "paper": "finite-geometry/manuscripts/exponent-sets/paper.pdf",
+    "main_declarations": "FiniteGeometry.ExponentSets.minimum_3, FiniteGeometry.ExponentSets.minimum_4, FiniteGeometry.ExponentSets.minimum_5, FiniteGeometry.ExponentSets.minimum_6, FiniteGeometry.ExponentSets.minimum_7",
+    "scope": "A+C; kernel-checked exact minima for sizes 3–7 with general completeness theorem; independent computational reproduction of sizes 8–12"
+  },
+  "FG010": {
+    "paper": "finite-geometry/manuscripts/insertion-covering/paper.pdf",
+    "main_declarations": "FiniteGeometry.InsertionSearch.minimum3, FiniteGeometry.InsertionSearch.minimum4, FiniteGeometry.InsertionSearch.minimum5, FiniteGeometry.InsertionSearch.exists_code6, FiniteGeometry.InsertionSearch.exists_code7, FiniteGeometry.InsertionSearch.exists_code8",
+    "scope": "A+C; exact minima lengths 3–5 with general search completeness; upper-bound witnesses lengths 6–8; independent binary-string deletion checker"
+  },
+  "FG011": {
+    "paper": "finite-geometry/manuscripts/cyclic-insertion-covers/paper.pdf",
+    "main_declarations": "FiniteGeometry.CyclicCovers.minimum_2_3, FiniteGeometry.CyclicCovers.minimum_2_4, FiniteGeometry.CyclicCovers.exists_2_5_16, FiniteGeometry.CyclicCovers.exists_2_6_28, FiniteGeometry.CyclicCovers.exists_3_3_15",
+    "scope": "A+C; exact first two binary minima and all five witnesses in Lean; independent exact normalized enumeration for all five parameters"
+  },
+  "FG012": {
+    "paper": "finite-geometry/manuscripts/affine-singleton-moments/paper.pdf",
+    "main_declarations": "FiniteGeometry.AffineMoments.singleton_polynomial_moment_zero, FiniteGeometry.AffineMoments.singleton_card_dvd, FiniteGeometry.AffineMoments.field_size_singletons_is_line, FiniteGeometry.AffineMoments.no_line_singletons_card_ge_twice_field, FiniteGeometry.AffineMoments.ternary_six_optimal",
+    "scope": "A+C; general finite-field moment and separating-polynomial lower bound, exact ternary minimum; independent full 27-point partition and all affine lines and planes checker"
+  },
+  "FG013": {
+    "paper": "finite-geometry/manuscripts/quartic-singleton-partition/paper.pdf",
+    "main_declarations": "FiniteGeometry.QuarticSingletons.eight_optimal",
+    "scope": "A+C; exact sharp quartic minimum via general 2q lower bound and independently constructed fourteen-line binary-cube complement; field tables and full witness certified in Lean; independent 64-point checker"
+  },
+  "FG014": {
+    "paper": "finite-geometry/manuscripts/prime-singleton-bound/paper.pdf",
+    "main_declarations": "FiniteGeometry.PrimeSingletons.prime_fiber_mod_eq, FiniteGeometry.PrimeSingletons.exists_two_fiber_split, FiniteGeometry.PrimeSingletons.no_line_size_field_low_moments, FiniteGeometry.PrimeSingletons.prime_singletons_card_ge_three_field",
+    "scope": "A+C; full kernel-checked general prime-field lower bound 3q in affine dimension three; independently enumerated special quintic plane layer obstruction"
+  },
+  "FG015": {
+    "paper": "finite-geometry/manuscripts/quintic-singleton-partition/paper.pdf",
+    "main_declarations": "FiniteGeometry.QuinticSingletons.fifteen_optimal",
+    "scope": "A+C; exact sharp quintic minimum via prime-field 3q lower bound and independently constructed 22-line complement of a moment-compatible three-layer singleton set; full witness kernel certified; independent 125-point checker"
+  },
+  "FG016": {
+    "paper": "finite-geometry/manuscripts/regular-q-graphs-seven/paper.pdf",
+    "main_declarations": "FiniteGeometry.RegularQGraphs.regular_seven_two, FiniteGeometry.RegularQGraphs.representative_invariance, FiniteGeometry.RegularQGraphs.adjacent_span_clique",
+    "scope": "A+C; complete finite-field existence proof on product K^3 x K^4 via degree-four extension and nondegenerate symplectic form, with projective representative and line compatibility; independent binary exact check"
+  },
+  "FG017": {
+    "paper": "finite-geometry/manuscripts/binary-regular-q-graph-nonexistence/paper.pdf",
+    "main_declarations": "FiniteGeometry.QGraphSymmetries.rank_five_two_forms, FiniteGeometry.QGraphSymmetries.exists_normalized_regular_four, FiniteGeometry.QGraphSymmetries.normalized_ordered_family",
+    "scope": "A+C; full Lean mathematical two-form and flag normalization reduction; unrestricted binary nonexistence via independent exact RUP-only LRAT refutation of deterministic CNF (not replayed in Lean); second Z3 model UNSAT"
+  },
+  "FG018": {
+    "paper": "finite-geometry/manuscripts/regular-q-graphs-five/paper.pdf",
+    "main_declarations": "FiniteGeometry.QGraphSpectral.no_regular_five",
+    "scope": "A; full projective incidence count and real symmetric spectral contradiction over all finite fields in Lean, using actual point spaces and submodule dimensions"
+  },
+  "FG019": {
+    "paper": "finite-geometry/manuscripts/hyperplane-neighbourhood-counts/paper.pdf",
+    "main_declarations": "FiniteGeometry.HyperplaneNeighbourhoods.sum_intersection_count, FiniteGeometry.HyperplaneNeighbourhoods.hyperplane_neighbourhood_count",
+    "scope": "A; exact subspace intersection sum, hyperplane dimension dichotomy and geometric-sum formula in actual finite-field projective geometry"
+  },
+  "FG020": {
+    "paper": "finite-geometry/manuscripts/cross-intersecting-lines/paper.pdf",
+    "main_declarations": "FiniteGeometry.CrossIntersectingLines.projective_cross_three_bound, FiniteGeometry.CrossIntersectingLines.cross_three_bound",
+    "scope": "A; elementary 45 bound for arbitrary linear triple systems on 31 points and actual binary projective lines fully formalized"
+  },
+  "FG021": {
+    "paper": "finite-geometry/manuscripts/window-plotkin/paper.pdf",
+    "main_declarations": "FiniteGeometry.WindowPlotkin.plotkin, FiniteGeometry.WindowPlotkin.cyclic_plotkin, FiniteGeometry.WindowPlotkin.pair_length_lower, FiniteGeometry.PairCodes.length_ge_succ, FiniteGeometry.PairCodes.binary_small_interval, FiniteGeometry.PairCodes.ternary_small_interval, FiniteGeometry.PairCodes.quinary_small_interval, FiniteGeometry.PairCodes.injective_of_distance, FiniteGeometry.PairCodes.triple_card, FiniteGeometry.PairJoin.join_distance, FiniteGeometry.PairJoin.optimal_length_good, FiniteGeometry.PairJoin.binary_all_lengths, FiniteGeometry.PairJoin.ternary_all_lengths, FiniteGeometry.PairJoin.quinary_all_lengths, FiniteGeometry.PairJoin.optimal_length_lower",
+    "scope": "A; ordered-pair counting and Cauchy–Schwarz over arbitrary finite types, actual cyclic windows and q^3 symbol-pair length lower bound in Lean; 45 independently generated and kernel-checked pair-code witnesses at all short lengths for q=2,3,5, exact small distances by lower bound; exact joining, normalization and ceiling lower bound prove all distances for q=2,3,5 in Lean"
+  },
+  "FG022": {
+    "paper": "finite-geometry/manuscripts/scattered-packing/paper.pdf",
+    "main_declarations": "FiniteGeometry.ScatteredPacking.no_common_heavy, FiniteGeometry.ScatteredPacking.packing_bound, FiniteGeometry.ScatteredPacking.complement_size, FiniteGeometry.ScatteredPacking.complement_two_intersections, FiniteGeometry.BinaryScattered.orbit_card, FiniteGeometry.BinaryScattered.orbit_disjoint, FiniteGeometry.BinaryScattered.orbit_compl, FiniteGeometry.BinaryScattered.span_exponents, FiniteGeometry.BinaryScattered.span_independent, FiniteGeometry.BinaryScattered.baer_as_coset, FiniteGeometry.ScatteredMoments.scattered_rank_six_two_intersections, FiniteGeometry.ScatteredMoments.scattered_packing, FiniteGeometry.ScatteredMoments.scattered_complement, FiniteGeometry.ScatteredMoments.scattered_complement_secants, FiniteGeometry.ScatteredMoments.scattered_complement_quadrangle, FiniteGeometry.ScatteredMoments.scattered_complement_unique_secant",
+    "scope": "A; finite incidence theorem and actual degree-four extension scattered-set two-intersection property, packing, extremal complement and intrinsic Baer-subplane incidence axioms verified in Lean; binary witness arithmetic and projected orbit kernel checked, full independent computational certificate; explicit coordinatization and abstract interpretation of bit arithmetic pending"
+  },
+  "FG023": {
+    "paper": "finite-geometry/manuscripts/punctured-parabolas/paper.pdf",
+    "main_declarations": "FiniteGeometry.PuncturedParabolas.zero_sum_iff_square, FiniteGeometry.PuncturedParabolas.cap_iff, FiniteGeometry.PuncturedParabolas.trace_zero_character, FiniteGeometry.PuncturedParabolas.trace_discriminant, FiniteGeometry.PuncturedParabolas.trace_cap_iff, FiniteGeometry.PuncturedParabolas.admissible_trace_card, FiniteGeometry.PuncturedParabolas.trace_parameter_equiv",
+    "scope": "A; exact reciprocal-coefficient family criterion over characteristic-three fields with nonzero pairwise sums, including repeated and constant coefficient triples; full principal criterion in Lean; actual finite-field trace-fibre character criterion of Theorem 07.1 also verified over every characteristic-three field of cardinality 3^(2h); exact admissible coefficient count (3^h+1)/2 from mutually inverse field maps and primitive-root cardinality, verified in Lean"
+  },
+  "FG024": {
+    "paper": "finite-geometry/manuscripts/rank-metric-extension/paper.pdf",
+    "main_declarations": "FiniteGeometry.RankMetricExtension.extension_of_common_evaluation, FiniteGeometry.RankMetricExtension.extension_large_field, FiniteGeometry.RankMetricExtension.extension_field_at_least_generators, FiniteGeometry.RankMetricExtension.extension_column_span_dimension",
+    "scope": "A; normalized kernel-preserving extension by common evaluation, generator count at most field size, and column-span dimension below field size, all verified for actual linear-map submodules; standard-axiom supporting evaluation, generator agreement and finite-field avoidance proofs."
+  },
+  "FG025": {
+    "paper": "finite-geometry/manuscripts/rank-metric-counterexample/paper.pdf",
+    "main_declarations": "FiniteGeometry.RankMetricCounterexample.exists_rank_metric_counterexample",
+    "scope": "A+C; field-uniform actual rank-one generated code, linear automorphism, exact kernel and image preservation, computed dimensions, coordinate transpose, both nonextendibility forms in Lean; independent exhaustive q=3 check of all 6561 matrices; ambient linear rank-isometry classification cited as established literature"
+  },
+  "FG026": {
+    "paper": "finite-geometry/manuscripts/affine-low-spectrum/paper.pdf",
+    "main_declarations": "FiniteGeometry.AffineAvoiders.low_spectrum",
+    "scope": "A+C; exact necessary and sufficient cardinality list below four times r for all binary dimensions and k≥2, power-of-two spacing, crossed-cut balance, dual incidence count, actual affine restrictions and difference construction fully kernel checked; independent exhaustive n≤4 verifier"
+  },
+  "FG027": {
+    "paper": "finite-geometry/manuscripts/rank-metric-sharpness/paper.pdf",
+    "main_declarations": "FiniteGeometry.RankMetricSharp.sharp_kernel_only",
+    "scope": "A; q-by-2 rank-one-generated code with q+1-dimensional parameter space, normalized kernel-preserving rank isometry, failure of image preservation and no invertible two-sided extension, for every finite q>2, fully kernel verified"
+  },
+  "FG028": {
+    "paper": "finite-geometry/manuscripts/cubic-trace-blocking-packing/paper.pdf",
+    "main_declarations": "FiniteGeometry.CubicBlocking.exists_nine_blocking_sets_order27",
+    "scope": "A+C; field axioms, actual normalized projective representatives, line blocking predicate, sizes and pairwise disjointness in Lean by algebraic reflection and kernel reduction; independent checker verifies invertibility, weight and line distributions"
+  },
+  "FG029": {
+    "paper": "finite-geometry/manuscripts/affine-spanning-minimum/paper.pdf",
+    "main_declarations": "FiniteGeometry.AffineAvoiders.spanning_hyperplane_minimum",
+    "scope": "A+C; actual homogeneous affine spanning and equivalence, injective affine evaluation map, strict dimension lower bound and parity obstruction, even zero-sum circuit covers and all-dimensional sharp witnesses in Lean. Independent exact enumeration n≤4 and constructions through n=12."
+  },
+  "FG030": {
+    "paper": "finite-geometry/manuscripts/asymmetric-cover-profiles/paper.pdf",
+    "main_declarations": "FiniteGeometry.AsymmetricCover.rank_inequality, FiniteGeometry.AsymmetricCover.puncture_inequality, FiniteGeometry.AsymmetricCover.minimum3, FiniteGeometry.AsymmetricCover.minimum4, FiniteGeometry.AsymmetricCover.minimum5, FiniteGeometry.AsymmetricCover.minimum6, FiniteGeometry.AsymmetricCover.lower7_profile, FiniteGeometry.AsymmetricCover.lower8_profile, FiniteGeometry.AsymmetricCover.lower9_profile, FiniteGeometry.AsymmetricCover.upper7, FiniteGeometry.AsymmetricCover.upper8, FiniteGeometry.AsymmetricCover.upper9, FiniteGeometry.AsymmetricCover.lower8_from7, FiniteGeometry.AsymmetricCover.lower9_from7, FiniteGeometry.AsymmetricCover.lower9_conditional",
+    "scope": "A+C; literal finite support cover, generic rank and puncturing inequalities, exact small minima through length six, unconditional profile lower bounds 13/20/33, exact witnesses 14/23/40, explicitly conditional stronger 22/35/36 bounds; independent exact profile and witness verification."
+  },
+  "FG031": {
+    "paper": "finite-geometry/manuscripts/rank-metric-boundary/paper.pdf",
+    "main_declarations": "FiniteGeometry.RankMetricExtension.extension_column_span_le_field",
+    "scope": "A; actual normalized kernel- and image-preserving maps on rank-one-generated codes extend on the left for column-span dimension at most q, every finite q>2. The q+1 hyperplane-cover triple relation, independent-column image compatibility, and generator gluing fully kernel verified."
+  },
+  "FG032": {
+    "paper": "finite-geometry/manuscripts/kendall-eleven/paper.pdf",
+    "main_declarations": "FiniteGeometry.KendallCodes.exists_eight, FiniteGeometry.KendallCodes.upper_of_normalized",
+    "scope": "A+C; exact P(7,11)=8 by independent exhaustive normalized clique searches, 2520 vertices and 2,828,029 / 4,441,486 recursive calls, each excluding 8 additional words. Lean verifies actual 8-word witness, normalization, conditional upper reduction and general proper-coloring/maximal-member branching rules. Full numerical upper search is computational and not kernel replay."
+  },
+  "FG033": {
+    "paper": "finite-geometry/manuscripts/regulus-completion/paper.pdf",
+    "main_declarations": "FiniteGeometry.RegulusCompletion.ruling_lower, FiniteGeometry.RegulusCompletion.three_ruling_lower, FiniteGeometry.RegulusCompletion.ruling_equality_normalized",
+    "scope": "A; actual finite field, projective normalized matrix representatives and all three-dimensional subspace spans. General lower bound rq+q+2 for 1≤r≤q prescribed ruling lines; equality with at least two prescribed and two missing lines forces one exterior point and uniquely aligned point per missing line. Fully kernel verified."
+  },
+  "FG034": {
+    "paper": "finite-geometry/manuscripts/regulus-optimal/paper.pdf",
+    "main_declarations": "FiniteGeometry.RegulusCompletion.cutting_of_flags, FiniteGeometry.RegulusCompletion.ruling_minimum, FiniteGeometry.RegulusCompletion.optimal_completion_count",
+    "scope": "A+C; exact rq+q+2 minimum for 3≤r≤q, special flag sufficiency for actual planes; exact q(q²−1) count of minimum completions for 3≤r≤q−1 via unique exterior point bijection and normalized matrix count. All principal statements kernel verified; independent full plane checks for q=3,5,7."
+  },
+  "FG035": {
+    "paper": "finite-geometry/manuscripts/regulus-last-line/paper.pdf",
+    "main_declarations": "FiniteGeometry.RegulusCompletion.last_optimal_completion_count, FiniteGeometry.RegulusCompletion.all_minimum_completion_counts",
+    "scope": "A+C; exact classification with one missing ruling line, q(q²−1) exterior-induced and choose(q+1,2) two-missing-line-point completions; combined exact labeled counts for every prescribed proper family 3≤r≤q. Fully kernel verified; independent exhaustive two-extra-point enumeration and literal plane checks at q=3,5,7."
+  },
+  "FG036": {
+    "paper": "finite-geometry/manuscripts/saturation-five/paper.pdf",
+    "main_declarations": "FiniteGeometry.SaturationFive.saturation_dimension_five",
+    "scope": "A+C+L; uniform five-dimensional rank-two saturating construction over every degree-five finite extension, actual submodule dimension and exact rank-two property fully kernel verified. Independent checker covers all normalized pairs at q=2,3. Published lower bound implies exact binary minimum five; lower bound outside Lean."
+  },
+  "FG037": {
+    "paper": "finite-geometry/manuscripts/saturation-exact/paper.pdf",
+    "main_declarations": "FiniteGeometry.SaturationLower.binary_lower, FiniteGeometry.SaturationLower.nonbinary_lower, FiniteGeometry.SaturationLower.saturation_exact",
+    "scope": "A; uniform exact minimum dimension five, using fully formalized FG036 construction and independent lower-bound incidence argument, including the binary extremal overlap obstruction. Actual projective image and secant family of an arbitrary base-field submodule, cardinalities, pair disjointness and coverage verified."
+  },
+  "FG038": {
+    "paper": "finite-geometry/manuscripts/rank-metric-exact-boundary/paper.pdf",
+    "main_declarations": "FiniteGeometry.RankMetricExactBoundary.sharp_both_column_dimension",
+    "scope": "A; explicit rank-one-generated q+2 dimensional code on three-dimensional domain and q+1 dimensional target, all normalized kernel and image identities, left obstruction and right extension fully kernel verified. With FG031 gives sharp q threshold for normalized invertible left extension."
+  },
+  "FG039": {
+    "paper": "finite-geometry/manuscripts/perfect-sum-rank/paper.pdf",
+    "main_declarations": "FiniteGeometry.PerfectSumRank.positive_perfect_lengths, FiniteGeometry.PerfectSumRank.perfect_at_length_dimension, FiniteGeometry.PerfectSumRank.nonprojective_all_positive_lengths",
+    "scope": "A+C; exact positive length condition (2^(6m)−1)/9 by arbitrary-set sphere-packing necessity and binary-linear spread lift sufficiency, actual matrix rank and sum-rank weights, exact code dimension, and no common F4-scalar operator preserving every rank-one syndrome block. Six-bit seed from source Class 0 with independently recovered linear map columns fully checked. Independent polynomial arithmetic at m=1,2,3."
+  },
+  "FG040": {
+    "paper": "finite-geometry/manuscripts/special-direction-minima/paper.pdf",
+    "main_declarations": "FiniteGeometry.SpecialDirections.exact26_no_parallel, FiniteGeometry.SpecialDirections.exact39_no_parallel",
+    "scope": "A+C; actual affine-plane reconstruction, directional finite differences, quartic interpolation and centered polynomial tables all kernel checked, with both lower bounds and concrete attaining witnesses. 26-point witness source-provided, 39-point witness independently reconstructed and independently checked."
   }
 }

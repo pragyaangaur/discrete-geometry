@@ -1,0 +1,39 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{An exhaustive solution of the seven-symbol Kendall distance-eleven problem}
+\author{Pragyaan Gaur}
+\begin{document}
+\begin{abstract}
+We obtain $P(7,11)=8$ by a symmetry-normalized exhaustive clique computation on 2520 vertices. An independently reconstructed eight-word code attains the bound. Two separate exact implementations exclude a ninth word, with a proof of the search rules based on proper colorings and maximal-member branching. Lean verifies the explicit witness, the normalization, and both general search rules. The full exhaustive computation is independently reproduced outside the Lean kernel.
+\end{abstract}
+\maketitle
+
+Let $P(n,d)$ be the greatest cardinality of a set of permutations of $n$ symbols with minimum Kendall distance at least $d$. The Kendall distance counts unordered pairs of symbols appearing in opposite orders in two permutations. Contribution 34 of the December 2026 research supplement reports the interval $8\le P(7,11)\le10$ and leaves the original distance-eleven question open \cite{supplement}.
+
+\begin{theorem}\label{thm:main}
+The greatest cardinality of a seven-symbol permutation code with minimum Kendall distance at least eleven is eight.
+\end{theorem}
+\begin{proof}
+For attainment use the eight permutations
+\[
+\begin{array}{llll}
+1234567&5432716&3652174&7234561\\
+2671543&4637125&5641723&7135642.
+\end{array}
+\]
+The 28 unordered pairs give distances 11, 12, 13 and 14 with respective multiplicities 13, 11, 2 and 2. Thus $P(7,11)\ge8$.
+
+Relabeling the symbols of any code by the inverse of one of its permutations preserves its Kendall distances and normalizes that word to the identity. All remaining codewords then belong to the set $S$ of permutations at distance at least 11 from the identity. There are exactly 2520 such permutations: reversal complements all 21 pair orders, exchanging inversion counts at most ten and at least eleven. Form the graph $G$ on $S$, joining distinct vertices exactly when their mutual Kendall distance is at least 11. A nine-word code exists if and only if $G$ has an eight-clique.
+
+For completeness, the following exact branching rule was used. At a candidate set $T$, construct a greedy proper coloring of the induced graph by repeatedly removing an independent set. Order the vertices according to their color class, with the first independent set assigned color one. Traverse this order in reverse. At a vertex $v$, if the prefix ending at $v$ has color count below the required clique size $k$, no clique of size $k$ is possible in that prefix, and all further prefixes can be discarded. Otherwise recurse with the preceding vertices adjacent to $v$ and required size $k-1$. Every hypothetical $k$-clique has a greatest member in the chosen order, and the other members belong to its preceding neighbor set. The coloring bound follows because distinct members of a clique must receive distinct colors. The recursion therefore decides the existence of a $k$-clique, with the empty target and insufficient candidate size as terminal cases.
+
+The first implementation computes all distances as population counts of symmetric differences of pair-order masks. Its normalized search with target eight additional vertices exhausts 2,828,029 recursive calls and proves there is no such clique. An independent implementation computes distances directly by relabeling positions, constructs the 2520-vertex normalized graph separately, orders by degree and reverses the within-class traversal. It exhausts 4,441,486 calls with result false. The accompanying source code and independent witness checker reproduce both computations. The absence of an eight-clique gives $P(7,11)\le8$.
+\end{proof}
+
+\paragraph{Verification.} In Lean a permutation is represented by its injective position map on \texttt{Fin 7}. The distance is the cardinality of the set of ordered symbol pairs $(i,j)$ with $p(i)<p(j)$ and $q(j)<q(i)$, counting precisely one orientation per disagreement. The declaration \texttt{exists\_eight} verifies the eight-word witness. The declarations \texttt{normalize}, \texttt{normalized\_neighbors}, \texttt{coloring\_bound} and \texttt{branch\_bound} prove the reduction and correctness of the underlying search rules using only standard axioms. The exhaustive evaluation of the normalized graph remains computational, with two solver-free implementations and an independent literal order-count check. This is an exact computational resolution of the original question, and its upper bound has not yet been replayed in Lean. Literature priority and independent human review remain pending.
+
+\begin{thebibliography}{1}
+\bibitem{supplement} S. Kurz et al., \emph{Forty-Two Problems in Finite Geometry and Codes}, research supplement, Contribution 34, pp.~155--157, 2026.
+\end{thebibliography}
+\end{document}

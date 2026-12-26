@@ -1,0 +1,3 @@
+# FG040 — exact special-direction minima at 26 and 39 points
+
+In AG(2,13), among sets not assembled from parallel full lines, the exact minima are seven special directions for 26 points and six for 39 points. The lower proofs use the reconstruction identity, iterated finite differences, degree-four interpolation, kernel-checked centered finite profile tables, squared incidence counts, and a common-center cubic obstruction. The 26-point witness is source-provided, while the independently reconstructed 39-point witness has special directions 0 through 5. Both actual sets and both universal lower bounds are Lean-verified with standard axioms. The full equivalence classifications and literature priority remain pending.

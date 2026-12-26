@@ -1,0 +1,74 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\hypersetup{hidelinks}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\addtolength{\textheight}{36pt}
+\title[Identifying codes for six and seven symbols]{Improved identifying codes for six- and seven-symbol Hamming graphs}
+\author{Pragyaan Gaur}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}
+We construct identifying codes of cardinalities 34 and 47 in the three-dimensional Hamming graphs on six and seven symbols. This improves the upper bounds 35 and 49 reported in Contribution 42 of the 23 December 2026 research supplement prompted by Sascha Kurz and answers its alphabet-seven counterexample question. The explicit witnesses are checked independently by exact direct computation and by a complete Lean formalization of the identifying property and cardinality. The exact identifying-code minima and independent literature priority remain open in this work.
+\end{abstract}
+\maketitle
+
+\section{Problem}
+For $q\geq2$, let $H(3,q)$ be the graph on $X_q=\{0,\ldots,q-1\}^3$ with two distinct vertices adjacent if they differ in one coordinate. Write $N[v]$ for the closed neighborhood of vertex $v$, and for a code $C\subseteq X_q$ define its identifier at $v$ to be $I_C(v)=N[v]\cap C$. The code is identifying when all identifiers are nonempty and pairwise distinct. Let $\gamma_{\mathrm{ID}}(H(3,q))$ denote the minimum cardinality of an identifying code.
+
+Contribution 42 of the supplement \cite[printed pp.~176--177]{KurzSupplement} describes the conjecture of Goddard and Wash that this minimum is $q^2$. According to its literature comparison, counterexamples were known for $q=4$ and $q\geq8$, and the supplement supplies codes of sizes 23 and 35 for $q=5,6$. It leaves the case $q=7$ unresolved, recording the interval $39\leq\gamma_{\mathrm{ID}}(H(3,7))\leq49$ and an unsuccessful search for 48 words. Our work constructs a 48-word witness and then improves it to 47 words. We also improve the size-35 upper bound for six symbols to 34. The published bound of Junnila, Laihonen and Lehtilä \cite{JLL} gives $\gamma_{\mathrm{ID}}(H(3,7))\geq39$. Shinde and Mane \cite{SM} show that the conjectured equality holds for restricted group and linear codes, so our counterexamples use unrestricted codes.
+
+\begin{theorem}\label{thm:main}
+There exist identifying codes of sizes 34 and 47 in $H(3,6)$ and $H(3,7)$, respectively. In particular
+\[
+ \gamma_{\mathrm{ID}}(H(3,6))\leq34,\qquad\gamma_{\mathrm{ID}}(H(3,7))\leq47<7^2.
+\]
+\end{theorem}
+\begin{proof}
+For $q=7$ use the following set $C$ of triples, with a word denoted by its three digits:
+\begin{align*}
+C=\{&006,013,021,035,044,050,105,112,124,131,143,151,\\
+&160,203,211,225,232,242,253,264,314,326,330,346,\\
+&355,363,401,410,421,432,446,465,504,516,520,533,\\
+&545,552,561,600,602,631,653,654,655,662,666\}.
+\end{align*}
+All 47 words are distinct and lie in $X_7$. Exact enumeration of the 343 vertices, using the condition that a codeword agrees with a vertex in at least two coordinates, shows that all 343 identifiers are nonempty and that there are 343 different identifiers. Their cardinality and distinctness are also established by the kernel-checked proof described below. Thus $C$ is identifying and the claimed upper bound for seven symbols follows.
+For $q=6$, use the 34-word set
+\begin{align*}
+D=\{&004,010,021,031,035,043,105,114,130,132,141,153,\\
+&202,223,235,240,254,303,312,324,345,350,401,403,\\
+&411,425,445,451,452,513,525,530,534,542\}.
+\end{align*}
+The same exact check gives 216 nonempty distinct identifiers in $X_6$. The full identification and cardinality claims for both witnesses are verified by the Lean development.
+
+\end{proof}
+
+\section{Search and exact verification}
+The first 48-word witness and subsequent 47-word witness were produced by simulated annealing over sets of fixed cardinality. For each vertex the search stores its identifier as a 64-bit mask, where bits correspond to codeword slots. The objective is three times the number of empty identifiers plus the number of unordered pairs of vertices sharing a nonempty identifier. This objective is zero precisely when the code identifies all vertices.
+
+Each mutation replaces one randomly selected codeword by an unused word. Only vertices belonging to one of the old and new closed neighborhoods need their masks updated. Identifier frequencies are maintained incrementally. Improving and neutral mutations are accepted; a worsening mutation of cost increase $\delta$ is accepted with probability $\exp(-\delta/T)$, where $T$ decreases exponentially over a restart. With seed 20261224 and a budget of one million steps per restart, the first restart reached zero cost at step 990667, giving a 48-word witness. Starting with a 47-word subset of that code, the improved search additionally biases proposals toward covering currently undominated vertices or separating a pair with equal identifiers. With seed 20261225, the second restart reached zero cost at step 677890. For six symbols we started with a 34-word subset of the source's size-35 code and applied the targeted search with seed 20261228, reaching zero cost in restart 0 at step 595546. All exact witnesses are included separately, so neither the probabilistic search nor its implementation is needed for the proof.
+
+A standalone verifier independently enumerates vertex triples and computes every identifier as a set of actual codewords. It checks the witness cardinality, the symbol range, nonempty identifiers, and uniqueness for all vertices (216 and 343, respectively).
+
+\section{Lean formalization}
+We use the same Hamming-graph model as our independent verification of the supplement's five- and six-symbol constructions. The Lean vertex type is \texttt{Fin q} cubed. The closed-neighborhood predicate is proved equivalent to Hamming distance at most one. The identifier is defined by filtering the finite set of codewords with that predicate. A general lemma proves that nonempty identifiers and equality between the image cardinality and domain cardinality imply identification.
+
+The namespace is \texttt{FiniteGeometry.IdentifyingCodes}. The principal declarations for the respective bounds are
+\begin{center}
+\texttt{exists\_identifying\_seven}\\
+\texttt{counterexample\_seven}\\
+\texttt{exists\_identifying\_seven47}\\
+\texttt{exists\_identifying\_six34}.
+\end{center}
+The first two establish the initial size-48 witness and strict inequality below $7^2$. The third establishes the stronger size-47 witness. The fourth proves the size-34 witness for six symbols. They follow from the concrete codes' kernel-checked identification theorems and cardinality computations, and use only the standard Lean axioms.
+
+\section{Scope and provenance}
+The problem and previously reported bound are from the supplied supplement. The explicit 34-, 48- and 47-word witnesses, incremental search implementations and independent formal verification were developed in this research programme with AI assistance. The witnesses settle the precise alphabet-seven existence question posed in Contribution 42. We have not independently established publication priority or determined the minimum cardinality. In particular, the source-reported lower bound 39 is unaffected by our construction. This internal manuscript awaits independent literature and mathematical review.
+
+\begin{thebibliography}{1}
+\bibitem{KurzSupplement} S. Kurz (prompted; iteratively refined with ChatGPT Pro), \emph{Forty-Two Problems in Finite Geometry and Codes}, internal research working supplement, 23 December 2026, Contribution 42, pp.~176--177.
+\bibitem{JLL} V. Junnila, T. Laihonen and T. Lehtilä, On a conjecture regarding identification in Hamming graphs, \emph{Electron. J. Combin.} 26 (2019), P2.45, \url{https://doi.org/10.37236/7828}.
+\bibitem{SM} N. V. Shinde and S. A. Mane, Linear and group identifying codes in Hamming graphs, \emph{Des. Codes Cryptogr.} 94 (2026), 190, \url{https://doi.org/10.1007/s10623-026-01932-9}.
+\end{thebibliography}
+\end{document}

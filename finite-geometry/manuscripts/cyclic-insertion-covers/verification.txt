@@ -1,0 +1,5 @@
+q=2 n=3: length 6, 6 distinct windows, all 16 targets covered
+q=2 n=4: length 10, 10 distinct windows, all 32 targets covered
+q=2 n=5: length 16, 16 distinct windows, all 64 targets covered
+q=2 n=6: length 28, 28 distinct windows, all 128 targets covered
+q=3 n=3: length 15, 15 distinct windows, all 81 targets covered

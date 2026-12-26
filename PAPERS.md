@@ -3,6 +3,10 @@
 Each title opens a PDF. The source link opens the paper directory with its TeX, citation and any accompanying calculations. See the [Lean index](lean/theorems.json) for the declarations associated with each paper.
 
 
+## Finite geometry and codes
+
+[FG001–FG040 with PDF links and proof scopes](finite-geometry/MANUSCRIPTS.md) · [Questions and results](QUESTIONS.md)
+
 ## Papers 001–007
 
 | No. | Paper | Files | Lean coverage |

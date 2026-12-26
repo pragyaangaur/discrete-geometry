@@ -1,0 +1,2 @@
+nonline five-point sets with all degree-two moments 0 signatures 0
+two-plane pairs with degree-three moments 0

@@ -1,0 +1,3 @@
+# FG031 — rank-metric extension at the field-size column-span boundary
+
+For every finite field of order q ≥ 3, a normalized kernel- and image-preserving linear map on a rank-one-generated code extends by invertible left composition when the dimension of the generating column span is at most q. This strengthens the q−1 kernel-only sufficient bound of FG024 under the full structural hypothesis, and complements FG025's dimension-q+2 counterexample. The q+1 hyperplane-cover triple relation, independent-column image compatibility and actual code extension are all fully kernel-verified. The intermediate dimension q+1 and literature priority remain open in this work.

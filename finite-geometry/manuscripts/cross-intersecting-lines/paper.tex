@@ -1,0 +1,42 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{An elementary bound for three cross-intersecting families of binary projective lines}
+\author{Pragyaan Gaur}
+\date{24 December 2026}
+\begin{document}
+\begin{abstract}\raggedright
+The $\tau=2$ case of Proposition 17.2 in the December 2026 research supplement uses an integer program to bound the sum of the sizes of three cross-intersecting families of lines in $\mathrm{PG}(4,2)$ by $45$. We give a direct counting argument valid in every linear triple system on $31$ points. The bound and its specialization to the actual binary projective geometry are verified in Lean.
+\end{abstract}
+\maketitle
+\section{Elementary incidence bounds}
+Let $X$ be a set of $31$ points and $\mathcal L$ a family of triples, with any two distinct triples sharing at most one point. We call the triples lines. A pencil through $p\in X$ contains all lines through $p$. Its size is at most $15$, since the two other points on each line are disjoint from the two other points on every distinct line through $p$.
+\par
+A family meeting a fixed line has size at most $1+3(15-1)=43$. The line itself contributes at most one member, while every other member has a unique intersection point on it.
+\par
+A family meeting two disjoint lines has size at most $3\cdot3=9$: a member is determined by its two intersection points, one on each line. If the two distinct lines meet at $p$, then at most $15$ members contain $p$ and at most $2\cdot2=4$ others contain a pair of points chosen from the two lines away from $p$. Thus at most $19$ members meet both.
+\par
+An internally intersecting family has size at most $15$. If all members contain a common point, use the pencil bound. Otherwise choose two distinct members $a,b$ meeting at $p$ and a third member $c$ avoiding $p$. Each member through $p$ meets $c$, so there are at most three such members, since a pair consisting of $p$ and a point on $c$ determines at most one line. At most four members avoid $p$ by the preceding argument. Families of zero or one member satisfy the bound directly.
+\newpage
+\section{The cross-intersection bound}
+\begin{theorem}
+Let $\mathcal F,\mathcal G,\mathcal H\subseteq\mathcal L$ be pairwise cross-intersecting: every member of one family meets every member of either other family. Suppose at least two families are nonempty. Then
+\[
+|\mathcal F|+|\mathcal G|+|\mathcal H|\le 45.
+\]
+\end{theorem}
+\begin{proof}
+If each family is internally intersecting, its size is at most $15$ by the preceding bounds. Otherwise, after relabeling, $\mathcal F$ contains two disjoint lines. Every member of $\mathcal G$ or $\mathcal H$ meets both, so each of those families has size at most nine.
+\par
+If $\mathcal G\cup\mathcal H$ contains two distinct lines, every member of $\mathcal F$ meets both and hence $|\mathcal F|\le19$. The total is at most $19+9+9=37$. If the union is a singleton, the one-line bound gives $|\mathcal F|\le43$, while the other sizes are each at most one. The total is at most $43+1+1=45$. The union is nonempty by hypothesis.
+\end{proof}
+\par
+In $\mathrm{PG}(4,2)$ there are $31$ points, each line has three points, and distinct lines share at most one point. The bound is sharp there: take all three families to be the same pencil of fifteen lines.
+\section{Application and formal verification}
+The source applies this bound to an intersecting family of $3$-spaces in $\mathbb F_2^7$ having no common point and a transversal line. Its members containing that line number at most $31$. Quotienting by the transversal gives the three cross-intersecting line families in $\mathrm{PG}(4,2)$, with each image accounting for at most four members per family. The bound of $31+4\cdot45=211$ follows from the source reduction.
+\par
+Lean proves the abstract bound (\texttt{cross\_three\_bound}) and the literal projective-space specialization (\texttt{projective\_cross\_three\_bound}) in the module \texttt{FiniteGeometry.CrossIntersectingLines}. The latter represents lines as rank-two submodules of $(\mathbb Z/2\mathbb Z)^5$ and uses actual Mathlib projectivizations, with injectivity of the point-set representation and the intersection rank bound proved. The sharpness example and the reduction in dimension seven are described mathematically here. The $\tau=3$ case and the full chromatic theorem are outside this verification.
+\par
+The numerical bound is credited to Contribution 17, Proposition 17.2 (printed p.~108) of the source supplement. Priority for the elementary proof remains to be checked.
+\end{document}
