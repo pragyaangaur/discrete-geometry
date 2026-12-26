@@ -105,6 +105,6 @@ To typeset a manuscript, run `tectonic paper.tex` in its directory.
 
 ## Citation
 
-The [26 December closing snapshot](https://doi.org/10.5281/zenodo.25658397) follows the original convex-hull release. Cite the [collection DOI](https://doi.org/10.5281/zenodo.25339314) for the evolving collection, or cite [the 17 December 2026 snapshot](https://doi.org/10.5281/zenodo.25339315) for its exact contents.
+The [26 December closing snapshot](https://github.com/pragyaangaur/discrete-geometry/releases/tag/v2026.12.26) is available on GitHub. Its Zenodo upload is in progress. Cite the [collection DOI](https://doi.org/10.5281/zenodo.25339314) for the evolving collection, or cite [the 17 December 2026 snapshot](https://doi.org/10.5281/zenodo.25339315) for its exact contents.
 
 Please cite the individual manuscript using its `CITATION.bib` and include the commit hash for computations. Corrections are welcome through GitHub issues.

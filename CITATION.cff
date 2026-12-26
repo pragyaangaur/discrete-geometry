@@ -12,10 +12,6 @@ repository-code: "https://github.com/pragyaangaur/discrete-geometry"
 url: "https://doi.org/10.5281/zenodo.25339314"
 version: "2026-12-26"
 date-released: 2026-12-26
-identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25658397"
-    description: "Archived version published 26 December 2026"
 keywords:
   - discrete geometry
   - convex hulls
