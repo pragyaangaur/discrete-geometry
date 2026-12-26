@@ -26,13 +26,13 @@ I’m Pragyaan Gaur. This collection began when a mathematician shared a [monogr
 |---:|---|---|
 | [061](preprints/gori-counterexample/paper.pdf) | A counterexample to Gori's conjecture on the convex hull of connected segments | [Hexagon 2612.03560v1](https://hexagonmath.org/abs/2612.03560v1) · 18 December 2026 |
 | [122](preprints/paths-beyond-convex-curves/paper.pdf) | Rectifiable paths beyond the convex curve bound in dimensions six and seven | [Hexagon 2612.03709v1](https://hexagonmath.org/abs/2612.03709v1) · 18 December 2026 |
-| [007](preprints/polyiamond-area-spectrum/paper.pdf) | Every intermediate convex-hull area occurs for polyiamonds | [Hexagon 2612.04219v1](https://hexagonmath.org/abs/2612.04219v1) · 19 December 2026 |
-| [001](preprints/polyplet-maximum/paper.pdf) | The maximum convex-hull area of a square-grid polyplet | [Hexagon 2612.04683v1](https://hexagonmath.org/abs/2612.04683v1) · 20 December 2026 |
+| [007](preprints/polyiamond-area-spectrum/paper.pdf) | Every intermediate convex-hull area occurs for polyiamonds | [Hexagon 2612.04219v2](https://hexagonmath.org/abs/2612.04219v2) · 19 December 2026 |
+| [001](preprints/polyplet-maximum/paper.pdf) | The maximum convex-hull area of a square-grid polyplet | [Hexagon 2612.04683v2](https://hexagonmath.org/abs/2612.04683v2) · 20 December 2026 |
 | [026](preprints/connected-segments-corank-two/paper.pdf) | The largest convex hull of a connected system of $d+2$ segments | [Hexagon 2612.05219v1](https://hexagonmath.org/abs/2612.05219v1) · 21 December 2026 |
 | [029](preprints/convex-arcs-all-dimensions/paper.pdf) | Convex polygonal arcs with prescribed step lengths in arbitrary dimension | [Hexagon 2612.05770v1](https://hexagonmath.org/abs/2612.05770v1) · 22 December 2026 |
-| [006](preprints/dplus2-polycubes/paper.pdf) | Maximum convex-hull volume of polycubes with one more cell than a simplex | [Hexagon 2612.06719v1](https://hexagonmath.org/abs/2612.06719v1) · 23 December 2026 |
+| [006](preprints/dplus2-polycubes/paper.pdf) | Maximum convex-hull volume of polycubes with one more cell than a simplex | [Hexagon 2612.06719v2](https://hexagonmath.org/abs/2612.06719v2) · 23 December 2026 |
 | [018](preprints/polyhex-area-spectrum/paper.pdf) | The convex hull area spectrum of polyhexes | [Hexagon 2612.07107v1](https://hexagonmath.org/abs/2612.07107v1) · 24 December 2026 |
-| [008](preprints/perfect-polycubes/paper.pdf) | A tree criterion and a counting formula for polycubes of maximum convex hull volume | [Hexagon 2612.07658v1](https://hexagonmath.org/abs/2612.07658v1) · 25 December 2026 |
+| [008](preprints/perfect-polycubes/paper.pdf) | A tree criterion and a counting formula for polycubes of maximum convex hull volume | [Hexagon 2612.07658v2](https://hexagonmath.org/abs/2612.07658v2) · 25 December 2026 |
 
 ## Palomar Registry
 
