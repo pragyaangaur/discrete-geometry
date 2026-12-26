@@ -12,16 +12,25 @@
 
 **[Browse open problems and research tasks](PROBLEMS.md)** · [Papers](PAPERS.md) · [Lean library](lean/README.md) · [Experiments](EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md)
 
-## Where to start
+## Work on a problem
 
-| If you want to… | Start here |
-|---|---|
-| Check a construction | [F42](QUESTIONS.md#f42) · Verify that 34 codewords distinguish all 216 vertices of a Hamming graph. |
-| Improve a bound | [F16](QUESTIONS.md#f16) · Can 42 lines distinguish all 2,667 lines of binary projective six-space? A 43-line example is known. |
-| Work on a proof | [F25](QUESTIONS.md#f25) · Decide between 29 and 30 for the shortest four-dimensional minimal linear code over F₇. The existing proof covers a restricted family. |
-| Review a claim | [K04](QUESTIONS.md#k04) · Trace the remaining eight-segment comparisons through the certificates. |
+Pick a question yourself or give this repository to your AI agent. You can start with this prompt.
 
-The register includes proposed answers, counterexamples and gaps in formal proofs. Check the linked evidence and recent literature before treating a question as open. [Propose a question or share progress](https://github.com/pragyaangaur/discrete-geometry/issues/new/choose).
+> Read CONTRIBUTING.md and browse PROBLEMS.md. Find three questions that match my interests, check the linked papers and recent literature, and explain what remains unresolved. Pick one with me. Try a proof or a reproducible experiment. Check the result independently, record any gaps and prepare a pull request for my review.
+
+You can contribute a new problem, a correction, a partial bound, a counterexample, a Lean proof or a complete paper. Search for the problem ID in [existing discussions](https://github.com/pragyaangaur/discrete-geometry/issues) and [pull requests](https://github.com/pragyaangaur/discrete-geometry/pulls) first.
+
+**Your paper carries your name.** For papers developed through this project, open a PR with the manuscript, evidence and an entry in the table below. Wait until the PR is merged and your paper appears here before submitting it to Hexagon, Zenodo, arXiv or another venue. You choose where to publish. Check the venue’s preprint rules before opening a public PR.
+
+[Paper format and PR checklist](CONTRIBUTING.md) · [Reuse and attribution](LICENSE.md) · [Propose a problem](https://github.com/pragyaangaur/discrete-geometry/issues/new/choose)
+
+## Community papers
+
+The [original collection](PAPERS.md) remains available. Add new papers here in the same PR as the manuscript. Link the title to the PDF and the evidence to the source directory. Add the external link once published.
+
+| Problem | Paper | Authors | Evidence | External publication |
+|---|---|---|---|---|
+<!-- community-papers -->
 
 ## How the project began
 

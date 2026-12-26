@@ -200,3 +200,11 @@ Each title opens a PDF. The source link opens the paper directory with its TeX, 
 | 152 | [A sharp limiting trace bound for three-forms in eight dimensions](preprints/trace-limit/paper.pdf) | [Source](preprints/trace-limit) | Supporting results |
 | 153 | [A trace inequality for three-forms with a simple hyperplane restriction](preprints/simple-restriction/paper.pdf) | [Source](preprints/simple-restriction) | Supporting results |
 | 154 | [A six-axis suffix in a weighted comparison of three-forms](preprints/six-suffix/paper.pdf) | [Source](preprints/six-suffix) | Supporting results |
+
+## Community papers
+
+See the [submission guide](CONTRIBUTING.md). Use the same author order and evidence description as the repository README.
+
+| Problem | Paper | Authors | Evidence | External publication |
+|---|---|---|---|---|
+<!-- community-papers -->
