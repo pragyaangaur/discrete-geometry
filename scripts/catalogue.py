@@ -57,6 +57,9 @@ report = ['# Which questions remain open?', '',
           'Count one family per distinct mathematical objective. A yes/no milestone and its optimization problem share a count. Separate feasible classes count separately, including curves and branching connected sets. Composite rows and narrower versions of another target add zero. Some rows contain several parameters or subsidiary questions.', '',
           'Likely open means the identified residual question survived this search. It is a working judgment, not proof of absence. Searches used public web and arXiv results, including abstracts, alongside the source register and manuscript claims. Related sources give context or partial results. They need not explicitly assert openness. Coverage varies by topic. We did not independently referee the manuscripts or check every cited proof.', '',
           'Uncertain cases are excluded. We also set aside claimed solutions pending review, prior results, counterexamples and tasks that only request verification. A proof gap could reopen a target. Follow each ID for the original question, provenance and local evidence.', '',
+          '### Second pass on the 20 uncertain entries', '',
+          'Of the original 20, 17 now contribute one residual question each. F19 has a matching diameter table. F11 needs a precise extension model and F20 needs a comparison of two formulas. These last three entries add zero. The other 95 decisions carry over from the first pass.', '',
+          'The judgments below apply to the narrower questions stated here. In particular, F26 counts degree six and F40 counts length nine. Section and page references refer to the 23 December supplement described in the [register](QUESTIONS.md#finite-geometry-and-codes). Search terms are recorded by ID in audit.json.', '',
           '| Decision | Rows |','|---|---:|']
 if any(r['status'] not in labels for r in audit.values()):
     raise ValueError('Unknown audit decision')
@@ -75,6 +78,8 @@ for code,label in labels.items():
             note = f'[{group}](QUESTIONS.md#{group.lower()}) · '+note
         link = r['related_source']
         ref = f'[Source]({link})' if link else 'See register'
+        for index, url in enumerate(r.get('additional_sources', []), 2):
+            ref += f' · [Source {index}]({url})'
         report.append(f'| [{key}](QUESTIONS.md#{key.lower()}) | {note} | {ref} |')
 report.extend(['','## Corrections','','Open an issue with the ID, exact statement, source link, theorem or page and the hypotheses that match. Update audit.json and regenerate both directories when changing a decision.',''])
 path=root/'AUDIT.md'

@@ -8,14 +8,20 @@ Likely open means the identified residual question survived this search. It is a
 
 Uncertain cases are excluded. We also set aside claimed solutions pending review, prior results, counterexamples and tasks that only request verification. A proof gap could reopen a target. Follow each ID for the original question, provenance and local evidence.
 
+### Second pass on the 20 uncertain entries
+
+Of the original 20, 17 now contribute one residual question each. F19 has a matching diameter table. F11 needs a precise extension model and F20 needs a comparison of two formulas. These last three entries add zero. The other 95 decisions carry over from the first pass.
+
+The judgments below apply to the narrower questions stated here. In particular, F26 counts degree six and F40 counts length nine. Section and page references refer to the 23 December supplement described in the [register](QUESTIONS.md#finite-geometry-and-codes). Search terms are recorded by ID in audit.json.
+
 | Decision | Rows |
 |---|---:|
-| [Likely open](#likely-open) | 19 |
-| [Status uncertain](#status-uncertain) | 20 |
+| [Likely open](#likely-open) | 36 |
+| [Status uncertain](#status-uncertain) | 2 |
 | [Grouped with another entry](#grouped-with-another-entry) | 18 |
 | [Composite overview](#composite-overview) | 2 |
 | [Proposed answer or refutation](#proposed-answer-or-refutation) | 23 |
-| [Prior result](#prior-result) | 18 |
+| [Prior result](#prior-result) | 19 |
 | [Verification task](#verification-task) | 15 |
 
 ## Likely open
@@ -24,20 +30,37 @@ Uncertain cases are excluded. We also set aside claimed solutions pending review
 |---|---|---|
 | [CH-E2](QUESTIONS.md#ch-e2) | Sharp volume for a unit-length rectifiable curve, including the spatial helix question. Higher-dimensional counterexamples do not settle dimension three. | [Source](https://mathoverflow.net/questions/83026) |
 | [CH-E3](QUESTIONS.md#ch-e3) | Sharp volume over connected sets of fixed length. Paper 129 restricts possible finite optimizers without giving the supremum. Branching distinguishes this from curves. | [Source](https://journalofconvexanalysis.com/articles/jca14005/) |
+| [F01](QUESTIONS.md#f01) | For the seven (q,d) pairs in F01, can a nonclassical ovoid admit a cyclic stabilizer of order d? Supplement §01 separates proper divisors of q+1 from the full order. The cyclic presentation describes known ovoids and does not classify these stabilizers. | [Source](https://doi.org/10.1007/s10623-025-01695-9) |
+| [F03](QUESTIONS.md#f03) | Do Cameron–Liebler line classes in PG(3,7) exist at x=21 or 24? Gavrilyuk–Matkin, concluding remarks, leave both after the pattern tests. The construction at 25 and the supplement’s claimed exclusion at 18 address different parameters. | [Source](https://arxiv.org/abs/1803.10442) |
 | [F04](QUESTIONS.md#f04) | Classify equality up to affine transformations at sizes 26 and 39. FG040 gives minima. The external obstruction treats size 52. | [Source](https://arxiv.org/abs/2609.20495) |
+| [F05](QUESTIONS.md#f05) | Maximize pairwise disjoint projective copies of the trace set of size q³+q²+1 in PG(2,q³). Theorem 1.3 gives small multifold sets. The newer orbit constructions and the nine copies at q=3 in §05 give lower bounds. No matching general upper bound located. | [Source](https://arxiv.org/abs/2512.24689) · [Source 2](https://www.alphaxiv.org/abs/2612.trace-construction-disjoint-copies-multifold-blocking-sets) |
+| [F06](QUESTIONS.md#f06) | Does a balanced regular Singer hyperoval exist for every power of four? Ordinary arc coloring does not impose this balance. Supplement §06 gives examples at 4⁸ and 4¹⁰. Its class-number prediction on pp. 39–40 concerns only a special family with 3 dividing m and 27 not dividing m. | [Source](https://arxiv.org/abs/2601.19043) |
+| [F07](QUESTIONS.md#f07) | For every even m, can a full Frobenius orbit of coefficients give a punctured-parabola cap over F_(3^m)? Is the binary constraint rank always ⌈(m²+2)/6⌉? Grace–Voloch give the rank bound. Supplement p. 44 reports tests through 64, leaving the uniform statements unresolved. | [Source](https://arxiv.org/abs/2602.05254) |
 | [F08](QUESTIONS.md#f08) | Determine equality types at 3r. FG026 gives attainable sizes, not all realizations. The related construction concerns k=3. | [Source](https://arxiv.org/abs/2505.24072) |
 | [F09](QUESTIONS.md#f09) | Is the 3q bound sharp at primes above five? FG015 treats five. General affine partition theory leaves a line-and-singleton restriction to check. | [Source](https://doi.org/10.1007/s10623-023-01263-z) |
+| [F13](QUESTIONS.md#f13) | Do PG(21,2) and PG(23,2) admit line parallelisms invariant under a Singer cycle? The Preparata-like constructions do not guarantee this action. Section 13 reports odd dimensions through 19 and a partial lift for 23. Verifying the dimension-11 certificate is separate. | [Source](https://arxiv.org/abs/2508.19901) |
+| [F14](QUESTIONS.md#f14) | Can 119 lines cover all planes by containment in PG(5,2)? Compare Kovács–Nagy–Szabó, Table 5.1. Later in §14 the conditional exclusion of 118 also excludes smaller covers by enlargement. The local argument permits degree four at 119. Do not count the earlier 117-line profiles separately. | [Source](https://arxiv.org/abs/2410.07937) |
+| [F15](QUESTIONS.md#f15) | For non-Maiorana–McFarland vectorial bent maps with three output bits, can affine spaces maximizing graph intersection at each codimension be chosen nested? The geometric weight interpretation gives individual maxima as objectives. Section 15A’s 360 samples do not establish nesting in general. Only this chain question is counted. | [Source](https://arxiv.org/abs/2512.16327) |
 | [F16](QUESTIONS.md#f16) | Existence of a 42-line resolving family in PG(6,2). The general Grassmann bound and FG008 witness do not exclude 42. | [Source](https://www.math.mun.ca/rbailey00/papers/grassmann.pdf) |
 | [F17](QUESTIONS.md#f17) | Determine the binary chromatic number at (9,4). Large-field results do not settle q=2 and FG020 covers a smaller reduction. | [Source](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v26i1p50) |
 | [F18](QUESTIONS.md#f18) | Existence over some q greater than two. FG017 excludes two. Classification under symmetry assumptions does not cover arbitrary graphs. | [Source](https://arxiv.org/abs/2601.22148) |
 | [F21](QUESTIONS.md#f21) | Extend four-vector windows to further dimensions. The 2026 construction treats affine planes and linear 3-subspaces. | [Source](https://arxiv.org/abs/2607.05767) |
 | [F22](QUESTIONS.md#f22) | General middle-level Hamiltonicity at k at least five. Small parameter constructions do not give the universal case. | [Source](https://arxiv.org/abs/1303.7110) |
+| [F24](QUESTIONS.md#f24) | Count strong blocking completions modulo the setwise stabilizer in PGL(4,q) of the prescribed ruling lines, varying the cross-ratio for four lines. Section 24 counts labeled choices. Eberhard treats sharply transitive subsets of PGL₂, which addresses a special exact-cover case only. | [Source](https://arxiv.org/abs/2105.02760) |
 | [F25](QUESTIONS.md#f25) | Determine the unrestricted minimum over F7. The three-line family in FG033–035 cannot exclude shorter codes outside the family. | [Source](https://www.sciencedirect.com/science/article/pii/S0012365X2300362X) |
+| [F26](QUESTIONS.md#f26) | For a binary system in three coordinates over F₆₄, is dimension five enough for rank-two saturation? Section 26, p. 134 reports 5–6 and samples only 200 candidates of dimension five. Degree four is settled at five by Zullo’s lower bound and the trace construction. The even-degree family with m=2r and r≥4 misses r=3. FG037 covers degree five. | [Source](https://arxiv.org/abs/2402.14387) · [Source 2](https://arxiv.org/abs/2306.17081) |
 | [F27](QUESTIONS.md#f27) | Attain the packing bound for all q at least eight in the indicated projective plane. FG022 gives necessary conditions and disjointness alone is insufficient. | [Source](https://doi.org/10.1002/jcd.21972) |
+| [F28](QUESTIONS.md#f28) | In the binary k=3, m=7 case, does a non-extendable length-five MRD code exist? Bartoli et al., Remark 5.1, give length six. Their infinite family has k=2. Section 28 finds extensions for one five-dimensional restriction, leaving other five-spaces to consider. Uniqueness is a separate issue. | [Source](https://arxiv.org/abs/2603.27748) |
 | [F29](QUESTIONS.md#f29) | Minimize ambient dimensions for a genuine two-sided failure. FG025 supplies examples and FG038 addresses the different left-extension threshold. | [Source](https://arxiv.org/abs/2304.13341) |
 | [F31](QUESTIONS.md#f31) | Classify the binary 2 by 2 perfect codes up to equivalence. FG039 settles lengths. Nonexistence restrictions alone do not classify switch components. | [Source](https://arxiv.org/abs/2508.20940) |
+| [F32](QUESTIONS.md#f32) | Which t≥4 admit two perfect weight-five difference families on 20t+1 points whose matched pairs satisfy the binary labeling equations of §32, Prop. 5.2? This would yield 2t blocks at 40t+2. The source reports failure for t=1,2 and success at 3. An optimal packing at 162 alone does not establish a lift. | [Source](https://doi.org/10.3390/axioms15010035) · [Source 2](https://smb.math.bas.bg/mem/index.php/memjournal/article/view/255) |
+| [F33](QUESTIONS.md#f33) | Classify 35-word Chebyshev-distance-four arrays on seven symbols with noncyclic stabilizer under position permutations and optional value reversal. Section 33 reports 31 shift classes. The recent P(2d,d) formula concerns length eight at d=4 and gives no stabilizer classification here. | [Source](https://arxiv.org/abs/2612.20285) · [Source 2](https://arxiv.org/abs/2302.12855) |
+| [F34](QUESTIONS.md#f34) | Can 14 permutations in S₇ attain pairwise Kendall distance at least ten? Section 34 places P(7,10) between 13 and 21. The recent spectral improvements at lengths seven and eight target distance four. FG032 treats eleven. | [Source](https://arxiv.org/abs/2406.06029) · [Source 2](https://arxiv.org/abs/2611.14819) |
 | [F35](QUESTIONS.md#f35) | Determine all-distance lengths for the stated k,b families after removing known regimes. Large distances and small binary cases have results. | [Source](https://arxiv.org/abs/2507.07728) |
+| [F36](QUESTIONS.md#f36) | For 18 unrestricted heads only periods 262080 and 262116 can improve on 262044, since 36 divides the period. The §36 optimum assumes equal spacing. Shi–Dai require length twice an odd prime and 18/2=9. | [Source](https://arxiv.org/abs/2611.36149) · [Source 2](https://etzion.net.technion.ac.il/files/2016/02/P54.pdf) |
+| [F38](QUESTIONS.md#f38) | Can ≤69 binary eight-bit centers cover all 512 nine-bit targets by one insertion? FG010 verifies 70. Section 38 gives 62–70. The density results and recent large-alphabet bounds located do not decide this binary threshold. Cyclic centers in F39 impose an extra constraint. | [Source](https://arxiv.org/abs/2606.15379) · [Source 2](https://arxiv.org/abs/2409.06425) |
 | [F39](QUESTIONS.md#f39) | Determine exact finite cyclic insertion minima beyond FG011. The asymptotic order is now known. Explicit deletion constructions address a different direction. | [Source](https://arxiv.org/abs/2612.22538) |
+| [F40](QUESTIONS.md#f40) | Determine D(9,2) for downward radius two. Cooper et al., Table 1 gives 32–46 and FG030 gives 33–40. The stronger lower bound 36 assumes exact smaller values, including 14 and 23 at lengths seven and eight. Section 40 gives only floating-point confirmation of those inputs. Count length nine alone. | [Source](https://people.math.sc.edu/cooper/codes.pdf#page=14) |
 | [F42](QUESTIONS.md#f42) | Determine the unrestricted identifying minima across alphabets four through seven. FG006 gives upper bounds. Linear and group restrictions cannot exclude all smaller sets. | [Source](https://arxiv.org/abs/2603.19031) |
 | [F43](QUESTIONS.md#f43) | Determine A(32,12,15). The public 646-word construction gives a lower bound only. Finding 647 is a milestone within this question. | [Source](https://applelamps.github.io/codeword-research/) |
 | [K07](QUESTIONS.md#k07) | Only the general higher-dimensional spectrum is counted. The three-dimensional claims in 009–017 need review. | [Source](https://arxiv.org/abs/2612.18485) |
@@ -46,26 +69,8 @@ Uncertain cases are excluded. We also set aside claimed solutions pending review
 
 | ID | Assessment | Related literature |
 |---|---|---|
-| [F01](QUESTIONS.md#f01) | Cyclic coordinates alone do not impose the requested subgroup. Check each divisor separately. | [Source](https://doi.org/10.1007/s10623-025-01695-9) |
-| [F03](QUESTIONS.md#f03) | Need a parameter-specific classification for 21 and 24. The exclusion at 18 is a separate replay. | See register |
-| [F05](QUESTIONS.md#f05) | Exact trace-family maximum needs a definition of the allowed family. General blocking sets are broader. | See register |
-| [F06](QUESTIONS.md#f06) | No precise match for the balancing condition and exponent restrictions. | See register |
-| [F07](QUESTIONS.md#f07) | Check the family definition and rank convention against the source before counting. | See register |
-| [F11](QUESTIONS.md#f11) | Specify the admissible local data and ambient parameters for a global extension. | See register |
-| [F13](QUESTIONS.md#f13) | Could not verify both dimensions against current orbit constructions. | See register |
-| [F14](QUESTIONS.md#f14) | The residual profiles are not enumerated in the entry. | See register |
-| [F15](QUESTIONS.md#f15) | Bundled chain, sign and realizability questions need separate definitions and checks. | See register |
-| [F19](QUESTIONS.md#f19) | Establish which ruler tables use the same multiplicity and normalization before claiming a new span. | See register |
-| [F20](QUESTIONS.md#f20) | General counting and the proposed correction are distinct. Check the exact operator type against existing formulas. | [Source](https://arxiv.org/abs/2205.11076) |
-| [F24](QUESTIONS.md#f24) | Labeled counts do not determine orbits. Specify projective group and prescribed configuration first. | See register |
-| [F26](QUESTIONS.md#f26) | Compare degrees four and six separately against the rank-saturation bounds. Degree five is answered in FG037. | [Source](https://doi.org/10.1007/s10801-023-01269-9) |
-| [F28](QUESTIONS.md#f28) | An infinite family is already known. The phrase original constraints needs explicit quantifiers before assessing classification. | [Source](https://arxiv.org/abs/2603.27748) |
-| [F32](QUESTIONS.md#f32) | Need the exact doubling operation, admissibility and exceptional lengths. | [Source](https://doi.org/10.3390/axioms15010035) |
-| [F33](QUESTIONS.md#f33) | Specify the noncyclic group action. The P(2d,d) formula does not classify length seven. | [Source](https://arxiv.org/abs/2612.20285) |
-| [F34](QUESTIONS.md#f34) | Distance eleven in FG032 is distinct from distance ten. No reliable current table for the 14-word target was established. | See register |
-| [F36](QUESTIONS.md#f36) | Need the unrestricted 18-head record, as the evenly spaced optimum is conditional. | [Source](https://etzion.net.technion.ac.il/files/2016/02/P54.pdf) |
-| [F38](QUESTIONS.md#f38) | Confirm the insertion direction and latest finite table before counting the 70-word bound. | [Source](https://cmrr-star.ucsd.edu/static/pubs/Covering_Codes_Using_Insertions_or_Deletions.pdf) |
-| [F40](QUESTIONS.md#f40) | FG030 reports conditional and unconditional intervals. A matching up-to-date asymmetric table was not established. | [Source](https://arxiv.org/abs/math/0309081) |
+| [F11](QUESTIONS.md#f11) | Kurz, Cor. 6.3, permits zero through eight lines by divisibility on 24 points. The one-plane question requires 17 holes plus a deleted plane in PG(7,2). Section 11 specifies only H6 of three cited hole types. The explicit 224-row extension test uses two planes and eight lines on 31 points. Its timeout leaves that example undecided and cannot establish the one-plane claim. | [Source](https://arxiv.org/abs/2611.41770) · [Source 2](https://epub.uni-bayreuth.de/id/eprint/2920/1/netcod16_arxiv.pdf) |
+| [F20](QUESTIONS.md#f20) | Ram’s arbitrary-operator profile formula covers multiple primary components via the rectangular profile. Bhatnagar–Prasad prove the scalar specialization of Conjecture 5. Section 20 disputes the printed factor already at d=1 and proposes q^(d(d+1)/2). Whether this corrected chain sum follows from the general formula still needs an identity check. | [Source](https://arxiv.org/abs/2605.01747) · [Source 2](https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/subspace-profiles-over-finite-fields-and-qwhittaker-expansions-of-symmetric-functions/B1955D147D288C80945FDEC418A79639) |
 
 ## Grouped with another entry
 
@@ -129,6 +134,7 @@ Uncertain cases are excluded. We also set aside claimed solutions pending review
 
 | ID | Assessment | Related literature |
 |---|---|---|
+| [F19](QUESTIONS.md#f19) | The span comparison is tabulated. Translation to minimum zero preserves differences, so OEIS A392461 gives exactly this diameter. For 8–12 marks the entries are 18, 23, 29, 36, 44 and the table continues through 19 marks. A393605 counts optima. Applying the orbit-code criterion still requires its field and distance hypotheses (§19, k=3 caveat). No general code classification inferred. | [Source](https://oeis.org/A392461) · [Source 2](https://oeis.org/A393605) · [Source 3](https://arxiv.org/abs/2501.03802) |
 | [H09](QUESTIONS.md#h09) | Previously tabulated in OEIS A096004. | [Source](https://oeis.org/A096004) |
 | [H22](QUESTIONS.md#h22) | proved (published) | [Source](https://arxiv.org/abs/2612.18485) |
 | [H23](QUESTIONS.md#h23) | proved by Kurz (Part II, unrefereed); now checked in Lean | [Source](https://arxiv.org/abs/2612.18485) |

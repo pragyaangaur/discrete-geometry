@@ -12,7 +12,7 @@
 
 **[Browse open problems and research tasks](PROBLEMS.md)** · [Papers](PAPERS.md) · [Lean library](lean/README.md) · [Experiments](EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md)
 
-The [literature audit](AUDIT.md) identifies **19 likely open families** among 115 overlapping entries. Another 20 entries need further checks. [Browse the shortlist](AUDIT.md#likely-open).
+The [literature audit](AUDIT.md) identifies **36 likely open families** among 115 overlapping entries. Two entries remain uncertain after the [second literature review](AUDIT.md#second-pass-on-the-20-uncertain-entries). [Browse the shortlist](AUDIT.md#likely-open).
 
 ## Work on a problem
 
