@@ -1,0 +1,16 @@
+# Experiments and certificates
+
+Run each example from the repository root with Python 3. Keep assertions enabled.
+
+| Question | Command | What to check |
+|---|---|---|
+| [F42](QUESTIONS.md#f42) | `python3 finite-geometry/manuscripts/identifying-code-seven/verify.py` | Witness sizes 34 and 47, coverage and distinct identifiers |
+| [F16](QUESTIONS.md#f16) | `python3 finite-geometry/manuscripts/grassmann-resolving/verify.py` | Distinct distance signatures for 2,667 lines |
+| [K04](QUESTIONS.md#k04) | `python3 preprints/strict-spatial-cuts/verify.py` | Linear and quadratic exclusions within the geometric reduction |
+| [F18](QUESTIONS.md#f18) | `(cd finite-geometry/manuscripts/binary-regular-q-graph-nonexistence && python3 verify.py)` | Regenerate the formula and replay the RUP refutation. This larger check runs outside Lean. |
+
+## Search records
+
+[Covering arrays](finite-geometry/experiments/covering-arrays/) · [Resolving sets](finite-geometry/experiments/grassmann-resolving/) · [Identifying codes](finite-geometry/experiments/identifying-minima/) · [Optical codes](finite-geometry/experiments/weight-six-optical/)
+
+A bounded search that finds no witness leaves the existence question undecided. Include the generator, parameter range, random seed, stopping rule and an independent checker for any proposed witness.

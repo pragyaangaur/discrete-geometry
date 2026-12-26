@@ -1,6 +1,6 @@
 <h1 align="center">Discrete Geometry</h1>
 
-<p align="center">How much space can a handful of tiles, cubes or line segments enclose?</p>
+<p align="center">Open research in convex hulls, finite geometry and codes</p>
 
 <p align="center">
   <a href="PAPERS.md"><img src="https://img.shields.io/badge/manuscripts-194-1554a3?style=for-the-badge" alt="194 manuscripts"></a>
@@ -10,7 +10,20 @@
   <a href="#palomar-registry"><img src="https://img.shields.io/badge/Palomar-7%20registered-8246AF?style=for-the-badge" alt="7 Palomar registry entries"></a>
 </p>
 
-<p align="center"><a href="PAPERS.md"><b>Browse all papers</b></a> · <a href="QUESTIONS.md">Open problems and results</a> · <a href="lean/theorems.json">Lean index</a> · <a href="#verification">Verification</a></p>
+**[Browse open problems and research tasks](PROBLEMS.md)** · [Papers](PAPERS.md) · [Lean library](lean/README.md) · [Experiments](EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md)
+
+## Where to start
+
+| If you want to… | Start here |
+|---|---|
+| Check a construction | [F42](QUESTIONS.md#f42) · Verify that 34 codewords distinguish all 216 vertices of a Hamming graph. |
+| Improve a bound | [F16](QUESTIONS.md#f16) · Can 42 lines distinguish all 2,667 lines of binary projective six-space? A 43-line example is known. |
+| Work on a proof | [F25](QUESTIONS.md#f25) · Decide between 29 and 30 for the shortest four-dimensional minimal linear code over F₇. The existing proof covers a restricted family. |
+| Review a claim | [K04](QUESTIONS.md#k04) · Trace the remaining eight-segment comparisons through the certificates. |
+
+The register includes proposed answers, counterexamples and gaps in formal proofs. Check the linked evidence and recent literature before treating a question as open. [Propose a question or share progress](https://github.com/pragyaangaur/discrete-geometry/issues/new/choose).
+
+## How the project began
 
 ![Eight constructions from the papers](figures/discrete-geometry.png)
 
@@ -18,7 +31,7 @@ Take 100 unit squares. Let them touch at edges or corners, keep the whole thing 
 
 **2,600 square units.** The squares themselves occupy just 100. [Paper 001](preprints/polyplet-maximum/paper.pdf) gives the sharp formula for any number of squares and a construction that reaches it.
 
-I’m Pragyaan Gaur. This collection began when a mathematician shared a [monograph on convex hulls of polyominoes](https://arxiv.org/abs/2612.18485) with me. The papers grew out of questions about arranging simple objects to make their convex hulls as large or as small as possible. I used AI to help develop the arguments, write code and formalize proofs in Lean.
+I’m Pragyaan Gaur, founder and maintainer. This collection began when Sascha Kurz shared a [monograph on convex hulls of polyominoes](https://arxiv.org/abs/2612.18485) with me. The papers grew out of questions about arranging simple objects to make their convex hulls as large or as small as possible. I used AI to help develop the arguments, write code and formalize proofs in Lean.
 
 The closing release adds [40 papers on finite geometry and codes](finite-geometry/MANUSCRIPTS.md). The [campaign report](CLOSURE.md) distinguishes new arguments, independent checks and partial results. Start with the [question index](QUESTIONS.md) to see what each paper leaves unresolved.
 
@@ -26,18 +39,20 @@ The closing release adds [40 papers on finite geometry and codes](finite-geometr
 
 ## Published results
 
-| Paper | Title | Publication |
-|---:|---|---|
-| [061](preprints/gori-counterexample/paper.pdf) | A counterexample to Gori's conjecture on the convex hull of connected segments | [Hexagon 2612.03560v1](https://hexagonmath.org/abs/2612.03560v1) · 18 December 2026 |
-| [122](preprints/paths-beyond-convex-curves/paper.pdf) | Rectifiable paths beyond the convex curve bound in dimensions six and seven | [Hexagon 2612.03709v1](https://hexagonmath.org/abs/2612.03709v1) · 18 December 2026 |
-| [007](preprints/polyiamond-area-spectrum/paper.pdf) | Every intermediate convex-hull area occurs for polyiamonds | [Hexagon 2612.04219v2](https://hexagonmath.org/abs/2612.04219v2) · 19 December 2026 |
-| [001](preprints/polyplet-maximum/paper.pdf) | The maximum convex-hull area of a square-grid polyplet | [Hexagon 2612.04683v2](https://hexagonmath.org/abs/2612.04683v2) · 20 December 2026 |
-| [026](preprints/connected-segments-corank-two/paper.pdf) | The largest convex hull of a connected system of $d+2$ segments | [Hexagon 2612.05219v1](https://hexagonmath.org/abs/2612.05219v1) · 21 December 2026 |
-| [029](preprints/convex-arcs-all-dimensions/paper.pdf) | Convex polygonal arcs with prescribed step lengths in arbitrary dimension | [Hexagon 2612.05770v1](https://hexagonmath.org/abs/2612.05770v1) · 22 December 2026 |
-| [006](preprints/dplus2-polycubes/paper.pdf) | Maximum convex-hull volume of polycubes with one more cell than a simplex | [Hexagon 2612.06719v2](https://hexagonmath.org/abs/2612.06719v2) · 23 December 2026 |
-| [018](preprints/polyhex-area-spectrum/paper.pdf) | The convex hull area spectrum of polyhexes | [Hexagon 2612.07107v1](https://hexagonmath.org/abs/2612.07107v1) · 24 December 2026 |
-| [008](preprints/perfect-polycubes/paper.pdf) | A tree criterion and a counting formula for polycubes of maximum convex hull volume | [Hexagon 2612.07658v2](https://hexagonmath.org/abs/2612.07658v2) · 25 December 2026 |
-| [040](preprints/hexagons-and-binary-forms/paper.pdf) | Lattice hexagons and marked binary quadratic forms | [Hexagon 2612.08245v1](https://hexagonmath.org/abs/2612.08245v1) · 26 December 2026 |
+Each badge opens the listed Hexagon revision in [Paperlane](https://pragyaangaur.dev/paperlane/). It links to the checker. Build status and proof scope appear separately.
+
+| Paper | Title | Publication | Lean check |
+|---:|---|---|---|
+| [061](preprints/gori-counterexample/paper.pdf) | A counterexample to Gori's conjecture on the convex hull of connected segments | [Hexagon 2612.03560v1](https://hexagonmath.org/abs/2612.03560v1) · 18 December 2026 | [![Paperlane check for 2612.03560v1](figures/paperlane.svg)](https://pragyaangaur.dev/paperlane/check.html?paper=hexagon%3A2612.03560v1) |
+| [122](preprints/paths-beyond-convex-curves/paper.pdf) | Rectifiable paths beyond the convex curve bound in dimensions six and seven | [Hexagon 2612.03709v1](https://hexagonmath.org/abs/2612.03709v1) · 18 December 2026 | [![Paperlane check for 2612.03709v1](figures/paperlane.svg)](https://pragyaangaur.dev/paperlane/check.html?paper=hexagon%3A2612.03709v1) |
+| [007](preprints/polyiamond-area-spectrum/paper.pdf) | Every intermediate convex-hull area occurs for polyiamonds | [Hexagon 2612.04219v2](https://hexagonmath.org/abs/2612.04219v2) · 19 December 2026 | [![Paperlane check for 2612.04219v2](figures/paperlane.svg)](https://pragyaangaur.dev/paperlane/check.html?paper=hexagon%3A2612.04219v2) |
+| [001](preprints/polyplet-maximum/paper.pdf) | The maximum convex-hull area of a square-grid polyplet | [Hexagon 2612.04683v2](https://hexagonmath.org/abs/2612.04683v2) · 20 December 2026 | [![Paperlane check for 2612.04683v2](figures/paperlane.svg)](https://pragyaangaur.dev/paperlane/check.html?paper=hexagon%3A2612.04683v2) |
+| [026](preprints/connected-segments-corank-two/paper.pdf) | The largest convex hull of a connected system of $d+2$ segments | [Hexagon 2612.05219v1](https://hexagonmath.org/abs/2612.05219v1) · 21 December 2026 | [![Paperlane check for 2612.05219v1](figures/paperlane.svg)](https://pragyaangaur.dev/paperlane/check.html?paper=hexagon%3A2612.05219v1) |
+| [029](preprints/convex-arcs-all-dimensions/paper.pdf) | Convex polygonal arcs with prescribed step lengths in arbitrary dimension | [Hexagon 2612.05770v1](https://hexagonmath.org/abs/2612.05770v1) · 22 December 2026 | [![Paperlane check for 2612.05770v1](figures/paperlane.svg)](https://pragyaangaur.dev/paperlane/check.html?paper=hexagon%3A2612.05770v1) |
+| [006](preprints/dplus2-polycubes/paper.pdf) | Maximum convex-hull volume of polycubes with one more cell than a simplex | [Hexagon 2612.06719v2](https://hexagonmath.org/abs/2612.06719v2) · 23 December 2026 | [![Paperlane check for 2612.06719v2](figures/paperlane.svg)](https://pragyaangaur.dev/paperlane/check.html?paper=hexagon%3A2612.06719v2) |
+| [018](preprints/polyhex-area-spectrum/paper.pdf) | The convex hull area spectrum of polyhexes | [Hexagon 2612.07107v1](https://hexagonmath.org/abs/2612.07107v1) · 24 December 2026 | [![Paperlane check for 2612.07107v1](figures/paperlane.svg)](https://pragyaangaur.dev/paperlane/check.html?paper=hexagon%3A2612.07107v1) |
+| [008](preprints/perfect-polycubes/paper.pdf) | A tree criterion and a counting formula for polycubes of maximum convex hull volume | [Hexagon 2612.07658v2](https://hexagonmath.org/abs/2612.07658v2) · 25 December 2026 | [![Paperlane check for 2612.07658v2](figures/paperlane.svg)](https://pragyaangaur.dev/paperlane/check.html?paper=hexagon%3A2612.07658v2) |
+| [040](preprints/hexagons-and-binary-forms/paper.pdf) | Lattice hexagons and marked binary quadratic forms | [Hexagon 2612.08245v1](https://hexagonmath.org/abs/2612.08245v1) · 26 December 2026 | [![Paperlane check for 2612.08245v1](figures/paperlane.svg)](https://pragyaangaur.dev/paperlane/check.html?paper=hexagon%3A2612.08245v1) |
 
 ## Palomar Registry
 
