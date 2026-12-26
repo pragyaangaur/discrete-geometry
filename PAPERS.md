@@ -60,7 +60,7 @@ Each title opens a PDF. The source link opens the paper directory with its TeX, 
 | 037 | [Six connected segments in space with one unrestricted length](preprints/six-segments-one-unrestricted/paper.pdf) | [Source](preprints/six-segments-one-unrestricted) | Supporting results |
 | 038 | [Six connected segments in space with two distinguished lengths](preprints/six-segments-two-and-four/paper.pdf) | [Source](preprints/six-segments-two-and-four) | Supporting results |
 | 039 | [Six connected segments in space with at most two distinct lengths](preprints/six-segments-two-lengths/paper.pdf) | [Source](preprints/six-segments-two-lengths) | Supporting results |
-| 040 | [Lattice hexagons and marked binary quadratic forms](preprints/hexagons-and-binary-forms/paper.pdf) | [Source](preprints/hexagons-and-binary-forms) | Supporting results |
+| 040 | [Lattice hexagons and marked binary quadratic forms](preprints/hexagons-and-binary-forms/paper.pdf) | [Source](preprints/hexagons-and-binary-forms) · [Hexagon](https://hexagonmath.org/abs/2612.08245v1) | Supporting results |
 
 ## Papers 041–060
 

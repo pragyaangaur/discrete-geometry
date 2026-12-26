@@ -22,6 +22,8 @@ I’m Pragyaan Gaur. This collection began when a mathematician shared a [monogr
 
 The closing release adds [40 papers on finite geometry and codes](finite-geometry/MANUSCRIPTS.md). The [campaign report](CLOSURE.md) distinguishes new arguments, independent checks and partial results. Start with the [question index](QUESTIONS.md) to see what each paper leaves unresolved.
 
+[Download the closing archive](https://github.com/pragyaangaur/discrete-geometry/releases/download/v2026.12.26/closing.zip) · [Machine-readable questions](questions.json)
+
 ## Published results
 
 | Paper | Title | Publication |
@@ -35,6 +37,7 @@ The closing release adds [40 papers on finite geometry and codes](finite-geometr
 | [006](preprints/dplus2-polycubes/paper.pdf) | Maximum convex-hull volume of polycubes with one more cell than a simplex | [Hexagon 2612.06719v2](https://hexagonmath.org/abs/2612.06719v2) · 23 December 2026 |
 | [018](preprints/polyhex-area-spectrum/paper.pdf) | The convex hull area spectrum of polyhexes | [Hexagon 2612.07107v1](https://hexagonmath.org/abs/2612.07107v1) · 24 December 2026 |
 | [008](preprints/perfect-polycubes/paper.pdf) | A tree criterion and a counting formula for polycubes of maximum convex hull volume | [Hexagon 2612.07658v2](https://hexagonmath.org/abs/2612.07658v2) · 25 December 2026 |
+| [040](preprints/hexagons-and-binary-forms/paper.pdf) | Lattice hexagons and marked binary quadratic forms | [Hexagon 2612.08245v1](https://hexagonmath.org/abs/2612.08245v1) · 26 December 2026 |
 
 ## Palomar Registry
 

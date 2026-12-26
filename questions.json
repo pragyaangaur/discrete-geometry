@@ -786,5 +786,235 @@
       "evidence": "proved (for every n in all three tilings)",
       "papers": []
     }
+  ],
+  "subquestions": [
+    {
+      "id": "CH-A1",
+      "question": "Characterize perfect polycubes combinatorially.",
+      "section": "II.5",
+      "papers": [
+        "008"
+      ]
+    },
+    {
+      "id": "CH-A2",
+      "question": "Count maximizers up to lattice symmetries beyond d+2 cells.",
+      "section": "II.5",
+      "papers": [
+        "006",
+        "008"
+      ]
+    },
+    {
+      "id": "CH-B1",
+      "question": "For n≥5 prove necessity of n+2=abc, a,b,c≥2, for m=10.",
+      "section": "II.6",
+      "papers": [
+        "012"
+      ]
+    },
+    {
+      "id": "CH-B2",
+      "question": "For n≥5 prove every m=10 figure is a box with two cells removed.",
+      "section": "II.6",
+      "papers": [
+        "012"
+      ]
+    },
+    {
+      "id": "CH-B3",
+      "question": "For m = 11 and n ≥ 7, must one of the factorization or congruence conditions of Paper 012 hold?",
+      "section": "II.6",
+      "papers": [
+        "012"
+      ]
+    },
+    {
+      "id": "CH-B4",
+      "question": "For n≥7 prove m=13 occurs only if n≡0 mod 4 or n≡1 mod 6.",
+      "section": "II.6",
+      "papers": [
+        "013"
+      ]
+    },
+    {
+      "id": "CH-B5",
+      "question": "Determine the general rule for m = 14.",
+      "section": "II.6",
+      "papers": [
+        "015"
+      ]
+    },
+    {
+      "id": "CH-B6",
+      "question": "Resolve the remaining small excesses for 14≤n≤143.",
+      "section": "II.6",
+      "papers": [
+        "016",
+        "017"
+      ]
+    },
+    {
+      "id": "CH-B7",
+      "question": "Determine whether every integer excess in the near-maximum band of Conjecture 3 occurs, with the correct threshold in n.",
+      "section": "II.6",
+      "papers": [
+        "009",
+        "010",
+        "011",
+        "014"
+      ]
+    },
+    {
+      "id": "CH-C1",
+      "question": "Claim C. Every extremal polyiamond with n≥6 is congruent to H with a row of at least four cells, or to H plus one cell.",
+      "section": "II.8",
+      "papers": [
+        "023",
+        "024"
+      ]
+    },
+    {
+      "id": "CH-C2",
+      "question": "Conjecture A on the two vanishing defects for extremal polyiamonds.",
+      "section": "II.8",
+      "papers": [
+        "019"
+      ]
+    },
+    {
+      "id": "CH-C3",
+      "question": "Conjecture C′. For a bimonotone equality pair with at most four leaves, n≥13, outside H and H+cell, prove F(n)−Ψ≥2.",
+      "section": "II.8",
+      "papers": [
+        "022",
+        "023"
+      ]
+    },
+    {
+      "id": "CH-C4",
+      "question": "Establish apex sharpness for lonely leaves.",
+      "section": "II.8",
+      "papers": [
+        "020"
+      ]
+    },
+    {
+      "id": "CH-C5",
+      "question": "Prove or refute Ψ(S,T) − area(conv S) ≥ ν(T) − 6 for tree polyiamonds.",
+      "section": "II.8",
+      "papers": [
+        "021"
+      ]
+    },
+    {
+      "id": "CH-C6",
+      "question": "Establish the observed junction and segment structure (S1),(S2) for extremal figures n≥13.",
+      "section": "II.8",
+      "papers": [
+        "024",
+        "025"
+      ]
+    },
+    {
+      "id": "CH-D1",
+      "question": "Determine exact M_k(n), and maximizers, for k≥5, k≠6.",
+      "section": "II.9–10",
+      "papers": [
+        "003",
+        "035",
+        "036",
+        "078"
+      ]
+    },
+    {
+      "id": "CH-D2",
+      "question": "Determine the minimum hull area and minimizers for regular k-gon animals, k≥5, k≠6.",
+      "section": "II.9–10",
+      "papers": [
+        "033",
+        "034",
+        "083"
+      ]
+    },
+    {
+      "id": "CH-E1",
+      "question": "Gori Conjecture 1.9 for d≥3, n≥d+3. Can an optimizer for arbitrary positive lengths be chosen as an injective nonnegative convex polygonal curve? See Paper 061 for a counterexample to the unrestricted assertion.",
+      "section": "II.4",
+      "papers": [
+        "061",
+        "147",
+        "154"
+      ]
+    },
+    {
+      "id": "CH-E2",
+      "question": "Zalgaller's maximum-volume problem over all rectifiable curves of fixed length in d≥3; in d=3, establish or refute the helix value 1/(18√3π).",
+      "section": "II.4",
+      "papers": [
+        "122",
+        "128"
+      ]
+    },
+    {
+      "id": "CH-E3",
+      "question": "Determine max vol(conv Γ)/Lᵈ over connected sets Γ of length L in d≥3.",
+      "section": "II.4",
+      "papers": [
+        "129"
+      ]
+    },
+    {
+      "id": "CH-F1",
+      "question": "Give a direct combinatorial/bijective proof of ω(D)r(D)=6H(D), for positive D≡0 or 3 mod 4, 9∤D, D≢2 mod 3, using the source's weights and representation conventions.",
+      "section": "II.10",
+      "papers": [
+        "040"
+      ]
+    },
+    {
+      "id": "CH-G1",
+      "question": "Supply exact, independently checkable certificates for the finite cap/residue cover in the long-range d=3 theorem, and for any new small-n witnesses.",
+      "section": "II.6, II.8–10",
+      "papers": [
+        "010",
+        "011",
+        "017"
+      ]
+    },
+    {
+      "id": "CH-G2",
+      "question": "Certify the thresholds at 12 and 13, small lists and extra-cell congruences.",
+      "section": "II.6, II.8–10",
+      "papers": [
+        "025"
+      ]
+    },
+    {
+      "id": "CH-G3",
+      "question": "Characterize equality in the local apex estimate for δ = 0.",
+      "section": "II.6, II.8–10",
+      "papers": [
+        "020"
+      ]
+    },
+    {
+      "id": "CH-G4",
+      "question": "Check the seven-hendecagon discrepancy and certify Table II.1.",
+      "section": "II.6, II.8–10",
+      "papers": [
+        "032"
+      ]
+    },
+    {
+      "id": "CH-G5",
+      "question": "Formalize the 3D layer inequality, the low-excess classifications and the geometric reductions behind the enumerations.",
+      "section": "II.6, II.8–10",
+      "papers": [
+        "018",
+        "023",
+        "040"
+      ]
+    }
   ]
 }

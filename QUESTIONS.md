@@ -2,7 +2,7 @@
 
 A question can be settled in a manuscript while its formal proof remains incomplete. This index records the state of this collection on 26 December 2026. It makes no claim of worldwide openness or priority. Independent mathematical review is pending. Search by ID or follow a numbered link to the PDF. See [proof scopes](PAPERS.md) and [declarations](lean/theorems.json).
 
-[Finite geometry and codes](#finite-geometry-and-codes) · [Convex-hull working list](#convex-hull-working-list)
+[Finite geometry and codes](#finite-geometry-and-codes) · [Convex-hull working list](#convex-hull-working-list) · [Detailed subquestions](#detailed-subquestions) · [JSON](questions.json)
 
 ## Seven questions from the monograph
 
@@ -404,3 +404,36 @@ These 40 tasks include variants, prior results and finite checks. The identifier
 | H38 | Class number identity and G(D) = 1 list for D ≤ 427 | proved (finite range) | — |
 | H39 | Polyhex minimiser counts for n ≤ 40 | verified by computer; Theorem C arithmetic proved | — |
 | H40 | Exhaustive maxima for small n | proved (for every n in all three tilings) | — |
+
+## Detailed subquestions
+
+These 26 entries break the monograph questions into smaller claims and verification tasks. They overlap the working list. For three-dimensional polycubes with n cells write m = 6 vol(conv P) − 6n. H refers to the canonical polyiamond family in §II.8. The final five tasks concern reproducibility or formalization.
+
+| ID | Target | Source | Where to start |
+|---|---|---|---|
+| CH-A1 | Characterize perfect polycubes combinatorially. | §II.5 | [008](preprints/perfect-polycubes/paper.pdf) |
+| CH-A2 | Count maximizers up to lattice symmetries beyond d+2 cells. | §II.5 | [006](preprints/dplus2-polycubes/paper.pdf), [008](preprints/perfect-polycubes/paper.pdf) |
+| CH-B1 | For n≥5 prove necessity of n+2=abc, a,b,c≥2, for m=10. | §II.6 | [012](preprints/polycube-excess-ten-eleven/paper.pdf) |
+| CH-B2 | For n≥5 prove every m=10 figure is a box with two cells removed. | §II.6 | [012](preprints/polycube-excess-ten-eleven/paper.pdf) |
+| CH-B3 | For m = 11 and n ≥ 7, must one of the factorization or congruence conditions of Paper 012 hold? | §II.6 | [012](preprints/polycube-excess-ten-eleven/paper.pdf) |
+| CH-B4 | For n≥7 prove m=13 occurs only if n≡0 mod 4 or n≡1 mod 6. | §II.6 | [013](preprints/polycube-excess-thirteen/paper.pdf) |
+| CH-B5 | Determine the general rule for m = 14. | §II.6 | [015](preprints/polycube-layer-compression/paper.pdf) |
+| CH-B6 | Resolve the remaining small excesses for 14≤n≤143. | §II.6 | [016](preprints/polycube-templates/paper.pdf), [017](preprints/polycube-excess-nineteen/paper.pdf) |
+| CH-B7 | Determine whether every integer excess in the near-maximum band of Conjecture 3 occurs, with the correct threshold in n. | §II.6 | [009](preprints/polycube-top-band/paper.pdf), [010](preprints/polycube-volume-interval/paper.pdf), [011](preprints/polycube-spectrum-above-19/paper.pdf), [014](preprints/missing-polycube-volumes/paper.pdf) |
+| CH-C1 | Claim C. Every extremal polyiamond with n≥6 is congruent to H with a row of at least four cells, or to H plus one cell. | §II.8 | [023](preprints/polyiamond-classification/paper.pdf), [024](preprints/polyiamond-junctions/paper.pdf) |
+| CH-C2 | Conjecture A on the two vanishing defects for extremal polyiamonds. | §II.8 | [019](preprints/polyiamond-bimonotonicity/paper.pdf) |
+| CH-C3 | Conjecture C′. For a bimonotone equality pair with at most four leaves, n≥13, outside H and H+cell, prove F(n)−Ψ≥2. | §II.8 | [022](preprints/polyiamond-paths-tripods/paper.pdf), [023](preprints/polyiamond-classification/paper.pdf) |
+| CH-C4 | Establish apex sharpness for lonely leaves. | §II.8 | [020](preprints/polyiamond-apex-sharpness/paper.pdf) |
+| CH-C5 | Prove or refute Ψ(S,T) − area(conv S) ≥ ν(T) − 6 for tree polyiamonds. | §II.8 | [021](preprints/polyiamond-leaf-penalty/paper.pdf) |
+| CH-C6 | Establish the observed junction and segment structure (S1),(S2) for extremal figures n≥13. | §II.8 | [024](preprints/polyiamond-junctions/paper.pdf), [025](preprints/polyiamond-row-changes/paper.pdf) |
+| CH-D1 | Determine exact M_k(n), and maximizers, for k≥5, k≠6. | §II.9–10 | [003](preprints/odd-polygon-leading-term/paper.pdf), [035](preprints/maximum-even-polygon-hulls/paper.pdf), [036](preprints/maximum-odd-polygon-chains/paper.pdf), [078](preprints/all-size-polygon-hulls/paper.pdf) |
+| CH-D2 | Determine the minimum hull area and minimizers for regular k-gon animals, k≥5, k≠6. | §II.9–10 | [033](preprints/minimum-octagon-hulls/paper.pdf), [034](preprints/polygon-animals-and-disks/paper.pdf), [083](preprints/minimum-hulls-by-strips/paper.pdf) |
+| CH-E1 | Gori Conjecture 1.9 for d≥3, n≥d+3. Can an optimizer for arbitrary positive lengths be chosen as an injective nonnegative convex polygonal curve? See Paper 061 for a counterexample to the unrestricted assertion. | §II.4 | [061](preprints/gori-counterexample/paper.pdf), [147](preprints/final-array/paper.pdf), [154](preprints/six-suffix/paper.pdf) |
+| CH-E2 | Zalgaller's maximum-volume problem over all rectifiable curves of fixed length in d≥3; in d=3, establish or refute the helix value 1/(18√3π). | §II.4 | [122](preprints/paths-beyond-convex-curves/paper.pdf), [128](preprints/disjoint-vertex-stars/paper.pdf) |
+| CH-E3 | Determine max vol(conv Γ)/Lᵈ over connected sets Γ of length L in d≥3. | §II.4 | [129](preprints/balanced-width-correction/paper.pdf) |
+| CH-F1 | Give a direct combinatorial/bijective proof of ω(D)r(D)=6H(D), for positive D≡0 or 3 mod 4, 9∤D, D≢2 mod 3, using the source's weights and representation conventions. | §II.10 | [040](preprints/hexagons-and-binary-forms/paper.pdf) |
+| CH-G1 | Supply exact, independently checkable certificates for the finite cap/residue cover in the long-range d=3 theorem, and for any new small-n witnesses. | §II.6, II.8–10 | [010](preprints/polycube-volume-interval/paper.pdf), [011](preprints/polycube-spectrum-above-19/paper.pdf), [017](preprints/polycube-excess-nineteen/paper.pdf) |
+| CH-G2 | Certify the thresholds at 12 and 13, small lists and extra-cell congruences. | §II.6, II.8–10 | [025](preprints/polyiamond-row-changes/paper.pdf) |
+| CH-G3 | Characterize equality in the local apex estimate for δ = 0. | §II.6, II.8–10 | [020](preprints/polyiamond-apex-sharpness/paper.pdf) |
+| CH-G4 | Check the seven-hendecagon discrepancy and certify Table II.1. | §II.6, II.8–10 | [032](preprints/hendecagons-and-exact-hulls/paper.pdf) |
+| CH-G5 | Formalize the 3D layer inequality, the low-excess classifications and the geometric reductions behind the enumerations. | §II.6, II.8–10 | [018](preprints/polyhex-area-spectrum/paper.pdf), [023](preprints/polyiamond-classification/paper.pdf), [040](preprints/hexagons-and-binary-forms/paper.pdf) |
