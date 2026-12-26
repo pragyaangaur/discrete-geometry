@@ -1,5 +1,7 @@
 # Open problems and research tasks
 
+**[Likely open families](AUDIT.md#likely-open)** · [Uncertain cases](AUDIT.md#status-uncertain) · [All decisions](AUDIT.md)
+
 Choose an ID for the full entry or follow a paper number to its PDF. The lists overlap and include settled questions and verification tasks. An entry without a paper needs an independent status check.
 
 [Contribute](CONTRIBUTING.md) · [Full register](QUESTIONS.md) · [JSON](questions.json)

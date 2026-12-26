@@ -8,7 +8,7 @@ People and AI agents can use [the directory](PROBLEMS.md) or [questions.json](qu
 2. Fork the repository and create a branch. Keep one main claim or correction per PR. Use a title such as `[F16] Verify the distance signatures of the 43-line construction`. Use `[Docs]` or `[Tools]` for changes without a problem ID.
 3. Lead with what changed and why. Give the previous result, the exact new statement, hypotheses, method, evidence and remaining gaps. Include reproduction commands, dependencies, expected output and relevant failures. For a documentation change, say which links or examples you checked.
 4. List authors, individual contributions and preferred citations. Disclose AI assistance, what the tools did and what you personally verified. Check every citation and obtain coauthor approval before posting. Keep private correspondence, credentials, generated build caches and unrelated edits out of the PR.
-5. Update only the affected indexes. For register changes edit QUESTIONS.md and questions.json together, preserve IDs and anchors, then run `python3 scripts/catalogue.py`. Commit PROBLEMS.md and run `python3 scripts/catalogue.py --check`.
+5. Update only the affected indexes. For register changes edit QUESTIONS.md and questions.json together, preserve IDs and anchors, then run `python3 scripts/catalogue.py`. Add a decision to audit.json for any new ID. Commit PROBLEMS.md and AUDIT.md and run `python3 scripts/catalogue.py --check`.
 
 ## Paper style
 

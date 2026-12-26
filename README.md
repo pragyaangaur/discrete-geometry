@@ -12,6 +12,8 @@
 
 **[Browse open problems and research tasks](PROBLEMS.md)** · [Papers](PAPERS.md) · [Lean library](lean/README.md) · [Experiments](EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md)
 
+The [literature audit](AUDIT.md) identifies **19 likely open families** among 115 overlapping entries. Another 20 entries need further checks. [Browse the shortlist](AUDIT.md#likely-open).
+
 ## Work on a problem
 
 Pick a question yourself or give this repository to your AI agent. You can start with this prompt.
@@ -129,6 +131,6 @@ To typeset a manuscript, run `tectonic paper.tex` in its directory.
 
 ## Citation
 
-The [26 December closing snapshot](https://github.com/pragyaangaur/discrete-geometry/releases/tag/v2026.12.26) is available on GitHub. Its Zenodo upload is in progress. Cite the [collection DOI](https://doi.org/10.5281/zenodo.25339314) for the evolving collection, or cite [the 17 December 2026 snapshot](https://doi.org/10.5281/zenodo.25339315) for its exact contents.
+The [26 December closing snapshot](https://github.com/pragyaangaur/discrete-geometry/releases/tag/v2026.12.26) is available on GitHub. The [Zenodo version](https://doi.org/10.5281/zenodo.25658397) preserves the same archive. Cite the [collection DOI](https://doi.org/10.5281/zenodo.25339314) for the evolving collection, or cite [the 17 December 2026 snapshot](https://doi.org/10.5281/zenodo.25339315) for its exact contents.
 
 Please cite the individual manuscript using its `CITATION.bib` and include the commit hash for computations. Corrections are welcome through GitHub issues.

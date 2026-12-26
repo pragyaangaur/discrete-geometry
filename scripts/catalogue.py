@@ -10,6 +10,7 @@ proofs = json.loads((root / "lean/theorems.json").read_text())
 source = (root / "QUESTIONS.md").read_text()
 ids = set()
 lines = ["# Open problems and research tasks", "",
+         "**[Likely open families](AUDIT.md#likely-open)** · [Uncertain cases](AUDIT.md#status-uncertain) · [All decisions](AUDIT.md)", "",
          "Choose an ID for the full entry or follow a paper number to its PDF. "
          "The lists overlap and include settled questions and verification tasks. "
          "An entry without a paper needs an independent status check.", "",
@@ -43,3 +44,42 @@ if '--check' in sys.argv:
 else:
     target.write_text(text)
 print(len(ids),'entries checked')
+
+# Keep historical IDs addressable even when the live shortlist changes.
+audit = json.loads((root/'audit.json').read_text())
+if set(audit) != ids:
+    raise ValueError('Include one audit decision for every register ID')
+labels = {'O':'Likely open', '?':'Status uncertain', 'D':'Grouped with another entry',
+          'B':'Composite overview', 'P':'Proposed answer or refutation',
+          'R':'Prior result', 'V':'Verification task'}
+report = ['# Which questions remain open?', '',
+          'Literature screen · 26 December 2026 · [Full register](QUESTIONS.md) · [Decisions and search terms](audit.json)', '',
+          'Count one family per distinct mathematical objective. A yes/no milestone and its optimization problem share a count. Separate feasible classes count separately, including curves and branching connected sets. Composite rows and narrower versions of another target add zero. Some rows contain several parameters or subsidiary questions.', '',
+          'Likely open means the identified residual question survived this search. It is a working judgment, not proof of absence. Searches used public web and arXiv results, including abstracts, alongside the source register and manuscript claims. Related sources give context or partial results. They need not explicitly assert openness. Coverage varies by topic. We did not independently referee the manuscripts or check every cited proof.', '',
+          'Uncertain cases are excluded. We also set aside claimed solutions pending review, prior results, counterexamples and tasks that only request verification. A proof gap could reopen a target. Follow each ID for the original question, provenance and local evidence.', '',
+          '| Decision | Rows |','|---|---:|']
+if any(r['status'] not in labels for r in audit.values()):
+    raise ValueError('Unknown audit decision')
+for code,label in labels.items():
+    report.append(f'| [{label}](#{label.lower().replace(" ","-")}) | {sum(r["status"]==code for r in audit.values())} |')
+for code,label in labels.items():
+    report.extend(['', '## '+label, '', '| ID | Assessment | Related literature |','|---|---|---|'])
+    for key,r in sorted(audit.items()):
+        if r['status']!=code:
+            continue
+        group = r['group']
+        if group not in ids or audit[group]['group']!=group or (group!=key)!=(code=='D'):
+            raise ValueError(key)
+        note = r['reason'].replace('|',r'\|')
+        if group!=key:
+            note = f'[{group}](QUESTIONS.md#{group.lower()}) · '+note
+        link = r['related_source']
+        ref = f'[Source]({link})' if link else 'See register'
+        report.append(f'| [{key}](QUESTIONS.md#{key.lower()}) | {note} | {ref} |')
+report.extend(['','## Corrections','','Open an issue with the ID, exact statement, source link, theorem or page and the hypotheses that match. Update audit.json and regenerate both directories when changing a decision.',''])
+path=root/'AUDIT.md'
+if '--check' in sys.argv:
+    if path.read_text()!='\n'.join(report):
+        raise SystemExit('Regenerate AUDIT.md')
+else:
+    path.write_text('\n'.join(report))

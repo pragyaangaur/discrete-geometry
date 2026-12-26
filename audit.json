@@ -1,0 +1,1120 @@
+{
+  "CH-A1": {
+    "status": "D",
+    "reason": "Same target, component or restricted case. Retain the original statement for scope.",
+    "related_source": null,
+    "group": "K01",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polycube box minimum hull volume extremal counting counterexample"
+    ]
+  },
+  "CH-A2": {
+    "status": "D",
+    "reason": "Same target, component or restricted case. Retain the original statement for scope.",
+    "related_source": null,
+    "group": "K01",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polycube box minimum hull volume extremal counting counterexample"
+    ]
+  },
+  "CH-B1": {
+    "status": "D",
+    "reason": "Same target, component or restricted case. Retain the original statement for scope.",
+    "related_source": null,
+    "group": "H01",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026"
+    ]
+  },
+  "CH-B2": {
+    "status": "D",
+    "reason": "Same target, component or restricted case. Retain the original statement for scope.",
+    "related_source": null,
+    "group": "H01",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026"
+    ]
+  },
+  "CH-B3": {
+    "status": "D",
+    "reason": "Same target, component or restricted case. Retain the original statement for scope.",
+    "related_source": null,
+    "group": "H02",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026"
+    ]
+  },
+  "CH-B4": {
+    "status": "D",
+    "reason": "Same target, component or restricted case. Retain the original statement for scope.",
+    "related_source": null,
+    "group": "H02",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026"
+    ]
+  },
+  "CH-B5": {
+    "status": "P",
+    "reason": "See linked manuscript evidence for CH-B5.",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "CH-B5",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026"
+    ]
+  },
+  "CH-B6": {
+    "status": "D",
+    "reason": "Same target, component or restricted case. Retain the original statement for scope.",
+    "related_source": null,
+    "group": "H04",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026"
+    ]
+  },
+  "CH-B7": {
+    "status": "D",
+    "reason": "Same target, component or restricted case. Retain the original statement for scope.",
+    "related_source": null,
+    "group": "H17",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026"
+    ]
+  },
+  "CH-C1": {
+    "status": "D",
+    "reason": "Same target, component or restricted case. Retain the original statement for scope.",
+    "related_source": null,
+    "group": "K02",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "Kurz polyiamond maximum hull classification proof 2026"
+    ]
+  },
+  "CH-C2": {
+    "status": "D",
+    "reason": "Same target, component or restricted case. Retain the original statement for scope.",
+    "related_source": null,
+    "group": "H05",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "Kurz polyiamond maximum hull classification proof 2026"
+    ]
+  },
+  "CH-C3": {
+    "status": "P",
+    "reason": "See linked manuscript evidence for CH-C3.",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "CH-C3",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "Kurz polyiamond maximum hull classification proof 2026"
+    ]
+  },
+  "CH-C4": {
+    "status": "P",
+    "reason": "See linked manuscript evidence for CH-C4.",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "CH-C4",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "Kurz polyiamond maximum hull classification proof 2026"
+    ]
+  },
+  "CH-C5": {
+    "status": "P",
+    "reason": "See linked manuscript evidence for CH-C5.",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "CH-C5",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "Kurz polyiamond maximum hull classification proof 2026"
+    ]
+  },
+  "CH-C6": {
+    "status": "P",
+    "reason": "See linked manuscript evidence for CH-C6.",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "CH-C6",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "Kurz polyiamond maximum hull classification proof 2026"
+    ]
+  },
+  "CH-D1": {
+    "status": "D",
+    "reason": "Same target, component or restricted case. Retain the original statement for scope.",
+    "related_source": null,
+    "group": "K03",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "optimal regular polygon animals minimum maximum hull k-gons"
+    ]
+  },
+  "CH-D2": {
+    "status": "D",
+    "reason": "Same target, component or restricted case. Retain the original statement for scope.",
+    "related_source": null,
+    "group": "K06",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "optimal regular polygon animals minimum maximum hull k-gons"
+    ]
+  },
+  "CH-E1": {
+    "status": "P",
+    "reason": "Paper 061 gives a counterexample in dimension four.",
+    "related_source": "https://hexagonmath.org/abs/2612.03560v1",
+    "group": "CH-E1",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "Gori uniqueness star d+1 segments hull volume"
+    ]
+  },
+  "CH-E2": {
+    "status": "O",
+    "reason": "Sharp volume for a unit-length rectifiable curve, including the spatial helix question. Higher-dimensional counterexamples do not settle dimension three.",
+    "related_source": "https://mathoverflow.net/questions/83026",
+    "group": "CH-E2",
+    "queries": [
+      "Zalgaller curve maximum volume convex hull helix conjecture solved 2026",
+      "Zalgaller Tilli extremal hull curves 2026 proof",
+      "\"Zalgaller\" \"helix\" convex hull volume curve conjecture 2026 solved"
+    ]
+  },
+  "CH-E3": {
+    "status": "O",
+    "reason": "Sharp volume over connected sets of fixed length. Paper 129 restricts possible finite optimizers without giving the supremum. Branching distinguishes this from curves.",
+    "related_source": "https://journalofconvexanalysis.com/articles/jca14005/",
+    "group": "CH-E3",
+    "queries": [
+      "connected set length convex hull volume Tilli conjecture 2026",
+      "Zalgaller Tilli extremal hull curves 2026 proof"
+    ]
+  },
+  "CH-F1": {
+    "status": "D",
+    "reason": "Same target, component or restricted case. Retain the original statement for scope.",
+    "related_source": null,
+    "group": "K05",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polyhex perimeter minimum class numbers Steffanova polyiamond"
+    ]
+  },
+  "CH-G1": {
+    "status": "V",
+    "reason": "See linked manuscript evidence for CH-G1.",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "CH-G1",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026"
+    ]
+  },
+  "CH-G2": {
+    "status": "V",
+    "reason": "See linked manuscript evidence for CH-G2.",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "CH-G2",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "Kurz polyiamond maximum hull classification proof 2026"
+    ]
+  },
+  "CH-G3": {
+    "status": "V",
+    "reason": "See linked manuscript evidence for CH-G3.",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "CH-G3",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "Kurz polyiamond maximum hull classification proof 2026"
+    ]
+  },
+  "CH-G4": {
+    "status": "V",
+    "reason": "See linked manuscript evidence for CH-G4.",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "CH-G4",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "optimal regular polygon animals minimum maximum hull k-gons"
+    ]
+  },
+  "CH-G5": {
+    "status": "V",
+    "reason": "Formalization gaps only.",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "CH-G5",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026"
+    ]
+  },
+  "F01": {
+    "status": "?",
+    "reason": "Cyclic coordinates alone do not impose the requested subgroup. Check each divisor separately.",
+    "related_source": "https://doi.org/10.1007/s10623-025-01695-9",
+    "group": "F01",
+    "queries": [
+      "cyclic ovoids PG(3,128) hyperovals classification 2026",
+      "\"ovoids\" \"cyclic\" PG(3,q) group order q+1 2026"
+    ]
+  },
+  "F02": {
+    "status": "V",
+    "reason": "Reconstruct reported automorphism exclusions.",
+    "related_source": null,
+    "group": "F02",
+    "queries": [
+      "pseudo hyperoval automorphism stabilizers finite geometry 2026"
+    ]
+  },
+  "F03": {
+    "status": "?",
+    "reason": "Need a parameter-specific classification for 21 and 24. The exclusion at 18 is a separate replay.",
+    "related_source": null,
+    "group": "F03",
+    "queries": [
+      "Cameron Liebler line classes PG(3,7) 21 24 existence  2026",
+      "\"Cameron-Liebler\" \"PG(3, 7)\" line classes classification parameter"
+    ]
+  },
+  "F04": {
+    "status": "O",
+    "reason": "Classify equality up to affine transformations at sizes 26 and 39. FG040 gives minima. The external obstruction treats size 52.",
+    "related_source": "https://arxiv.org/abs/2609.20495",
+    "group": "F04",
+    "queries": [
+      "special directions affine plane 26 39 AG(2,13) Somlai 2026"
+    ]
+  },
+  "F05": {
+    "status": "?",
+    "reason": "Exact trace-family maximum needs a definition of the allowed family. General blocking sets are broader.",
+    "related_source": null,
+    "group": "F05",
+    "queries": [
+      "disjoint small blocking sets PG(2,q^3) trace sets  2026",
+      "\"disjoint\" \"blocking sets\" PG(2,q) multiple 2026"
+    ]
+  },
+  "F06": {
+    "status": "?",
+    "reason": "No precise match for the balancing condition and exponent restrictions.",
+    "related_source": null,
+    "group": "F06",
+    "queries": [
+      "balanced hyperoval colourings multiple arcs powers four 2026"
+    ]
+  },
+  "F07": {
+    "status": "?",
+    "reason": "Check the family definition and rank convention against the source before counting.",
+    "related_source": null,
+    "group": "F07",
+    "queries": [
+      "punctured parabola caps ternary Frobenius orbit cap sets 2026",
+      "\"cap sets\" \"parabola\" ternary caps Frobenius 2026"
+    ]
+  },
+  "F08": {
+    "status": "O",
+    "reason": "Determine equality types at 3r. FG026 gives attainable sizes, not all realizations. The related construction concerns k=3.",
+    "related_source": "https://arxiv.org/abs/2505.24072",
+    "group": "F08",
+    "queries": [
+      "binary affine avoiders [k,1] spectrum flats  2026"
+    ]
+  },
+  "F09": {
+    "status": "O",
+    "reason": "Is the 3q bound sharp at primes above five? FG015 treats five. General affine partition theory leaves a line-and-singleton restriction to check.",
+    "related_source": "https://doi.org/10.1007/s10623-023-01263-z",
+    "group": "F09",
+    "queries": [
+      "irreducible affine vector space partitions singleton lines 2026",
+      "\"irreducible\" \"affine vector space partitions\" singleton 2026"
+    ]
+  },
+  "F10": {
+    "status": "V",
+    "reason": "Profile enumeration and certificate replay as stated.",
+    "related_source": null,
+    "group": "F10",
+    "queries": [
+      "second smallest subspace partitions vector space  2026"
+    ]
+  },
+  "F11": {
+    "status": "?",
+    "reason": "Specify the admissible local data and ambient parameters for a global extension.",
+    "related_source": null,
+    "group": "F11",
+    "queries": [
+      "subspace partitions one plane exchanges line refinements 2026"
+    ]
+  },
+  "F12": {
+    "status": "V",
+    "reason": "Verify the transitive result. Unrestricted existence needs its own parameter statement.",
+    "related_source": null,
+    "group": "F12",
+    "queries": [
+      "deficiency one line parallelisms transitive existence  2026",
+      "deficiency one parallelisms existence PG(5,2) transitive 2026"
+    ]
+  },
+  "F13": {
+    "status": "?",
+    "reason": "Could not verify both dimensions against current orbit constructions.",
+    "related_source": null,
+    "group": "F13",
+    "queries": [
+      "cyclic line parallelisms PG(21,2) PG(23,2) 2026",
+      "\"cyclic parallelism\" PG(21,2) Singer 2026"
+    ]
+  },
+  "F14": {
+    "status": "?",
+    "reason": "The residual profiles are not enumerated in the entry.",
+    "related_source": null,
+    "group": "F14",
+    "queries": [
+      "divisible excess subspace coverings Kurz bounds 2026"
+    ]
+  },
+  "F15": {
+    "status": "?",
+    "reason": "Bundled chain, sign and realizability questions need separate definitions and checks.",
+    "related_source": null,
+    "group": "F15",
+    "queries": [
+      "bent functions extendability chains polar ranks 2026"
+    ]
+  },
+  "F16": {
+    "status": "O",
+    "reason": "Existence of a 42-line resolving family in PG(6,2). The general Grassmann bound and FG008 witness do not exclude 42.",
+    "related_source": "https://www.math.mun.ca/rbailey00/papers/grassmann.pdf",
+    "group": "F16",
+    "queries": [
+      "metric dimension Grassmann graph Jq(7,2) resolving sets 2026",
+      "\"Grassmann\" \"43\" resolving sets PG(6,2) lines metric dimension q=2"
+    ]
+  },
+  "F17": {
+    "status": "O",
+    "reason": "Determine the binary chromatic number at (9,4). Large-field results do not settle q=2 and FG020 covers a smaller reduction.",
+    "related_source": "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v26i1p50",
+    "group": "F17",
+    "queries": [
+      "chromatic number q Kneser graphs qK(9,4) binary 2026",
+      "chromatic number \"q-Kneser\" q=2 n=2k+1 2026"
+    ]
+  },
+  "F18": {
+    "status": "O",
+    "reason": "Existence over some q greater than two. FG017 excludes two. Classification under symmetry assumptions does not cover arbitrary graphs.",
+    "related_source": "https://arxiv.org/abs/2601.22148",
+    "group": "F18",
+    "queries": [
+      "regular q graphs existence dimension seven 4 regular 2026",
+      "\"regular q-graphs\" 7 dimensional regular q analog graphs"
+    ]
+  },
+  "F19": {
+    "status": "?",
+    "reason": "Establish which ruler tables use the same multiplicity and normalization before claiming a new span.",
+    "related_source": null,
+    "group": "F19",
+    "queries": [
+      "2 Golomb rulers spans quasi optimal orbit codes 2026",
+      "\"2-Golomb\" ruler lengths 2026"
+    ]
+  },
+  "F20": {
+    "status": "?",
+    "reason": "General counting and the proposed correction are distinct. Check the exact operator type against existing formulas.",
+    "related_source": "https://arxiv.org/abs/2205.11076",
+    "group": "F20",
+    "queries": [
+      "splitting subspaces Prasad Ram formula arbitrary operator solved 2026",
+      "\"splitting subspaces\" 2026 Prasad Ram conjecture 3d"
+    ]
+  },
+  "F21": {
+    "status": "O",
+    "reason": "Extend four-vector windows to further dimensions. The 2026 construction treats affine planes and linear 3-subspaces.",
+    "related_source": "https://arxiv.org/abs/2607.05767",
+    "group": "F21",
+    "queries": [
+      "universal cycles subspaces finite vector windows 2026"
+    ]
+  },
+  "F22": {
+    "status": "O",
+    "reason": "General middle-level Hamiltonicity at k at least five. Small parameter constructions do not give the universal case.",
+    "related_source": "https://arxiv.org/abs/1303.7110",
+    "group": "F22",
+    "queries": [
+      "q analog middle levels Hamilton cycles subspace lattice 2026",
+      "q middle levels Hamilton cycles binary subspace lattice 2026 k=3 k=4",
+      "\"middle levels\" q analogue subspaces 2026 solved Hamiltonian arxiv"
+    ]
+  },
+  "F23": {
+    "status": "V",
+    "reason": "The standard adjacency case is reported settled. Clarify alternatives before counting.",
+    "related_source": null,
+    "group": "F23",
+    "queries": [
+      "Hamilton connected chamber graph flag Gray codes 2026"
+    ]
+  },
+  "F24": {
+    "status": "?",
+    "reason": "Labeled counts do not determine orbits. Specify projective group and prescribed configuration first.",
+    "related_source": null,
+    "group": "F24",
+    "queries": [
+      "regulus lines cutting blocking sets completions 2026"
+    ]
+  },
+  "F25": {
+    "status": "O",
+    "reason": "Determine the unrestricted minimum over F7. The three-line family in FG033–035 cannot exclude shorter codes outside the family.",
+    "related_source": "https://www.sciencedirect.com/science/article/pii/S0012365X2300362X",
+    "group": "F25",
+    "queries": [
+      "\"minimal codes\" \"29\" cutting blocking PG(3,7) shortest  2026",
+      "\"minimal codes\" shortest length dimension 4 q=7 upper bounds Bartoli",
+      "\"shortest minimal\" \"m(4, 7)\" cutting blocking 2026 29 30"
+    ]
+  },
+  "F26": {
+    "status": "?",
+    "reason": "Compare degrees four and six separately against the rank-saturation bounds. Degree five is answered in FG037.",
+    "related_source": "https://doi.org/10.1007/s10801-023-01269-9",
+    "group": "F26",
+    "queries": [
+      "rank saturating systems rank two minimum dimension extensions 2026",
+      "\"rank saturating\" \"systems\" minimal 2026 length rho"
+    ]
+  },
+  "F27": {
+    "status": "O",
+    "reason": "Attain the packing bound for all q at least eight in the indicated projective plane. FG022 gives necessary conditions and disjointness alone is insufficient.",
+    "related_source": "https://doi.org/10.1002/jcd.21972",
+    "group": "F27",
+    "queries": [
+      "disjoint maximum scattered linear sets PG(2,q^4) packing 2026",
+      "\"disjoint maximum scattered\" linear sets projective plane 2026"
+    ]
+  },
+  "F28": {
+    "status": "?",
+    "reason": "An infinite family is already known. The phrase original constraints needs explicit quantifiers before assessing classification.",
+    "related_source": "https://arxiv.org/abs/2603.27748",
+    "group": "F28",
+    "queries": [
+      "short non extendable MRD codes scattered 2026"
+    ]
+  },
+  "F29": {
+    "status": "O",
+    "reason": "Minimize ambient dimensions for a genuine two-sided failure. FG025 supplies examples and FG038 addresses the different left-extension threshold.",
+    "related_source": "https://arxiv.org/abs/2304.13341",
+    "group": "F29",
+    "queries": [
+      "rank metric isometries extension rank one generated Gorla Salizzoni 2026",
+      "\"rank-metric\" \"extension\" counterexample Gorla Salizzoni 2026",
+      "\"rank-metric\" \"extension\" \"rank-one\" isometries 2026 2.10"
+    ]
+  },
+  "F31": {
+    "status": "O",
+    "reason": "Classify the binary 2 by 2 perfect codes up to equivalence. FG039 settles lengths. Nonexistence restrictions alone do not classify switch components.",
+    "related_source": "https://arxiv.org/abs/2508.20940",
+    "group": "F31",
+    "queries": [
+      "perfect sum rank codes radius one classification  2026"
+    ]
+  },
+  "F32": {
+    "status": "?",
+    "reason": "Need the exact doubling operation, admissibility and exceptional lengths.",
+    "related_source": "https://doi.org/10.3390/axioms15010035",
+    "group": "F32",
+    "queries": [
+      "weight five optical orthogonal codes doubling optimal 2026",
+      "\"optical orthogonal codes\" \"doubling\" weight 5 Topalova"
+    ]
+  },
+  "F33": {
+    "status": "?",
+    "reason": "Specify the noncyclic group action. The P(2d,d) formula does not classify length seven.",
+    "related_source": "https://arxiv.org/abs/2612.20285",
+    "group": "F33",
+    "queries": [
+      "Chebyshev permutation arrays P(7,4) classification 2026",
+      "\"Chebyshev\" \"P(7,4)\" 35 permutation codes"
+    ]
+  },
+  "F34": {
+    "status": "?",
+    "reason": "Distance eleven in FG032 is distinct from distance ten. No reliable current table for the 14-word target was established.",
+    "related_source": null,
+    "group": "F34",
+    "queries": [
+      "Kendall tau permutation codes P(7,10) bounds 14 2026",
+      "\"Kendall\" \"P(7,10)\" permutation codes size 14",
+      "Kendall tau permutation 7 10 optimal code thirteen fourteen permutations"
+    ]
+  },
+  "F35": {
+    "status": "O",
+    "reason": "Determine all-distance lengths for the stated k,b families after removing known regimes. Large distances and small binary cases have results.",
+    "related_source": "https://arxiv.org/abs/2507.07728",
+    "group": "F35",
+    "queries": [
+      "b symbol codes Griesmer optimal length k-1 2026",
+      "\"b-symbol\" minimum length dimension optimal codes Griesmer 2026"
+    ]
+  },
+  "F36": {
+    "status": "?",
+    "reason": "Need the unrestricted 18-head record, as the evenly spaced optimum is conditional.",
+    "related_source": "https://etzion.net.technion.ac.il/files/2016/02/P54.pdf",
+    "group": "F36",
+    "queries": [
+      "single track Gray codes 18 period 262044 2026",
+      "\"single-track Gray\" 262044 length 18 Etzion"
+    ]
+  },
+  "F37": {
+    "status": "V",
+    "reason": "Reproduce constructions and infeasibility logs.",
+    "related_source": "https://arxiv.org/abs/2409.12417",
+    "group": "F37",
+    "queries": [
+      "universal partial tori constructions 2026"
+    ]
+  },
+  "F38": {
+    "status": "?",
+    "reason": "Confirm the insertion direction and latest finite table before counting the 70-word bound.",
+    "related_source": "https://cmrr-star.ucsd.edu/static/pubs/Covering_Codes_Using_Insertions_or_Deletions.pdf",
+    "group": "F38",
+    "queries": [
+      "single insertion covering codes 8 length binary 70 2026",
+      "\"single-insertion\" covering codes length 8 covering numbers binary 2026"
+    ]
+  },
+  "F39": {
+    "status": "O",
+    "reason": "Determine exact finite cyclic insertion minima beyond FG011. The asymptotic order is now known. Explicit deletion constructions address a different direction.",
+    "related_source": "https://arxiv.org/abs/2612.22538",
+    "group": "F39",
+    "queries": [
+      "cyclic insertion covering codes universal sequences 2026",
+      "\"cyclic\" \"insertion\" covering codes sequences Etzion 2026"
+    ]
+  },
+  "F40": {
+    "status": "?",
+    "reason": "FG030 reports conditional and unconditional intervals. A matching up-to-date asymmetric table was not established.",
+    "related_source": "https://arxiv.org/abs/math/0309081",
+    "group": "F40",
+    "queries": [
+      "asymmetric covering codes D(8,2) binary latest bounds 2026",
+      "\"asymmetric covering codes\" radius 2 D(n,R) binary table",
+      "\"asymmetric binary covering codes\" 2026 D(7,2) exact"
+    ]
+  },
+  "F41": {
+    "status": "V",
+    "reason": "Reproduce the reported eight classes rather than reasserting the classification as open.",
+    "related_source": null,
+    "group": "F41",
+    "queries": [
+      "binary covering arrays 52 strength five eight columns classification 2026"
+    ]
+  },
+  "F42": {
+    "status": "O",
+    "reason": "Determine the unrestricted identifying minima across alphabets four through seven. FG006 gives upper bounds. Linear and group restrictions cannot exclude all smaller sets.",
+    "related_source": "https://arxiv.org/abs/2603.19031",
+    "group": "F42",
+    "queries": [
+      "identifying codes Hamming graphs dimension three exact minima 2026",
+      "\"identifying codes\" Hamming graphs 3 q Shinde 2026"
+    ]
+  },
+  "F43": {
+    "status": "O",
+    "reason": "Determine A(32,12,15). The public 646-word construction gives a lower bound only. Finding 647 is a milestone within this question.",
+    "related_source": "https://applelamps.github.io/codeword-research/",
+    "group": "F43",
+    "queries": [
+      "\"A(32,12,15)\" 647 constant weight codes 2026",
+      "\"A(32,12,15)\" 647 648 best lower bound December 2026"
+    ]
+  },
+  "H01": {
+    "status": "P",
+    "reason": "written classification and arithmetic necessity for m = 10, pending review",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H01",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026"
+    ]
+  },
+  "H02": {
+    "status": "P",
+    "reason": "written necessity for m = 11 and m = 13, pending review",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H02",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026"
+    ]
+  },
+  "H03": {
+    "status": "P",
+    "reason": "proved by hand",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H03",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026"
+    ]
+  },
+  "H04": {
+    "status": "P",
+    "reason": "computer-assisted spectrum for all n ≥ 12, pending independent review",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H04",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026"
+    ]
+  },
+  "H05": {
+    "status": "P",
+    "reason": "written proof of Conjecture A for every size, pending independent review",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H05",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "Kurz polyiamond maximum hull classification proof 2026"
+    ]
+  },
+  "H06": {
+    "status": "V",
+    "reason": "uniform row identities and exact finite checks in Paper 025, pending review",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H06",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "Kurz polyiamond maximum hull classification proof 2026"
+    ]
+  },
+  "H07": {
+    "status": "D",
+    "reason": "Same target, component or restricted case. Retain the original statement for scope.",
+    "related_source": null,
+    "group": "K01",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polycube box minimum hull volume extremal counting counterexample"
+    ]
+  },
+  "H08": {
+    "status": "P",
+    "reason": "proved by hand (the maximum hull area is n + ⌊n²/4⌋ for every n ≥ 1, through X + Y ≤ N + max(c, e) for a king spanning tree)",
+    "related_source": "https://hexagonmath.org/abs/2612.04683v2",
+    "group": "H08",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polyplet maximum hull square reflex corner bound Bezdek"
+    ]
+  },
+  "H09": {
+    "status": "R",
+    "reason": "Previously tabulated in OEIS A096004.",
+    "related_source": "https://oeis.org/A096004",
+    "group": "H09",
+    "queries": [
+      "convex polyiamonds enumeration OEIS A096004 2026"
+    ]
+  },
+  "H10": {
+    "status": "P",
+    "reason": "10a proved. Paper 018 refutes 10b at 85 cells and gives a corrected computer-assisted classification for all n, pending review.",
+    "related_source": "https://hexagonmath.org/abs/2612.07107v1",
+    "group": "H10",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polyhex polyiamond hull area spectrum maximum classification"
+    ]
+  },
+  "H11": {
+    "status": "P",
+    "reason": "proved by hand (coefficient 1/2 for connected complement; coefficient 1/4 without topology hypotheses)",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H11",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polyplet maximum hull square reflex corner bound Bezdek"
+    ]
+  },
+  "H12": {
+    "status": "P",
+    "reason": "refuted (every d ≥ 2 and every choice of lengths; Gori's upper bound, Step 0 and the sign normalisation are now proved as well, so nothing is assumed)",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H12",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "Gori uniqueness star d+1 segments hull volume"
+    ]
+  },
+  "H13": {
+    "status": "D",
+    "reason": "Same target, component or restricted case. Retain the original statement for scope.",
+    "related_source": null,
+    "group": "K05",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026"
+    ]
+  },
+  "H14": {
+    "status": "D",
+    "reason": "Same target, component or restricted case. Retain the original statement for scope.",
+    "related_source": null,
+    "group": "K02",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "Kurz polyiamond maximum hull classification proof 2026"
+    ]
+  },
+  "H15": {
+    "status": "P",
+    "reason": "proved in the coordinate model",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H15",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "optimal regular polygon animals minimum maximum hull k-gons"
+    ]
+  },
+  "H16": {
+    "status": "P",
+    "reason": "refuted as a universal half-polygon limit-shape claim by the three-arm hexagonal family; the necessary equidistribution condition remains valid",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H16",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "optimal regular polygon animals minimum maximum hull k-gons"
+    ]
+  },
+  "H17": {
+    "status": "P",
+    "reason": "written proof for n ≥ 1280 and interval certificate for 144 ≤ n < 1280, pending review. Smaller sizes remain separate.",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H17",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026"
+    ]
+  },
+  "H18": {
+    "status": "V",
+    "reason": "Review the replacement argument separately from H27, which concerns the original counterexample.",
+    "related_source": null,
+    "group": "H18",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polycube box minimum hull volume extremal counting counterexample"
+    ]
+  },
+  "H19": {
+    "status": "D",
+    "reason": "Same target, component or restricted case. Retain the original statement for scope.",
+    "related_source": null,
+    "group": "K01",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polycube box minimum hull volume extremal counting counterexample"
+    ]
+  },
+  "H20": {
+    "status": "D",
+    "reason": "Same target, component or restricted case. Retain the original statement for scope.",
+    "related_source": null,
+    "group": "K04",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "Gori uniqueness star d+1 segments hull volume"
+    ]
+  },
+  "H21": {
+    "status": "B",
+    "reason": "Split across K03 and K06. Enumeration for special sizes does not add a new family.",
+    "related_source": null,
+    "group": "H21",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "optimal regular polygon animals minimum maximum hull k-gons"
+    ]
+  },
+  "H22": {
+    "status": "R",
+    "reason": "proved (published)",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H22",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polyplet maximum hull square reflex corner bound Bezdek"
+    ]
+  },
+  "H23": {
+    "status": "R",
+    "reason": "proved by Kurz (Part II, unrefereed); now checked in Lean",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H23",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polyhex polyiamond hull area spectrum maximum classification"
+    ]
+  },
+  "H24": {
+    "status": "R",
+    "reason": "proved by Kurz",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H24",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026"
+    ]
+  },
+  "H25": {
+    "status": "R",
+    "reason": "proved by Kurz; now checked in Lean",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H25",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polyhex perimeter minimum class numbers Steffanova polyiamond"
+    ]
+  },
+  "H26": {
+    "status": "R",
+    "reason": "proved by Kurz; now checked in Lean",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H26",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026"
+    ]
+  },
+  "H27": {
+    "status": "R",
+    "reason": "proved by Kurz; now checked in Lean",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H27",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polycube box minimum hull volume extremal counting counterexample"
+    ]
+  },
+  "H28": {
+    "status": "R",
+    "reason": "proved by Kurz; now checked in Lean",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H28",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polycube box minimum hull volume extremal counting counterexample"
+    ]
+  },
+  "H29": {
+    "status": "R",
+    "reason": "proved by Kurz",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H29",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026"
+    ]
+  },
+  "H30": {
+    "status": "R",
+    "reason": "Proved by Kurz. Paper 040 gives a bijection for the admissible residues of II.11(5), pending review.",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H30",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polyhex perimeter minimum class numbers Steffanova polyiamond"
+    ]
+  },
+  "H31": {
+    "status": "R",
+    "reason": "proved by Kurz",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H31",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polyhex perimeter minimum class numbers Steffanova polyiamond"
+    ]
+  },
+  "H32": {
+    "status": "R",
+    "reason": "proved by Kurz",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H32",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polyhex perimeter minimum class numbers Steffanova polyiamond"
+    ]
+  },
+  "H33": {
+    "status": "R",
+    "reason": "proved by Kurz",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H33",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polyhex perimeter minimum class numbers Steffanova polyiamond"
+    ]
+  },
+  "H34": {
+    "status": "R",
+    "reason": "proved by Kurz",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H34",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026"
+    ]
+  },
+  "H35": {
+    "status": "R",
+    "reason": "proved by Kurz",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H35",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "Kurz polyiamond maximum hull classification proof 2026"
+    ]
+  },
+  "H36": {
+    "status": "R",
+    "reason": "proved by Kurz; now checked in Lean",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H36",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polycube box minimum hull volume extremal counting counterexample"
+    ]
+  },
+  "H37": {
+    "status": "R",
+    "reason": "proved by Kurz",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H37",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polycube box minimum hull volume extremal counting counterexample"
+    ]
+  },
+  "H38": {
+    "status": "V",
+    "reason": "proved (finite range)",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H38",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polyhex perimeter minimum class numbers Steffanova polyiamond"
+    ]
+  },
+  "H39": {
+    "status": "V",
+    "reason": "verified by computer; Theorem C arithmetic proved",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H39",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polyhex perimeter minimum class numbers Steffanova polyiamond"
+    ]
+  },
+  "H40": {
+    "status": "R",
+    "reason": "proved (for every n in all three tilings)",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "H40",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "polyhex polyiamond hull area spectrum maximum classification"
+    ]
+  },
+  "K01": {
+    "status": "P",
+    "reason": "See Paper 008. General argument proposed, independent review pending.",
+    "related_source": "https://hexagonmath.org/abs/2612.07658v2",
+    "group": "K01",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026"
+    ]
+  },
+  "K02": {
+    "status": "P",
+    "reason": "See Paper 023, 024. General argument proposed, independent review pending.",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "K02",
+    "queries": [
+      "Kurz polyiamond maximum hull classification proof 2026"
+    ]
+  },
+  "K03": {
+    "status": "P",
+    "reason": "See Paper 078. The proposed algorithm returns exact maximizers. A simpler formula is a separate goal.",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "K03",
+    "queries": [
+      "regular polygon animals convex hull exact maximum minimum Kurz 2026",
+      "optimal regular polygon animals minimum maximum hull k-gons"
+    ]
+  },
+  "K04": {
+    "status": "B",
+    "reason": "Umbrella for CH-E2 and CH-E3 plus prescribed-length segments. Paper 154 leaves comparisons. No extra count for the umbrella.",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "K04",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "Gori uniqueness star d+1 segments hull volume"
+    ]
+  },
+  "K05": {
+    "status": "P",
+    "reason": "See Paper 040. Arithmetic bijection proposed. An elementary variant would be a refinement.",
+    "related_source": "https://hexagonmath.org/abs/2612.08245v1",
+    "group": "K05",
+    "queries": [
+      "polyhex class number identity Kurz bijection 2026",
+      "polyhex perimeter minimum class numbers Steffanova polyiamond"
+    ]
+  },
+  "K06": {
+    "status": "P",
+    "reason": "See Paper 083. The fixed-k algorithm enumerates minimizers. No closed form is assumed.",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "K06",
+    "queries": [
+      "Kurz polycubes maximum hull counting formula perfect polycubes 2026",
+      "optimal regular polygon animals minimum maximum hull k-gons"
+    ]
+  },
+  "K07": {
+    "status": "O",
+    "reason": "Only the general higher-dimensional spectrum is counted. The three-dimensional claims in 009–017 need review.",
+    "related_source": "https://arxiv.org/abs/2612.18485",
+    "group": "K07",
+    "queries": [
+      "polycubes convex hull volume spectrum Kurz  2026"
+    ]
+  }
+}

@@ -1,5 +1,7 @@
 # Open problems and campaign results
 
+[Current status audit](AUDIT.md) · The entries below preserve the original research questions and campaign assessments.
+
 A question can be settled in a manuscript while its formal proof remains incomplete. This index records the state of this collection on 26 December 2026. It makes no claim of worldwide openness or priority. Independent mathematical review is pending. Search by ID or follow a numbered link to the PDF. See [proof scopes](PAPERS.md) and [declarations](lean/theorems.json).
 
 [Finite geometry and codes](#finite-geometry-and-codes) · [Convex-hull working list](#convex-hull-working-list) · [Detailed subquestions](#detailed-subquestions) · [JSON](questions.json)
