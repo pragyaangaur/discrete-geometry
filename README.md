@@ -7,7 +7,7 @@
   <a href="PAPERS.md"><img src="https://img.shields.io/badge/pages-1008-157f79?style=for-the-badge" alt="1,008 pages"></a>
   <a href="lean/theorems.json"><img src="https://img.shields.io/badge/Lean-4.36.0-553f91?style=for-the-badge" alt="Lean 4.36.0"></a>
   <a href="https://doi.org/10.5281/zenodo.25339314"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25339314-1682D4?style=for-the-badge" alt="Zenodo DOI"></a>
-  <a href="#palomar-registry"><img src="https://img.shields.io/badge/Palomar-7%20registered-8246AF?style=for-the-badge" alt="7 Palomar registry entries"></a>
+  <a href="#palomar-registry"><img src="https://img.shields.io/badge/Palomar-16%20registered-8246AF?style=for-the-badge" alt="16 Palomar registry entries"></a>
 </p>
 
 **[Browse open problems and research tasks](PROBLEMS.md)** · [Papers](PAPERS.md) · [Lean library](lean/README.md) · [Experiments](EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md)
@@ -82,7 +82,7 @@ The papers below share the default `DiscreteGeometry` build. Individual badges s
 
 ## Palomar Registry
 
-The following principal statements have public [Palomar Registry](https://palomar-registry.org/) entries after mechanical verification and automated editorial review.
+The [Palomar Registry](https://palomar-registry.org/) lists **16 registrations** across seven convex-hull papers and nine papers on finite geometry and codes. Each entry identifies the exact Lean statements checked for that version. The paper links open the manuscripts.
 
 | Paper | Result | Registry entry |
 |---:|---|---|
@@ -93,6 +93,15 @@ The following principal statements have public [Palomar Registry](https://paloma
 | [005](preprints/polyhex-spectrum-gap/paper.pdf) | A missing value in the convex-hull area spectrum of polyhexes | [PALOMAR-2026-12-19-000216](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000216&version=1) |
 | [006](preprints/dplus2-polycubes/paper.pdf) | Maximum-volume polycubes with one more cell than a simplex | [PALOMAR-2026-12-19-000218](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000218&version=1) |
 | [007](preprints/polyiamond-area-spectrum/paper.pdf) | Every intermediate convex-hull area occurs for polyiamonds | [PALOMAR-2026-12-19-000213](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000213&version=1) |
+| [FG002](finite-geometry/manuscripts/affine-avoider-minimum/paper.pdf) | A direct sharp bound for binary affine avoiders | [PALOMAR-2027-01-01-000247](https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000247&version=1) |
+| [FG024](finite-geometry/manuscripts/rank-metric-extension/paper.pdf) | A large-alphabet extension theorem for rank-one-generated codes | [PALOMAR-2027-01-01-000248](https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000248&version=1) |
+| [FG025](finite-geometry/manuscripts/rank-metric-counterexample/paper.pdf) | A counterexample to the rank-one-generated rank-metric extension property | [PALOMAR-2027-01-01-000249](https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000249&version=1) |
+| [FG026](finite-geometry/manuscripts/affine-low-spectrum/paper.pdf) | The complete low-cardinality spectrum of binary affine avoiders | [PALOMAR-2027-01-01-000253](https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000253&version=1) |
+| [FG027](finite-geometry/manuscripts/rank-metric-sharpness/paper.pdf) | Sharpness of kernel-preserving extension bounds for rank-one-generated codes | [PALOMAR-2027-01-01-000250](https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000250&version=1) |
+| [FG029](finite-geometry/manuscripts/affine-spanning-minimum/paper.pdf) | Minimum sizes of affinely spanning binary hyperplane avoiders | [PALOMAR-2027-01-01-000251](https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000251&version=1) |
+| [FG030](finite-geometry/manuscripts/asymmetric-cover-profiles/paper.pdf) | Formal weight-profile bounds and small binary asymmetric covering codes | [PALOMAR-2027-01-01-000254](https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000254&version=1) |
+| [FG031](finite-geometry/manuscripts/rank-metric-boundary/paper.pdf) | Rank-metric extension at the field-size column-span boundary | [PALOMAR-2027-01-01-000255](https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000255&version=1) |
+| [FG033](finite-geometry/manuscripts/regulus-completion/paper.pdf) | Lower bounds and equality structure for cutting completions of prescribed regulus lines | [PALOMAR-2027-01-01-000252](https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000252&version=1) |
 
 The compared Lean statements, proofs and reproducibility metadata are in the [Palomar formalization repository](https://github.com/pragyaangaur/discrete-geometry-palomar).
 
