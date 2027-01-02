@@ -409,7 +409,7 @@
     {
       "id": "K01",
       "question": "How many maximum-volume polycubes have n cells in dimension d ≥ 3 when n > d + 1?",
-      "evidence": "Paper 008 gives a general tree count. An [exhaustive recount](preprints/perfect-polycubes/independent-counts/) agrees for d = 3, n ≤ 12 and d = 4, n ≤ 10. The general proof still needs independent review. The d + 2 case has a principal Lean proof. [006](preprints/dplus2-polycubes/paper.pdf), [008](preprints/perfect-polycubes/paper.pdf)",
+      "evidence": "Paper 008 gives a general tree count. An [exhaustive recount](preprints/perfect-polycubes/independent-counts/) agrees for d = 3, n ≤ 12 and d = 4, n ≤ 10. A [shape-by-shape check](preprints/perfect-polycubes/shapewise-check/) of the criterion finds no exception in the same range. The general proof still needs independent review. The d + 2 case has a principal Lean proof. [006](preprints/dplus2-polycubes/paper.pdf), [008](preprints/perfect-polycubes/paper.pdf)",
       "papers": [
         "006",
         "008"
