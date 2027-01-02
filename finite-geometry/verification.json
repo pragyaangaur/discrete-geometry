@@ -482,8 +482,8 @@
         "FiniteGeometry.AsymmetricCover.lower9_from7",
         "FiniteGeometry.AsymmetricCover.lower9_conditional"
       ],
-      "evidence": "A+C; literal finite support cover, generic rank and puncturing inequalities, exact small minima through length six, unconditional profile lower bounds 13/20/33, exact witnesses 14/23/40, explicitly conditional stronger 22/35/36 bounds; independent exact profile and witness verification. A follow-up now closes D(7,2)=14 and makes 22/35 unconditional.",
-      "provenance": "Contribution 40, printed pp. 173–174. Independent formal verification of source-related bounds and independent witnesses. The 40-word witness matches the cited upper bound and improves the source sample of 41. The separate length-seven follow-up verifies D(7,2)=14; exact D8–D9 and the conditional D8 lower 23 remain open."
+      "evidence": "A+C; literal finite support cover, generic rank and puncturing inequalities, exact small minima through length six, unconditional profile lower bounds 13/20/33, exact witnesses 14/23/40, explicitly conditional stronger 22/35/36 bounds; independent exact profile and witness verification. A length-seven follow-up closes D(7,2)=14 and makes 22/35 unconditional. A length-eight hybrid follow-up establishes D(8,2)=23 (Lean 4.36.0 reduction + pure-RUP LRAT, HAS_RAT=0) and lifts D(9,2)>=36 via lower9_from8.",
+      "provenance": "Contribution 40, printed pp. 173–174. Independent formal verification of source-related bounds and independent witnesses. The 40-word witness matches the cited upper bound and improves the source sample of 41. The length-seven follow-up verifies D(7,2)=14 in Lean; the length-eight follow-up establishes D(8,2)=23 via a hybrid Lean 4.36.0 reduction plus independently checked pure-RUP LRAT proofs (HAS_RAT=0, not replayed in Lean), lifting D(9,2)>=36. Exact D(9,2) (in 36..40) remains open."
     },
     {
       "id": "FG031",
@@ -627,5 +627,5 @@
       "provenance": "Independent resolution of Contribution 04 gaps: exact 7 and 6 beyond full parallel unions. New 39-point construction and independent lower-bound arguments; comprehensive literature priority and human review pending."
     }
   ],
-  "axiom_reports": 871
+  "axiom_reports": 881
 }

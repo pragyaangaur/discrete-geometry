@@ -334,11 +334,11 @@ Supplement §39, p. 168 · [FG011](finite-geometry/manuscripts/cyclic-insertion-
 
 ### <a id="f40"></a>F40 · Binary asymmetric covering
 
-Close the binary asymmetric covering intervals at lengths 7, 8 and 9. The exact length-seven minimum is now 14; determine the exact values at lengths 8 and 9.
+Close the binary asymmetric covering intervals at lengths 7, 8 and 9. Exact minima are now established at lengths 7 (D(7,2)=14, Lean kernel) and 8 (D(8,2)=23, hybrid Lean + pure-RUP LRAT); determine the exact value at length 9 (now in 36--40).
 
-**Evidence** — FG030: fully formalized general rank and puncture bounds, exact n=3–6, unconditional lower 13/20/33 and independent witnesses 14/23/40 at n=7–9. A follow-up closes D(7,2)=14, strengthens the unconditional bounds to 22–23 at n=8 and 35–40 at n=9, and proves D(8,2)≥23 implies D(9,2)≥36. Exact n=8 and n=9 remain open.
+**Evidence** — FG030: fully formalized general rank and puncture bounds, exact n=3–6, unconditional lower 13/20/33 and independent witnesses 14/23/40 at n=7–9. The length-seven follow-up closes D(7,2)=14 in Lean, strengthens the unconditional bounds to 22–23 at n=8 and 35–40 at n=9, and proves D(8,2)≥23 implies D(9,2)≥36. The length-eight hybrid follow-up establishes D(8,2)=23 (Lean 4.36.0 reduction + pure-RUP LRAT, HAS_RAT=0, not replayed in Lean) and lifts D(9,2)≥36 via lower9_from8. Exact n=9 remains open.
 
-Supplement §40, p. 173 · [FG030](finite-geometry/manuscripts/asymmetric-cover-profiles/paper.pdf) · [Length-seven follow-up](finite-geometry/manuscripts/asymmetric-cover-profile-exact-seven/paper.pdf)
+Supplement §40, p. 173 · [FG030](finite-geometry/manuscripts/asymmetric-cover-profiles/paper.pdf) · [Length-seven follow-up](finite-geometry/manuscripts/asymmetric-cover-profile-exact-seven/paper.pdf) · [Length-eight follow-up](finite-geometry/manuscripts/asymmetric-cover-profile-exact-eight/paper.pdf)
 
 ### <a id="f41"></a>F41 · Uniformity of covering arrays
 

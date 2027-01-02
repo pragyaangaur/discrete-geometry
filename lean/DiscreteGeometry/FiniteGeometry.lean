@@ -51,3 +51,6 @@ import FiniteGeometry.SaturationLower
 import FiniteGeometry.RankMetricExactBoundary
 import FiniteGeometry.PerfectSumRank
 import FiniteGeometry.SpecialDirections
+import FiniteGeometry.AsymmetricCoverEightCore
+import FiniteGeometry.AsymmetricCoverEightAnalytic
+import FiniteGeometry.AsymmetricCoverEightLayouts
