@@ -4,6 +4,7 @@ Run each example from the repository root with Python 3. Keep assertions enabled
 
 | Question | Command | What to check |
 |---|---|---|
+| [K01](QUESTIONS.md#k01) | `python3 -B preprints/polycube-count-growth/test_formula.py` | Polycube counts from the growth formula against listed and published values |
 | [F42](QUESTIONS.md#f42) | `python3 finite-geometry/manuscripts/identifying-code-seven/verify.py` | Witness sizes 34 and 47, coverage and distinct identifiers |
 | [F16](QUESTIONS.md#f16) | `python3 finite-geometry/manuscripts/grassmann-resolving/verify.py` | Distinct distance signatures for 2,667 lines |
 | [K04](QUESTIONS.md#k04) | `python3 preprints/strict-spatial-cuts/verify.py` | Linear and quadratic exclusions within the geometric reduction |

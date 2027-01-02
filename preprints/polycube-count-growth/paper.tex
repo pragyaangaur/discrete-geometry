@@ -1,0 +1,224 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Fix}{\operatorname{Fix}}
+\title[Counting maximum-volume polycubes]{Counting maximum-volume polycubes in a fixed dimension}
+\author{Nishchay Singh}
+\date{2 January 2027. Written proof, not reviewed by a human expert.}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Let $c_d(n)$ be the number of $n$-cell polycubes in $\Z^d$ whose convex hull has the largest possible volume, counted up to all lattice symmetries. For fixed $d$ we prove that $c_d(n)$ is a quasi-polynomial in $n$ for $n\ge d+1$, of degree $3(d-1)$ and with period dividing $2d$, and we determine its order of growth on each residue class up to one constant depending on $d$. The proof compresses the edge-coloured trees of Gaur's criterion for these polycubes to finitely many types. It is conditional on that criterion, which is itself a preprint. We also report computed values and an explicit formula for $d=3$ obtained by interpolation.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+A \emph{polycube} with $n$ cells is a set of $n$ translates of $[0,1]^d$ by integer vectors, connected through shared facets. We identify it with its set of lower corners, whose adjacency graph joins corners at distance one. A \emph{maximizer} is a polycube whose convex hull has the largest volume among all polycubes with $n$ cells in $\Z^d$. Let $c_d(n)$ be the number of maximizers up to translation, coordinate permutations and reflections. A \emph{quasi-polynomial} of period dividing $N$ is a function that agrees with a polynomial on each residue class modulo $N$.
+
+\begin{theorem}\label{main}
+Fix $d\ge1$. Assume the tree criterion stated in Section~\ref{sec:criterion}. For $n\ge d+1$ the function $c_d(n)$ is a quasi-polynomial in $n$ with period dividing $2d$, and its polynomial on every residue class has degree $3(d-1)$. For $d\ge2$ there is a constant $L_d>0$, depending only on $d$, such that if $n-1=qd+r$ with $0\le r<d$, then for fixed $r$ and $n\to\infty$
+\[
+ c_d(n)\sim\frac{L_d}{2^d\,r!\,(d-r)!\,d^{3d-3}}\;n^{3d-3}.
+\]
+\end{theorem}
+
+\subsection*{Relation to earlier work}
+For $d=2$ Kurz \cite{kurz08} gave an explicit formula, a cubic polynomial on each residue class modulo~$4$. The monograph \cite[II.5]{source} lists a counting formula for $n>d+1$ as open. For $n=d+2$ Gaur \cite{gaur6} identified the classes with trees carrying a marked pair of edges. For all $n$, Gaur \cite{gaur} gave a sum over all unlabelled trees with $n$ vertices. That sum is finite, but its number of terms grows quickly with $n$, and it does not show how $c_d(n)$ behaves as $n$ varies. Theorem~\ref{main} concerns this behaviour. A limited literature search is described in Section~\ref{sec:scope}. We make no claim of priority.
+
+\section{The tree criterion}\label{sec:criterion}
+Consider a tree whose edges are coloured by $1,\dots,d$ and let $m_i$ be the number of edges of colour $i$. For a colour $i$ that occurs, let $P_i$ be the smallest subtree containing all its edges. We use the following result, \cite[Theorem~1]{gaur}, in the case $n\ge d+1$, where every colour must occur.
+
+\medskip
+\noindent\textbf{Criterion.} \emph{A polycube with $n\ge d+1$ cells is a maximizer if and only if its adjacency graph is a tree and, colouring each edge by its axis,}
+\begin{itemize}
+\item[(i)] \emph{the counts $m_1,\dots,m_d$ differ pairwise by at most one;}
+\item[(ii)] \emph{each $P_i$ is a path, and along it all edges of colour $i$ step in the same direction;}
+\item[(iii)] \emph{the digraph $D$ on the colours, with an arrow $i\to j$ for $i\ne j$ whenever $P_i$ contains an edge of colour $j$, has no directed cycle.}
+\end{itemize}
+\medskip
+
+Orient every edge of the adjacency tree in the direction in which its coordinate increases. A \emph{structure} with counts $(m_1,\dots,m_d)$, all $m_i\ge1$, is a tree with coloured and oriented edges that satisfies (ii) and (iii). In (ii) the condition is that the edges of colour $i$ are oriented alike along $P_i$. We do not require (i). Isomorphisms of structures preserve colours and orientations. Structures, and the types defined below, are always counted up to isomorphism.
+
+\begin{proposition}\label{real}
+For $n\ge d+1$, translation classes of maximizers correspond bijectively to isomorphism classes of structures with $n-1$ edges whose counts satisfy \textup{(i)}.
+\end{proposition}
+\begin{proof}
+A maximizer gives such a structure by the criterion, and translates give isomorphic structures. Conversely, let a structure be given. Put one vertex at the origin and let each edge of colour $i$ be a step $+e_i$ along its orientation. Let $x\ne y$ be vertices. The path from $x$ to $y$ meets $P_i$ in a path, so by (ii) it crosses all its edges of colour $i$ in the same sense. Hence the $i$-th coordinate of $y-x$ is, up to sign, the number of edges of colour $i$ on the path from $x$ to $y$. So $y\ne x$ as points, and $y-x$ is a unit vector only if the path is a single edge. The vertices therefore form a polycube whose adjacency graph is exactly the tree. It is determined up to translation, and it is a maximizer by the criterion. The two constructions are inverse to each other.
+\end{proof}
+
+\begin{lemma}\label{rigid}
+A structure has no automorphism other than the identity.
+\end{lemma}
+\begin{proof}
+The construction in the last proof did not use (i), so it realizes any structure as a finite set of points in $\Z^d$. An automorphism preserves all steps, so it acts as a translation of this finite set and is trivial.
+\end{proof}
+
+\section{Compression to finitely many types}
+In a structure, suppress every vertex of degree two whose two edges have the same colour. By (ii) these two edges are oriented alike, so the result is again a tree with coloured, oriented edges. We call it the \emph{type} of the structure and its edges \emph{segments}. Each segment has a positive integer length, the number of edges it replaces.
+
+Conditions (ii) and (iii) depend only on the type. Thus a structure with counts $(m_i)$ is the same as a type together with positive integer lengths on its segments such that the lengths of the segments of colour $i$ add up to $m_i$. A type with all lengths equal to one is itself a structure, so types have no nontrivial automorphisms by Lemma~\ref{rigid}. Hence different length assignments on one type give nonisomorphic structures.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.8,every node/.style={font=\small}]
+\draw[very thick] (0,0)--(10,0);
+\foreach \x in {0,2,4,6,8,10} \fill (\x,0) circle(2.2pt);
+\draw[thick,dashed] (2,0)--(2,1.5) (6,0)--(6,1.5);
+\draw[thick,dotted] (4,0)--(4,-1.5) (8,0)--(8,-1.5);
+\foreach \x/\y in {2/1.5,6/1.5,4/-1.5,8/-1.5} \fill (\x,\y) circle(2.2pt);
+\node[below] at (.9,0) {colour $1$};
+\node[right] at (6.05,.9) {colour $2$};
+\node[right] at (8.05,-.9) {colour $3$};
+\end{tikzpicture}
+\caption{A type with $d=3$ and the maximum number $4d-3=9$ of segments. Colour $1$ has five segments, and colours $2$ and $3$ have two each. The digraph $D$ has the two arrows $2\to1$ and $3\to1$.}\label{fig}
+\end{figure}
+
+\begin{lemma}\label{seg}
+A type with $k\ge1$ colours has at most $4k-3$ segments.
+\end{lemma}
+\begin{proof}
+We prove a stronger statement. Let $V$ be a set of vertices of a structure with $k$ colours, and let $\rho(V)$ be the number of segments when the vertices in $V$ are not suppressed. Then
+\begin{equation}\label{rho}
+ \rho(V)\le 4k-3+\sum_{v\in V}(3-\deg v).
+\end{equation}
+The lemma is the case $V=\varnothing$.
+
+Let $k=1$. The tree is a path. An interior vertex in $V$ has degree two, contributes $1$ to the sum and adds one segment. An end in $V$ contributes $2$ and adds none. So \eqref{rho} holds.
+
+Let $k\ge2$. Since $D$ has no directed cycle, it has a sink $i$. Then $P_i$ consists of edges of colour $i$ only, and it contains all of them. Contract $P_i$ to a vertex $u$. For $j\ne i$ the smallest subtree containing colour $j$ in the new tree is the image of $P_j$. It is a path that carries the remaining edges of $P_j$ in the same order and with the same orientations. So (ii) holds, the new digraph is $D$ with $i$ deleted, and we have a structure with $k-1$ colours.
+
+Let $Y$ be the set of vertices of $V$ on $P_i$. For $y\in Y$ let $a_y$ be the number of edges at $y$ that are not on $P_i$. Let $b$ be the number of all other edges that have exactly one endpoint on $P_i$. Then $\deg u=b+\sum_{y\in Y}a_y$. A vertex of $P_i$ that lies on an edge outside $P_i$ is an endpoint of edges of two colours, so it is not suppressed. Hence the segments outside $P_i$ are those of the contracted structure in which $u$ and the vertices of $V\setminus Y$ are not suppressed. The path $P_i$ is cut into at most $1+b+t$ segments, where $t$ is the number of vertices in $Y$ that are interior to $P_i$. By induction
+\begin{align*}
+ \rho(V)&\le 4(k-1)-3+\sum_{v\in V\setminus Y}(3-\deg v)+\Bigl(3-b-\sum_{y\in Y}a_y\Bigr)+(1+b+t)\\
+ &=4k-3+\sum_{v\in V\setminus Y}(3-\deg v)+t-\sum_{y\in Y}a_y .
+\end{align*}
+If $y\in Y$ is interior to $P_i$, then $3-\deg y=1-a_y$. If $y$ is an end of $P_i$, then $3-\deg y=2-a_y\ge-a_y$. So $t-\sum_{y\in Y}a_y\le\sum_{y\in Y}(3-\deg y)$, and \eqref{rho} follows.
+\end{proof}
+
+For fixed $d$ there are therefore only finitely many types with $d$ colours.
+
+\begin{lemma}\label{poly}
+Let $F(m_1,\dots,m_d)$ be the number of structures with counts $m_1,\dots,m_d\ge1$. Then
+\[
+ F(m_1,\dots,m_d)=\sum_{\tau}\prod_{i=1}^d\binom{m_i-1}{s_i(\tau)-1},
+\]
+where $\tau$ runs over all types with $d$ colours and $s_i(\tau)$ is the number of segments of colour $i$. In particular $F$ is a polynomial in $m_1,\dots,m_d$.
+\end{lemma}
+\begin{proof}
+There are $\binom{m-1}{s-1}$ ways to write $m\geq 1$ as an ordered sum of $s$ positive integers. For $m\ge1$ this is a polynomial in $m$ of degree $s-1$, including the cases $m<s$, where it vanishes.
+\end{proof}
+
+\section{Counting up to symmetry}
+Let $n\ge d+1$ and $n-1=qd+r$ with $0\le r<d$, so $q\ge1$. By (i), every symmetry class of maximizers contains one with counts
+\[
+ m=(q,\dots,q,q+1,\dots,q+1),
+\]
+where $q+1$ occurs $r$ times. Two maximizers with these counts are equivalent if and only if, up to translation, a signed permutation of the axes that preserves $m$ maps one to the other. These signed permutations form a group $G$ of order $2^d\,r!\,(d-r)!$. It acts on structures by renaming colours and reversing the orientation of the colours that receive a sign. Burnside's lemma gives
+\begin{equation}\label{burnside}
+ c_d(n)=\frac1{|G|}\sum_{g\in G}\Fix(g),
+\end{equation}
+where $\Fix(g)$ is the number of structures with counts $m$ that are isomorphic to their image under $g$.
+
+\begin{lemma}\label{fix}
+For every $g\in G$, $\Fix(g)$ is a sum over finitely many types, chosen independently of $n$ for fixed $r$, of products over the cycles of $g$ on the colours. A cycle of colours with common count $m_*$, whose colours have $s$ segments each, contributes one of the following factors, according to the product of the signs of $g$ around the cycle.
+\begin{itemize}
+\item Product $+1$: $\binom{m_*-1}{s-1}$.
+\item Product $-1$ and $s$ odd: $\binom{\lfloor(m_*-1)/2\rfloor}{(s-1)/2}$.
+\item Product $-1$ and $s$ even: $\binom{m_*/2-1}{s/2-1}$ if $m_*$ is even, and $0$ if $m_*$ is odd.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+A structure fixed by $g$ has a bijection $\varphi$ of its tree that preserves adjacency, maps colour $i$ to colour $g(i)$, and preserves or reverses orientations according to the signs of $g$. By Lemma~\ref{rigid} it is unique. It induces such a map on the type, which is again unique. So we sum over the types that admit such a map, and count the length assignments invariant under it. Colours in one cycle have equal counts, because $g$ preserves $m$, and equal numbers of segments. The invariance conditions for different cycles involve disjoint sets of lengths.
+
+Consider a cycle with $c$ colours and a colour $i$ in it. The lengths for colour $i$ determine those for the other colours of the cycle, and the only remaining condition is invariance under $\varphi^c$, which maps $P_i$ to itself. If the product of signs is $+1$, then $\varphi^c$ preserves the orientation along $P_i$ and fixes $P_i$ pointwise. There is no condition on the $s$ lengths. If the product is $-1$, then $\varphi^c$ reverses $P_i$, and the sequence of lengths must be a palindrome with sum $m_*$. For $s$ even, half of the sequence is an arbitrary composition of $m_*/2$ into $s/2$ parts. For $s$ odd, choose an ordered sequence of $(s-1)/2$ positive integers with sum at most $\lfloor(m_*-1)/2\rfloor$. The middle length is then determined and positive. There are $\binom{\lfloor(m_*-1)/2\rfloor}{(s-1)/2}$ choices.
+\end{proof}
+
+\section{Proof of the theorem}
+\begin{proof}[Proof of Theorem~\ref{main}]
+\emph{Quasi-polynomial.} Each factor in Lemma~\ref{fix} is a polynomial in $m_*$ on the even integers $m_*\ge1$ and on the odd integers $m_*\ge1$. Every $m_*$ equals $q$ or $q+1$. If $r$ and the parity of $q$ are fixed, the types and the factors to be used do not change with $n$, so \eqref{burnside} is a polynomial in $q$, and hence in $n$. Fixing $r$ and the parity of $q$ is the same as fixing $n$ modulo $2d$.
+
+\emph{Degree.} By Lemma~\ref{seg} a type contributes to $F$ a term of degree
+\[
+ \sum_{i=1}^d(s_i-1)\le4d-3-d=3(d-1).
+\]
+This is attained. Take one colour as an uninterrupted path. Let every other colour be a path cut at one interior point, and attach its two parts to the first path, using $2(d-1)$ distinct interior points in all, as in Figure~\ref{fig}. The path spanned by any other colour consists of its own two parts and a piece of the first path. So (ii) holds for suitable orientations, every arrow of $D$ ends at the first colour, and (iii) holds. The first colour has $2d-1$ segments and the others have two each, $4d-3$ in all. The leading terms of all types of maximal degree are positive, so $F(q,\dots,q)$ and $F(m)$ have degree $3(d-1)$ in $q$ with the same leading coefficient. Call it $L_d$. The term $g=1$ in \eqref{burnside} is $F(m)$, and the factors of the other terms, being binomial coefficients, grow at most as fast, as we now check.
+
+A cycle of $c$ colours with $s$ segments each accounts for $c(s-1)$ in $\sum_i(s_i-1)$. By Lemma~\ref{fix} its factor has degree at most $s-1$, and at most $\lceil s/2\rceil-1$ if the product of signs is $-1$. So no type contributes degree more than $3(d-1)$ to any $\Fix(g)$. All $\Fix(g)$ are nonnegative. Hence $c_d(n)\ge F(m)/|G|$, and the degree is exactly $3(d-1)$ on every residue class.
+
+\emph{Leading term.} Let $d\ge2$ and $g\ne1$. We show that $\Fix(g)$ has degree less than $3(d-1)$. Since $g\neq 1$, some cycle has $c\ge2$ or product of signs $-1$. If $s\ge2$ on such a cycle, its factor has degree less than $c(s-1)$, and the type contributes degree less than $3(d-1)$. If $s=1$, the type has a colour $i$ with a single segment. Then $P_i$ consists of colour $i$ only, so $i$ is a sink, and all other edges meeting $P_i$ do so at its ends, since an interior attachment would cut the segment. Contract $P_i$ to $u$ and apply \eqref{rho} with $V=\{u\}$ to the resulting structure with $d-1$ colours. The type has at most
+\[
+ 4(d-1)-3+(3-\deg u)+1=4d-3-\deg u<4d-3
+\]
+segments, because $\deg u\ge1$ when $d\ge2$. So again the degree is less than $3(d-1)$.
+
+Therefore only $g=1$ contributes to the leading term of \eqref{burnside}. This gives $c_d(n)\sim L_d\,q^{3d-3}/|G|$, and $q\sim n/d$.
+\end{proof}
+
+\section{Computed values}\label{sec:values}
+This section reports computations. They are not used in the proof.
+
+The program \texttt{formula\_free.py} evaluates \eqref{burnside} by a recursion that repeatedly removes sinks of $D$, without listing trees or polycubes. We do not prove its correctness here. Section~\ref{sec:scope} lists the comparisons made.
+\begin{center}\small
+\begin{tabular}{c*{9}{r}}
+\toprule
+$n$&5&6&7&8&9&10&11&12&13\\
+\midrule
+$d=3$&9&31&48&260&532&381&2035&3652&2189\\
+$d=4$&3&27&165&561&854&8240&30542&49887&30251\\
+$d=5$&3&6&79&766&4547&15407&23192&332355&1865774\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $d=5$ the entry with $n=5$ lies outside the range of Theorem~\ref{main}.
+
+By Theorem~\ref{main} the polynomial for $d=3$ on each residue class modulo $6$ has degree $6$, so seven values determine it. Interpolating the output of the program gives, for $n\ge4$,
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{cl}
+\toprule
+$n\bmod6$&$c_3(n)$\\
+\midrule
+$0$&$(8n^6-45n^5+72n^4+9n^3-54n^2+648n)/3888$\\
+$1$&$(8n^6-45n^5+105n^4+257n^3+63n^2+3396n+7880)/11664$\\
+$2$&$(8n^6-45n^5+72n^4+133n^3+342n^2+360n+512)/3888$\\
+$3$&$(8n^6-45n^5+60n^4+117n^3-135n^2+648n+243)/3888$\\
+$4$&$(8n^6-45n^5+69n^4+293n^3-558n^2+1272n+4064)/11664$\\
+$5$&$(8n^6-45n^5+60n^4+49n^3+405n^2-444n-913)/3888$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These formulas depend on the program as well as on the theorem. They agree with it for $4\le n\le300$. A second program, \texttt{formula\_fixed.py}, evaluates $F$. Its correctness is also tested but not proved. The leading coefficients of $F(q,\dots,q)$ obtained from its output are
+\[
+ L_2=2,\qquad L_3=24,\qquad L_4=752,\qquad L_5=45120 .
+\]
+We know no closed form for $L_d$.
+
+\section{Verification and scope}\label{sec:scope}
+\emph{Checks.} The following comparisons gave no mismatch.
+\begin{itemize}
+\item $F$ against a direct listing of coloured trees, for all $45$ count vectors with $n\le8$, taken up to order and including the empty one for $n=1$.
+\item $c_2(n)$ against the formula of \cite{kurz08} for $n\le200$.
+\item $c_3(n)$ for $n\le12$ and $c_4(n)$ for $n\le10$ against counts obtained by listing all polycubes and computing each hull volume exactly. These counts do not use the tree criterion. The listing program is in the directory \texttt{perfect-polycubes/independent-counts} of the repository containing \cite{gaur}.
+\item $c_3(13)$, $c_4(11)$ and $c_5(n)$ for $7\le n\le9$ against a listing of coloured trees. This uses the criterion. The values $c_3(13)$, $c_4(11)$ and $c_5(9)$ were predicted before they were listed.
+\item Lemma~\ref{seg} for all structures with at most three colours and $n\le10$. The bounds $1,5,9$ are reached.
+\end{itemize}
+
+\emph{Limits.} The proof has not been reviewed by a human expert and has not been formalized. The theorem is conditional on \cite[Theorem~1]{gaur}, a preprint whose proof also awaits independent review. For $d=3$, $n\le12$ and $d=4$, $n\le10$ that criterion was compared with the exact hull volume of every polycube, $825{,}563{,}961$ up to translation, and no exception was found (pull request 7 of the repository containing \cite{gaur}). This is evidence for those sizes only. The period of $c_d(n)$ is shown to divide $2d$. It is $1$ for $d=1$ and $4$ for $d=2$ \cite{kurz08}, and the computed formulas for $d=3$ have period $6$. We do not determine it in general.
+
+\emph{Literature.} On 29 December 2026 we read Section II.5 of \cite{source}, searched the rest of it by keyword, and checked \cite{kurz08}, \cite{gaur}, the repository containing \cite{gaur}, the OEIS and general web search. We did not find Theorem~\ref{main}. This does not establish novelty.
+
+\section*{AI disclosure}
+Claude (Anthropic), working in Claude Code, found the statement, wrote the proof, the programs and this manuscript, and ran the checks. Two separate Claude sessions reviewed drafts. The first found a gap in the realization step, which is now Proposition~\ref{real}. The second found no error in the proof. It wrote its own programs, not included here, which confirmed Lemma~\ref{fix} in $230$ small cases and the explicit formulas for $d=3$ and $4\le n\le300$ from a list of all types. These reviews are not peer review.
+
+\begin{thebibliography}{9}
+\bibitem{gaur6} P. Gaur, \emph{Maximum-volume polycubes with one more cell than a simplex}, research manuscript, 2026.
+\bibitem{gaur} P. Gaur, \emph{A tree criterion and a counting formula for polycubes of maximum convex hull volume}, research manuscript, 2026. \url{https://hexagonmath.org/abs/2612.07658v2}.
+\bibitem{kurz08} S. Kurz, \emph{Convex hulls of polyominoes}, Beitr\"age Algebra Geom. \textbf{49} (2008), 125--136. \url{https://arxiv.org/abs/math/0702786}.
+\bibitem{source} S. Kurz, \emph{Polyominoes with maximum convex hull: a diploma thesis and beyond}, arXiv:2612.18485v1, 2026. \url{https://arxiv.org/abs/2612.18485}.
+\end{thebibliography}
+\end{document}

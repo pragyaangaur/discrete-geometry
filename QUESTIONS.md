@@ -418,7 +418,7 @@ These 26 entries break the monograph questions into smaller claims and verificat
 | ID | Target | Source | Where to start |
 |---|---|---|---|
 | <a id="ch-a1"></a>CH-A1 | Characterize perfect polycubes combinatorially. | §II.5 | [008](preprints/perfect-polycubes/paper.pdf) |
-| <a id="ch-a2"></a>CH-A2 | Count maximizers up to lattice symmetries beyond d+2 cells. | §II.5 | [006](preprints/dplus2-polycubes/paper.pdf), [008](preprints/perfect-polycubes/paper.pdf) |
+| <a id="ch-a2"></a>CH-A2 | Count maximizers up to lattice symmetries beyond d+2 cells. | §II.5 | [006](preprints/dplus2-polycubes/paper.pdf), [008](preprints/perfect-polycubes/paper.pdf), [growth in n for fixed d](preprints/polycube-count-growth/) (review pending) |
 | <a id="ch-b1"></a>CH-B1 | For n≥5 prove necessity of n+2=abc, a,b,c≥2, for m=10. | §II.6 | [012](preprints/polycube-excess-ten-eleven/paper.pdf) |
 | <a id="ch-b2"></a>CH-B2 | For n≥5 prove every m=10 figure is a box with two cells removed. | §II.6 | [012](preprints/polycube-excess-ten-eleven/paper.pdf) |
 | <a id="ch-b3"></a>CH-B3 | For m = 11 and n ≥ 7, must one of the factorization or congruence conditions of Paper 012 hold? | §II.6 | [012](preprints/polycube-excess-ten-eleven/paper.pdf) |
