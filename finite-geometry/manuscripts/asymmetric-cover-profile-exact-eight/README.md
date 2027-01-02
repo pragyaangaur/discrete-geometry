@@ -12,8 +12,8 @@ This work establishes $D(8,2) = 23$ for downward radius-two binary asymmetric co
 
 Following the FG017 pattern (`binary-regular-q-graph-nonexistence`), the proof is hybrid-verified:
 
-- **Lean 4.36.0 kernel-verified (`[propext, Classical.choice, Quot.sound]` only):** the 53-profile enumeration record (`AsymmetricCoverEightCore.lean`), the six analytic `triangle-slack-0` eliminations (`AsymmetricCoverEightAnalytic.lean`), and the $S_8$ relabeling and stabilizer invariance lemmas (`AsymmetricCoverEightLayouts.lean`).
-- **Independently checked pure-RUP LRAT (`HAS_RAT=0`, not replayed in the Lean kernel):** the remaining 47 surviving profiles across 84 branches, trimmed and checked by `scripts/lratTool.cpp`.
+- **Lean 4.36.0 kernel-verified (`[propext, Classical.choice, Quot.sound]` only):** validity and length of the 53-profile record (`AsymmetricCoverEightCore.lean`), the six analytic `triangle-slack-0` eliminations (`AsymmetricCoverEightAnalytic.lean`), and the $S_8$ relabeling and fixed-set invariance lemmas (`AsymmetricCoverEightLayouts.lean`).
+- **External (not verified in the Lean kernel):** profile enumeration completeness (`scripts/solve8.py`), symmetry-cut and canonical CNF generation (`scripts/generateCnf8.py`, `scripts/phase5SymmetryCut.py`), and the 47 surviving profiles across 84 pure-RUP LRAT branches (`HAS_RAT=0`), checked independently by `scripts/lratTool.cpp`.
 
 None of the Lean modules use `sorry`, `admit`, `native_decide`, `axiom`, or `opaque`.
 
@@ -24,12 +24,12 @@ All Lean paths are relative to `lean/DiscreteGeometry/`.
 | Claim | Declaration | File |
 | :--- | :--- | :--- |
 | Layer upper bound on `Fin 8` | `layer8_le_choose` | `FiniteGeometry/AsymmetricCoverEightCore.lean` |
-| 53 surviving profiles at $(n,M)=(8,22)$ | `survivingProfiles8_length`, `survivingProfiles8_all_valid` | `FiniteGeometry/AsymmetricCoverEightCore.lean` |
+| 53-profile record length and validity at $(n,M)=(8,22)$ | `survivingProfiles8_length`, `survivingProfiles8_all_valid` | `FiniteGeometry/AsymmetricCoverEightCore.lean` |
 | Triangle-slack-0 pairwise overlap $\le 2$ | `inter_card_le_two_of_triSlack0` | `FiniteGeometry/AsymmetricCoverEightAnalytic.lean` |
 | Analytic elimination of `001263631`, `001263541`, `001263451` | `no_cover_triSlack0_a3_lt3` | `FiniteGeometry/AsymmetricCoverEightAnalytic.lean` |
 | Analytic elimination of `001434541`, `010434451`, `001434451` | `no_cover_triSlack0_a5_eq4` | `FiniteGeometry/AsymmetricCoverEightAnalytic.lean` |
 | $S_8$ relabeling preserves cardinality, layers, and covering | `relabel_card`, `relabel_layer`, `relabel_covers` | `FiniteGeometry/AsymmetricCoverEightLayouts.lean` |
-| Stabilizer fixes bottom-layer words | `stabilizer_preserves_fixed` | `FiniteGeometry/AsymmetricCoverEightLayouts.lean` |
+| Stabilizer preserves fixed subset $F$ | `stabilizer_preserves_fixed` | `FiniteGeometry/AsymmetricCoverEightLayouts.lean` |
 | 47 remaining profiles (84 branches, `HAS_RAT=0`) | Pure-RUP LRAT traces | `scripts/phase5SymmetryCut.py`, `scripts/lratTool.cpp` |
 
 ## Pure-RUP LRAT progression
@@ -58,10 +58,10 @@ Phase 5 reduced the top 6 profiles from `6,452,252` to `5,750,320` lines (`-701,
 Located in `finite-geometry/manuscripts/asymmetric-cover-profile-exact-eight/scripts/`:
 
 - `solve8.py`: enumerates the 62 raw and 53 surviving profiles at $(n,M)=(8,22)$ and provides `CnfBuilder`.
-- `generateCnf8.py`: canonical DIMACS generator (`vars 1..256`, covering clauses `1..256`, cardinality, puncture, and layout clauses) with `--selftest`.
+- `generateCnf8.py`: deterministic DIMACS generator for all 84 branches (`vars 1..256`, covering clauses `1..256`, cardinality, puncture, and layout clauses). Derives `expectedBranches()` in code, supports `--out-dir` and `--selftest`.
 - `phase5SymmetryCut.py`: computes exact stabilizers $\mathrm{Stab}(F)$ and `w=7` sorting clauses for the top 6 profiles, with exhaustive $\binom{8}{a_7}$ self-tests (`--selftest`) and solver runner (`--run-sat`).
 - `lratTool.cpp`: C++17 pure-RUP LRAT trimmer and checker (standard library only).
-- `verify.py`: runs `--mode selftest`, `--mode replay` (SHA-256 + `.lrat.gz` streaming via `lratTool`), or `--mode regen`.
+- `verify.py`: single-command verifier (`--mode replay`, `--mode selftest`, or `--mode regen`). Regenerates all 84 CNFs deterministically, validates `cnfSha256` and manifest completeness against `expectedBranches()`, and checks every `.lrat.gz` via `lratTool` with `HAS_RAT=0`. No `assert` statements are used in verification scripts so `python3 -O` cannot skip checks.
 
 ## Replay commands
 
@@ -88,11 +88,25 @@ python3 generateCnf8.py --selftest
 python3 verify.py --mode selftest
 ```
 
-Replay the checked-in compressed `.lrat.gz` certificates against `../verification.json`:
+Deterministically regenerate all 84 CNFs, check `cnfSha256` and manifest completeness, and replay all checked-in `.lrat.gz` certificates via `lratTool check` (`HAS_RAT=0`) in one command:
 
 ```bash
 python3 verify.py --mode replay --manifest ../verification.json --cert-dir ../certs
 ```
+
+## Lean 4.36.0 replay benchmark
+
+Five branches were emitted as standalone propositional Lean 4.36.0 files and replayed one job at a time (10 GiB RSS cap, 180 s timeout):
+
+| Branch | LRAT lines | Lean (MiB) | Time (s) | Peak RSS (MiB) | Status |
+| :--- | ---: | ---: | ---: | ---: | :--- |
+| `001354351:ov1_1020` | 409 | 0.12 | 2.01 | 532.7 | PASS (no axioms) |
+| `001354351:ov1_1110` | 413 | 0.12 | 0.81 | 536.6 | PASS (no axioms) |
+| `001244821:0012-punc-uns_b00` | 1,529 | 2.78 | 8.64 | 1,914.6 | PASS (no axioms) |
+| `003144451:0031-v1-punc-uns_b00` | 7,812 | 11.63 | 32.06 | 5,393.0 | PASS (no axioms) |
+| `001254541:0012-nopu-def_b00` | 38,661 | 70.46 | 76.13 | 10,243.0 | `MEM_CAP_EXCEEDED` |
+
+As a rough linear scaling estimate from the 38,661-line file (1.87 KiB of Lean source per LRAT line), the peak branch (763,303 lines) is roughly 1.36 GiB of Lean source and all 84 branches (7,506,542 lines) are roughly 13.4 GiB before elaboration and kernel overhead.
 
 Regenerate with CaDiCaL 3.1.1 (commit `601d873c26b9061c6f35a5a39d59a18ed175010e`) and trim/check with `lratTool`:
 

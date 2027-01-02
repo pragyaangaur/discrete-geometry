@@ -1,0 +1,62 @@
+[
+  {
+    "branch": "001354351:ov1_1020",
+    "lratLines": 409,
+    "keptSteps": 205,
+    "rawSteps": 205,
+    "keptUnits": 1489,
+    "vars": 183,
+    "orig": 230,
+    "leanBytes": 125330,
+    "emitSec": 0.03,
+    "leanFile": "B_001354351_ov1_1020.lean"
+  },
+  {
+    "branch": "001354351:ov1_1110",
+    "lratLines": 413,
+    "keptSteps": 207,
+    "rawSteps": 207,
+    "keptUnits": 1491,
+    "vars": 185,
+    "orig": 232,
+    "leanBytes": 125796,
+    "emitSec": 0.03,
+    "leanFile": "B_001354351_ov1_1110.lean"
+  },
+  {
+    "branch": "001244821:0012-punc-uns_b00",
+    "lratLines": 1529,
+    "keptSteps": 953,
+    "rawSteps": 953,
+    "keptUnits": 43514,
+    "vars": 370,
+    "orig": 556,
+    "leanBytes": 2918071,
+    "emitSec": 0.16,
+    "leanFile": "B_001244821_0012_punc_uns_b00.lean"
+  },
+  {
+    "branch": "003144451:0031-v1-punc-uns_b00",
+    "lratLines": 7812,
+    "keptSteps": 4916,
+    "rawSteps": 4916,
+    "keptUnits": 172320,
+    "vars": 447,
+    "orig": 695,
+    "leanBytes": 12191554,
+    "emitSec": 0.67,
+    "leanFile": "B_003144451_0031_v1_punc_uns_b00.lean"
+  },
+  {
+    "branch": "001254541:0012-nopu-def_b00",
+    "lratLines": 38661,
+    "keptSteps": 24492,
+    "rawSteps": 24492,
+    "keptUnits": 902779,
+    "vars": 685,
+    "orig": 1169,
+    "leanBytes": 73884804,
+    "emitSec": 4.64,
+    "leanFile": "B_001254541_0012_nopu_def_b00.lean"
+  }
+]

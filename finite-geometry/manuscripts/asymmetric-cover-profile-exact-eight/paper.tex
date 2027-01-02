@@ -18,7 +18,7 @@
 \begin{document}
 
 \begin{abstract}
-Let $D(n,2)$ be the minimum cardinality of a binary code of length $n$ that covers every word of length $n$ downward within radius two. Contribution~40 of Kurz's research supplement reports $D(7,2)=14$ and $D(8,2)=23$. Building on FG030 (which formalizes the $23$-word upper-bound witness at length eight and the reduction $D(8,2)\ge 23\implies D(9,2)\ge 36$) and the Lean-verified length-seven result $D(7,2)=14$, we establish $D(8,2)=23$ and deduce the unconditional lower bound $D(9,2)\ge 36$. From FG030's rank and puncturing inequalities, any length-eight cover of size at most $22$ reduces to $62$ integer weight profiles, which weight-seven complement counting and an edge-slack obstruction trim to $53$ surviving profiles. Two analytic counting lemmas for triangle-slack-zero covers eliminate six profiles inside Lean~4.36.0. Following the hybrid verification model of FG017, the remaining $47$ profiles are refuted by pure-RUP LRAT unsatisfiability certificates (\texttt{HAS\_RAT=0}) produced by CaDiCaL~3.1.1 and checked independently by \texttt{lratTool.cpp}, incorporating stabilizer-restricted symmetry breaking on the six heaviest profiles. The $53$-profile record, the six analytic eliminations, and the stabilizer-invariance lemmas are verified inside the Lean~4.36.0 kernel using only standard axioms.
+Let $D(n,2)$ be the minimum cardinality of a binary code of length $n$ that covers every word of length $n$ downward within radius two. Contribution~40 of Kurz's research supplement reports $D(7,2)=14$ and $D(8,2)=23$. Building on FG030 (which formalizes the $23$-word upper-bound witness at length eight and the reduction $D(8,2)\ge 23\implies D(9,2)\ge 36$) and the Lean-verified length-seven result $D(7,2)=14$, we establish $D(8,2)=23$ and deduce the unconditional lower bound $D(9,2)\ge 36$. From FG030's rank and puncturing inequalities, any length-eight cover of size at most $22$ reduces to $62$ integer weight profiles, which weight-seven complement counting and an edge-slack obstruction trim to $53$ surviving profiles. Two analytic counting lemmas for triangle-slack-zero covers eliminate six profiles inside Lean~4.36.0. Following the hybrid verification model of FG017, the remaining $47$ profiles are refuted by pure-RUP LRAT unsatisfiability certificates (\texttt{HAS\_RAT=0}) produced by CaDiCaL~3.1.1 and checked independently by \texttt{lratTool.cpp}, incorporating stabilizer-restricted symmetry breaking on the six heaviest profiles. Lean~4.36.0 checks the validity and length of the $53$-profile record, the six analytic eliminations, and the $S_8$ relabeling and stabilizer-invariance lemmas using only standard axioms, while profile enumeration completeness, symmetry-cut generation, and the $47$ pure-RUP LRAT refutations remain external computational steps.
 \end{abstract}
 
 \maketitle
@@ -29,7 +29,7 @@ D(n,2) = \min\bigl\{|C| : C\subseteq 2^{[n]} \text{ covers } [n] \text{ downward
 \]
 This minimum is finite for every $n\ge 0$ because $2^{[n]}$ covers $[n]$, and $D(n,2)=1$ for $0\le n\le 2$ because $\{[n]\}$ covers every subset of $[n]$. If $C\subseteq 2^{X}$ covers an $n$-element set $A\subseteq X$, then replacing each $c\in C$ by $c\cap A$ gives a family in $2^{A}$ of cardinality at most $|C|$ that still covers $A$, since $x\subseteq A$ and $x\subseteq c$ imply $x\subseteq c\cap A$ and $|(c\cap A)\setminus x|\le |c\setminus x|\le 2$. Reindexing $A$ along a bijection to $[n]$ therefore gives $|C|\ge D(n,2)$. For $C\subseteq 2^{[n]}$ and $0\le i\le n$, let $a_i(C)=|\{c\in C : |c|=i\}|$, and call $(a_0(C),a_1(C),\dots,a_n(C))$ the \emph{weight profile} of $C$. When $C$ is clear from context, write $a_i$ for $a_i(C)$.
 
-This work is a formal and certificate-checked verification, not a new discovery. Contribution~40 of Kurz's research supplement~\cite{supplement} already reports $D(7,2)=14$ and $D(8,2)=23$. Earlier, Cooper, Ellis, and Kahng~\cite{CooperEllisKahng2002} tabulated $13\le D(7,2)\le 15$, $20\le D(8,2)\le 25$, and $32\le D(9,2)\le 46$ (Table~1 of the arXiv version). FG030~\cite{gaur2026asymmetricprofiles} formalized the exact values $D(3,2)=2$, $D(4,2)=3$, $D(5,2)=5$, and $D(6,2)=8$, an explicit $23$-word covering family on $[8]$, and conditional reductions from lower bounds at length seven to lengths eight and nine. The length-seven follow-up~\cite{anikait2026exact7} verified $D(7,2)=14$ inside the Lean~4 kernel, establishing unconditional bounds $D(8,2)\ge 22$ and $D(9,2)\ge 35$ together with the conditional implication $D(8,2)\ge 23\implies D(9,2)\ge 36$. Here we close length eight using the hybrid pattern of FG017: the reduction, analytic eliminations, and symmetry-invariance lemmas are kernel-verified in Lean~4.36.0, while the finite unsatisfiability proofs for the remaining $47$ weight profiles are checked independently as pure-RUP LRAT traces.
+This work is a formal and certificate-checked verification, not a new discovery. Contribution~40 of Kurz's research supplement~\cite{supplement} already reports $D(7,2)=14$ and $D(8,2)=23$. Earlier, Cooper, Ellis, and Kahng~\cite{CooperEllisKahng2002} tabulated $13\le D(7,2)\le 15$, $20\le D(8,2)\le 25$, and $32\le D(9,2)\le 46$ (Table~1 of the arXiv version). FG030~\cite{gaur2026asymmetricprofiles} formalized the exact values $D(3,2)=2$, $D(4,2)=3$, $D(5,2)=5$, and $D(6,2)=8$, an explicit $23$-word covering family on $[8]$, and conditional reductions from lower bounds at length seven to lengths eight and nine. The length-seven follow-up~\cite{anikait2026exact7} verified $D(7,2)=14$ inside the Lean~4 kernel, establishing unconditional bounds $D(8,2)\ge 22$ and $D(9,2)\ge 35$ together with the conditional implication $D(8,2)\ge 23\implies D(9,2)\ge 36$. Here we close length eight using the hybrid pattern of FG017: the $53$-profile record validity, analytic eliminations, and $S_8$ relabeling and stabilizer-invariance lemmas are kernel-verified in Lean~4.36.0, while profile enumeration completeness, symmetry-cut generation, and the finite unsatisfiability proofs for the remaining $47$ weight profiles are checked externally as pure-RUP LRAT traces.
 
 \begin{theorem}
 \label{thm:main}
@@ -170,7 +170,7 @@ Each permutation $\pi\in S_8$ acts on subsets by $\pi(c)=\{\pi(i):i\in c\}$ and 
 
 \begin{lemma}
 \label{lem:stab-cut}
-Let $F\subseteq C\subseteq 2^{[8]}$, and let $M_7(C)=\{i\in [8]:[8]\setminus\{i\}\in C\}$ be the set of missing coordinates of the $7$-words of $C$. Partition $[8]$ into \emph{atom blocks} $B_1,\dots,B_k$, where two coordinates lie in the same block if and only if they have the same incidence vector across $F$.
+Let $F\subseteq C\subseteq 2^{[8]}$, suppose $C$ covers $[8]$ downward within radius two, and let $M_7(C)=\{i\in [8]:[8]\setminus\{i\}\in C\}$ be the set of missing coordinates of the $7$-words of $C$. Partition $[8]$ into \emph{atom blocks} $B_1,\dots,B_k$, where two coordinates lie in the same block if and only if they have the same incidence vector across $F$.
 \begin{enumerate}
 \item Every permutation that permutes elements within each atom block $B_r$ lies in $\mathrm{Stab}(F)$. Hence there exists $\pi\in\mathrm{Stab}(F)$ such that $\pi(C)$ contains $F$, covers $[8]$ with the same weight profile, and satisfies the condition that along each block $B_r$ (listed in increasing order) the indicator $i\mapsto\mathbf{1}_{i\in M_7(\pi(C))}$ is nonincreasing.
 \item Suppose $B_r,B_s$ are distinct equal-size atom blocks such that $\mathrm{Stab}(F)$ contains a permutation swapping $B_r$ and $B_s$ setwise while fixing every other block $B_t$ ($t\ne r,s$) setwise. Then one may simultaneously require $|M_7(\pi(C))\cap B_r|\ge |M_7(\pi(C))\cap B_s|$. When both blocks are sorted nonincreasingly, this is equivalent to requiring $b_q\in M_7(\pi(C))\implies a_q\in M_7(\pi(C))$ for every position $q=1,\dots,|B_r|$, where $B_r=(a_1,\dots,a_\ell)$ and $B_s=(b_1,\dots,b_\ell)$.
@@ -266,21 +266,39 @@ Paper statement & Artifact / declaration & Location \\
 Proposition~\ref{prop:profile} \& \texttt{upper8} & \texttt{upper8}, rank/puncture lemmas & \texttt{AsymmetricCover.lean} (FG030) \\
 Corollary~\ref{cor:lower9} reduction & \texttt{lower9\_from8} & \texttt{AsymmetricCoverExact.lean} \\
 Layer bound $a_i\le\binom{8}{i}$ & \texttt{layer8\_le\_choose} & \texttt{AsymmetricCoverEightCore.lean} \\
-$53$-profile record (Table~\ref{tab:profiles}) & \texttt{survivingProfiles8\_length}, & \texttt{AsymmetricCoverEightCore.lean} \\
+$53$-profile record validity (Table~\ref{tab:profiles}) & \texttt{survivingProfiles8\_length}, & \texttt{AsymmetricCoverEightCore.lean} \\
  & \texttt{survivingProfiles8\_all\_valid} & \\
 Lemma~\ref{lem:tri-inter} & \texttt{inter\_card\_le\_two\_of\_triSlack0} & \texttt{AsymmetricCoverEightAnalytic.lean} \\
 Lemma~\ref{lem:a3-lt3} & \texttt{no\_cover\_triSlack0\_a3\_lt3} & \texttt{AsymmetricCoverEightAnalytic.lean} \\
 Lemma~\ref{lem:a5-eq4} & \texttt{no\_cover\_triSlack0\_a5\_eq4} & \texttt{AsymmetricCoverEightAnalytic.lean} \\
-$S_8$ relabeling \& Lemma~\ref{lem:stab-cut} & \texttt{relabel\_card}, \texttt{relabel\_layer}, & \texttt{AsymmetricCoverEightLayouts.lean} \\
+$S_8$ relabeling \& fixed-set invariance & \texttt{relabel\_card}, \texttt{relabel\_layer}, & \texttt{AsymmetricCoverEightLayouts.lean} \\
  & \texttt{relabel\_covers}, \texttt{stabilizer\_preserves\_fixed} & \\
-Lemma~\ref{lem:unsat} ($47$ profiles, $84$ br.) & Pure-RUP LRAT (\texttt{HAS\_RAT=0}) & \texttt{phase5SymmetryCut.py}, \texttt{lratTool.cpp} \\
+Lemma~\ref{lem:unsat} ($47$ profiles, $84$ br.) & External pure-RUP LRAT (\texttt{HAS\_RAT=0}) & \texttt{verify.py}, \texttt{phase5SymmetryCut.py}, \texttt{lratTool.cpp} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 All $10$ declarations registered from the three new Lean modules in \path{lean/DiscreteGeometry/FiniteGeometryAxioms.lean} pass \path{scripts/check_finite_geometry.sh} (which checked $881$ declarations across the repository), depending exclusively on the standard Lean axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (or no axioms for the two decidable profile checks). None of the modules use \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, \texttt{axiom}, or \texttt{opaque}.
 
-At $(n,M)=(8,22)$, the trimmed pure-RUP LRAT proofs are over $216\times$ larger than the $34{,}694$ trimmed lines at $(n,M)=(7,13)$, so we follow the FG017 hybrid precedent instead of replaying them inside the Lean kernel. Table~\ref{tab:lrat} summarizes the progression from the Phase~3 baseline through the Phase~5 stabilizer cuts on the six \emph{P5} profiles.
+At $(n,M)=(8,22)$, the trimmed pure-RUP LRAT proofs are over $216\times$ larger than the $34{,}694$ trimmed lines at $(n,M)=(7,13)$, so we follow the FG017 hybrid precedent instead of replaying them inside the Lean kernel. To measure the kernel replay limit directly, we compiled five branches into standalone propositional Lean~4.36.0 files and checked them one job at a time with a $10\text{ GiB}$ RSS cap and $180\text{ s}$ timeout (Table~\ref{tab:lean-bench}). Four smaller branches passed with no axioms, and the fifth branch ($38{,}661$ LRAT lines) exceeded the $10\text{ GiB}$ memory cap at $10{,}243.0\text{ MiB}$. As a rough linear scaling estimate from the $38{,}661$-line file ($1.87\text{ KiB}$ of Lean source per LRAT line), the peak branch ($763{,}303$ lines) corresponds to approximately $1.36\text{ GiB}$ of Lean source and all $84$ branches ($7{,}506{,}542$ lines) to approximately $13.4\text{ GiB}$ before elaboration and kernel overhead. Table~\ref{tab:lrat} summarizes the progression from the Phase~3 baseline through the Phase~5 stabilizer cuts on the six \emph{P5} profiles.
+
+\begin{table}[ht]
+\centering
+\caption{Measured single-branch propositional replay inside Lean~4.36.0 (one job at a time, $10\text{ GiB}$ RSS cap, $180\text{ s}$ timeout). All passing files report no axioms.}
+\label{tab:lean-bench}
+\small
+\begin{tabular}{lrrrrl}
+\toprule
+Branch & LRAT lines & Lean (MiB) & Time (s) & Peak RSS (MiB) & Status \\
+\midrule
+\texttt{001354351:ov1\_1020} & 409 & 0.12 & 2.01 & 532.7 & PASS \\
+\texttt{001354351:ov1\_1110} & 413 & 0.12 & 0.81 & 536.6 & PASS \\
+\texttt{001244821:0012-punc-uns\_b00} & 1{,}529 & 2.78 & 8.64 & 1{,}914.6 & PASS \\
+\texttt{003144451:0031-v1-punc-uns\_b00} & 7{,}812 & 11.63 & 32.06 & 5{,}393.0 & PASS \\
+\texttt{001254541:0012-nopu-def\_b00} & 38{,}661 & 70.46 & 76.13 & 10{,}243.0 & \texttt{MEM\_CAP\_EXCEEDED} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{table}[ht]
 \centering

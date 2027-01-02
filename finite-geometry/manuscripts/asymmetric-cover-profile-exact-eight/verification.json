@@ -45,7 +45,9 @@
           "branch": "0012-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_0012441001_0012-punc-uns_b00.cnf",
+          "cnfSha256": "e2337b9856cb82d5a02692168be3b976b324bdf24249f5ff54d7a02ab3a3b9a8"
         }
       ]
     },
@@ -63,7 +65,9 @@
           "branch": "0012-nopu-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001244461_0012-nopu-uns_b00.cnf",
+          "cnfSha256": "8b506c3d8543f76f2c7e1f98f5998aa8e000ed8a653b869adb269d0f02933526"
         }
       ]
     },
@@ -79,7 +83,9 @@
           "hasRat": 0,
           "sec": 0.032,
           "branch": "0012-nopu-def_b00",
-          "flags": []
+          "flags": [],
+          "cnfFile": "p4_001244551_0012-nopu-def_b00.cnf",
+          "cnfSha256": "ff3477aa893bc32de77e453265cda271959b53d43ae6ed3461d1c26d05fa954c"
         }
       ]
     },
@@ -97,7 +103,9 @@
           "branch": "0012-nopu-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001244641_0012-nopu-uns_b00.cnf",
+          "cnfSha256": "f0d0063646c40a148f91733ba9f38a970d3422fed0c08cb4e5c8ac2aae4a7eb9"
         }
       ]
     },
@@ -115,7 +123,9 @@
           "branch": "0012-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001244731_0012-punc-uns_b00.cnf",
+          "cnfSha256": "85857751d638848786937e5af55bedd4ae9dbfd39da78391ab929477d99348c2"
         }
       ]
     },
@@ -133,7 +143,9 @@
           "branch": "0012-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001244821_0012-punc-uns_b00.cnf",
+          "cnfSha256": "2e93c973f1926d69da28820aaf74065825c1113b9aca5eaa989c88215f53d2f2"
         }
       ]
     },
@@ -151,7 +163,9 @@
           "branch": "0012-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001244911_0012-punc-uns_b00.cnf",
+          "cnfSha256": "e6738d8e553760ea24bd46e27d4af9f093996187d3c35540c475a80d2d2b9c71"
         }
       ]
     },
@@ -167,7 +181,9 @@
           "hasRat": 0,
           "sec": 0.029,
           "branch": "0012-nopu-def_b00",
-          "flags": []
+          "flags": [],
+          "cnfFile": "p4_001245361_0012-nopu-def_b00.cnf",
+          "cnfSha256": "afa3d396b5b0edd4c7cb813056ab547f51a01626a95cc0a31b1401d77d9e9669"
         }
       ]
     },
@@ -185,7 +201,9 @@
           "branch": "0012-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001245451_0012-punc-uns_b00.cnf",
+          "cnfSha256": "6af647e38ba91b0b77e3eb6a63e6404a5e4d127c0aead1bacc3be230806960e2"
         }
       ]
     },
@@ -201,7 +219,9 @@
           "hasRat": 0,
           "sec": 0.029,
           "branch": "0012-nopu-def_b00",
-          "flags": []
+          "flags": [],
+          "cnfFile": "p4_001245541_0012-nopu-def_b00.cnf",
+          "cnfSha256": "4ffc05d55761d612370c035baa7f4608385409daab219d798350c7731d322aa8"
         }
       ]
     },
@@ -219,7 +239,9 @@
           "branch": "0012-nopu-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001245631_0012-nopu-uns_b00.cnf",
+          "cnfSha256": "c791f7132e2b341fdd60a905f9e0a8aa733f30fae91f3954de9a808bb5781fc9"
         }
       ]
     },
@@ -237,7 +259,9 @@
           "branch": "0012-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001245721_0012-punc-uns_b00.cnf",
+          "cnfSha256": "bdfdc3597a2cf9262476b85c638c3f31095032d5b24c242ee09877ca162033e5"
         }
       ]
     },
@@ -255,7 +279,9 @@
           "branch": "0012-nopu-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001245811_0012-nopu-uns_b00.cnf",
+          "cnfSha256": "12e1fdfa6579ad255bcabaacd723c5f631964cbca13f650c990bf7584a4aa827"
         }
       ]
     },
@@ -271,7 +297,9 @@
           "hasRat": 0,
           "sec": 0.02,
           "branch": "0012-nopu-def_b00",
-          "flags": []
+          "flags": [],
+          "cnfFile": "p4_001246351_0012-nopu-def_b00.cnf",
+          "cnfSha256": "896e362d15c92d5c4d85fa99f6961b93754a67546f01e8bc8c95a1b0faba03b2"
         }
       ]
     },
@@ -289,7 +317,9 @@
           "branch": "0012-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001246441_0012-punc-uns_b00.cnf",
+          "cnfSha256": "b0ae383ba594d7d977b7956ac258812752e6afe85ee18f4e967d5a96e36c7623"
         }
       ]
     },
@@ -305,7 +335,9 @@
           "hasRat": 0,
           "sec": 0.031,
           "branch": "0012-nopu-def_b00",
-          "flags": []
+          "flags": [],
+          "cnfFile": "p4_001246531_0012-nopu-def_b00.cnf",
+          "cnfSha256": "09ade1b2515353f777b119f213c163f6cc7174709673ef3e84c0573833fb59bd"
         }
       ]
     },
@@ -323,7 +355,9 @@
           "branch": "0012-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001246621_0012-punc-uns_b00.cnf",
+          "cnfSha256": "8c48bfef15e7bfc31947803c676d8dbf3fe5c8c9be4bef1c76db60aede59133b"
         }
       ]
     },
@@ -341,7 +375,9 @@
           "branch": "0012-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001247341_0012-punc-uns_b00.cnf",
+          "cnfSha256": "c1b073c249830afa08f011a33b2e9d5f66d2d2bc7b8b988b464f47dad7143599"
         }
       ]
     },
@@ -359,7 +395,9 @@
           "branch": "0012-nopu-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001247431_0012-nopu-uns_b00.cnf",
+          "cnfSha256": "4972e7730c2be99958f99b2e43575e56ee4e43cc0504de208b232f35b2b259eb"
         }
       ]
     },
@@ -377,7 +415,9 @@
           "branch": "0012-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001248241_0012-punc-uns_b00.cnf",
+          "cnfSha256": "e1ff7301b36b33ad79a4bd6a648a34aa135624defa08eaa864f24f447230a47a"
         }
       ]
     },
@@ -395,7 +435,9 @@
           "branch": "0012-nopu-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001254361_0012-nopu-uns_b00.cnf",
+          "cnfSha256": "a154ec4b26c47ce709f69ee4171f8d34ccdb516a76891a9fcd5e15c5fb179b93"
         }
       ]
     },
@@ -411,7 +453,9 @@
           "hasRat": 0,
           "sec": 0.634,
           "branch": "0012-nopu-def_b00",
-          "flags": []
+          "flags": [],
+          "cnfFile": "p4_001254451_0012-nopu-def_b00.cnf",
+          "cnfSha256": "5e099613c48943e81341075086286c6890a38e1ef7c9b9d1494b923e29a77b3c"
         }
       ]
     },
@@ -427,7 +471,9 @@
           "hasRat": 0,
           "sec": 0.678,
           "branch": "0012-nopu-def_b00",
-          "flags": []
+          "flags": [],
+          "cnfFile": "p4_001254541_0012-nopu-def_b00.cnf",
+          "cnfSha256": "ee52da117a4deb7382cd3d9c56587931383391a46d0e9e91f98febbcd0927043"
         }
       ]
     },
@@ -445,7 +491,9 @@
           "branch": "0012-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001254631_0012-punc-uns_b00.cnf",
+          "cnfSha256": "8bc270d1c2b35049e8ae9f8b90dd6709fb99231c62654146a6429277876d44e4"
         }
       ]
     },
@@ -461,7 +509,9 @@
           "hasRat": 0,
           "sec": 0.672,
           "branch": "0012-nopu-def_b00",
-          "flags": []
+          "flags": [],
+          "cnfFile": "p4_001254721_0012-nopu-def_b00.cnf",
+          "cnfSha256": "7bbcb453dce4481e468b7a32a0b05da3eafbbaede5127f0ececc321a7f40c1ba"
         }
       ]
     },
@@ -477,7 +527,9 @@
           "hasRat": 0,
           "sec": 2.387,
           "branch": "0012-nopu-def_b00",
-          "flags": []
+          "flags": [],
+          "cnfFile": "p4_001255351_0012-nopu-def_b00.cnf",
+          "cnfSha256": "836ebbb3e56d0e4eeae65f4af41b97578b6d1f3ade289d75bef1eb6d8f330a30"
         }
       ]
     },
@@ -495,7 +547,9 @@
           "branch": "0012-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001255441_0012-punc-uns_b00.cnf",
+          "cnfSha256": "03df98dc7f862a8230e39a6ad95e6f6479df45eae183b329faa3cce64ce7e29a"
         }
       ]
     },
@@ -513,7 +567,9 @@
           "branch": "0012-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001255531_0012-punc-uns_b00.cnf",
+          "cnfSha256": "4c89635a223217da4b1996b404c80de2385a570f1aedb4f6e8fa1e78f7ff3e8d"
         }
       ]
     },
@@ -532,7 +588,9 @@
           "withPunc": false,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001256341_disjoint.cnf",
+          "cnfSha256": "6c93cdf648360488a741691c1904121e4cbf9ad0180e48d5070e62c2b906c495"
         }
       ]
     },
@@ -551,7 +609,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001264351_disjoint.cnf",
+          "cnfSha256": "e9835845292822bd40573b340af73f8840f5cb178d7c5925700161c56423f756"
         }
       ]
     },
@@ -570,7 +630,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001264441_disjoint.cnf",
+          "cnfSha256": "c388b44c31a4f0206a6b637f8e19662591d6f3040c8d67b26b7459cbda4c68f6"
         }
       ]
     },
@@ -588,7 +650,9 @@
           "branch": "0013-ov-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001344451_0013-ov-punc-uns_b00.cnf",
+          "cnfSha256": "aa6252885c2045241a9954da9c31c07443da3c492a3f386d4c424b384ec585b9"
         },
         {
           "file": "p4_001344451_0013-ov-punc-uns_b01.trim.lrat.gz",
@@ -601,7 +665,9 @@
           "branch": "0013-ov-punc-uns_b01",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001344451_0013-ov-punc-uns_b01.cnf",
+          "cnfSha256": "386209b4436062d6aaf1c6f45d8077dbb8f3710a97bc2f1d1283e895260d6412"
         },
         {
           "file": "p4_001344451_0013-ov-punc-uns_b02.trim.lrat.gz",
@@ -614,7 +680,9 @@
           "branch": "0013-ov-punc-uns_b02",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001344451_0013-ov-punc-uns_b02.cnf",
+          "cnfSha256": "f6616c7360b12dac2ab42b3b64f6039c5b5502acdcddb1623150aa35fddb0ee5"
         }
       ]
     },
@@ -632,7 +700,9 @@
           "branch": "0013-ov-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001344541_0013-ov-punc-uns_b00.cnf",
+          "cnfSha256": "00555080b04d05601ad9a3874545bdc8e6f6135a45b2d30dab4b6838c31712a9"
         },
         {
           "file": "p4_001344541_0013-ov-punc-uns_b01.trim.lrat.gz",
@@ -645,7 +715,9 @@
           "branch": "0013-ov-punc-uns_b01",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001344541_0013-ov-punc-uns_b01.cnf",
+          "cnfSha256": "513e25910181c71418254ee3ff75b8e9bb37cde7d219a21cfa7713cecd6f07ad"
         },
         {
           "file": "p4_001344541_0013-ov-punc-uns_b02.trim.lrat.gz",
@@ -658,7 +730,9 @@
           "branch": "0013-ov-punc-uns_b02",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001344541_0013-ov-punc-uns_b02.cnf",
+          "cnfSha256": "c80b627dc5c92484377e2b0172db3b21d4e7e7c04e20080df699db4a8a2ecc87"
         }
       ]
     },
@@ -676,7 +750,9 @@
           "branch": "0013-ov-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001344631_0013-ov-punc-uns_b00.cnf",
+          "cnfSha256": "5b8be84f4d455ade3cd38c393c9036d666b98aa26779814ed7752dd9db2550f6"
         },
         {
           "file": "p4_001344631_0013-ov-punc-uns_b01.trim.lrat.gz",
@@ -689,7 +765,9 @@
           "branch": "0013-ov-punc-uns_b01",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001344631_0013-ov-punc-uns_b01.cnf",
+          "cnfSha256": "a79a47ba163f4fb90ff5ce5efe8d18d9b54ea3f57f48551b92d13071b7efc369"
         },
         {
           "file": "p4_001344631_0013-ov-punc-uns_b02.trim.lrat.gz",
@@ -702,7 +780,9 @@
           "branch": "0013-ov-punc-uns_b02",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001344631_0013-ov-punc-uns_b02.cnf",
+          "cnfSha256": "68902edd504c178b1de024797d8771fba536e9ef25d642f948116bb98f899dd0"
         }
       ]
     },
@@ -719,7 +799,9 @@
           "sec": 5.756,
           "branch": "ov0",
           "withPunc": true,
-          "flags": []
+          "flags": [],
+          "cnfFile": "p5_001345351_ov0.cnf",
+          "cnfSha256": "8adcca0a7e5db21653884cc87abd52324782dc3abbad6b2c40efe110a499d723"
         },
         {
           "file": "p5_001345351_ov1.trim.lrat.gz",
@@ -731,7 +813,9 @@
           "sec": 3.767,
           "branch": "ov1",
           "withPunc": true,
-          "flags": []
+          "flags": [],
+          "cnfFile": "p5_001345351_ov1.cnf",
+          "cnfSha256": "0163b821d7df6489b812d0e7cbc5f35a5581a679d81ffb30194238c266f97f1d"
         },
         {
           "file": "p5_001345351_ov2.trim.lrat.gz",
@@ -743,7 +827,9 @@
           "sec": 0.591,
           "branch": "ov2",
           "withPunc": true,
-          "flags": []
+          "flags": [],
+          "cnfFile": "p5_001345351_ov2.cnf",
+          "cnfSha256": "07de2dc2d8bf06e2820971ba75879ff54d22578733e550414d020975999321f3"
         }
       ]
     },
@@ -762,7 +848,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001345441_ov0.cnf",
+          "cnfSha256": "a4bf888658aba81027a0e58b377e79fa1bdc34f9763ffdcff7f36d1f549623c6"
         },
         {
           "file": "p5_001345441_ov1.trim.lrat.gz",
@@ -776,7 +864,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001345441_ov1.cnf",
+          "cnfSha256": "db560c73686da8bbc71d845ceb6b53f98d4837b27ab41eb0be8ec185b963d764"
         },
         {
           "file": "p5_001345441_ov2.trim.lrat.gz",
@@ -790,7 +880,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001345441_ov2.cnf",
+          "cnfSha256": "5c93763884c1492d20645335d9ebeaa30f034e3af6dd992daf1417390262ee13"
         }
       ]
     },
@@ -809,7 +901,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001354351_ov2.cnf",
+          "cnfSha256": "b21e449a9dabbdfe81e4ccf590190a3ca729c27d455b4723293f20dd431aee90"
         },
         {
           "file": "p5_001354351_ov0_003.trim.lrat.gz",
@@ -823,7 +917,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001354351_ov0_003.cnf",
+          "cnfSha256": "565ab80b6dbc663671bbf21dd1bc6fe8d9527ae50a7822f08b71712dce5f5f62"
         },
         {
           "file": "p5_001354351_ov0_012.trim.lrat.gz",
@@ -837,7 +933,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001354351_ov0_012.cnf",
+          "cnfSha256": "38d04eed651209c17b7b315d96316a5d9a9bd277d3aa01d1ae6f86981e31da1f"
         },
         {
           "file": "p5_001354351_ov0_021.trim.lrat.gz",
@@ -851,7 +949,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001354351_ov0_021.cnf",
+          "cnfSha256": "11bf948b7c8d0e54d7321a5fe0f9abad913ad260c03b47454ad333e2c1a6286b"
         },
         {
           "file": "p5_001354351_ov0_102.trim.lrat.gz",
@@ -865,7 +965,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001354351_ov0_102.cnf",
+          "cnfSha256": "322a9b191fdd7579276d9ea7b74ec2223fd6067532e41f182745324485474738"
         },
         {
           "file": "p5_001354351_ov0_111.trim.lrat.gz",
@@ -879,7 +981,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001354351_ov0_111.cnf",
+          "cnfSha256": "617a2b229d4d86ac90552c20121c25a5cdf68ad4276a440bf7a419d92e181eae"
         },
         {
           "file": "p5_001354351_ov0_120.trim.lrat.gz",
@@ -893,7 +997,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001354351_ov0_120.cnf",
+          "cnfSha256": "d4b3610d62408d3eea8ca5000d57c1de247ab9e6d43a82c731399f7292415d42"
         },
         {
           "file": "p5_001354351_ov0_201.trim.lrat.gz",
@@ -907,7 +1013,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001354351_ov0_201.cnf",
+          "cnfSha256": "f4faa309cd9ee9ced1f976686e865d5b8aa702f835a058cd63e384bd03f2efce"
         },
         {
           "file": "p5_001354351_ov0_210.trim.lrat.gz",
@@ -921,7 +1029,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001354351_ov0_210.cnf",
+          "cnfSha256": "f66155c25a09eaa8ff19a2b25447b0ea77e12ef5b210a007eec2fe5a9c2200e7"
         },
         {
           "file": "p5_001354351_ov1_0003.trim.lrat.gz",
@@ -935,7 +1045,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001354351_ov1_0003.cnf",
+          "cnfSha256": "c31634afbb1e605e4db17f6a7c8cb4f64c7abf9b9aaf5669da0e69f90817b8f7"
         },
         {
           "file": "p5_001354351_ov1_0012.trim.lrat.gz",
@@ -949,7 +1061,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001354351_ov1_0012.cnf",
+          "cnfSha256": "e4165b6c712e8cef7d1c3c2881b5aaca313d9bdaaeec16b06f1378551aa0a945"
         },
         {
           "file": "p5_001354351_ov1_0021.trim.lrat.gz",
@@ -963,7 +1077,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001354351_ov1_0021.cnf",
+          "cnfSha256": "4170a327da661226373e967cc58a506230c3d6a30f0414f4c13356e2a6bca7e9"
         },
         {
           "file": "p5_001354351_ov1_0102.trim.lrat.gz",
@@ -977,7 +1093,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001354351_ov1_0102.cnf",
+          "cnfSha256": "197f330e6fe586e6671b7f77d77f3abb39a432c2b50ae81cfe51a5d7c07d837f"
         },
         {
           "file": "p5_001354351_ov1_0111.trim.lrat.gz",
@@ -991,7 +1109,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001354351_ov1_0111.cnf",
+          "cnfSha256": "681c420f2d5f465e210b6346e47b060f8fc4bc6e36413eefd65165a6dda98efa"
         },
         {
           "file": "p5_001354351_ov1_1002.trim.lrat.gz",
@@ -1005,7 +1125,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001354351_ov1_1002.cnf",
+          "cnfSha256": "7d9f0852625942644146816a2ef38e439cb968567b4546fe82ef9b38349e3561"
         },
         {
           "file": "p5_001354351_ov1_1011.trim.lrat.gz",
@@ -1019,7 +1141,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001354351_ov1_1011.cnf",
+          "cnfSha256": "0acf90500e6f56cb427cd36cef03faa3e11b98dd9fc77591af6821f9bbf9ad92"
         },
         {
           "file": "p5_001354351_ov1_1020.trim.lrat.gz",
@@ -1033,7 +1157,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001354351_ov1_1020.cnf",
+          "cnfSha256": "10b7cea0da21c4fdab338b6951326725eb817cb56b05ce4ef12267b14e3924f5"
         },
         {
           "file": "p5_001354351_ov1_1101.trim.lrat.gz",
@@ -1047,7 +1173,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001354351_ov1_1101.cnf",
+          "cnfSha256": "767c19438b0e19befbef9c2ace2bba6722163b958a4898243311ec0228530b78"
         },
         {
           "file": "p5_001354351_ov1_1110.trim.lrat.gz",
@@ -1061,7 +1189,9 @@
           "withPunc": true,
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p5_001354351_ov1_1110.cnf",
+          "cnfSha256": "f5002ca2780081b551f5b72d3bb15a3e86839ae289e4dd64c6818f432679ea36"
         }
       ]
     },
@@ -1079,7 +1209,9 @@
           "branch": "0013-ov-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001435351_0013-ov-punc-uns_b00.cnf",
+          "cnfSha256": "138b38ae88597263029ff287f0acf3e5cfd46e516cb28c3ba44b3d770331fb05"
         },
         {
           "file": "p4_001435351_0013-ov-punc-uns_b01.trim.lrat.gz",
@@ -1092,7 +1224,9 @@
           "branch": "0013-ov-punc-uns_b01",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001435351_0013-ov-punc-uns_b01.cnf",
+          "cnfSha256": "7018d0dc1b84fee8f77acbb92b17ec5ff3f91ec9e29fc2f749abd77affbaa2c0"
         },
         {
           "file": "p4_001435351_0013-ov-punc-uns_b02.trim.lrat.gz",
@@ -1105,7 +1239,9 @@
           "branch": "0013-ov-punc-uns_b02",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_001435351_0013-ov-punc-uns_b02.cnf",
+          "cnfSha256": "ea01861036d52dd4359f46a51c868ec34d4835e701c6143484f5819b807dedfe"
         }
       ]
     },
@@ -1123,7 +1259,9 @@
           "branch": "0022-nopu-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_002244451_0022-nopu-uns_b00.cnf",
+          "cnfSha256": "838e96770b4dfd957cdd04a557bea89887b397807a5fa087b1abacb868ce3896"
         },
         {
           "file": "p4_002244451_0022-nopu-uns_b01.trim.lrat.gz",
@@ -1136,7 +1274,9 @@
           "branch": "0022-nopu-uns_b01",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_002244451_0022-nopu-uns_b01.cnf",
+          "cnfSha256": "413faa1f9777e25ce7674709f4c6b585551dd74d5ce9ef37955eeccbe65d3fff"
         }
       ]
     },
@@ -1154,7 +1294,9 @@
           "branch": "0022-nopu-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_002244541_0022-nopu-uns_b00.cnf",
+          "cnfSha256": "90d2a65f448d0224f73dd13966854599b0da5ca842bb69fc5cfd3ac454bf12bf"
         },
         {
           "file": "p4_002244541_0022-nopu-uns_b01.trim.lrat.gz",
@@ -1167,7 +1309,9 @@
           "branch": "0022-nopu-uns_b01",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_002244541_0022-nopu-uns_b01.cnf",
+          "cnfSha256": "634a576848a0ff1d4e00974ebbea513ec40e7bcbe54ebeb3655af0721bb5f1e6"
         }
       ]
     },
@@ -1185,7 +1329,9 @@
           "branch": "0022-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_002245351_0022-punc-uns_b00.cnf",
+          "cnfSha256": "8a31e9b43a8944c9fa431fc77ea8bc236454e60899e98bc40c133b6ee74ef6bc"
         },
         {
           "file": "p4_002245351_0022-punc-uns_b01.trim.lrat.gz",
@@ -1198,7 +1344,9 @@
           "branch": "0022-punc-uns_b01",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_002245351_0022-punc-uns_b01.cnf",
+          "cnfSha256": "0d4cba63c1e20ce5ef4dc6e25fea7c0a961b312f4dd69c37bfca3114a1a552bc"
         }
       ]
     },
@@ -1216,7 +1364,9 @@
           "branch": "0031-v1-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_003144451_0031-v1-punc-uns_b00.cnf",
+          "cnfSha256": "a53922be022f352106f9192e7f50a1d32a7cea1c040447c21171a0bd4845237a"
         }
       ]
     },
@@ -1234,7 +1384,9 @@
           "branch": "0103-uv1-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_010344451_0103-uv1-punc-uns_b00.cnf",
+          "cnfSha256": "3b3c944f810335570b3e711e1ad43572e6c332bb252b287d6f70efeb6a330435"
         },
         {
           "file": "p4_010344451_0103-uv1-punc-uns_b01.trim.lrat.gz",
@@ -1247,7 +1399,9 @@
           "branch": "0103-uv1-punc-uns_b01",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_010344451_0103-uv1-punc-uns_b01.cnf",
+          "cnfSha256": "7f5686e05a86a456a0113d9e594fef2e43a24bbc295d6af7337bf9c0d2896932"
         }
       ]
     },
@@ -1265,7 +1419,9 @@
           "branch": "0103-uv1-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_010344541_0103-uv1-punc-uns_b00.cnf",
+          "cnfSha256": "83042332b602fddab82df4bbe0050842a7595a8f462ea88cedd68f9660d70d4b"
         },
         {
           "file": "p4_010344541_0103-uv1-punc-uns_b01.trim.lrat.gz",
@@ -1278,7 +1434,9 @@
           "branch": "0103-uv1-punc-uns_b01",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_010344541_0103-uv1-punc-uns_b01.cnf",
+          "cnfSha256": "9671585b43bcee6ae7e4e86f4eeb530d61ad4806557e1c4c2d0fc748367e79de"
         }
       ]
     },
@@ -1296,7 +1454,9 @@
           "branch": "0103-uv1-punc-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_010345351_0103-uv1-punc-uns_b00.cnf",
+          "cnfSha256": "2ed808be816bd067c21fb127bb04f2bec64e6a603bd9252914bd7da38f9176b4"
         },
         {
           "file": "p4_010345351_0103-uv1-punc-uns_b01.trim.lrat.gz",
@@ -1309,7 +1469,9 @@
           "branch": "0103-uv1-punc-uns_b01",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_010345351_0103-uv1-punc-uns_b01.cnf",
+          "cnfSha256": "bee7b4c8bcbc790d2835eb0fb5cdca8155b79956677bc0692570fbe31975f7d6"
         }
       ]
     },
@@ -1327,7 +1489,9 @@
           "branch": "0112-u1u2-nopu-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_011244451_0112-u1u2-nopu-uns_b00.cnf",
+          "cnfSha256": "bed83966e4fdbf94acb8a2b4c43462bbe5334a72ce1ee6f6a57f3eb123c000e2"
         },
         {
           "file": "p4_011244451_0112-u1u2-nopu-uns_b01.trim.lrat.gz",
@@ -1340,7 +1504,9 @@
           "branch": "0112-u1u2-nopu-uns_b01",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_011244451_0112-u1u2-nopu-uns_b01.cnf",
+          "cnfSha256": "68311b815be4581c7fead56930768141c88caa5193261657d78947a04ad8643a"
         }
       ]
     },
@@ -1358,7 +1524,9 @@
           "branch": "1003-v1-nopu-uns_b00",
           "flags": [
             "--unsat"
-          ]
+          ],
+          "cnfFile": "p4_100344451_1003-v1-nopu-uns_b00.cnf",
+          "cnfSha256": "083c1a91cf5d71b2dbb05909f38fcb41f9486f7d16b8c41b98fbb45903c5d741"
         }
       ]
     }

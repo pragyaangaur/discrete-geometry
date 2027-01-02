@@ -114,15 +114,20 @@ def satisfiesW7Sort(missingSet, blocks, swapPairs):
     return True
 
 
+def require(cond, msg):
+    if not cond:
+        raise RuntimeError(msg)
+
+
 def verifyBranchSoundness(branchName, fixedMasks, a7):
     stab = computeStabilizer(fixedMasks)
-    assert len(stab) >= 1
+    require(len(stab) >= 1, f"{branchName}: empty stabilizer")
     blocks = atomBlocks(fixedMasks)
     swapPairs = swappableBlockPairs(blocks, stab)
 
     for perm in stab:
         mapped = frozenset(permuteMask(m, perm) for m in fixedMasks)
-        assert mapped == frozenset(fixedMasks), f"{branchName}: bad stabilizer element"
+        require(mapped == frozenset(fixedMasks), f"{branchName}: bad stabilizer element")
 
     totalSubsets = math.comb(8, a7)
     checked = 0
@@ -139,7 +144,7 @@ def verifyBranchSoundness(branchName, fixedMasks, a7):
                 f"{branchName}: missing-set {sorted(s)} has no canonical image in Stab(F)!"
             )
         checked += 1
-    assert checked == totalSubsets
+    require(checked == totalSubsets, f"{branchName}: checked {checked} != {totalSubsets}")
     clauses = w7SortClauses(blocks, swapPairs)
     return {
         "branch": branchName,
@@ -277,7 +282,7 @@ def main():
 
     _, tight = solve8.enumProfiles()
     targets = [p for p in tight if "".join(str(x) for x in p) in topSixTags]
-    assert len(targets) == 6
+    require(len(targets) == 6, f"Expected 6 top profiles, got {len(targets)}")
 
     allChecks = {}
     for p in targets:
@@ -298,7 +303,7 @@ def main():
     workDir.mkdir(parents=True, exist_ok=True)
     lratBin.parent.mkdir(parents=True, exist_ok=True)
     cRes = subprocess.run(["g++", "-O3", "-std=c++17", "-o", str(lratBin), str(lratSrc)], capture_output=True, text=True)
-    assert cRes.returncode == 0, cRes.stderr
+    require(cRes.returncode == 0, cRes.stderr)
 
     results = {}
     lock = threading.Lock()

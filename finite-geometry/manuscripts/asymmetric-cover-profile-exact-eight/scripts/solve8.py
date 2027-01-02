@@ -159,10 +159,14 @@ def main():
     args = parser.parse_args()
 
     raw, tight = enumProfiles()
-    assert not any(a[7] >= 7 for a in raw), "Expected a7 <= 6"
-    assert [a for a in tight if a[7] == 0] == [(0, 0, 1, 2, 4, 4, 10, 0, 1)]
-    assert len([a for a in tight if a[7] == 1]) == 2
-    assert len([a for a in tight if a[7] == 2]) == 4
+    if any(a[7] >= 7 for a in raw):
+        raise RuntimeError("Expected a7 <= 6")
+    if [a for a in tight if a[7] == 0] != [(0, 0, 1, 2, 4, 4, 10, 0, 1)]:
+        raise RuntimeError("Unexpected a7=0 profile list")
+    if len([a for a in tight if a[7] == 1]) != 2:
+        raise RuntimeError("Expected 2 profiles with a7=1")
+    if len([a for a in tight if a[7] == 2]) != 4:
+        raise RuntimeError("Expected 4 profiles with a7=2")
 
     print(f"n={N}, M={M}: {len(raw)} raw profiles, {len(tight)} after w7-overlap + 3-K4 lemma")
     for k in range(7):
