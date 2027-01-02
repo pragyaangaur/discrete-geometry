@@ -206,7 +206,7 @@ The original 194 manuscripts use identifiers 001–154 and FG001–FG040.
 | 150 | [An axial trace bound for three-forms near a simple form in eight dimensions](preprints/axial-trace/paper.pdf) | [Source](preprints/axial-trace) · [Hexagon](https://hexagonmath.org/abs/2612.11691v1) | Supporting results |
 | 151 | [Compressing three directions in a weighted determinant comparison for spatial paths](preprints/virtual-block/paper.pdf) | [Source](preprints/virtual-block) · [Hexagon](https://hexagonmath.org/abs/2612.12910v1) | Supporting results |
 | 152 | [A sharp limiting trace bound for three-forms in eight dimensions](preprints/trace-limit/paper.pdf) | [Source](preprints/trace-limit) · [Hexagon](https://hexagonmath.org/abs/2701.00284v1) | Supporting results |
-| 153 | [A trace inequality for three-forms with a simple hyperplane restriction](preprints/simple-restriction/paper.pdf) | [Source](preprints/simple-restriction) | Supporting results |
+| 153 | [A trace inequality for three-forms with a simple hyperplane restriction](preprints/simple-restriction/paper.pdf) | [Source](preprints/simple-restriction) · [Hexagon](https://hexagonmath.org/abs/2701.01060v1) | Supporting results |
 | 154 | [A six-axis suffix in a weighted comparison of three-forms](preprints/six-suffix/paper.pdf) | [Source](preprints/six-suffix) | Supporting results |
 
 ## Community papers
