@@ -1,0 +1,1366 @@
+{
+  "problem": "F40",
+  "parameters": {
+    "n": 8,
+    "M": 22
+  },
+  "cadicalVersion": "3.1.1",
+  "cadicalCommit": "601d873c26b9061c6f35a5a39d59a18ed175010e",
+  "checker": "lratTool.cpp (C++17, pure-RUP HAS_RAT=0)",
+  "totalProfiles": 53,
+  "analyticProfiles": [
+    "001263451",
+    "001263541",
+    "001263631",
+    "001434451",
+    "001434541",
+    "010434451"
+  ],
+  "satProfiles": 47,
+  "totalCertificates": 84,
+  "totalTrimLines": 7506542,
+  "totalTrimBytes": 1795370320,
+  "totalGzBytes": 334845837,
+  "maxSingleGzFile": {
+    "file": "p5_001354351_ov0_003.trim.lrat.gz",
+    "gzBytes": 37466891,
+    "lines": 763303
+  },
+  "maxSingleBranchLines": {
+    "file": "p5_001354351_ov0_003.trim.lrat.gz",
+    "lines": 763303
+  },
+  "profiles": {
+    "0012441001": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_0012441001_0012-punc-uns_b00.trim.lrat.gz",
+          "lines": 1655,
+          "trimBytes": 260363,
+          "gzBytes": 55515,
+          "sha256": "8040223d857e11ecf979bc2faf4bd6c3a373214b7c0ffae026712a7217198fb4",
+          "hasRat": 0,
+          "sec": 0.055,
+          "branch": "0012-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001244461": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001244461_0012-nopu-uns_b00.trim.lrat.gz",
+          "lines": 1884,
+          "trimBytes": 284237,
+          "gzBytes": 59833,
+          "sha256": "af3b83dec64d242c49ba3eb436b31a865223ec777bd036172fc04a7a1b1d241c",
+          "hasRat": 0,
+          "sec": 0.032,
+          "branch": "0012-nopu-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001244551": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001244551_0012-nopu-def_b00.trim.lrat.gz",
+          "lines": 1663,
+          "trimBytes": 279951,
+          "gzBytes": 59358,
+          "sha256": "d37440b951408f89cc98af3ed98ea529381be2724229e841d32d69d9bc0ddfef",
+          "hasRat": 0,
+          "sec": 0.032,
+          "branch": "0012-nopu-def_b00",
+          "flags": []
+        }
+      ]
+    },
+    "001244641": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001244641_0012-nopu-uns_b00.trim.lrat.gz",
+          "lines": 1657,
+          "trimBytes": 234556,
+          "gzBytes": 51428,
+          "sha256": "e54545350ff8026a6ed12a3d8a66ab793eff39c0885e90cf042189720c3b4df0",
+          "hasRat": 0,
+          "sec": 0.03,
+          "branch": "0012-nopu-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001244731": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001244731_0012-punc-uns_b00.trim.lrat.gz",
+          "lines": 1893,
+          "trimBytes": 304479,
+          "gzBytes": 64796,
+          "sha256": "bf4d7dcd7f3a78aed26bb3e75510f7b9c97b69ed49d0f37ac24a5f8bfeaeddfb",
+          "hasRat": 0,
+          "sec": 0.047,
+          "branch": "0012-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001244821": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001244821_0012-punc-uns_b00.trim.lrat.gz",
+          "lines": 1529,
+          "trimBytes": 249820,
+          "gzBytes": 54320,
+          "sha256": "7221d180f1d29114b3c74b1022b7390f71cc77a0f80b6e53cf9a77c13b1df366",
+          "hasRat": 0,
+          "sec": 0.048,
+          "branch": "0012-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001244911": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001244911_0012-punc-uns_b00.trim.lrat.gz",
+          "lines": 1586,
+          "trimBytes": 245145,
+          "gzBytes": 53472,
+          "sha256": "8773f865c187f1a8464e579516060a9b7df02226a94f0a95481f924d599c5bc2",
+          "hasRat": 0,
+          "sec": 0.068,
+          "branch": "0012-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001245361": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001245361_0012-nopu-def_b00.trim.lrat.gz",
+          "lines": 1676,
+          "trimBytes": 277768,
+          "gzBytes": 57673,
+          "sha256": "a5f2553c197b3eacaa3ca57ab4d7d19b78faccab9508d97223fa326586766ad3",
+          "hasRat": 0,
+          "sec": 0.029,
+          "branch": "0012-nopu-def_b00",
+          "flags": []
+        }
+      ]
+    },
+    "001245451": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001245451_0012-punc-uns_b00.trim.lrat.gz",
+          "lines": 1617,
+          "trimBytes": 263938,
+          "gzBytes": 57029,
+          "sha256": "0ac9a96899d636ddd7ee3ba2201e1fa5c9a347ca56efca9f663ff980bf06b2c2",
+          "hasRat": 0,
+          "sec": 0.05,
+          "branch": "0012-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001245541": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001245541_0012-nopu-def_b00.trim.lrat.gz",
+          "lines": 1831,
+          "trimBytes": 264209,
+          "gzBytes": 58687,
+          "sha256": "174c94f06ab769b769e49e2fab0ca355907feca3d68a9c2f8576e276cf3c2f41",
+          "hasRat": 0,
+          "sec": 0.029,
+          "branch": "0012-nopu-def_b00",
+          "flags": []
+        }
+      ]
+    },
+    "001245631": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001245631_0012-nopu-uns_b00.trim.lrat.gz",
+          "lines": 1856,
+          "trimBytes": 260449,
+          "gzBytes": 59944,
+          "sha256": "e2178089f94f943ea6c4eae9860597415f55f38eded76154695cb13a14751ffa",
+          "hasRat": 0,
+          "sec": 0.035,
+          "branch": "0012-nopu-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001245721": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001245721_0012-punc-uns_b00.trim.lrat.gz",
+          "lines": 1610,
+          "trimBytes": 248966,
+          "gzBytes": 53652,
+          "sha256": "551ea76556cf13f970d7667a7593ead255455405818fed7a33c38669d0890c21",
+          "hasRat": 0,
+          "sec": 0.037,
+          "branch": "0012-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001245811": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001245811_0012-nopu-uns_b00.trim.lrat.gz",
+          "lines": 1782,
+          "trimBytes": 270935,
+          "gzBytes": 58024,
+          "sha256": "57af9748a00c537d843b70b1fd06bcc590e388fa7eeae737077d9c6aff8045ee",
+          "hasRat": 0,
+          "sec": 0.052,
+          "branch": "0012-nopu-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001246351": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001246351_0012-nopu-def_b00.trim.lrat.gz",
+          "lines": 1706,
+          "trimBytes": 233933,
+          "gzBytes": 52766,
+          "sha256": "9c030868400bac79bb8cca7ed1b1f6a299d5780b54a008987a819e0b3cebec7c",
+          "hasRat": 0,
+          "sec": 0.02,
+          "branch": "0012-nopu-def_b00",
+          "flags": []
+        }
+      ]
+    },
+    "001246441": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001246441_0012-punc-uns_b00.trim.lrat.gz",
+          "lines": 1823,
+          "trimBytes": 291072,
+          "gzBytes": 61730,
+          "sha256": "5575955b8674d25c5fb0328bf440efab842bb88ed75fc59b95705c819f1970be",
+          "hasRat": 0,
+          "sec": 0.055,
+          "branch": "0012-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001246531": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001246531_0012-nopu-def_b00.trim.lrat.gz",
+          "lines": 1585,
+          "trimBytes": 230737,
+          "gzBytes": 51551,
+          "sha256": "7197a162e199d93f017a1d5d87ca14c5aac259cf7fcba902268ece40a56f372f",
+          "hasRat": 0,
+          "sec": 0.031,
+          "branch": "0012-nopu-def_b00",
+          "flags": []
+        }
+      ]
+    },
+    "001246621": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001246621_0012-punc-uns_b00.trim.lrat.gz",
+          "lines": 1782,
+          "trimBytes": 288198,
+          "gzBytes": 59670,
+          "sha256": "087981ae0ff4074f2e70f51b2a1bad797691785a3749ced9722117a9912c72f2",
+          "hasRat": 0,
+          "sec": 0.059,
+          "branch": "0012-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001247341": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001247341_0012-punc-uns_b00.trim.lrat.gz",
+          "lines": 1560,
+          "trimBytes": 236480,
+          "gzBytes": 51340,
+          "sha256": "d328b7cf82435e325532bf9a3b17d7de3736f670e2f0a0c12c1bebec50239333",
+          "hasRat": 0,
+          "sec": 0.049,
+          "branch": "0012-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001247431": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001247431_0012-nopu-uns_b00.trim.lrat.gz",
+          "lines": 1983,
+          "trimBytes": 278986,
+          "gzBytes": 61545,
+          "sha256": "56525b5c4de2e8e197c9f72d3238d842f0922100f062b7e5afd237bf49cb5d3d",
+          "hasRat": 0,
+          "sec": 0.032,
+          "branch": "0012-nopu-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001248241": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001248241_0012-punc-uns_b00.trim.lrat.gz",
+          "lines": 1673,
+          "trimBytes": 244604,
+          "gzBytes": 52312,
+          "sha256": "15a915cb49f5dde534d5be11542d505fa258afb382c34c72d6d2c8624b435def",
+          "hasRat": 0,
+          "sec": 0.041,
+          "branch": "0012-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001254361": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001254361_0012-nopu-uns_b00.trim.lrat.gz",
+          "lines": 36356,
+          "trimBytes": 6442119,
+          "gzBytes": 1405331,
+          "sha256": "b708d2affbbbf99946052367d3e194edd6c1929059f4a7b605d92824f08708ca",
+          "hasRat": 0,
+          "sec": 0.604,
+          "branch": "0012-nopu-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001254451": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001254451_0012-nopu-def_b00.trim.lrat.gz",
+          "lines": 38162,
+          "trimBytes": 7359646,
+          "gzBytes": 1546437,
+          "sha256": "7a66cc124783ace54ec8ae5a34f2450f43957320e013b53b202568226e39593d",
+          "hasRat": 0,
+          "sec": 0.634,
+          "branch": "0012-nopu-def_b00",
+          "flags": []
+        }
+      ]
+    },
+    "001254541": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001254541_0012-nopu-def_b00.trim.lrat.gz",
+          "lines": 38661,
+          "trimBytes": 7328547,
+          "gzBytes": 1553530,
+          "sha256": "2adfec916768ea6904061f0a23b598a50ed5aa6e61fc757d4acf0f5a61254c68",
+          "hasRat": 0,
+          "sec": 0.678,
+          "branch": "0012-nopu-def_b00",
+          "flags": []
+        }
+      ]
+    },
+    "001254631": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001254631_0012-punc-uns_b00.trim.lrat.gz",
+          "lines": 40312,
+          "trimBytes": 8014651,
+          "gzBytes": 1673764,
+          "sha256": "9639e69caa3ebce977654c3decbb20382a9472e4530d480e08f2f8d5a2ef6e77",
+          "hasRat": 0,
+          "sec": 1.192,
+          "branch": "0012-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001254721": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001254721_0012-nopu-def_b00.trim.lrat.gz",
+          "lines": 36696,
+          "trimBytes": 6792774,
+          "gzBytes": 1448828,
+          "sha256": "6ae347505684746fccd1e3f67bc1ec8708f0e64633a275acfd88c140cee7afae",
+          "hasRat": 0,
+          "sec": 0.672,
+          "branch": "0012-nopu-def_b00",
+          "flags": []
+        }
+      ]
+    },
+    "001255351": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001255351_0012-nopu-def_b00.trim.lrat.gz",
+          "lines": 112007,
+          "trimBytes": 24011697,
+          "gzBytes": 4955712,
+          "sha256": "db5df82522a0d5c3cf382816506335b4b4604804ace6f64e95a6d0296679424f",
+          "hasRat": 0,
+          "sec": 2.387,
+          "branch": "0012-nopu-def_b00",
+          "flags": []
+        }
+      ]
+    },
+    "001255441": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001255441_0012-punc-uns_b00.trim.lrat.gz",
+          "lines": 116738,
+          "trimBytes": 26809226,
+          "gzBytes": 5167761,
+          "sha256": "92d5d77715264e5cc22dead9e2607372b46f72afd15470485315a3782edde0f4",
+          "hasRat": 0,
+          "sec": 3.33,
+          "branch": "0012-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001255531": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001255531_0012-punc-uns_b00.trim.lrat.gz",
+          "lines": 116266,
+          "trimBytes": 26729251,
+          "gzBytes": 5138934,
+          "sha256": "c6ab0f22117dd5ec4de4112a39fd73422579fac58a4672259a5d308f167fd4c2",
+          "hasRat": 0,
+          "sec": 3.539,
+          "branch": "0012-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001256341": {
+      "phase": "phase5",
+      "branches": [
+        {
+          "file": "p5_001256341_disjoint.trim.lrat.gz",
+          "lines": 318653,
+          "trimBytes": 59038822,
+          "gzBytes": 12840295,
+          "sha256": "c44b76039abdddfe42e254e4d1befa9ebcfbb40bd903fce1f010b7abfcc64c0a",
+          "hasRat": 0,
+          "sec": 6.893,
+          "branch": "disjoint",
+          "withPunc": false,
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001264351": {
+      "phase": "phase5",
+      "branches": [
+        {
+          "file": "p5_001264351_disjoint.trim.lrat.gz",
+          "lines": 582110,
+          "trimBytes": 145983848,
+          "gzBytes": 27132043,
+          "sha256": "e2e02a74944cdc6eb409be6469378330948eb71068de3163fdc27c8f20906b4a",
+          "hasRat": 0,
+          "sec": 21.732,
+          "branch": "disjoint",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001264441": {
+      "phase": "phase5",
+      "branches": [
+        {
+          "file": "p5_001264441_disjoint.trim.lrat.gz",
+          "lines": 539688,
+          "trimBytes": 134808542,
+          "gzBytes": 25441050,
+          "sha256": "69771bc4a2b717fc0784ae72230bc684d1ffd89969ce78a816a37b8f99173940",
+          "hasRat": 0,
+          "sec": 21.499,
+          "branch": "disjoint",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001344451": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001344451_0013-ov-punc-uns_b00.trim.lrat.gz",
+          "lines": 94459,
+          "trimBytes": 23097164,
+          "gzBytes": 4190222,
+          "sha256": "32ea2e5a156a559174f25c06f5c4e99d6fb8926f2dbd94e26a807e377b4aea88",
+          "hasRat": 0,
+          "sec": 2.437,
+          "branch": "0013-ov-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p4_001344451_0013-ov-punc-uns_b01.trim.lrat.gz",
+          "lines": 61350,
+          "trimBytes": 13840803,
+          "gzBytes": 2580218,
+          "sha256": "be5c3afa52b8a1f47c2a1837b7815a8a7cf241002dcc45795a2f3820cedbc53f",
+          "hasRat": 0,
+          "sec": 1.592,
+          "branch": "0013-ov-punc-uns_b01",
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p4_001344451_0013-ov-punc-uns_b02.trim.lrat.gz",
+          "lines": 26399,
+          "trimBytes": 5852229,
+          "gzBytes": 1015654,
+          "sha256": "9b7a962b62ca0d5ff1360adcf41f472bc69945139b56b08c6abb142b47605557",
+          "hasRat": 0,
+          "sec": 0.55,
+          "branch": "0013-ov-punc-uns_b02",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001344541": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001344541_0013-ov-punc-uns_b00.trim.lrat.gz",
+          "lines": 99355,
+          "trimBytes": 23039676,
+          "gzBytes": 4256232,
+          "sha256": "86c6fbdf2fc2f56fb2962717e67005b22de1f25f12ea6674cad09765aebf7a9d",
+          "hasRat": 0,
+          "sec": 2.426,
+          "branch": "0013-ov-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p4_001344541_0013-ov-punc-uns_b01.trim.lrat.gz",
+          "lines": 60080,
+          "trimBytes": 14227334,
+          "gzBytes": 2608417,
+          "sha256": "143d505b4b476c8d499099766ced68cdc271052a52dc67d280323dd60ad52b70",
+          "hasRat": 0,
+          "sec": 1.549,
+          "branch": "0013-ov-punc-uns_b01",
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p4_001344541_0013-ov-punc-uns_b02.trim.lrat.gz",
+          "lines": 26899,
+          "trimBytes": 6196125,
+          "gzBytes": 1036691,
+          "sha256": "1fba27281b8b34ff99b0c057e54842085456fadad10f2a2f9a11eee5ddaca720",
+          "hasRat": 0,
+          "sec": 0.569,
+          "branch": "0013-ov-punc-uns_b02",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001344631": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001344631_0013-ov-punc-uns_b00.trim.lrat.gz",
+          "lines": 104413,
+          "trimBytes": 23985662,
+          "gzBytes": 4480212,
+          "sha256": "1f924b6377b25a995926d494834ae12642cd07d9f27ed4dd5ed49f48c1d7342f",
+          "hasRat": 0,
+          "sec": 2.713,
+          "branch": "0013-ov-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p4_001344631_0013-ov-punc-uns_b01.trim.lrat.gz",
+          "lines": 65613,
+          "trimBytes": 14624569,
+          "gzBytes": 2759985,
+          "sha256": "7340d28da3069971bf9258cd9d5d469d32fa930e930ca1f4ea60f2559a088b5c",
+          "hasRat": 0,
+          "sec": 1.625,
+          "branch": "0013-ov-punc-uns_b01",
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p4_001344631_0013-ov-punc-uns_b02.trim.lrat.gz",
+          "lines": 27086,
+          "trimBytes": 6031805,
+          "gzBytes": 1041848,
+          "sha256": "83d982a4eb36bc5c9e21f3b8c0721d4968560915d3add9850c09f98cb0f27ff0",
+          "hasRat": 0,
+          "sec": 0.625,
+          "branch": "0013-ov-punc-uns_b02",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001345351": {
+      "phase": "phase5",
+      "branches": [
+        {
+          "file": "p5_001345351_ov0.trim.lrat.gz",
+          "lines": 158591,
+          "trimBytes": 43800758,
+          "gzBytes": 7739750,
+          "sha256": "f9c2e7bc6580671113288082d1e706292890a603fea70528476ea233e6f79cf7",
+          "hasRat": 0,
+          "sec": 5.756,
+          "branch": "ov0",
+          "withPunc": true,
+          "flags": []
+        },
+        {
+          "file": "p5_001345351_ov1.trim.lrat.gz",
+          "lines": 130868,
+          "trimBytes": 33717573,
+          "gzBytes": 6196864,
+          "sha256": "66d593230f7ea4332d8624b7a80f1f8f7a034a68f5a5619e0bc1131426ca530e",
+          "hasRat": 0,
+          "sec": 3.767,
+          "branch": "ov1",
+          "withPunc": true,
+          "flags": []
+        },
+        {
+          "file": "p5_001345351_ov2.trim.lrat.gz",
+          "lines": 27835,
+          "trimBytes": 6595603,
+          "gzBytes": 1121217,
+          "sha256": "940a05c04a87514181f71001c538c2114f63bcbb09f2296c16184d1134618206",
+          "hasRat": 0,
+          "sec": 0.591,
+          "branch": "ov2",
+          "withPunc": true,
+          "flags": []
+        }
+      ]
+    },
+    "001345441": {
+      "phase": "phase5",
+      "branches": [
+        {
+          "file": "p5_001345441_ov0.trim.lrat.gz",
+          "lines": 161599,
+          "trimBytes": 41445188,
+          "gzBytes": 7432090,
+          "sha256": "d5647f67b85baf2fbc78cbd7aae4d867d4e72f5ba78e754c06f9c7743f5ebc05",
+          "hasRat": 0,
+          "sec": 4.95,
+          "branch": "ov0",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p5_001345441_ov1.trim.lrat.gz",
+          "lines": 107766,
+          "trimBytes": 26169233,
+          "gzBytes": 4871903,
+          "sha256": "d171c42203a7efcdaf8c7d156b3687c85652f6214c70b9b2d25994905be1d4d6",
+          "hasRat": 0,
+          "sec": 3.066,
+          "branch": "ov1",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p5_001345441_ov2.trim.lrat.gz",
+          "lines": 23752,
+          "trimBytes": 5303364,
+          "gzBytes": 924085,
+          "sha256": "bcdf31d71929660e929bde7336013e93a43d816737d131805db41b525344603b",
+          "hasRat": 0,
+          "sec": 0.528,
+          "branch": "ov2",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001354351": {
+      "phase": "phase5",
+      "branches": [
+        {
+          "file": "p5_001354351_ov2.trim.lrat.gz",
+          "lines": 632478,
+          "trimBytes": 167531680,
+          "gzBytes": 30672433,
+          "sha256": "9ecc743cd30e89d0d724658871b72b3c7e153af23b936801d0e250bd0c8b0ef4",
+          "hasRat": 0,
+          "sec": 23.057,
+          "branch": "ov2",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p5_001354351_ov0_003.trim.lrat.gz",
+          "lines": 763303,
+          "trimBytes": 207334339,
+          "gzBytes": 37466891,
+          "sha256": "d008e2612f93d0ccb80f2ebed222a03540d8487e089fa418f7aa817a8271f028",
+          "hasRat": 0,
+          "sec": 30.511,
+          "branch": "ov0_003",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p5_001354351_ov0_012.trim.lrat.gz",
+          "lines": 280534,
+          "trimBytes": 71197545,
+          "gzBytes": 12827011,
+          "sha256": "0070c10c23a1a5be6fa9955bfc2156b1dd9d24fcc06db6d7df29a69a45228e03",
+          "hasRat": 0,
+          "sec": 9.233,
+          "branch": "ov0_012",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p5_001354351_ov0_021.trim.lrat.gz",
+          "lines": 151892,
+          "trimBytes": 34379930,
+          "gzBytes": 6572107,
+          "sha256": "2ff9a7d5bcbf29e676af9d7a30be42063aa2299aa777ddf9710ab1a927d8b797",
+          "hasRat": 0,
+          "sec": 4.805,
+          "branch": "ov0_021",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p5_001354351_ov0_102.trim.lrat.gz",
+          "lines": 279130,
+          "trimBytes": 71394843,
+          "gzBytes": 12698673,
+          "sha256": "db7d8e79906bd04508d76fe6e4f358f09f1ff452fa7b0b344abb9f282c18ace9",
+          "hasRat": 0,
+          "sec": 9.126,
+          "branch": "ov0_102",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p5_001354351_ov0_111.trim.lrat.gz",
+          "lines": 176697,
+          "trimBytes": 41431427,
+          "gzBytes": 7798254,
+          "sha256": "9c1ada9dc7fe6f72c46e92e59af2cf4195da8d956c9b1321dd6e035779a972fa",
+          "hasRat": 0,
+          "sec": 5.764,
+          "branch": "ov0_111",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p5_001354351_ov0_120.trim.lrat.gz",
+          "lines": 74824,
+          "trimBytes": 15260294,
+          "gzBytes": 3110336,
+          "sha256": "b8717d5498cd17babeeb6bfee0ad608b08e370fec08ab555249ef79c4fd9eee9",
+          "hasRat": 0,
+          "sec": 2.157,
+          "branch": "ov0_120",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p5_001354351_ov0_201.trim.lrat.gz",
+          "lines": 162920,
+          "trimBytes": 36119593,
+          "gzBytes": 6907899,
+          "sha256": "8dca8217f330276cb0f9ad99bbb77c9235a3104999afdcfc999f8b13d4b2fd12",
+          "hasRat": 0,
+          "sec": 4.589,
+          "branch": "ov0_201",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p5_001354351_ov0_210.trim.lrat.gz",
+          "lines": 73066,
+          "trimBytes": 15508655,
+          "gzBytes": 3110919,
+          "sha256": "d65ae7db55ad03d64681dc3371e81885bd03823fac9f03a479e6a4a3626d521a",
+          "hasRat": 0,
+          "sec": 2.077,
+          "branch": "ov0_210",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p5_001354351_ov1_0003.trim.lrat.gz",
+          "lines": 278685,
+          "trimBytes": 68815002,
+          "gzBytes": 12378241,
+          "sha256": "cd485e628b5d5c4b8adf142bc61559ca77115fbc7a281650d2896bccbacba789",
+          "hasRat": 0,
+          "sec": 8.216,
+          "branch": "ov1_0003",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p5_001354351_ov1_0012.trim.lrat.gz",
+          "lines": 174894,
+          "trimBytes": 39666576,
+          "gzBytes": 7484778,
+          "sha256": "ab4cdbfa333a013c85f351f531e5e6f60eba66ce6b74db9d3eb391b40eaa2a43",
+          "hasRat": 0,
+          "sec": 5.544,
+          "branch": "ov1_0012",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p5_001354351_ov1_0021.trim.lrat.gz",
+          "lines": 63765,
+          "trimBytes": 14119830,
+          "gzBytes": 2858548,
+          "sha256": "c2dd9a4e64404d211e304293761ca6f840073ae9ed18c18efca6c1bdd5e45e0f",
+          "hasRat": 0,
+          "sec": 2.04,
+          "branch": "ov1_0021",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p5_001354351_ov1_0102.trim.lrat.gz",
+          "lines": 173482,
+          "trimBytes": 40926403,
+          "gzBytes": 7571587,
+          "sha256": "d2a808f0c260f65d9efd307512d4cc32d37061df0d9ea0898a2891ff2f7610c2",
+          "hasRat": 0,
+          "sec": 5.362,
+          "branch": "ov1_0102",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p5_001354351_ov1_0111.trim.lrat.gz",
+          "lines": 78526,
+          "trimBytes": 17148040,
+          "gzBytes": 3416135,
+          "sha256": "941d4d9c6d6e3fdc16f3c9d84a9edb8185caafc7200acfb832d469dc0b693965",
+          "hasRat": 0,
+          "sec": 2.285,
+          "branch": "ov1_0111",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p5_001354351_ov1_1002.trim.lrat.gz",
+          "lines": 167978,
+          "trimBytes": 38679878,
+          "gzBytes": 7285851,
+          "sha256": "3e4c47b8b38a4b178a16945a6dec1ad29e0143d487292d71cdfd768d9551d428",
+          "hasRat": 0,
+          "sec": 5.458,
+          "branch": "ov1_1002",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p5_001354351_ov1_1011.trim.lrat.gz",
+          "lines": 98861,
+          "trimBytes": 20586144,
+          "gzBytes": 4141106,
+          "sha256": "341df6222a8d3dcdba78e8fe78d15200cbdfa459a8c4945750abd6e7210ac475",
+          "hasRat": 0,
+          "sec": 3.035,
+          "branch": "ov1_1011",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p5_001354351_ov1_1020.trim.lrat.gz",
+          "lines": 409,
+          "trimBytes": 15397,
+          "gzBytes": 3843,
+          "sha256": "f52187706deb39cbd3d29ddb9ef54d6a36540d153596dedffce1cedb751fbfed",
+          "hasRat": 0,
+          "sec": 0.021,
+          "branch": "ov1_1020",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p5_001354351_ov1_1101.trim.lrat.gz",
+          "lines": 67601,
+          "trimBytes": 14547558,
+          "gzBytes": 2857393,
+          "sha256": "a76b0e30bc9d72d686113bf9d701dea463df542cc1ef6082f2879f3e18e105ec",
+          "hasRat": 0,
+          "sec": 1.949,
+          "branch": "ov1_1101",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p5_001354351_ov1_1110.trim.lrat.gz",
+          "lines": 413,
+          "trimBytes": 15485,
+          "gzBytes": 3876,
+          "sha256": "a272953b20b0350ce239c5aa4950f30b48cf4a3ec3fd598440a7407ab9b27b81",
+          "hasRat": 0,
+          "sec": 0.021,
+          "branch": "ov1_1110",
+          "withPunc": true,
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "001435351": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_001435351_0013-ov-punc-uns_b00.trim.lrat.gz",
+          "lines": 65637,
+          "trimBytes": 15630915,
+          "gzBytes": 2703204,
+          "sha256": "c59de155c9f9cfd77ff91afa95b460d56c665af0e5e87754e0d0bad3cafce235",
+          "hasRat": 0,
+          "sec": 1.664,
+          "branch": "0013-ov-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p4_001435351_0013-ov-punc-uns_b01.trim.lrat.gz",
+          "lines": 58759,
+          "trimBytes": 13750695,
+          "gzBytes": 2409180,
+          "sha256": "b7edd5abda7c750db65e1b3eafb8f1f0d6b0833ddcb90f2b9c349d119da5bbc7",
+          "hasRat": 0,
+          "sec": 1.474,
+          "branch": "0013-ov-punc-uns_b01",
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p4_001435351_0013-ov-punc-uns_b02.trim.lrat.gz",
+          "lines": 38134,
+          "trimBytes": 9133231,
+          "gzBytes": 1595314,
+          "sha256": "6fd2d09ce5ca595dc82b5712fe241e594c59802823df394ea2ed422500886d89",
+          "hasRat": 0,
+          "sec": 0.955,
+          "branch": "0013-ov-punc-uns_b02",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "002244451": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_002244451_0022-nopu-uns_b00.trim.lrat.gz",
+          "lines": 38939,
+          "trimBytes": 7530087,
+          "gzBytes": 1450210,
+          "sha256": "2ac84f3384dc7312e649586765f0163fbc4133d81fa142cf61c2c76879160c8e",
+          "hasRat": 0,
+          "sec": 0.521,
+          "branch": "0022-nopu-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p4_002244451_0022-nopu-uns_b01.trim.lrat.gz",
+          "lines": 27969,
+          "trimBytes": 5289707,
+          "gzBytes": 1034300,
+          "sha256": "d79034b9247f90820a5d425926932db0cedd30e6fef9aa52a71e375365613807",
+          "hasRat": 0,
+          "sec": 0.348,
+          "branch": "0022-nopu-uns_b01",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "002244541": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_002244541_0022-nopu-uns_b00.trim.lrat.gz",
+          "lines": 38968,
+          "trimBytes": 7603274,
+          "gzBytes": 1446261,
+          "sha256": "48a171b3222d664676d9138d547743485ecd52132bfac715dbba48052ba123c4",
+          "hasRat": 0,
+          "sec": 0.482,
+          "branch": "0022-nopu-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p4_002244541_0022-nopu-uns_b01.trim.lrat.gz",
+          "lines": 25386,
+          "trimBytes": 4774976,
+          "gzBytes": 918929,
+          "sha256": "45dd0d116d336b239491ae8405a7df0b60bdaa68f5424d050423f2db2255dab9",
+          "hasRat": 0,
+          "sec": 0.303,
+          "branch": "0022-nopu-uns_b01",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "002245351": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_002245351_0022-punc-uns_b00.trim.lrat.gz",
+          "lines": 48194,
+          "trimBytes": 10796196,
+          "gzBytes": 1887835,
+          "sha256": "3f00429817926a76f9a15b43ccfc3688ff83b147dfcabbe461d462afea4d9c49",
+          "hasRat": 0,
+          "sec": 1.071,
+          "branch": "0022-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p4_002245351_0022-punc-uns_b01.trim.lrat.gz",
+          "lines": 24156,
+          "trimBytes": 5369800,
+          "gzBytes": 933017,
+          "sha256": "bedf133fdad7272908a1413d7056d00ff8d882ab282c804a3b249a1448886323",
+          "hasRat": 0,
+          "sec": 0.577,
+          "branch": "0022-punc-uns_b01",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "003144451": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_003144451_0031-v1-punc-uns_b00.trim.lrat.gz",
+          "lines": 7812,
+          "trimBytes": 1288683,
+          "gzBytes": 255954,
+          "sha256": "f35d3ae06f5156550f13621c045662c0f2e5f5477b18a6701df008b254883a09",
+          "hasRat": 0,
+          "sec": 0.219,
+          "branch": "0031-v1-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "010344451": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_010344451_0103-uv1-punc-uns_b00.trim.lrat.gz",
+          "lines": 38428,
+          "trimBytes": 8741167,
+          "gzBytes": 1506534,
+          "sha256": "874bb3b7e6389c952a2e17e45857db6b42e994a3021f590c545f93afa634ae9d",
+          "hasRat": 0,
+          "sec": 0.794,
+          "branch": "0103-uv1-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p4_010344451_0103-uv1-punc-uns_b01.trim.lrat.gz",
+          "lines": 25574,
+          "trimBytes": 5541153,
+          "gzBytes": 968932,
+          "sha256": "52475789789025809ba3a15111b770a16d01fd4543c5a03851c007a37a736bd2",
+          "hasRat": 0,
+          "sec": 0.534,
+          "branch": "0103-uv1-punc-uns_b01",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "010344541": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_010344541_0103-uv1-punc-uns_b00.trim.lrat.gz",
+          "lines": 36557,
+          "trimBytes": 8431462,
+          "gzBytes": 1443362,
+          "sha256": "f68f3c20ceff22416508f0e237468a7b0bb94a17b744e86851e41c9f5e03dbc5",
+          "hasRat": 0,
+          "sec": 0.777,
+          "branch": "0103-uv1-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p4_010344541_0103-uv1-punc-uns_b01.trim.lrat.gz",
+          "lines": 29220,
+          "trimBytes": 6289797,
+          "gzBytes": 1088399,
+          "sha256": "8e994b7563e219aa47afaac3bb0081a71e96ae87b8c7704fc112ddda5947be21",
+          "hasRat": 0,
+          "sec": 0.607,
+          "branch": "0103-uv1-punc-uns_b01",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "010345351": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_010345351_0103-uv1-punc-uns_b00.trim.lrat.gz",
+          "lines": 35922,
+          "trimBytes": 8216471,
+          "gzBytes": 1414476,
+          "sha256": "f403e5901680c2480d706d2ae5757a06ac6b2fb636ec323e8896f6e0a5420aef",
+          "hasRat": 0,
+          "sec": 0.773,
+          "branch": "0103-uv1-punc-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p4_010345351_0103-uv1-punc-uns_b01.trim.lrat.gz",
+          "lines": 24580,
+          "trimBytes": 5326878,
+          "gzBytes": 917420,
+          "sha256": "d77685bd077073597991d7834268cfb93917175b843cccc8c361287860378812",
+          "hasRat": 0,
+          "sec": 0.494,
+          "branch": "0103-uv1-punc-uns_b01",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "011244451": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_011244451_0112-u1u2-nopu-uns_b00.trim.lrat.gz",
+          "lines": 21683,
+          "trimBytes": 4099274,
+          "gzBytes": 780938,
+          "sha256": "656f03a29b9e00ea2b1659f79dd6a659f8503f9e4c4480152dd9a0c1ea58a689",
+          "hasRat": 0,
+          "sec": 0.259,
+          "branch": "0112-u1u2-nopu-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        },
+        {
+          "file": "p4_011244451_0112-u1u2-nopu-uns_b01.trim.lrat.gz",
+          "lines": 9977,
+          "trimBytes": 1682611,
+          "gzBytes": 323048,
+          "sha256": "310a8363c6862f8e443cf65ec891690e9819ce792e6b3da4cd06149cb0147b08",
+          "hasRat": 0,
+          "sec": 0.124,
+          "branch": "0112-u1u2-nopu-uns_b01",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    },
+    "100344451": {
+      "phase": "phase4",
+      "branches": [
+        {
+          "file": "p4_100344451_1003-v1-nopu-uns_b00.trim.lrat.gz",
+          "lines": 25124,
+          "trimBytes": 4700289,
+          "gzBytes": 908925,
+          "sha256": "af2036f9ae4759e5719fd7d11450ae984ad056dc6a0257964e9caa6434cab929",
+          "hasRat": 0,
+          "sec": 0.325,
+          "branch": "1003-v1-nopu-uns_b00",
+          "flags": [
+            "--unsat"
+          ]
+        }
+      ]
+    }
+  }
+}

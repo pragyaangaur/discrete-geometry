@@ -743,7 +743,7 @@
   },
   "F40": {
     "status": "O",
-    "reason": "Determine D(8,2) and D(9,2) for downward radius two. The length-seven value is closed at D(7,2)=14. FG030 gives 33–40 and an exact 40-word upper witness at length nine; the follow-up gives 35–40 unconditionally and 36 conditionally on D(8,2)>=23. The exact length-eight and length-nine minima remain open.",
+    "reason": "Determine D(9,2) for downward radius two. Lengths seven and eight are now closed: D(7,2)=14 (Lean kernel) and D(8,2)=23 (hybrid Lean 4.36.0 reduction + pure-RUP LRAT, HAS_RAT=0, not replayed in Lean). FG030 gives 33–40 and an exact 40-word upper witness at length nine; the length-seven follow-up gives 35–40 unconditionally and 36 conditionally on D(8,2)>=23; the length-eight follow-up lifts D(9,2)>=36 via lower9_from8. Exact D(9,2) (in 36–40) remains open.",
     "related_source": "https://people.math.sc.edu/cooper/codes.pdf#page=14",
     "group": "F40",
     "queries": [

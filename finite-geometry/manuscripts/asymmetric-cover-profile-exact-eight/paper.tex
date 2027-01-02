@@ -1,0 +1,318 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{placeins}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{A hybrid verification of $D(8,2)=23$ for radius-two binary asymmetric covering codes}
+\author{Dabru Anikait}
+
+\begin{document}
+
+\begin{abstract}
+Let $D(n,2)$ be the minimum cardinality of a binary code of length $n$ that covers every word of length $n$ downward within radius two. Contribution~40 of Kurz's research supplement reports $D(7,2)=14$ and $D(8,2)=23$. Building on FG030 (which formalizes the $23$-word upper-bound witness at length eight and the reduction $D(8,2)\ge 23\implies D(9,2)\ge 36$) and the Lean-verified length-seven result $D(7,2)=14$, we establish $D(8,2)=23$ and deduce the unconditional lower bound $D(9,2)\ge 36$. From FG030's rank and puncturing inequalities, any length-eight cover of size at most $22$ reduces to $62$ integer weight profiles, which weight-seven complement counting and an edge-slack obstruction trim to $53$ surviving profiles. Two analytic counting lemmas for triangle-slack-zero covers eliminate six profiles inside Lean~4.36.0. Following the hybrid verification model of FG017, the remaining $47$ profiles are refuted by pure-RUP LRAT unsatisfiability certificates (\texttt{HAS\_RAT=0}) produced by CaDiCaL~3.1.1 and checked independently by \texttt{lratTool.cpp}, incorporating stabilizer-restricted symmetry breaking on the six heaviest profiles. The $53$-profile record, the six analytic eliminations, and the stabilizer-invariance lemmas are verified inside the Lean~4.36.0 kernel using only standard axioms.
+\end{abstract}
+
+\maketitle
+
+Let $X$ be a finite set, let $A\subseteq X$ be a subset of cardinality $n\ge 0$, and let $2^{X}$ denote the family of subsets of $X$. A family $C\subseteq 2^{X}$ \emph{covers $A$ downward within radius two} if for every subset $x\subseteq A$ there exists $c\in C$ such that $x\subseteq c$ and $|c\setminus x|\le 2$. Put $[n]=\{0,1,\dots,n-1\}$, and identify each subset $c\subseteq [n]$ with the binary word of length $n$ whose support is $c$, written in bitmask form as $\sum_{i\in c}2^i$. Define
+\[
+D(n,2) = \min\bigl\{|C| : C\subseteq 2^{[n]} \text{ covers } [n] \text{ downward within radius two}\bigr\}.
+\]
+This minimum is finite for every $n\ge 0$ because $2^{[n]}$ covers $[n]$, and $D(n,2)=1$ for $0\le n\le 2$ because $\{[n]\}$ covers every subset of $[n]$. If $C\subseteq 2^{X}$ covers an $n$-element set $A\subseteq X$, then replacing each $c\in C$ by $c\cap A$ gives a family in $2^{A}$ of cardinality at most $|C|$ that still covers $A$, since $x\subseteq A$ and $x\subseteq c$ imply $x\subseteq c\cap A$ and $|(c\cap A)\setminus x|\le |c\setminus x|\le 2$. Reindexing $A$ along a bijection to $[n]$ therefore gives $|C|\ge D(n,2)$. For $C\subseteq 2^{[n]}$ and $0\le i\le n$, let $a_i(C)=|\{c\in C : |c|=i\}|$, and call $(a_0(C),a_1(C),\dots,a_n(C))$ the \emph{weight profile} of $C$. When $C$ is clear from context, write $a_i$ for $a_i(C)$.
+
+This work is a formal and certificate-checked verification, not a new discovery. Contribution~40 of Kurz's research supplement~\cite{supplement} already reports $D(7,2)=14$ and $D(8,2)=23$. Earlier, Cooper, Ellis, and Kahng~\cite{CooperEllisKahng2002} tabulated $13\le D(7,2)\le 15$, $20\le D(8,2)\le 25$, and $32\le D(9,2)\le 46$ (Table~1 of the arXiv version). FG030~\cite{gaur2026asymmetricprofiles} formalized the exact values $D(3,2)=2$, $D(4,2)=3$, $D(5,2)=5$, and $D(6,2)=8$, an explicit $23$-word covering family on $[8]$, and conditional reductions from lower bounds at length seven to lengths eight and nine. The length-seven follow-up~\cite{anikait2026exact7} verified $D(7,2)=14$ inside the Lean~4 kernel, establishing unconditional bounds $D(8,2)\ge 22$ and $D(9,2)\ge 35$ together with the conditional implication $D(8,2)\ge 23\implies D(9,2)\ge 36$. Here we close length eight using the hybrid pattern of FG017: the reduction, analytic eliminations, and symmetry-invariance lemmas are kernel-verified in Lean~4.36.0, while the finite unsatisfiability proofs for the remaining $47$ weight profiles are checked independently as pure-RUP LRAT traces.
+
+\begin{theorem}
+\label{thm:main}
+For every finite set $X$, every subset $A\subseteq X$ with $|A|=8$, and every family $C\subseteq 2^{X}$ that covers $A$ downward within radius two, we have $|C|\ge 23$. On $[8]$, there exists a covering family of cardinality $23$, so $D(8,2)=23$.
+\end{theorem}
+
+\begin{corollary}
+\label{cor:lower9}
+For every finite set $X$, every subset $A\subseteq X$ with $|A|=9$, and every family $C\subseteq 2^{X}$ that covers $A$ downward within radius two, we have $|C|\ge 36$. In particular, $D(9,2)\ge 36$.
+\end{corollary}
+
+Table~\ref{tab:intervals} records the progression of intervals for $D(n,2)$ at lengths $n=7,8,9$ from Cooper, Ellis, and Kahng~\cite{CooperEllisKahng2002}, FG030~\cite{gaur2026asymmetricprofiles}, the length-seven verification~\cite{anikait2026exact7}, and the present work.
+
+\begin{table}[ht]
+\centering
+\caption{Intervals for $D(n,2)$ from Cooper, Ellis, and Kahng~\cite{CooperEllisKahng2002} (CEK), FG030~\cite{gaur2026asymmetricprofiles}, the exact length-seven verification~\cite{anikait2026exact7}, and this work. At length eight the lower bound relies on independently checked pure-RUP LRAT certificates (\texttt{HAS\_RAT=0}) rather than Lean-kernel replay of the SAT refutations.}
+\label{tab:intervals}
+\small
+\begin{tabular}{rlllll}
+\toprule
+Length $n$ & CEK~\cite{CooperEllisKahng2002} & FG030 & Exact-7~\cite{anikait2026exact7} & This work & Verification scope \\
+\midrule
+7 & $13$--$15$ & $13$--$14$ & $14$ (exact) & $14$ (exact) & Lean kernel \\
+8 & $20$--$25$ & $20$--$23$ & $22$--$23$ & $23$ (exact) & Hybrid (Lean + pure-RUP LRAT) \\
+9 & $32$--$46$ & $33$--$40$ & $35$--$40$ & $36$--$40$ & Conditional on $D(8,2)\ge 23$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exclusion argument}
+
+The profile reduction begins with the rank and puncturing inequalities proved in FG030.
+
+\begin{proposition}[FG030~\cite{gaur2026asymmetricprofiles}]
+\label{prop:profile}
+For every $n\ge 0$ and every family $C\subseteq 2^{[n]}$ covering $[n]$ downward within radius two, we have $a_n=1$ and, for all $0\le r\le n$ and $0\le j\le n$,
+\[
+\binom{n}{r} \le \sum_{i=r}^{\min(n,r+2)} \binom{i}{r} a_i,
+\qquad
+\binom{n}{j} D(n-j,2) \le \sum_{i=0}^{n} \binom{i}{j} a_i.
+\]
+\end{proposition}
+
+Let $C\subseteq 2^{[8]}$ cover $[8]$ downward within radius two with $|C|\le 22$. Since $D(8,2)\ge 22$ by~\cite{anikait2026exact7}, we have $|C|=22$. Also $a_8=1$ and $0\le a_i\le\binom{8}{i}$ for every $0\le i\le 8$, so $\sum_{i=0}^{7}a_i=21$. Substituting $n=8$ and the exact values $D(3,2)=2$, $D(4,2)=3$, $D(5,2)=5$, $D(6,2)=8$, and $D(7,2)=14$ from~\cite{gaur2026asymmetricprofiles,anikait2026exact7} into Proposition~\ref{prop:profile} gives the integer linear system
+\[
+\binom{8}{r} \le \sum_{i=r}^{\min(8,r+2)} \binom{i}{r} a_i \quad (0\le r\le 7),
+\qquad
+\binom{8}{j} D(8-j,2) \le \sum_{i=j}^{8} \binom{i}{j} a_i \quad (1\le j\le 5).
+\]
+Exhaustive enumeration yields $62$ feasible integer profiles $(a_0,\dots,a_8)$, all satisfying $a_7\le 6$. The next lemma eliminates nine of them directly, leaving the $53$ surviving profiles in Table~\ref{tab:profiles}.
+
+\begin{lemma}
+\label{lem:extra}
+Every family $C\subseteq 2^{[8]}$ covering $[8]$ downward within radius two satisfies the following conditions:
+\begin{enumerate}
+\item If $a_7\le 6$, then $\binom{8-a_7}{3}\le (6-a_7)a_6+a_5$.
+\item If $a_7\le 4$, then $\binom{8-a_7}{4}\le \binom{6-a_7}{2}a_6+(5-a_7)a_5+a_4$.
+\item It is impossible that $a_4\ge 3$ and $a_2+3a_3+6a_4=28$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $M_7=\{i\in [8] : [8]\setminus\{i\}\in C\}$ be the set of coordinates missing from the $a_7$ codewords of cardinality $7$, and put $U=[8]\setminus M_7$, so $|U|=8-a_7$. For any subset $y\subseteq U$, the complement $x=[8]\setminus y$ contains $M_7$, so no $7$-word of $C$ contains $x$ (each $7$-word omits a distinct element of $M_7$). Moreover, a codeword $c\in C$ covers $x$ downward within radius two if and only if $\bar{c}=[8]\setminus c$ is a subset of $y$ with $|y\setminus\bar{c}|\le 2$.
+
+For~(1), let $\mathcal{Y}_3$ be the set of all $3$-subsets of $U$, so $|\mathcal{Y}_3|=\binom{8-a_7}{3}$. Each $y\in\mathcal{Y}_3$ must be covered by some $c\in C$ with $|c|\in\{5,6\}$, since $|c|-|x|=|y|-|\bar{c}|=3-|\bar{c}|\le 2$ implies $|\bar{c}|\in\{2,3\}$ (and $|c|\ne 7$ because $M_7\subseteq x$). A $6$-word has $|\bar{c}|=2$, so $\bar{c}$ lies in at most $|U|-2=6-a_7$ sets $y\in\mathcal{Y}_3$ (and zero if $\bar{c}\not\subseteq U$). A $5$-word has $|\bar{c}|=3$, so it equals at most one set $y\in\mathcal{Y}_3$. Summing over all $5$- and $6$-words gives $\binom{8-a_7}{3}\le (6-a_7)a_6+a_5$.
+
+For~(2), let $\mathcal{Y}_4$ be the set of all $4$-subsets of $U$, so $|\mathcal{Y}_4|=\binom{8-a_7}{4}$. Each $y\in\mathcal{Y}_4$ corresponds to $x=[8]\setminus y$ containing $M_7$ and must be covered by a codeword of cardinality $4$, $5$, or $6$. A $6$-word has $|\bar{c}|=2$ and lies in at most $\binom{|U|-2}{2}=\binom{6-a_7}{2}$ sets of $\mathcal{Y}_4$. A $5$-word has $|\bar{c}|=3$ and lies in at most $|U|-3=5-a_7$ sets of $\mathcal{Y}_4$. A $4$-word has $|\bar{c}|=4$ and equals at most one set of $\mathcal{Y}_4$. Summing gives $\binom{8-a_7}{4}\le\binom{6-a_7}{2}a_6+(5-a_7)a_5+a_4$.
+
+For~(3), assume $a_4\ge 3$ and $a_2+3a_3+6a_4=28$. Let $E$ be the set of all $2$-subsets (edges) of $[8]$, so $|E|=\binom{8}{2}=28$, and let $\mathcal{F}=\{c\in C:|c|\in\{2,3,4\}\}$. Every edge $e\in E$ is covered by at least one codeword in $\mathcal{F}$. Letting $m(e)=|\{c\in\mathcal{F}:e\subseteq c\}|\ge 1$ and double counting pairs $(e,c)\in E\times\mathcal{F}$ with $e\subseteq c$ gives
+\[
+\sum_{e\in E} m(e) = \sum_{c\in\mathcal{F}} \binom{|c|}{2} = a_2 + 3a_3 + 6a_4 = 28 = |E|.
+\]
+Hence $m(e)=1$ for every $e\in E$, so no two distinct codewords in $\mathcal{F}$ share an edge. In particular, any two distinct $4$-words intersect in at most one element. Pick three distinct $4$-words $w_1,w_2,w_3\in C$. Then $|w_1\cup w_2|=|w_1|+|w_2|-|w_1\cap w_2|\ge 4+4-1=7$, and $|w_3\cap(w_1\cup w_2)|\le |w_3\cap w_1|+|w_3\cap w_2|\le 2$, so
+\[
+|w_1\cup w_2\cup w_3| = |w_1\cup w_2| + |w_3| - |w_3\cap(w_1\cup w_2)| \ge 7 + 4 - 2 = 9 > 8,
+\]
+contradicting $w_1,w_2,w_3\subseteq [8]$.
+\end{proof}
+
+Next define the \emph{triangle slack} of $C\subseteq 2^{[8]}$ by
+\[
+\Delta_3(C) = a_3 + 4a_4 + 10a_5 - \binom{8}{3} = a_3 + 4a_4 + 10a_5 - 56.
+\]
+Six of the $53$ surviving profiles satisfy $\Delta_3(C)=0$. We eliminate all six analytically inside Lean~4.36.0.
+
+\begin{lemma}
+\label{lem:tri-inter}
+If $C\subseteq 2^{[8]}$ covers $[8]$ downward within radius two and satisfies $\Delta_3(C)=0$, then any two distinct codewords $c_1,c_2\in C$ with $|c_1|,|c_2|\in\{3,4,5\}$ satisfy $|c_1\cap c_2|\le 2$.
+\end{lemma}
+
+\begin{proof}
+Let $T$ be the set of all $3$-subsets (triples) of $[8]$, so $|T|=\binom{8}{3}=56$, and set $\mathcal{F}_3=\{c\in C:|c|\in\{3,4,5\}\}$. A codeword $c\in C$ covers a triple $s\in T$ if and only if $s\subseteq c$ and $|c|-3\le 2$, so only codewords in $\mathcal{F}_3$ cover triples. For each $s\in T$, put $m(s)=|\{c\in\mathcal{F}_3:s\subseteq c\}|\ge 1$. Double counting pairs $(s,c)\in T\times\mathcal{F}_3$ with $s\subseteq c$ yields
+\[
+\sum_{s\in T} m(s) = \sum_{c\in\mathcal{F}_3}\binom{|c|}{3} = a_3\binom{3}{3} + a_4\binom{4}{3} + a_5\binom{5}{3} = a_3 + 4a_4 + 10a_5 = 56.
+\]
+Suppose for a contradiction that two distinct codewords $c_1,c_2\in\mathcal{F}_3$ satisfy $|c_1\cap c_2|\ge 3$. Choose a triple $t\subseteq c_1\cap c_2$. Then $m(t)\ge 2$, while $m(s)\ge 1$ for every $s\in T\setminus\{t\}$, so
+\[
+\sum_{s\in T} m(s) = m(t) + \sum_{s\in T\setminus\{t\}} m(s) \ge 2 + 55 = 57 > 56,
+\]
+a contradiction.
+\end{proof}
+
+\begin{lemma}
+\label{lem:a3-lt3}
+No family $C\subseteq 2^{[8]}$ covering $[8]$ downward within radius two satisfies $\Delta_3(C)=0$ and $0<a_3<3$. This eliminates profiles \texttt{10}, \texttt{22}, and \texttt{38} in Table~\ref{tab:profiles}.
+\end{lemma}
+
+\begin{proof}
+Assume for a contradiction that such a family $C$ exists. Since $a_3>0$, choose a codeword $w_0\in C$ of cardinality $3$ and a vertex $x\in w_0$. Put $\mathcal{F}_3=\{c\in C:|c|\in\{3,4,5\}\}$ and $\mathcal{F}_3(x)=\{c\in\mathcal{F}_3:x\in c\}$. For every $2$-subset $p\subseteq [8]\setminus\{x\}$, the set $\{x\}\cup p$ is a triple, so by coverage and Lemma~\ref{lem:tri-inter} it is contained in a unique codeword $c\in\mathcal{F}_3$, which necessarily lies in $\mathcal{F}_3(x)$. Hence the families $\binom{c\setminus\{x\}}{2}$ for $c\in\mathcal{F}_3(x)$ partition the $\binom{7}{2}=21$ pairs in $[8]\setminus\{x\}$. Writing $d_k(x)=|\{c\in\mathcal{F}_3(x):|c|=k\}|$, we obtain
+\[
+d_3(x)\binom{2}{2} + d_4(x)\binom{3}{2} + d_5(x)\binom{4}{2} = d_3(x) + 3d_4(x) + 6d_5(x) = 21.
+\]
+Thus $3\mid d_3(x)$. On the other hand, $w_0\in\mathcal{F}_3(x)$ gives $d_3(x)\ge 1$, and $d_3(x)\le a_3<3$, contradicting $3\mid d_3(x)$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:a5-eq4}
+No family $C\subseteq 2^{[8]}$ covering $[8]$ downward within radius two satisfies $\Delta_3(C)=0$ and $a_5=4$. This eliminates profiles \texttt{23}, \texttt{39}, and \texttt{40} in Table~\ref{tab:profiles}.
+\end{lemma}
+
+\begin{proof}
+Assume for a contradiction that such a family $C$ exists, and set $C_5=\{c\in C:|c|=5\}$, so $|C_5|=4$. By Lemma~\ref{lem:tri-inter}, every ordered pair $(c_1,c_2)$ of distinct codewords in $C_5$ satisfies $|c_1\cap c_2|\le 2$. Therefore
+\[
+\sum_{c_1\in C_5}\sum_{c_2\in C_5\setminus\{c_1\}} |c_1\cap c_2| \le 4\cdot 3\cdot 2 = 24.
+\]
+For each coordinate $x\in [8]$, let $d(x)=|\{c\in C_5:x\in c\}|$. Double counting incidences gives $\sum_{x\in [8]} d(x) = 5|C_5| = 20$. Double counting triples $(x,c_1,c_2)$ with $c_1,c_2\in C_5$ distinct and $x\in c_1\cap c_2$ yields
+\[
+\sum_{c_1\in C_5}\sum_{c_2\in C_5\setminus\{c_1\}} |c_1\cap c_2| = \sum_{x\in [8]} d(x)\bigl(d(x)-1\bigr).
+\]
+For every integer $d$, we have $d(d-1)-(4d-6)=d^2-5d+6=(d-2)(d-3)\ge 0$, so $d(d-1)\ge 4d-6$. Summing over all $x\in [8]$ gives
+\[
+\sum_{x\in [8]} d(x)\bigl(d(x)-1\bigr) \ge 4\sum_{x\in [8]} d(x) - 6\cdot 8 = 4\cdot 20 - 48 = 32 > 24,
+\]
+a contradiction.
+\end{proof}
+
+Each permutation $\pi\in S_8$ acts on subsets by $\pi(c)=\{\pi(i):i\in c\}$ and on families by $\pi(C)=\{\pi(c):c\in C\}$. This action preserves cardinality, every weight layer $a_w(C)$, and downward radius-two coverage of $[8]$. For a fixed subcollection $F\subseteq 2^{[8]}$ representing pinned low-weight codewords on a branch, let $\mathrm{Stab}(F)=\{\pi\in S_8:\pi(F)=F\}$ be its setwise stabilizer.
+
+\begin{lemma}
+\label{lem:stab-cut}
+Let $F\subseteq C\subseteq 2^{[8]}$, and let $M_7(C)=\{i\in [8]:[8]\setminus\{i\}\in C\}$ be the set of missing coordinates of the $7$-words of $C$. Partition $[8]$ into \emph{atom blocks} $B_1,\dots,B_k$, where two coordinates lie in the same block if and only if they have the same incidence vector across $F$.
+\begin{enumerate}
+\item Every permutation that permutes elements within each atom block $B_r$ lies in $\mathrm{Stab}(F)$. Hence there exists $\pi\in\mathrm{Stab}(F)$ such that $\pi(C)$ contains $F$, covers $[8]$ with the same weight profile, and satisfies the condition that along each block $B_r$ (listed in increasing order) the indicator $i\mapsto\mathbf{1}_{i\in M_7(\pi(C))}$ is nonincreasing.
+\item Suppose $B_r,B_s$ are distinct equal-size atom blocks such that $\mathrm{Stab}(F)$ contains a permutation swapping $B_r$ and $B_s$ setwise while fixing every other block $B_t$ ($t\ne r,s$) setwise. Then one may simultaneously require $|M_7(\pi(C))\cap B_r|\ge |M_7(\pi(C))\cap B_s|$. When both blocks are sorted nonincreasingly, this is equivalent to requiring $b_q\in M_7(\pi(C))\implies a_q\in M_7(\pi(C))$ for every position $q=1,\dots,|B_r|$, where $B_r=(a_1,\dots,a_\ell)$ and $B_s=(b_1,\dots,b_\ell)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), if $\pi$ preserves each atom block setwise, then for every $c\in F$ and $i\in [8]$ we have $i\in c\iff \pi(i)\in c$, so $\pi(c)=c$ and hence $\pi(F)=F$. On each block $B_r$, choosing $\pi|_{B_r}$ to send the elements of $M_7(C)\cap B_r$ to the initial segment of $B_r$ makes $i\mapsto\mathbf{1}_{i\in M_7(\pi(C))}$ nonincreasing without disturbing any other block.
+
+For~(2), let $\sigma\in\mathrm{Stab}(F)$ swap $B_r$ and $B_s$ setwise while fixing every $B_t$ ($t\ne r,s$) setwise. If $|M_7(\pi(C))\cap B_r|<|M_7(\pi(C))\cap B_s|$, replace $\pi(C)$ by $\sigma(\pi(C))$ and re-sort within each block by~(1). Because $\sigma\in\mathrm{Stab}(F)$, we retain $F\subseteq\sigma(\pi(C))$, coverage, and the weight profile, and the count on $B_r$ now exceeds that on $B_s$ while counts on all other blocks are unchanged. For disjoint pairs of swappable blocks these corrections commute. Finally, if two binary sequences $(u_1,\dots,u_\ell)$ and $(v_1,\dots,v_\ell)$ are nonincreasing, then $\sum u_q\ge \sum v_q$ holds if and only if $u_q\ge v_q$ for every $q$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:unsat}
+None of the $47$ profiles in Table~\ref{tab:profiles} labeled \emph{P4} or \emph{P5} admits a family $C\subseteq 2^{[8]}$ covering $[8]$ downward within radius two.
+\end{lemma}
+
+Lemma~\ref{lem:unsat} is a certificate-checked computational dependency rather than a hand proof, following the hybrid verification precedent of FG017. Each branch is encoded as a DIMACS CNF instance whose first $256$ variables represent codeword membership for the subsets $c\subseteq [8]$, indexed by $1+\sum_{i\in c}2^i$. The first $256$ clauses enforce downward radius-two coverage of every target $x\subseteq [8]$, followed by the unit clause for $[8]$ (variable $256$), sequential-counter cardinality constraints for each weight layer, optional per-coordinate puncture lower bounds ($\ge 14$), and branch-specific symmetry-breaking clauses justified by coordinate relabeling and Lemma~\ref{lem:stab-cut}. The $47$ profiles split into $84$ branches ($41$ profiles under \emph{P4} and the six heaviest profiles under \emph{P5}, with Lemma~\ref{lem:stab-cut} applied to the latter). Every branch is solved by CaDiCaL~3.1.1 and verified as a pure-RUP LRAT unsatisfiability proof (\texttt{HAS\_RAT=0}) by \texttt{lratTool.cpp}. Details of the compression, checksums, and replay commands appear in Section~\ref{sec:verification}. Together with the six profiles eliminated by Lemmas~\ref{lem:a3-lt3} and~\ref{lem:a5-eq4}, this rules out all $53$ profiles in Table~\ref{tab:profiles}.
+
+\begin{table}[htbp]
+\centering
+\caption{The $53$ surviving weight profiles $(a_0,a_1,a_2,a_3,a_4,a_5,a_6,a_7,a_8)$ for $n=8$ and $|C|=22$, ordered as in \texttt{AsymmetricCoverEightCore.lean}. Elimination methods: $3$ \emph{Tri-a3} (Lemma~\ref{lem:a3-lt3}), $3$ \emph{Tri-a5} (Lemma~\ref{lem:a5-eq4}), $6$ \emph{P5} (Lemma~\ref{lem:unsat} with Lemma~\ref{lem:stab-cut}), and $41$ \emph{P4} (Lemma~\ref{lem:unsat}).}
+\label{tab:profiles}
+\scriptsize
+\begin{tabular}{@{}rll@{\hspace{1.0em}}rll@{\hspace{1.0em}}rll@{}}
+\toprule
+Idx & Profile & Method & Idx & Profile & Method & Idx & Profile & Method \\
+\midrule
+00 & \texttt{0,0,1,2,4,4,10,0,1} & P4     & 18 & \texttt{0,0,1,2,6,4,4,4,1} & P5     & 36 & \texttt{0,0,1,2,5,5,3,5,1} & P4 \\
+01 & \texttt{0,0,1,2,4,5,8,1,1}  & P4     & 19 & \texttt{0,0,1,3,4,5,4,4,1} & P5     & 37 & \texttt{0,0,1,2,4,6,3,5,1} & P4 \\
+02 & \texttt{0,0,1,2,4,4,9,1,1}  & P4     & 20 & \texttt{0,0,1,2,5,5,4,4,1} & P4     & 38 & \texttt{0,0,1,2,6,3,4,5,1} & Tri-a3 \\
+03 & \texttt{0,0,1,2,4,6,6,2,1}  & P4     & 21 & \texttt{0,0,1,2,4,6,4,4,1} & P4     & 39 & \texttt{0,1,0,4,3,4,4,5,1} & Tri-a5 \\
+04 & \texttt{0,0,1,2,5,4,7,2,1}  & P4     & 22 & \texttt{0,0,1,2,6,3,5,4,1} & Tri-a3 & 40 & \texttt{0,0,1,4,3,4,4,5,1} & Tri-a5 \\
+05 & \texttt{0,0,1,2,4,5,7,2,1}  & P4     & 23 & \texttt{0,0,1,4,3,4,5,4,1} & Tri-a5 & 41 & \texttt{0,0,3,1,4,4,4,5,1} & P4 \\
+06 & \texttt{0,0,1,2,4,4,8,2,1}  & P4     & 24 & \texttt{0,0,2,2,4,4,5,4,1} & P4     & 42 & \texttt{0,1,1,2,4,4,4,5,1} & P4 \\
+07 & \texttt{0,0,1,2,4,7,4,3,1}  & P4     & 25 & \texttt{0,1,0,3,4,4,5,4,1} & P4     & 43 & \texttt{0,0,2,2,4,4,4,5,1} & P4 \\
+08 & \texttt{0,0,1,2,5,5,5,3,1}  & P4     & 26 & \texttt{0,0,1,3,4,4,5,4,1} & P4     & 44 & \texttt{1,0,0,3,4,4,4,5,1} & P4 \\
+09 & \texttt{0,0,1,2,4,6,5,3,1}  & P4     & 27 & \texttt{0,0,1,2,5,4,5,4,1} & P4     & 45 & \texttt{0,1,0,3,4,4,4,5,1} & P4 \\
+10 & \texttt{0,0,1,2,6,3,6,3,1}  & Tri-a3 & 28 & \texttt{0,0,1,2,4,5,5,4,1} & P4     & 46 & \texttt{0,0,1,3,4,4,4,5,1} & P4 \\
+11 & \texttt{0,0,1,3,4,4,6,3,1}  & P4     & 29 & \texttt{0,0,1,2,4,4,6,4,1} & P4     & 47 & \texttt{0,0,1,2,5,4,4,5,1} & P4 \\
+12 & \texttt{0,0,1,2,5,4,6,3,1}  & P4     & 30 & \texttt{0,0,1,3,5,4,3,5,1} & P5     & 48 & \texttt{0,0,1,2,4,5,4,5,1} & P4 \\
+13 & \texttt{0,0,1,2,4,5,6,3,1}  & P4     & 31 & \texttt{0,0,1,2,6,4,3,5,1} & P5     & 49 & \texttt{0,0,1,2,4,4,5,5,1} & P4 \\
+14 & \texttt{0,0,1,2,4,4,7,3,1}  & P4     & 32 & \texttt{0,0,1,4,3,5,3,5,1} & P4     & 50 & \texttt{0,0,1,2,5,4,3,6,1} & P4 \\
+15 & \texttt{0,0,1,2,4,8,2,4,1}  & P4     & 33 & \texttt{0,0,2,2,4,5,3,5,1} & P4     & 51 & \texttt{0,0,1,2,4,5,3,6,1} & P4 \\
+16 & \texttt{0,0,1,2,5,6,3,4,1}  & P5     & 34 & \texttt{0,1,0,3,4,5,3,5,1} & P4     & 52 & \texttt{0,0,1,2,4,4,4,6,1} & P4 \\
+17 & \texttt{0,0,1,2,4,7,3,4,1}  & P4     & 35 & \texttt{0,0,1,3,4,5,3,5,1} & P5     &    &                            &    \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Attainment and completion of the proofs}
+
+The matching upper bound $D(8,2)\le 23$ comes from the explicit $23$-word family \texttt{upper8} on $[8]$ formalized in FG030~\cite{gaur2026asymmetricprofiles}, listed in bitmask order as
+\begin{align*}
+\{&31,\, 41,\, 46,\, 66,\, 79,\, 101,\, 111,\, 115,\, 124,\, 143,\, 147,\, 148,\\
+  &189,\, 190,\, 216,\, 221,\, 222,\, 227,\, 236,\, 240,\, 247,\, 251,\, 255\},
+\end{align*}
+or as subsets of $[8]$:
+\begin{align*}
+&\{0,1,2,3,4\},\ \{0,3,5\},\ \{1,2,3,5\},\ \{1,6\},\ \{0,1,2,3,6\},\\
+&\{0,2,5,6\},\ \{0,1,2,3,5,6\},\ \{0,1,4,5,6\},\ \{2,3,4,5,6\},\ \{0,1,2,3,7\},\\
+&\{0,1,4,7\},\ \{2,4,7\},\ \{0,2,3,4,5,7\},\ \{1,2,3,4,5,7\},\ \{3,4,6,7\},\\
+&\{0,2,3,4,6,7\},\ \{1,2,3,4,6,7\},\ \{0,1,5,6,7\},\ \{2,3,5,6,7\},\ \{4,5,6,7\},\\
+&\{0,1,2,4,5,6,7\},\ \{0,1,3,4,5,6,7\},\ [8].
+\end{align*}
+This family has weight profile $(0,0,1,2,5,7,5,2,1)$. Downward radius-two coverage of all $256$ subsets of $[8]$ is verified in Lean inside FG030~\cite{gaur2026asymmetricprofiles} and is cited here rather than re-proved.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:lower9}]
+Let $X$ be a finite set, let $A\subseteq X$ satisfy $|A|=8$, and let $C\subseteq 2^{X}$ cover $A$ downward within radius two. Assume for a contradiction that $|C|\le 22$. Projecting each codeword onto $A$ and reindexing $A$ along a bijection to $[8]$ produces a covering family $C'\subseteq 2^{[8]}$ with $|C'|\le |C|\le 22$. By~\cite{anikait2026exact7}, $|C'|\ge D(8,2)\ge 22$, which forces $|C'|=22$ and $a_8(C')=1$. By Proposition~\ref{prop:profile} and Lemma~\ref{lem:extra}, the weight profile of $C'$ is one of the $53$ entries in Table~\ref{tab:profiles}. Profiles \texttt{10}, \texttt{22}, and \texttt{38} contradict Lemma~\ref{lem:a3-lt3}. Profiles \texttt{23}, \texttt{39}, and \texttt{40} contradict Lemma~\ref{lem:a5-eq4}. The remaining $47$ profiles contradict Lemma~\ref{lem:unsat}, using Lemma~\ref{lem:stab-cut} on the six \emph{P5} profiles. Hence $|C|\ge 23$. Combining this lower bound with the $23$-word code above proves $D(8,2)=23$, establishing Theorem~\ref{thm:main}.
+
+Corollary~\ref{cor:lower9} follows directly by supplying the length-eight lower bound from Theorem~\ref{thm:main} as the hypothesis of the verified conditional reduction \texttt{lower9\_from8} ($D(8,2)\ge 23\implies D(9,2)\ge 36$) in~\cite{anikait2026exact7}.
+\end{proof}
+
+\begin{remark}
+Combining Corollary~\ref{cor:lower9} with the upper bound $D(9,2)\le 40$ formalized in FG030~\cite{gaur2026asymmetricprofiles} narrows the length-nine interval to $36\le D(9,2)\le 40$. Length nine is not settled here.
+\end{remark}
+
+\section{Verification and provenance}
+\label{sec:verification}
+
+The formalization builds under Lean~4.36.0 in \url{https://github.com/pragyaangaur/discrete-geometry}, leaving FG030 and the length-seven formalization unmodified. Table~\ref{tab:map} maps each statement in this paper to its Lean declaration or external certificate script.
+
+\begin{table}[ht]
+\centering
+\caption{Correspondence between statements in this manuscript and Lean declarations under \path{lean/DiscreteGeometry/FiniteGeometry/} or scripts under \path{finite-geometry/manuscripts/asymmetric-cover-profile-exact-eight/scripts/}.}
+\label{tab:map}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Paper statement & Artifact / declaration & Location \\
+\midrule
+Proposition~\ref{prop:profile} \& \texttt{upper8} & \texttt{upper8}, rank/puncture lemmas & \texttt{AsymmetricCover.lean} (FG030) \\
+Corollary~\ref{cor:lower9} reduction & \texttt{lower9\_from8} & \texttt{AsymmetricCoverExact.lean} \\
+Layer bound $a_i\le\binom{8}{i}$ & \texttt{layer8\_le\_choose} & \texttt{AsymmetricCoverEightCore.lean} \\
+$53$-profile record (Table~\ref{tab:profiles}) & \texttt{survivingProfiles8\_length}, & \texttt{AsymmetricCoverEightCore.lean} \\
+ & \texttt{survivingProfiles8\_all\_valid} & \\
+Lemma~\ref{lem:tri-inter} & \texttt{inter\_card\_le\_two\_of\_triSlack0} & \texttt{AsymmetricCoverEightAnalytic.lean} \\
+Lemma~\ref{lem:a3-lt3} & \texttt{no\_cover\_triSlack0\_a3\_lt3} & \texttt{AsymmetricCoverEightAnalytic.lean} \\
+Lemma~\ref{lem:a5-eq4} & \texttt{no\_cover\_triSlack0\_a5\_eq4} & \texttt{AsymmetricCoverEightAnalytic.lean} \\
+$S_8$ relabeling \& Lemma~\ref{lem:stab-cut} & \texttt{relabel\_card}, \texttt{relabel\_layer}, & \texttt{AsymmetricCoverEightLayouts.lean} \\
+ & \texttt{relabel\_covers}, \texttt{stabilizer\_preserves\_fixed} & \\
+Lemma~\ref{lem:unsat} ($47$ profiles, $84$ br.) & Pure-RUP LRAT (\texttt{HAS\_RAT=0}) & \texttt{phase5SymmetryCut.py}, \texttt{lratTool.cpp} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All $10$ declarations registered from the three new Lean modules in \path{lean/DiscreteGeometry/FiniteGeometryAxioms.lean} pass \path{scripts/check_finite_geometry.sh} (which checked $881$ declarations across the repository), depending exclusively on the standard Lean axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (or no axioms for the two decidable profile checks). None of the modules use \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, \texttt{axiom}, or \texttt{opaque}.
+
+At $(n,M)=(8,22)$, the trimmed pure-RUP LRAT proofs are over $216\times$ larger than the $34{,}694$ trimmed lines at $(n,M)=(7,13)$, so we follow the FG017 hybrid precedent instead of replaying them inside the Lean kernel. Table~\ref{tab:lrat} summarizes the progression from the Phase~3 baseline through the Phase~5 stabilizer cuts on the six \emph{P5} profiles.
+
+\begin{table}[ht]
+\centering
+\caption{Pure-RUP LRAT proof-size progression across the $47$ SAT-refuted profiles at $(n,M)=(8,22)$. Every branch passes \texttt{lratTool.cpp} with \texttt{HAS\_RAT=0}.}
+\label{tab:lrat}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Stage & Certificates & Trimmed lines & Peak branch \\
+\midrule
+Phase~3 baseline & 80 & 15{,}683{,}370 & 1{,}344{,}041 \\
+Phase~4 hybrid layouts & 84 & 8{,}208{,}474 & 912{,}844 \\
+Phase~5 $\mathrm{Stab}(F)$ $w=7$ cuts & 84 & 7{,}506{,}542 & 763{,}303 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Phase~5 reduced the six heaviest profiles (\texttt{001354351}, \texttt{001264441}, \texttt{001264351}, \texttt{001256341}, \texttt{001345441}, \texttt{001345351}) from $6{,}452{,}252$ to $5{,}750{,}320$ lines ($-701{,}932$, $-10.9\%$), giving a $2.09\times$ total reduction from Phase~3. All replay commands, SHA-256 verification tools, and script self-tests are recorded in the local \texttt{README.md}.
+
+Several limitations apply. First, this work verifies a previously reported value ($D(8,2)=23$) rather than discovering a new mathematical bound. Second, unlike~\cite{anikait2026exact7}, the $47$ SAT refutations in Lemma~\ref{lem:unsat} are checked externally by \texttt{lratTool.cpp} (\texttt{HAS\_RAT=0}) and are not replayed inside the Lean~4 kernel. Third, this is not a systematic literature check. Only four sources were consulted: Cooper, Ellis, and Kahng~\cite{CooperEllisKahng2002}, FG030~\cite{gaur2026asymmetricprofiles}, the length-seven verification~\cite{anikait2026exact7}, and Contribution~40 of Kurz's supplement~\cite{supplement}. Fourth, all $84$ compressed \texttt{.lrat.gz} certificate files ($319.33\text{ MB}$ gzip-9 total) and \texttt{verification.json} are committed in this manuscript directory under \texttt{certs/} rather than hosted externally.
+
+\paragraph{Acknowledgments.}
+The author thanks Pragyaan Gaur for the FG030 formalization~\cite{gaur2026asymmetricprofiles} and the problem formulation in the discrete-geometry repository.
+
+\paragraph{AI assistance disclosure.}
+AI assistance was used in designing proof reductions, writing Lean formalization and SAT/LRAT scripts, and drafting this manuscript. All Lean declarations were checked directly by the Lean~4.36.0 kernel, and all pure-RUP LRAT counts were checked by \texttt{lratTool.cpp}.
+
+\begin{thebibliography}{4}
+\bibitem{CooperEllisKahng2002} J.~N. Cooper, R.~B. Ellis, and A.~B. Kahng, \emph{Asymmetric binary covering codes}, J. Combin. Theory Ser. A \textbf{100} (2002), no.~2, 232--249, doi:10.1006/jcta.2002.3290, arXiv:math/0309081.
+\bibitem{gaur2026asymmetricprofiles} P. Gaur, \emph{Formal Weight-Profile Bounds and Small Binary Asymmetric Covering Codes}, research manuscript, FG030, 2026.
+\bibitem{anikait2026exact7} D. Anikait, \emph{A Lean verification of $D(7,2)=14$ for radius-two binary asymmetric covering codes}, research manuscript, discrete-geometry repository, 2026.
+\bibitem{supplement} S. Kurz et al., \emph{Forty-Two Problems in Finite Geometry and Codes}, research supplement, Contribution~40, pp.~173--174, 2026.
+\end{thebibliography}
+
+\end{document}

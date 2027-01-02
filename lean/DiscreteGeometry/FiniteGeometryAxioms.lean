@@ -879,3 +879,13 @@ import FiniteGeometry
 #print axioms FiniteGeometry.SpecialDirections.exact39
 #print axioms FiniteGeometry.SpecialDirections.exact26_no_parallel
 #print axioms FiniteGeometry.SpecialDirections.exact39_no_parallel
+#print axioms FiniteGeometry.AsymmetricCoverEight.layer8_le_choose
+#print axioms FiniteGeometry.AsymmetricCoverEight.survivingProfiles8_length
+#print axioms FiniteGeometry.AsymmetricCoverEight.survivingProfiles8_all_valid
+#print axioms FiniteGeometry.AsymmetricCoverEight.inter_card_le_two_of_triSlack0
+#print axioms FiniteGeometry.AsymmetricCoverEight.no_cover_triSlack0_a3_lt3
+#print axioms FiniteGeometry.AsymmetricCoverEight.no_cover_triSlack0_a5_eq4
+#print axioms FiniteGeometry.AsymmetricCoverEight.relabel_card
+#print axioms FiniteGeometry.AsymmetricCoverEight.relabel_layer
+#print axioms FiniteGeometry.AsymmetricCoverEight.relabel_covers
+#print axioms FiniteGeometry.AsymmetricCoverEight.stabilizer_preserves_fixed
